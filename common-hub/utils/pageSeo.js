@@ -78,7 +78,7 @@ export const aniimoLocationsTitle = count => `애니모 공식 서식지 ${count
 export const noticeTitle = title => `${title} | 공지사항`;
 
 export const PAGE_TITLES = Object.freeze({
-  home: 'Rira Archive | 애니모·명조·스타레일 게임 DB',
+  home: '애니모·명조·스타레일 게임 DB',
   hsrHub: '붕괴: 스타레일 허브 | 전체 캐릭터·광추·유물 도감 & 티어표',
   wwHub: '명조 허브 | 공명자·무기·에코 도감 & 역경의 탑 티어표',
   nteHub: '이환 허브 | 캐릭터·아크 도감 & 추천 세팅',
