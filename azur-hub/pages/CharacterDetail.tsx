@@ -147,10 +147,10 @@ const CharacterDetailAzur: React.FC = () => {
         </Section>
 
         <Section id="positions" num={2} title="전투 포지션">
-          <ul className="grid gap-4 md:grid-cols-2">{positions.map(position => <li key={position.name} className="rounded-2xl border border-white/10 bg-[#121212] p-5">
+          {positions.length ? <ul className="grid gap-4 md:grid-cols-2">{positions.map(position => <li key={position.name} className="rounded-2xl border border-white/10 bg-[#121212] p-5">
             <p className="text-lg font-black text-sky-200">{position.name}</p>
             <p className="mt-2 text-base leading-relaxed text-gray-200">{position.text}</p>
-          </li>)}</ul>
+          </li>)}</ul> : <p className="rounded-2xl border border-white/10 bg-[#121212] p-5 text-base text-gray-300">전투 포지션 설명이 아직 공개되지 않았습니다.</p>}
         </Section>
 
         <Section id="profile" num={3} title="프로필">

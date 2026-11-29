@@ -14,6 +14,160 @@
     },
     {
       "game": "azur",
+      "name": "한요요",
+      "url": "https://namu.wiki/w/%ED%95%9C%EC%9A%94%EC%9A%94",
+      "revision": "2026-11-28T10:05:50.000Z",
+      "recordedAt": "2026-11-29",
+      "targets": [
+        "Notion 아주르 캐릭터 DB 「한요요」(42395fae3dc78125840cd46286472f9f) 전체 속성",
+        "riragameinfo azur images/skills/한요요/"
+      ]
+    },
+    {
+      "game": "azur",
+      "name": "펭펭",
+      "url": "https://namu.wiki/w/%ED%8E%AD%ED%8E%AD",
+      "revision": "2026-11-25T03:05:32.000Z",
+      "recordedAt": "2026-11-29",
+      "targets": [
+        "Notion 아주르 캐릭터 DB 「펭펭」(42395fae3dc7817c821de236d57bcf89) 전체 속성",
+        "riragameinfo azur images/skills/펭펭/"
+      ]
+    },
+    {
+      "game": "azur",
+      "name": "릴리",
+      "url": "https://namu.wiki/w/%EB%A6%B4%EB%A6%AC(%EC%95%84%EC%A3%BC%EB%A5%B4%20%ED%94%84%EB%A1%9C%EB%B0%80%EB%A6%AC%EC%95%84)",
+      "revision": "2026-11-27T07:44:50.000Z",
+      "recordedAt": "2026-11-29",
+      "targets": [
+        "Notion 아주르 캐릭터 DB 「릴리」(42395fae3dc78131a7b4cb3eb020bc3f) 전체 속성",
+        "riragameinfo azur images/skills/릴리/"
+      ]
+    },
+    {
+      "game": "azur",
+      "name": "심포리아",
+      "url": "https://namu.wiki/w/%EC%8B%AC%ED%8F%AC%EB%A6%AC%EC%95%84",
+      "revision": "2026-11-28T22:10:31.000Z",
+      "recordedAt": "2026-11-29",
+      "targets": [
+        "Notion 아주르 캐릭터 DB 「심포리아」(42395fae3dc78115881ce5972e15f87d) 전체 속성",
+        "riragameinfo azur images/skills/심포리아/"
+      ]
+    },
+    {
+      "game": "azur",
+      "name": "파란타",
+      "url": "https://namu.wiki/w/%ED%8C%8C%EB%9E%80%ED%83%80",
+      "revision": "2026-11-28T23:37:01.000Z",
+      "recordedAt": "2026-11-29",
+      "targets": [
+        "Notion 아주르 캐릭터 DB 「파란타」(42395fae3dc78189b409da2f41423031) 전체 속성",
+        "riragameinfo azur images/skills/파란타/"
+      ]
+    },
+    {
+      "game": "azur",
+      "name": "노노",
+      "url": "https://namu.wiki/w/%EB%85%B8%EB%85%B8(%EC%95%84%EC%A3%BC%EB%A5%B4%20%ED%94%84%EB%A1%9C%EB%B0%80%EB%A6%AC%EC%95%84)",
+      "revision": "2026-11-27T13:09:38.000Z",
+      "recordedAt": "2026-11-29",
+      "targets": [
+        "Notion 아주르 캐릭터 DB 「노노」(42395fae3dc781c9910dc6d97a44d78a) 전체 속성",
+        "riragameinfo azur images/skills/노노/"
+      ]
+    },
+    {
+      "game": "azur",
+      "name": "미티",
+      "url": "https://namu.wiki/w/%EB%AF%B8%ED%8B%B0(%EC%95%84%EC%A3%BC%EB%A5%B4%20%ED%94%84%EB%A1%9C%EB%B0%80%EB%A6%AC%EC%95%84)",
+      "revision": "2026-11-29T01:34:59.000Z",
+      "recordedAt": "2026-11-29",
+      "targets": [
+        "Notion 아주르 캐릭터 DB 「미티」(42395fae3dc7819abaf8d2dd5ffbbbe6) 전체 속성",
+        "riragameinfo azur images/skills/미티/"
+      ]
+    },
+    {
+      "game": "azur",
+      "name": "모르윈",
+      "url": "https://namu.wiki/w/%EB%AA%A8%EB%A5%B4%EC%9C%88",
+      "revision": "2026-11-25T03:07:42.000Z",
+      "recordedAt": "2026-11-29",
+      "targets": [
+        "Notion 아주르 캐릭터 DB 「모르윈」(42395fae3dc781ada3c8e1e0c7226068) 전체 속성",
+        "riragameinfo azur images/skills/모르윈/"
+      ]
+    },
+    {
+      "game": "azur",
+      "name": "낙경",
+      "url": "https://namu.wiki/w/%EB%82%99%EA%B2%BD",
+      "revision": "2026-11-25T03:07:59.000Z",
+      "recordedAt": "2026-11-29",
+      "targets": [
+        "Notion 아주르 캐릭터 DB 「낙경」(42795fae3dc7818b8a1df9390eadd4cf) 전체 속성",
+        "riragameinfo azur images/skills/낙경/"
+      ]
+    },
+    {
+      "game": "azur",
+      "name": "아비",
+      "url": "https://namu.wiki/w/%EC%95%84%EB%B9%84(%EC%95%84%EC%A3%BC%EB%A5%B4%20%ED%94%84%EB%A1%9C%EB%B0%80%EB%A6%AC%EC%95%84)",
+      "revision": "2026-11-28T22:48:22.000Z",
+      "recordedAt": "2026-11-29",
+      "targets": [
+        "Notion 아주르 캐릭터 DB 「아비」(42395fae3dc781fdb824e77ebd755bb5) 전체 속성",
+        "riragameinfo azur images/skills/아비/"
+      ]
+    },
+    {
+      "game": "azur",
+      "name": "루루카",
+      "url": "https://namu.wiki/w/%EB%A3%A8%EB%A3%A8%EC%B9%B4(%EC%95%84%EC%A3%BC%EB%A5%B4%20%ED%94%84%EB%A1%9C%EB%B0%80%EB%A6%AC%EC%95%84)",
+      "revision": "2026-11-29T01:43:47.000Z",
+      "recordedAt": "2026-11-29",
+      "targets": [
+        "Notion 아주르 캐릭터 DB 「루루카」(42395fae3dc78196b464c9cad77039d7) 전체 속성",
+        "riragameinfo azur images/skills/루루카/"
+      ]
+    },
+    {
+      "game": "azur",
+      "name": "샬레",
+      "url": "https://namu.wiki/w/%EC%83%AC%EB%A0%88(%EC%95%84%EC%A3%BC%EB%A5%B4%20%ED%94%84%EB%A1%9C%EB%B0%80%EB%A6%AC%EC%95%84)",
+      "revision": "2026-11-28T23:05:13.000Z",
+      "recordedAt": "2026-11-29",
+      "targets": [
+        "Notion 아주르 캐릭터 DB 「샬레」(42395fae3dc781928b1bd3903d5e714b) 전체 속성",
+        "riragameinfo azur images/skills/샬레/"
+      ]
+    },
+    {
+      "game": "azur",
+      "name": "메이플",
+      "url": "https://namu.wiki/w/%EB%A9%94%EC%9D%B4%ED%94%8C(%EC%95%84%EC%A3%BC%EB%A5%B4%20%ED%94%84%EB%A1%9C%EB%B0%80%EB%A6%AC%EC%95%84)",
+      "revision": "2026-11-27T08:19:50.000Z",
+      "recordedAt": "2026-11-29",
+      "targets": [
+        "Notion 아주르 캐릭터 DB 「메이플」(42395fae3dc781acafc6ef6f01611d49) 전체 속성",
+        "riragameinfo azur images/skills/메이플/"
+      ]
+    },
+    {
+      "game": "azur",
+      "name": "치요",
+      "url": "https://namu.wiki/w/%EB%AF%B8%EB%82%98%EB%AA%A8%ED%86%A0%20%EC%B9%98%EC%9A%94",
+      "revision": "2026-11-29T01:01:13.000Z",
+      "recordedAt": "2026-11-29",
+      "targets": [
+        "Notion 아주르 캐릭터 DB 「치요」(42795fae3dc7816f8f4ad64422ea732d) 전체 속성",
+        "riragameinfo azur images/skills/치요/"
+      ]
+    },
+    {
+      "game": "azur",
       "name": "아주르 속성",
       "url": "https://namu.wiki/w/%EC%95%84%EC%A3%BC%EB%A5%B4%20%ED%94%84%EB%A1%9C%EB%B0%80%EB%A6%AC%EC%95%84/%EC%86%8D%EC%84%B1",
       "revision": "2026-07-14T22:53:22.000Z",
