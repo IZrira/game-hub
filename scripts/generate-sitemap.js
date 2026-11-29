@@ -647,6 +647,8 @@ ${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}  </sitemap>
     const azurCharacters = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'azur-hub', 'data', 'characters.json'), 'utf8'));
     for (const sub of ['', '/characters', '/kibo', '/elements']) appOnlyPaths.add('/gallery/azur' + sub);
     for (const character of azurCharacters) appOnlyPaths.add('/gallery/azur/character/' + character.name.normalize('NFC'));
+    const azurKibo = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'azur-hub', 'data', 'kibo.json'), 'utf8'));
+    for (const kibo of azurKibo) appOnlyPaths.add('/gallery/azur/kibo/' + kibo.no);
 
     const edgeRoutes = [...new Set([
       ...allUrls.map(entry => decodeURI(new URL(entry).pathname)),

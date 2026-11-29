@@ -21,6 +21,14 @@ export const azurElementIcon = (element: string) => image(`common/attribute/${el
 export const azurJobIcon = (job: string) => image(`common/class/${job}.webp`);
 export const azurRarityIcon = (rarity: string) => image(`common/rarity/${rarity}.webp`);
 export const azurKiboImage = (file: string) => image(`kibo/${file}`);
+export const azurKiboPath = (no: number) => `/gallery/azur/kibo/${no}`;
+export const findAzurKibo = (no: number) => AZUR_KIBO.find(kibo => kibo.no === no);
+/** "새싹 여우(유년기) → 솜꼬리 여우(성장기)" → [{ name, stage, kibo }] */
+export const parseKiboGrowth = (growth: string) => growth.split('→').map(part => part.trim()).filter(Boolean).map(part => {
+  const match = part.match(/^(.*)\(([^()]*)\)$/);
+  const name = (match ? match[1] : part).trim();
+  return { name, stage: match ? match[2] : '', kibo: AZUR_KIBO.find(kibo => kibo.name === name) };
+});
 export const azurGuideImage = (file: string) => image(`guides/attribute/${file}.webp`);
 
 export const splitLines = (value: string) => value.split('\n').map(line => line.trim()).filter(Boolean);

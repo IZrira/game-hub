@@ -23,6 +23,7 @@ const HubAzur = React.lazy(() => import('../azur-hub/pages/Hub'));
 const CharactersAzur = React.lazy(() => import('../azur-hub/pages/Characters'));
 const CharacterDetailAzur = React.lazy(() => import('../azur-hub/pages/CharacterDetail'));
 const KiboAzur = React.lazy(() => import('../azur-hub/pages/Kibo'));
+const KiboDetailAzur = React.lazy(() => import('../azur-hub/pages/KiboDetail'));
 const ElementsAzur = React.lazy(() => import('../azur-hub/pages/Elements'));
 const Detail = React.lazy(() => import('./pages/Detail'));
 const CharacterDetailHSR = React.lazy(() => import('../hsr-hub/pages/CharacterDetail'));
@@ -195,6 +196,7 @@ export const router = createBrowserRouter([
       { path: "gallery/gf2/dolls", element: <DollsGF2 /> },
       { path: "gallery/azur/characters", element: <CharactersAzur /> },
       { path: "gallery/azur/kibo", element: <KiboAzur /> },
+      { path: "gallery/azur/kibo/:kiboNo", element: <KiboDetailAzur /> },
       { path: "gallery/azur/elements", element: <ElementsAzur /> },
       { path: "gallery/:gameId/lightcone/:lcName", element: <LightConeDetail /> },
       { path: "gallery/:gameId/relic/:relicName", element: <RelicDetail /> },

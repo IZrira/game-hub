@@ -1,984 +1,2412 @@
 [
- {
-  "no": 1,
-  "name": "새싹 여우",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "001.webp"
-   }
-  ]
- },
- {
-  "no": 2,
-  "name": "솜꼬리 여우",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "002.webp"
-   }
-  ]
- },
- {
-  "no": 3,
-  "name": "왕관 여우",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "003.webp"
-   }
-  ]
- },
- {
-  "no": 4,
-  "name": "불꽃 음메",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "004.webp"
-   }
-  ]
- },
- {
-  "no": 5,
-  "name": "불꽃 우우",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "005.webp"
-   }
-  ]
- },
- {
-  "no": 6,
-  "name": "화염 뿔소",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "006.webp"
-   }
-  ]
- },
- {
-  "no": 7,
-  "name": "꼬마 비버",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "007.webp"
-   }
-  ]
- },
- {
-  "no": 8,
-  "name": "파도 비버",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "008.webp"
-   }
-  ]
- },
- {
-  "no": 9,
-  "name": "비버 마스터",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "009.webp"
-   }
-  ]
- },
- {
-  "no": 10,
-  "name": "嘟噜",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "010.webp"
-   },
-   {
-    "label": "이색",
-    "file": "010_이색.webp"
-   }
-  ]
- },
- {
-  "no": 11,
-  "name": "싹이닭",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "011.webp"
-   },
-   {
-    "label": "이색",
-    "file": "011_이색.webp"
-   },
-   {
-    "label": "특수",
-    "file": "011_특수.webp"
-   }
-  ]
- },
- {
-  "no": 12,
-  "name": "배추닭",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "012.webp"
-   },
-   {
-    "label": "이색",
-    "file": "012_이색.webp"
-   },
-   {
-    "label": "특수",
-    "file": "012_특수.webp"
-   }
-  ]
- },
- {
-  "no": 13,
-  "name": "블루미",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "013.webp"
-   },
-   {
-    "label": "이색",
-    "file": "013_이색.webp"
-   }
-  ]
- },
- {
-  "no": 14,
-  "name": "어질버섯",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "014.webp"
-   },
-   {
-    "label": "이색",
-    "file": "014_이색.webp"
-   }
-  ]
- },
- {
-  "no": 15,
-  "name": "워터링",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "015.webp"
-   },
-   {
-    "label": "이색",
-    "file": "015_이색.webp"
-   }
-  ]
- },
- {
-  "no": 16,
-  "name": "워터령",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "016.webp"
-   },
-   {
-    "label": "이색",
-    "file": "016_이색.webp"
-   }
-  ]
- },
- {
-  "no": 17,
-  "name": "워터킹",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "017.webp"
-   },
-   {
-    "label": "이색",
-    "file": "017_이색.webp"
-   }
-  ]
- },
- {
-  "no": 18,
-  "name": "파이링",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "018.webp"
-   }
-  ]
- },
- {
-  "no": 19,
-  "name": "파이령",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "019.webp"
-   }
-  ]
- },
- {
-  "no": 20,
-  "name": "파이어킹",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "020.webp"
-   }
-  ]
- },
- {
-  "no": 21,
-  "name": "冰灵仔",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "021.webp"
-   }
-  ]
- },
- {
-  "no": 22,
-  "name": "冰灵偶",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "022.webp"
-   }
-  ]
- },
- {
-  "no": 23,
-  "name": "霜灵偶",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "023.webp"
-   }
-  ]
- },
- {
-  "no": 24,
-  "name": "风灵仔",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "024.webp"
-   }
-  ]
- },
- {
-  "no": 25,
-  "name": "风灵偶",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "025.webp"
-   }
-  ]
- },
- {
-  "no": 26,
-  "name": "岚灵偶",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "026.webp"
-   }
-  ]
- },
- {
-  "no": 27,
-  "name": "木灵仔",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "027.webp"
-   }
-  ]
- },
- {
-  "no": 28,
-  "name": "木灵偶",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "028.webp"
-   }
-  ]
- },
- {
-  "no": 29,
-  "name": "蔓灵偶",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "029.webp"
-   }
-  ]
- },
- {
-  "no": 30,
-  "name": "雷灵仔",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "030.webp"
-   }
-  ]
- },
- {
-  "no": 31,
-  "name": "雷灵偶",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "031.webp"
-   }
-  ]
- },
- {
-  "no": 32,
-  "name": "电灵偶",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "032.webp"
-   }
-  ]
- },
- {
-  "no": 33,
-  "name": "哈加",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "033.webp"
-   },
-   {
-    "label": "이색",
-    "file": "033_이색.webp"
-   }
-  ]
- },
- {
-  "no": 34,
-  "name": "叶冠驼",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "034.webp"
-   },
-   {
-    "label": "이색",
-    "file": "034_이색.webp"
-   }
-  ]
- },
- {
-  "no": 35,
-  "name": "스포리",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "035.webp"
-   },
-   {
-    "label": "이색",
-    "file": "035_이색.webp"
-   }
-  ]
- },
- {
-  "no": 36,
-  "name": "플로리",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "036.webp"
-   },
-   {
-    "label": "이색",
-    "file": "036_이색.webp"
-   }
-  ]
- },
- {
-  "no": 37,
-  "name": "플로렌",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "037.webp"
-   },
-   {
-    "label": "이색",
-    "file": "037_이색.webp"
-   }
-  ]
- },
- {
-  "no": 38,
-  "name": "风灵苞",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "038.webp"
-   }
-  ]
- },
- {
-  "no": 39,
-  "name": "风灵朵",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "039.webp"
-   }
-  ]
- },
- {
-  "no": 40,
-  "name": "岚音花",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "040.webp"
-   }
-  ]
- },
- {
-  "no": 41,
-  "name": "雷灵苞",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "041.webp"
-   }
-  ]
- },
- {
-  "no": 42,
-  "name": "雷灵朵",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "042.webp"
-   }
-  ]
- },
- {
-  "no": 43,
-  "name": "电音花",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "043.webp"
-   }
-  ]
- },
- {
-  "no": 44,
-  "name": "火花雀",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "044.webp"
-   },
-   {
-    "label": "이색",
-    "file": "044_이색.webp"
-   }
-  ]
- },
- {
-  "no": 45,
-  "name": "焰火雀",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "045.webp"
-   },
-   {
-    "label": "이색",
-    "file": "045_이색.webp"
-   }
-  ]
- },
- {
-  "no": 46,
-  "name": "火烈鹰",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "046.webp"
-   },
-   {
-    "label": "이색",
-    "file": "046_이색.webp"
-   }
-  ]
- },
- {
-  "no": 47,
-  "name": "스톰 호크",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "047.webp"
-   },
-   {
-    "label": "이색",
-    "file": "047_이색.webp"
-   }
-  ]
- },
- {
-  "no": 49,
-  "name": "브리즈 호크",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "049.webp"
-   },
-   {
-    "label": "이색",
-    "file": "049_이색.webp"
-   }
-  ]
- },
- {
-  "no": 51,
-  "name": "게일 울프",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "051.webp"
-   },
-   {
-    "label": "이색",
-    "file": "051_이색.webp"
-   }
-  ]
- },
- {
-  "no": 53,
-  "name": "加杜",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "053.webp"
-   },
-   {
-    "label": "이색",
-    "file": "053_이색.webp"
-   }
-  ]
- },
- {
-  "no": 54,
-  "name": "雾粘蛙",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "054.webp"
-   }
-  ]
- },
- {
-  "no": 55,
-  "name": "雾球蛙",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "055.webp"
-   }
-  ]
- },
- {
-  "no": 56,
-  "name": "水岩灵",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "056.webp"
-   }
-  ]
- },
- {
-  "no": 57,
-  "name": "水岩卫",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "057.webp"
-   }
-  ]
- },
- {
-  "no": 64,
-  "name": "실바디",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "064.webp"
-   }
-  ]
- },
- {
-  "no": 81,
-  "name": "꼬마 아이스 울프",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "081.webp"
-   }
-  ]
- },
- {
-  "no": 82,
-  "name": "아이스 울프",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "082.webp"
-   }
-  ]
- },
- {
-  "no": 83,
-  "name": "프로스트 울프",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "083.webp"
-   }
-  ]
- },
- {
-  "no": 85,
-  "name": "焰羊羊",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "085.webp"
-   },
-   {
-    "label": "이색",
-    "file": "085_이색.webp"
-   }
-  ]
- },
- {
-  "no": 86,
-  "name": "尾火羊",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "086.webp"
-   },
-   {
-    "label": "이색",
-    "file": "086_이색.webp"
-   }
-  ]
- },
- {
-  "no": 87,
-  "name": "炎灼角羊",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "087.webp"
-   },
-   {
-    "label": "이색",
-    "file": "087_이색.webp"
-   }
-  ]
- },
- {
-  "no": 88,
-  "name": "岩甲蜥",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "088.webp"
-   }
-  ]
- },
- {
-  "no": 89,
-  "name": "穿甲蜥",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "089.webp"
-   }
-  ]
- },
- {
-  "no": 90,
-  "name": "钻山蜥",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "090.webp"
-   }
-  ]
- },
- {
-  "no": 91,
-  "name": "焰翎龙",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "091.webp"
-   }
-  ]
- },
- {
-  "no": 92,
-  "name": "滚地犰",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "092.webp"
-   }
-  ]
- },
- {
-  "no": 93,
-  "name": "覆甲犰",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "093.webp"
-   }
-  ]
- },
- {
-  "no": 94,
-  "name": "熔岩犰",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "094.webp"
-   }
-  ]
- },
- {
-  "no": 95,
-  "name": "红宝虫",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "095.webp"
-   }
-  ]
- },
- {
-  "no": 96,
-  "name": "赤晶甲",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "096.webp"
-   }
-  ]
- },
- {
-  "no": 97,
-  "name": "크림소노르",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "097.webp"
-   }
-  ]
- },
- {
-  "no": 123,
-  "name": "엘뇽",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "123.webp"
-   }
-  ]
- },
- {
-  "no": 125,
-  "name": "엘리뇽",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "125.webp"
-   }
-  ]
- },
- {
-  "no": 131,
-  "name": "번시클",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "131.webp"
-   }
-  ]
- },
- {
-  "no": 138,
-  "name": "플로톤",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "138.webp"
-   },
-   {
-    "label": "이색",
-    "file": "138_이색.webp"
-   }
-  ]
- },
- {
-  "no": 139,
-  "name": "버터 플로트",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "139.webp"
-   },
-   {
-    "label": "이색",
-    "file": "139_이색.webp"
-   }
-  ]
- },
- {
-  "no": 140,
-  "name": "레피디릭",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "140.webp"
-   },
-   {
-    "label": "이색",
-    "file": "140_이색.webp"
-   }
-  ]
- },
- {
-  "no": 141,
-  "name": "팬텀플라이",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "141.webp"
-   },
-   {
-    "label": "이색",
-    "file": "141_이색.webp"
-   }
-  ]
- },
- {
-  "no": 143,
-  "name": "라자돈",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "143.webp"
-   },
-   {
-    "label": "이색",
-    "file": "143_이색.webp"
-   }
-  ]
- },
- {
-  "no": 144,
-  "name": "铁鬃霸主",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "144.webp"
-   },
-   {
-    "label": "이색",
-    "file": "144_이색.webp"
-   }
-  ]
- },
- {
-  "no": 145,
-  "name": "铁球蜥",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "145.webp"
-   }
-  ]
- },
- {
-  "no": 146,
-  "name": "三角蜥",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "146.webp"
-   }
-  ]
- },
- {
-  "no": 147,
-  "name": "角斗蜥",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "147.webp"
-   }
-  ]
- },
- {
-  "no": 149,
-  "name": "썬더야크",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "149.webp"
-   },
-   {
-    "label": "이색",
-    "file": "149_이색.webp"
-   }
-  ]
- },
- {
-  "no": 161,
-  "name": "네뷸라 이온",
-  "variants": [
-   {
-    "label": "기본",
-    "file": "161.webp"
-   },
-   {
-    "label": "이색",
-    "file": "161_이색.webp"
-   }
-  ]
- }
+  {
+    "no": 1,
+    "name": "새싹 여우",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "001.webp"
+      }
+    ],
+    "names": "한국어: 새싹 여우\n중국어(간체): 小芽狐\n일본어: リーフォ\n영어: Leafox",
+    "description": "극히 드문 키보로, 전설에 따르면 주로 산림이나 평원 지대에 서식한다고 전해진다.",
+    "classification": "이형 계열 - 야수형",
+    "elements": [
+      "나무"
+    ],
+    "type": "맹습",
+    "farm": [
+      "벌목"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 65,
+    "size": "소",
+    "growth": "새싹 여우(유년기) → 솜꼬리 여우(성장기) → 왕관 여우(성숙기)"
+  },
+  {
+    "no": 2,
+    "name": "솜꼬리 여우",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "002.webp"
+      }
+    ],
+    "names": "한국어: 솜꼬리 여우\n중국어(간체): 蓬尾狐\n일본어: フラテール\n영어: Floratail",
+    "description": "",
+    "classification": "이형 계열 - 야수형",
+    "elements": [
+      "나무"
+    ],
+    "type": "맹습",
+    "farm": [
+      "벌목"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": 120,
+    "size": "소",
+    "growth": "새싹 여우(유년기) → 솜꼬리 여우(성장기) → 왕관 여우(성숙기)"
+  },
+  {
+    "no": 3,
+    "name": "왕관 여우",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "003.webp"
+      }
+    ],
+    "names": "한국어: 왕관 여우\n중국어(간체): 萝冠灵狐\n일본어: クローネック\n영어: Corovulpe",
+    "description": "",
+    "classification": "이형 계열 - 야수형",
+    "elements": [
+      "나무"
+    ],
+    "type": "맹습",
+    "farm": [
+      "벌목"
+    ],
+    "mount": [
+      "지상"
+    ],
+    "stage": "성숙기",
+    "height": 200,
+    "size": "중",
+    "growth": "새싹 여우(유년기) → 솜꼬리 여우(성장기) → 왕관 여우(성숙기)"
+  },
+  {
+    "no": 4,
+    "name": "불꽃 음메",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "004.webp"
+      }
+    ],
+    "names": "한국어: 불꽃 음메\n중국어(간체): 焰哞哞\n일본어: モーモ\n영어: Flamoo",
+    "description": "",
+    "classification": "이형 계열 - 야수형",
+    "elements": [
+      "불"
+    ],
+    "type": "독렵",
+    "farm": [
+      "불피우기"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 50,
+    "size": "소",
+    "growth": "불꽃 음메(유년기) → 불꽃 우우(성장기) → 화염 뿔소(성숙기)"
+  },
+  {
+    "no": 5,
+    "name": "불꽃 우우",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "005.webp"
+      }
+    ],
+    "names": "한국어: 불꽃 우우\n중국어(간체): 焰牛牛\n일본어: フレイモ\n영어: Firebull",
+    "description": "",
+    "classification": "이형 계열 - 야수형",
+    "elements": [
+      "불"
+    ],
+    "type": "독렵",
+    "farm": [
+      "불피우기"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": 160,
+    "size": "소",
+    "growth": "불꽃 음메(유년기) → 불꽃 우우(성장기) → 화염 뿔소(성숙기)"
+  },
+  {
+    "no": 6,
+    "name": "화염 뿔소",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "006.webp"
+      }
+    ],
+    "names": "한국어: 화염 뿔소\n중국어(간체): 烈焰角牛\n일본어: タウリック\n영어: Taurick",
+    "description": "",
+    "classification": "이형 계열 - 야수형",
+    "elements": [
+      "불"
+    ],
+    "type": "독렵",
+    "farm": [
+      "불피우기"
+    ],
+    "mount": [
+      "지상"
+    ],
+    "stage": "성숙기",
+    "height": 190,
+    "size": "중",
+    "growth": "불꽃 음메(유년기) → 불꽃 우우(성장기) → 화염 뿔소(성숙기)"
+  },
+  {
+    "no": 7,
+    "name": "꼬마 비버",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "007.webp"
+      }
+    ],
+    "names": "한국어: 꼬마 비버\n중국어(간체): 河狸仔\n일본어: ビリバー\n영어: Beaver",
+    "description": "",
+    "classification": "이형 계열 - 야수형",
+    "elements": [
+      "물"
+    ],
+    "type": "변환",
+    "farm": [
+      "관개"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 50,
+    "size": "소",
+    "growth": "꼬마 비버(유년기) → 파도 비버(성장기) → 비버 마스터(성숙기)"
+  },
+  {
+    "no": 8,
+    "name": "파도 비버",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "008.webp"
+      }
+    ],
+    "names": "한국어: 파도 비버\n중국어(간체): 波河狸\n일본어: ウェイバー\n영어: Beaflow",
+    "description": "",
+    "classification": "이형 계열 - 야수형",
+    "elements": [
+      "물"
+    ],
+    "type": "변환",
+    "farm": [
+      "관개"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": 90,
+    "size": "소",
+    "growth": "꼬마 비버(유년기) → 파도 비버(성장기) → 비버 마스터(성숙기)"
+  },
+  {
+    "no": 9,
+    "name": "비버 마스터",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "009.webp"
+      }
+    ],
+    "names": "한국어: 비버 마스터\n중국어(간체): 河狸大师\n일본어: マスティーバ\n영어: Master Beaver",
+    "description": "",
+    "classification": "이형 계열 - 야수형",
+    "elements": [
+      "물"
+    ],
+    "type": "변환",
+    "farm": [
+      "관개"
+    ],
+    "mount": [
+      "지상",
+      "수상"
+    ],
+    "stage": "성숙기",
+    "height": 190,
+    "size": "중",
+    "growth": "꼬마 비버(유년기) → 파도 비버(성장기) → 비버 마스터(성숙기)"
+  },
+  {
+    "no": 10,
+    "name": "嘟噜",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "010.webp"
+      },
+      {
+        "label": "이색",
+        "file": "010_이색.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 嘟噜",
+    "description": "",
+    "classification": "보생류",
+    "elements": [
+      "땅"
+    ],
+    "type": "교란",
+    "farm": [
+      "돌보기"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 60,
+    "size": "소",
+    "growth": "嘟噜(성숙기)"
+  },
+  {
+    "no": 11,
+    "name": "싹이닭",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "011.webp"
+      },
+      {
+        "label": "이색",
+        "file": "011_이색.webp"
+      },
+      {
+        "label": "특수",
+        "file": "011_특수.webp"
+      }
+    ],
+    "names": "한국어: 싹이닭\n중국어(간체): 苗鸡\n일본어: キャベッコ\n영어: Birdling",
+    "description": "",
+    "classification": "이형 계열 - 조류형",
+    "elements": [
+      "나무"
+    ],
+    "type": "독렵",
+    "farm": [
+      "파종"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 55,
+    "size": "소",
+    "growth": "싹이닭(유년기) → 배추닭(성숙기)"
+  },
+  {
+    "no": 12,
+    "name": "배추닭",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "012.webp"
+      },
+      {
+        "label": "이색",
+        "file": "012_이색.webp"
+      },
+      {
+        "label": "특수",
+        "file": "012_특수.webp"
+      }
+    ],
+    "names": "한국어: 배추닭\n중국어(간체): 菜鸡\n일본어: キャバード\n영어: Cabbird",
+    "description": "배춧잎 상태로 배추닭의 컨디션을 알 수 있다. 머리 볏은 그냥 장식이 아니라 도주할 때 반드시 필요한 생존템. 하지만 저 배춧잎만으로 육식 포식자를 막아낼 수 있을지에 대해서는 의문이다.",
+    "classification": "이형 계열 - 조류형",
+    "elements": [
+      "나무"
+    ],
+    "type": "독렵",
+    "farm": [
+      "파종"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 175,
+    "size": "중",
+    "growth": "싹이닭(유년기) → 배추닭(성숙기)"
+  },
+  {
+    "no": 13,
+    "name": "블루미",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "013.webp"
+      },
+      {
+        "label": "이색",
+        "file": "013_이색.webp"
+      }
+    ],
+    "names": "한국어: 블루미\n중국어(간체): 目绒兔\n일본어: メロウミー\n영어: Bloomy",
+    "description": "두 쌍의 귀처럼 보이는 건 사실 특수한 형태의 털. 등 뒤의 '눈 모양 패턴' 역시 포식자를 속이기 위한 위장술이다. 자기방어 능력이 거의 없다시피 한 블루미에게 평온한 삶을 산다는 건 쉽지 않은 일이다.",
+    "classification": "보생류",
+    "elements": [
+      "빛"
+    ],
+    "type": "완충",
+    "farm": [
+      "돌보기"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 43,
+    "size": "소",
+    "growth": "블루미(유년기)"
+  },
+  {
+    "no": 14,
+    "name": "어질버섯",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "014.webp"
+      },
+      {
+        "label": "이색",
+        "file": "014_이색.webp"
+      }
+    ],
+    "names": "한국어: 어질버섯\n중국어(간체): 菇噜噜\n일본어: キノコルル\n영어: Dizzroom",
+    "description": "버섯? 꼬마? 환각이 아니었어? 포자 알레르기가 있다면 방진마스크를 착용하는 걸 추천. 물론 긴 포획망도 매우 도움이 된다. 특히 어질버섯이 쿨쿨 자고 있을 때!",
+    "classification": "환생류 원소족",
+    "elements": [
+      "어둠"
+    ],
+    "type": "변환",
+    "farm": [
+      "돌보기"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 45,
+    "size": "소",
+    "growth": "어질버섯(유년기)"
+  },
+  {
+    "no": 15,
+    "name": "워터링",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "015.webp"
+      },
+      {
+        "label": "이색",
+        "file": "015_이색.webp"
+      }
+    ],
+    "names": "한국어: 워터링\n중국어(간체): 水灵仔",
+    "description": "",
+    "classification": "환생류 원소족",
+    "elements": [
+      "물"
+    ],
+    "type": "완충",
+    "farm": [
+      "원소",
+      "관개"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 35,
+    "size": "소",
+    "growth": "워터링(유년기) → 워터령(성장기) → 워터킹(성숙기)"
+  },
+  {
+    "no": 16,
+    "name": "워터령",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "016.webp"
+      },
+      {
+        "label": "이색",
+        "file": "016_이색.webp"
+      }
+    ],
+    "names": "한국어: 워터령\n중국어(간체): 水灵偶",
+    "description": "",
+    "classification": "환생류 원소족",
+    "elements": [
+      "물"
+    ],
+    "type": "완충",
+    "farm": [
+      "원소",
+      "관개"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": 70,
+    "size": "소",
+    "growth": "워터링(유년기) → 워터령(성장기) → 워터킹(성숙기)"
+  },
+  {
+    "no": 17,
+    "name": "워터킹",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "017.webp"
+      },
+      {
+        "label": "이색",
+        "file": "017_이색.webp"
+      }
+    ],
+    "names": "한국어: 워터킹\n중국어(간체): 汐灵偶",
+    "description": "",
+    "classification": "환생류 원소족",
+    "elements": [
+      "물"
+    ],
+    "type": "완충",
+    "farm": [
+      "원소",
+      "관개"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 110,
+    "size": "중",
+    "growth": "워터링(유년기) → 워터령(성장기) → 워터킹(성숙기)"
+  },
+  {
+    "no": 18,
+    "name": "파이링",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "018.webp"
+      }
+    ],
+    "names": "한국어: 파이링\n중국어(간체): 火灵仔",
+    "description": "",
+    "classification": "환생류 원소족",
+    "elements": [
+      "불"
+    ],
+    "type": "영지",
+    "farm": [
+      "불피우기"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 40,
+    "size": "소",
+    "growth": "파이링(유년기) → 파이령(성장기) → 파이어킹(성숙기)"
+  },
+  {
+    "no": 19,
+    "name": "파이령",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "019.webp"
+      }
+    ],
+    "names": "한국어: 파이령\n중국어(간체): 火灵偶",
+    "description": "",
+    "classification": "환생류 원소족",
+    "elements": [
+      "불"
+    ],
+    "type": "영지",
+    "farm": [
+      "불피우기"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": 60,
+    "size": "소",
+    "growth": "파이링(유년기) → 파이령(성장기) → 파이어킹(성숙기)"
+  },
+  {
+    "no": 20,
+    "name": "파이어킹",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "020.webp"
+      }
+    ],
+    "names": "한국어: 파이어킹\n중국어(간체): 焰灵偶",
+    "description": "",
+    "classification": "환생류 원소족",
+    "elements": [
+      "불"
+    ],
+    "type": "영지",
+    "farm": [
+      "불피우기"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 100,
+    "size": "중",
+    "growth": "파이링(유년기) → 파이령(성장기) → 파이어킹(성숙기)"
+  },
+  {
+    "no": 21,
+    "name": "冰灵仔",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "021.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 冰灵仔",
+    "description": "",
+    "classification": "환생류 원소족",
+    "elements": [
+      "얼음"
+    ],
+    "type": "교란",
+    "farm": [
+      "원소"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 40,
+    "size": "소",
+    "growth": "冰灵仔(유년기) → 冰灵偶(성장기) → 霜灵偶(성숙기)"
+  },
+  {
+    "no": 22,
+    "name": "冰灵偶",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "022.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 冰灵偶",
+    "description": "",
+    "classification": "환생류 원소족",
+    "elements": [
+      "얼음"
+    ],
+    "type": "교란",
+    "farm": [
+      "원소"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": 70,
+    "size": "소",
+    "growth": "冰灵仔(유년기) → 冰灵偶(성장기) → 霜灵偶(성숙기)"
+  },
+  {
+    "no": 23,
+    "name": "霜灵偶",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "023.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 霜灵偶",
+    "description": "",
+    "classification": "환생류 원소족",
+    "elements": [
+      "얼음"
+    ],
+    "type": "교란",
+    "farm": [
+      "원소"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 115,
+    "size": "중",
+    "growth": "冰灵仔(유년기) → 冰灵偶(성장기) → 霜灵偶(성숙기)"
+  },
+  {
+    "no": 24,
+    "name": "风灵仔",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "024.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 风灵仔",
+    "description": "",
+    "classification": "환생류 원소족",
+    "elements": [
+      "바람"
+    ],
+    "type": "영지",
+    "farm": [
+      "원소"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 40,
+    "size": "소",
+    "growth": "风灵仔(유년기) → 风灵偶(성장기) → 岚灵偶(성숙기)"
+  },
+  {
+    "no": 25,
+    "name": "风灵偶",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "025.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 风灵偶\n일본어: ウィンデル",
+    "description": "",
+    "classification": "환생류 원소족",
+    "elements": [
+      "바람"
+    ],
+    "type": "영지",
+    "farm": [
+      "원소"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": 80,
+    "size": "소",
+    "growth": "风灵仔(유년기) → 风灵偶(성장기) → 岚灵偶(성숙기)"
+  },
+  {
+    "no": 26,
+    "name": "岚灵偶",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "026.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 岚灵偶",
+    "description": "",
+    "classification": "환생류 원소족",
+    "elements": [
+      "바람"
+    ],
+    "type": "영지",
+    "farm": [
+      "원소"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 120,
+    "size": "중",
+    "growth": "风灵仔(유년기) → 风灵偶(성장기) → 岚灵偶(성숙기)"
+  },
+  {
+    "no": 27,
+    "name": "木灵仔",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "027.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 木灵仔",
+    "description": "",
+    "classification": "환생류 원소족",
+    "elements": [
+      "나무"
+    ],
+    "type": "협동",
+    "farm": [
+      "원소"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 40,
+    "size": "소",
+    "growth": "木灵仔(유년기) → 木灵偶(성장기) → 蔓灵偶(성숙기)"
+  },
+  {
+    "no": 28,
+    "name": "木灵偶",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "028.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 木灵偶",
+    "description": "",
+    "classification": "환생류 원소족",
+    "elements": [
+      "나무"
+    ],
+    "type": "협동",
+    "farm": [
+      "원소"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": 70,
+    "size": "소",
+    "growth": "木灵仔(유년기) → 木灵偶(성장기) → 蔓灵偶(성숙기)"
+  },
+  {
+    "no": 29,
+    "name": "蔓灵偶",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "029.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 蔓灵偶",
+    "description": "",
+    "classification": "환생류 원소족",
+    "elements": [
+      "나무"
+    ],
+    "type": "협동",
+    "farm": [
+      "원소"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 90,
+    "size": "중",
+    "growth": "木灵仔(유년기) → 木灵偶(성장기) → 蔓灵偶(성숙기)"
+  },
+  {
+    "no": 30,
+    "name": "雷灵仔",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "030.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 雷灵仔",
+    "description": "",
+    "classification": "환생류 원소족",
+    "elements": [
+      "번개"
+    ],
+    "type": "협동",
+    "farm": [
+      "원소"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 35,
+    "size": "소",
+    "growth": "雷灵仔(유년기) → 雷灵偶(성장기) → 电灵偶(성숙기)"
+  },
+  {
+    "no": 31,
+    "name": "雷灵偶",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "031.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 雷灵偶",
+    "description": "",
+    "classification": "환생류 원소족",
+    "elements": [
+      "번개"
+    ],
+    "type": "협동",
+    "farm": [
+      "원소"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": 60,
+    "size": "소",
+    "growth": "雷灵仔(유년기) → 雷灵偶(성장기) → 电灵偶(성숙기)"
+  },
+  {
+    "no": 32,
+    "name": "电灵偶",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "032.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 电灵偶",
+    "description": "",
+    "classification": "환생류 원소족",
+    "elements": [
+      "번개"
+    ],
+    "type": "협동",
+    "farm": [
+      "원소"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 80,
+    "size": "중",
+    "growth": "雷灵仔(유년기) → 雷灵偶(성장기) → 电灵偶(성숙기)"
+  },
+  {
+    "no": 33,
+    "name": "哈加",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "033.webp"
+      },
+      {
+        "label": "이색",
+        "file": "033_이색.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 哈加\n일본어: ハーチャ",
+    "description": "",
+    "classification": "보생류",
+    "elements": [
+      "바람"
+    ],
+    "type": "영지",
+    "farm": [
+      "수작업"
+    ],
+    "mount": [
+      "지상"
+    ],
+    "stage": "성숙기",
+    "height": 150,
+    "size": "중",
+    "growth": "哈加(성숙기)"
+  },
+  {
+    "no": 34,
+    "name": "叶冠驼",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "034.webp"
+      },
+      {
+        "label": "이색",
+        "file": "034_이색.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 叶冠驼",
+    "description": "",
+    "classification": "보생류",
+    "elements": [
+      "나무"
+    ],
+    "type": "교란",
+    "farm": [],
+    "mount": [
+      "지상"
+    ],
+    "stage": "성숙기",
+    "height": 240,
+    "size": "대",
+    "growth": "叶冠驼(성숙기)"
+  },
+  {
+    "no": 35,
+    "name": "스포리",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "035.webp"
+      },
+      {
+        "label": "이색",
+        "file": "035_이색.webp"
+      }
+    ],
+    "names": "한국어: 스포리\n중국어(간체): 木灵苞",
+    "description": "",
+    "classification": "환생류 정괴족",
+    "elements": [
+      "나무"
+    ],
+    "type": "회복",
+    "farm": [
+      "파종"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 30,
+    "size": "소",
+    "growth": "스포리(유년기) → 플로리(성장기) → 플로렌(성숙기)"
+  },
+  {
+    "no": 36,
+    "name": "플로리",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "036.webp"
+      },
+      {
+        "label": "이색",
+        "file": "036_이색.webp"
+      }
+    ],
+    "names": "한국어: 플로리\n중국어(간체): 木灵朵",
+    "description": "",
+    "classification": "환생류 정괴족",
+    "elements": [
+      "나무"
+    ],
+    "type": "회복",
+    "farm": [
+      "파종",
+      "수작업"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": 70,
+    "size": "소",
+    "growth": "스포리(유년기) → 플로리(성장기) → 플로렌(성숙기)"
+  },
+  {
+    "no": 37,
+    "name": "플로렌",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "037.webp"
+      },
+      {
+        "label": "이색",
+        "file": "037_이색.webp"
+      }
+    ],
+    "names": "한국어: 플로렌\n중국어(간체): 蔓音花",
+    "description": "",
+    "classification": "환생류 정괴족",
+    "elements": [
+      "나무"
+    ],
+    "type": "회복",
+    "farm": [
+      "파종",
+      "수작업"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 120,
+    "size": "중",
+    "growth": "스포리(유년기) → 플로리(성장기) → 플로렌(성숙기)"
+  },
+  {
+    "no": 38,
+    "name": "风灵苞",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "038.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 风灵苞",
+    "description": "",
+    "classification": "환생류 정괴족",
+    "elements": [
+      "바람"
+    ],
+    "type": "협동",
+    "farm": [
+      "파종"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 30,
+    "size": "소",
+    "growth": "风灵苞(유년기) → 风灵朵(성장기) → 岚音花(성숙기)"
+  },
+  {
+    "no": 39,
+    "name": "风灵朵",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "039.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 风灵朵\n일본어: フリィフ",
+    "description": "",
+    "classification": "환생류 정괴족",
+    "elements": [
+      "바람"
+    ],
+    "type": "협동",
+    "farm": [
+      "수작업",
+      "파종"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": 70,
+    "size": "소",
+    "growth": "风灵苞(유년기) → 风灵朵(성장기) → 岚音花(성숙기)"
+  },
+  {
+    "no": 40,
+    "name": "岚音花",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "040.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 岚音花\n일본어: フルネフィ",
+    "description": "",
+    "classification": "환생류 정괴족",
+    "elements": [
+      "바람"
+    ],
+    "type": "협동",
+    "farm": [
+      "수작업",
+      "파종"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 120,
+    "size": "중",
+    "growth": "风灵苞(유년기) → 风灵朵(성장기) → 岚音花(성숙기)"
+  },
+  {
+    "no": 41,
+    "name": "雷灵苞",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "041.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 雷灵苞",
+    "description": "",
+    "classification": "환생류 정괴족",
+    "elements": [
+      "번개"
+    ],
+    "type": "영지",
+    "farm": [
+      "파종"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 30,
+    "size": "소",
+    "growth": "雷灵苞(유년기) → 雷灵朵(성장기) → 电音花(성숙기)"
+  },
+  {
+    "no": 42,
+    "name": "雷灵朵",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "042.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 雷灵朵",
+    "description": "",
+    "classification": "환생류 정괴족",
+    "elements": [
+      "번개"
+    ],
+    "type": "영지",
+    "farm": [
+      "수작업",
+      "파종"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": 70,
+    "size": "소",
+    "growth": "雷灵苞(유년기) → 雷灵朵(성장기) → 电音花(성숙기)"
+  },
+  {
+    "no": 43,
+    "name": "电音花",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "043.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 电音花",
+    "description": "",
+    "classification": "환생류 정괴족",
+    "elements": [
+      "번개"
+    ],
+    "type": "영지",
+    "farm": [
+      "수작업",
+      "파종"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 120,
+    "size": "중",
+    "growth": "雷灵苞(유년기) → 雷灵朵(성장기) → 电音花(성숙기)"
+  },
+  {
+    "no": 44,
+    "name": "火花雀",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "044.webp"
+      },
+      {
+        "label": "이색",
+        "file": "044_이색.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 火花雀",
+    "description": "",
+    "classification": "이생류 우형족",
+    "elements": [
+      "불"
+    ],
+    "type": "맹습",
+    "farm": [
+      "불피우기"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 35,
+    "size": "소",
+    "growth": "火花雀(유년기) → 焰火雀(성장기) → 火烈鹰(성숙기)"
+  },
+  {
+    "no": 45,
+    "name": "焰火雀",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "045.webp"
+      },
+      {
+        "label": "이색",
+        "file": "045_이색.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 焰火雀",
+    "description": "",
+    "classification": "이생류 우형족",
+    "elements": [
+      "불"
+    ],
+    "type": "맹습",
+    "farm": [
+      "불피우기"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": 55,
+    "size": "중",
+    "growth": "火花雀(유년기) → 焰火雀(성장기) → 火烈鹰(성숙기)"
+  },
+  {
+    "no": 46,
+    "name": "火烈鹰",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "046.webp"
+      },
+      {
+        "label": "이색",
+        "file": "046_이색.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 火烈鹰",
+    "description": "",
+    "classification": "이생류 우형족",
+    "elements": [
+      "불"
+    ],
+    "type": "맹습",
+    "farm": [
+      "불피우기"
+    ],
+    "mount": [
+      "비행"
+    ],
+    "stage": "성숙기",
+    "height": 170,
+    "size": "중",
+    "growth": "火花雀(유년기) → 焰火雀(성장기) → 火烈鹰(성숙기)"
+  },
+  {
+    "no": 47,
+    "name": "스톰 호크",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "047.webp"
+      },
+      {
+        "label": "이색",
+        "file": "047_이색.webp"
+      }
+    ],
+    "names": "한국어: 스톰 호크\n중국어(간체): 柔风鹰\n일본어: ホークル",
+    "description": "",
+    "classification": "이생류 우형족",
+    "elements": [
+      "바람"
+    ],
+    "type": "맹습",
+    "farm": [
+      "사냥"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 40,
+    "size": "소",
+    "growth": "스톰 호크(유년기) → 브리즈 호크(성숙기)"
+  },
+  {
+    "no": 49,
+    "name": "브리즈 호크",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "049.webp"
+      },
+      {
+        "label": "이색",
+        "file": "049_이색.webp"
+      }
+    ],
+    "names": "한국어: 브리즈 호크\n중국어(간체): 风剪鹰\n일본어: スカイホーク",
+    "description": "",
+    "classification": "이생류 우형족",
+    "elements": [
+      "바람"
+    ],
+    "type": "맹습",
+    "farm": [
+      "사냥"
+    ],
+    "mount": [
+      "지상"
+    ],
+    "stage": "성숙기",
+    "height": 170,
+    "size": "중",
+    "growth": "스톰 호크(유년기) → 브리즈 호크(성숙기)"
+  },
+  {
+    "no": 50,
+    "name": "케나인 울프",
+    "variants": [],
+    "names": "한국어: 케나인 울프",
+    "description": "",
+    "classification": "이생류 수형족",
+    "elements": [
+      "바람"
+    ],
+    "type": "독렵",
+    "farm": [
+      "벌목"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": null,
+    "size": "",
+    "growth": "케나인 울프(성장기) → 게일 울프(성숙기)"
+  },
+  {
+    "no": 51,
+    "name": "게일 울프",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "051.webp"
+      },
+      {
+        "label": "이색",
+        "file": "051_이색.webp"
+      }
+    ],
+    "names": "한국어: 게일 울프\n중국어(간체): 迅狼\n일본어: シュネルフ",
+    "description": "습관적으로 무리를 지어 행동하는 키보로, 건장한 체구에 잠행에 능하다.",
+    "classification": "이생류 수형족",
+    "elements": [
+      "바람"
+    ],
+    "type": "독렵",
+    "farm": [
+      "벌목"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 190,
+    "size": "소",
+    "growth": "케나인 울프(성장기) → 게일 울프(성숙기)"
+  },
+  {
+    "no": 53,
+    "name": "加杜",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "053.webp"
+      },
+      {
+        "label": "이색",
+        "file": "053_이색.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 加杜",
+    "description": "",
+    "classification": "이생류 수형족",
+    "elements": [
+      "땅"
+    ],
+    "type": "방호",
+    "farm": [
+      "벌목"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 200,
+    "size": "중",
+    "growth": "加杜(성숙기)"
+  },
+  {
+    "no": 54,
+    "name": "雾粘蛙",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "054.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 雾粘蛙",
+    "description": "",
+    "classification": "이생류 세형족",
+    "elements": [
+      "어둠"
+    ],
+    "type": "독렵",
+    "farm": [
+      "돌보기"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 40,
+    "size": "소",
+    "growth": "雾粘蛙(유년기) → 雾球蛙(성숙기)"
+  },
+  {
+    "no": 55,
+    "name": "雾球蛙",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "055.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 雾球蛙",
+    "description": "",
+    "classification": "이생류 세형족",
+    "elements": [
+      "어둠"
+    ],
+    "type": "독렵",
+    "farm": [
+      "돌보기"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 80,
+    "size": "중",
+    "growth": "雾粘蛙(유년기) → 雾球蛙(성숙기)"
+  },
+  {
+    "no": 56,
+    "name": "水岩灵",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "056.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 水岩灵",
+    "description": "",
+    "classification": "환생류 원소족",
+    "elements": [
+      "물"
+    ],
+    "type": "방호",
+    "farm": [
+      "관개"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 50,
+    "size": "소",
+    "growth": "水岩灵(유년기) → 水岩卫(성숙기)"
+  },
+  {
+    "no": 57,
+    "name": "水岩卫",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "057.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 水岩卫\n일본어: シーロック",
+    "description": "",
+    "classification": "환생류 원소족",
+    "elements": [
+      "물"
+    ],
+    "type": "방호",
+    "farm": [
+      "관개"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 190,
+    "size": "중",
+    "growth": "水岩灵(유년기) → 水岩卫(성숙기)"
+  },
+  {
+    "no": 64,
+    "name": "실바디",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "064.webp"
+      }
+    ],
+    "names": "한국어: 실바디\n중국어(간체): 森境鹿\n일본어: 森鹿\n영어: Wealdeer",
+    "description": "",
+    "classification": "이생류 수형족",
+    "elements": [
+      "나무"
+    ],
+    "type": "교란",
+    "farm": [
+      "벌목"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 270,
+    "size": "중",
+    "growth": "실바디(성숙기)"
+  },
+  {
+    "no": 81,
+    "name": "꼬마 아이스 울프",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "081.webp"
+      }
+    ],
+    "names": "한국어: 꼬마 아이스 울프\n중국어(간체): 小雪狼\n일본어: モフンガ\n영어: Snow Wolf",
+    "description": "샤루루 마을에서 가장 충실한 수호자의 어린 새끼! 모든 마을 주민들이 놓치고 싶지 않아 하는 유년기 시절이다. 가장 인기가 많은 키보이며 위풍당당한 형태일 때 보다 유년기 시절이 더욱 인기가 많다.",
+    "classification": "이생류 수형족",
+    "elements": [
+      "얼음"
+    ],
+    "type": "독렵",
+    "farm": [
+      "사냥"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 45,
+    "size": "소",
+    "growth": "꼬마 아이스 울프(유년기) → 아이스 울프(성장기) → 프로스트 울프(성숙기)"
+  },
+  {
+    "no": 82,
+    "name": "아이스 울프",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "082.webp"
+      }
+    ],
+    "names": "한국어: 아이스 울프\n중국어(간체): 冰速狼\n일본어: イースガル",
+    "description": "",
+    "classification": "이생류 수형족",
+    "elements": [
+      "얼음"
+    ],
+    "type": "독렵",
+    "farm": [
+      "사냥"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": 110,
+    "size": "중",
+    "growth": "꼬마 아이스 울프(유년기) → 아이스 울프(성장기) → 프로스트 울프(성숙기)"
+  },
+  {
+    "no": 83,
+    "name": "프로스트 울프",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "083.webp"
+      }
+    ],
+    "names": "한국어: 프로스트 울프\n중국어(간체): 霜刃狼\n일본어: フィンヴォルフ",
+    "description": "",
+    "classification": "이생류 수형족",
+    "elements": [
+      "얼음"
+    ],
+    "type": "독렵",
+    "farm": [
+      "사냥"
+    ],
+    "mount": [
+      "지상"
+    ],
+    "stage": "성숙기",
+    "height": 165,
+    "size": "중",
+    "growth": "꼬마 아이스 울프(유년기) → 아이스 울프(성장기) → 프로스트 울프(성숙기)"
+  },
+  {
+    "no": 85,
+    "name": "焰羊羊",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "085.webp"
+      },
+      {
+        "label": "이색",
+        "file": "085_이색.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 焰羊羊",
+    "description": "",
+    "classification": "이생류 수형족",
+    "elements": [
+      "불"
+    ],
+    "type": "독렵",
+    "farm": [
+      "불피우기"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 43,
+    "size": "소",
+    "growth": "焰羊羊(유년기) → 尾火羊(성장기) → 炎灼角羊(성숙기)"
+  },
+  {
+    "no": 86,
+    "name": "尾火羊",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "086.webp"
+      },
+      {
+        "label": "이색",
+        "file": "086_이색.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 尾火羊",
+    "description": "",
+    "classification": "이생류 수형족",
+    "elements": [
+      "불"
+    ],
+    "type": "독렵",
+    "farm": [
+      "불피우기"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": 115,
+    "size": "소",
+    "growth": "焰羊羊(유년기) → 尾火羊(성장기) → 炎灼角羊(성숙기)"
+  },
+  {
+    "no": 87,
+    "name": "炎灼角羊",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "087.webp"
+      },
+      {
+        "label": "이색",
+        "file": "087_이색.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 炎灼角羊",
+    "description": "",
+    "classification": "이생류 수형족",
+    "elements": [
+      "불"
+    ],
+    "type": "독렵",
+    "farm": [
+      "불피우기"
+    ],
+    "mount": [
+      "지상"
+    ],
+    "stage": "성숙기",
+    "height": 170,
+    "size": "중",
+    "growth": "焰羊羊(유년기) → 尾火羊(성장기) → 炎灼角羊(성숙기)"
+  },
+  {
+    "no": 88,
+    "name": "岩甲蜥",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "088.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 岩甲蜥",
+    "description": "",
+    "classification": "이생류 인형족",
+    "elements": [
+      "땅"
+    ],
+    "type": "방호",
+    "farm": [
+      "채굴"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 68,
+    "size": "소",
+    "growth": "岩甲蜥(유년기) → 穿甲蜥(성장기) → 钻山蜥(성숙기)"
+  },
+  {
+    "no": 89,
+    "name": "穿甲蜥",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "089.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 穿甲蜥",
+    "description": "",
+    "classification": "이생류 인형족",
+    "elements": [
+      "땅"
+    ],
+    "type": "방호",
+    "farm": [
+      "채굴"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": 95,
+    "size": "소",
+    "growth": "岩甲蜥(유년기) → 穿甲蜥(성장기) → 钻山蜥(성숙기)"
+  },
+  {
+    "no": 90,
+    "name": "钻山蜥",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "090.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 钻山蜥\n일본어: グランザロス\n영어: Drillgolin",
+    "description": "",
+    "classification": "이생류 인형족",
+    "elements": [
+      "땅"
+    ],
+    "type": "방호",
+    "farm": [
+      "채굴"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 220,
+    "size": "대",
+    "growth": "岩甲蜥(유년기) → 穿甲蜥(성장기) → 钻山蜥(성숙기)"
+  },
+  {
+    "no": 91,
+    "name": "焰翎龙",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "091.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 焰翎龙",
+    "description": "",
+    "classification": "이생류 우형족",
+    "elements": [
+      "불"
+    ],
+    "type": "맹습",
+    "farm": [
+      "사냥"
+    ],
+    "mount": [
+      "지상"
+    ],
+    "stage": "유년기",
+    "height": 170,
+    "size": "중",
+    "growth": "焰翎龙(유년기)"
+  },
+  {
+    "no": 92,
+    "name": "滚地犰",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "092.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 滚地犰\n일본어: グラゴ",
+    "description": "",
+    "classification": "이생류 수형족",
+    "elements": [
+      "불",
+      "땅"
+    ],
+    "type": "방호",
+    "farm": [
+      "채굴"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 40,
+    "size": "소",
+    "growth": "滚地犰(유년기) → 覆甲犰(성장기) → 熔岩犰(성숙기)"
+  },
+  {
+    "no": 93,
+    "name": "覆甲犰",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "093.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 覆甲犰",
+    "description": "",
+    "classification": "이생류 수형족",
+    "elements": [
+      "불",
+      "땅"
+    ],
+    "type": "방호",
+    "farm": [
+      "채굴"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": 110,
+    "size": "소",
+    "growth": "滚地犰(유년기) → 覆甲犰(성장기) → 熔岩犰(성숙기)"
+  },
+  {
+    "no": 94,
+    "name": "熔岩犰",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "094.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 熔岩犰",
+    "description": "",
+    "classification": "이생류 수형족",
+    "elements": [
+      "불",
+      "땅"
+    ],
+    "type": "방호",
+    "farm": [
+      "채굴"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 200,
+    "size": "중",
+    "growth": "滚地犰(유년기) → 覆甲犰(성장기) → 熔岩犰(성숙기)"
+  },
+  {
+    "no": 95,
+    "name": "红宝虫",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "095.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 红宝虫",
+    "description": "",
+    "classification": "이생류 세형족",
+    "elements": [
+      "불",
+      "땅"
+    ],
+    "type": "영지",
+    "farm": [
+      "채굴"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 30,
+    "size": "소",
+    "growth": "红宝虫(유년기) → 赤晶甲(성장기) → 크림소노르(성숙기)"
+  },
+  {
+    "no": 96,
+    "name": "赤晶甲",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "096.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 赤晶甲",
+    "description": "",
+    "classification": "이생류 세형족",
+    "elements": [
+      "불",
+      "땅"
+    ],
+    "type": "영지",
+    "farm": [
+      "채굴"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": 78,
+    "size": "소",
+    "growth": "红宝虫(유년기) → 赤晶甲(성장기) → 크림소노르(성숙기)"
+  },
+  {
+    "no": 97,
+    "name": "크림소노르",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "097.webp"
+      }
+    ],
+    "names": "한국어: 크림소노르\n중국어(간체): 炎晶甲\n일본어: クリムゾンノア\n영어: Crimsonore",
+    "description": "",
+    "classification": "이생류 세형족",
+    "elements": [
+      "불",
+      "땅"
+    ],
+    "type": "영지",
+    "farm": [
+      "채굴"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 175,
+    "size": "중",
+    "growth": "红宝虫(유년기) → 赤晶甲(성장기) → 크림소노르(성숙기)"
+  },
+  {
+    "no": 123,
+    "name": "엘뇽",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "123.webp"
+      }
+    ],
+    "names": "한국어: 엘뇽\n중국어(간체): 宝蓝雏龙\n일본어: ラズリン",
+    "description": "아직 인지 세계를 탐구하는 단계에 있어 용족 특유의 위엄은 갖추지 못했지만, 여러 종류의 키보들과 잘 어울릴 수 있다. 비록 어린 나이지만, 이미 상당히 능숙한 비행 능력을 갖추었으며 다양한 공중 기술로 스스로를 즐겁게 한다.",
+    "classification": "특수 계열 - 용족",
+    "elements": [
+      "물",
+      "나무"
+    ],
+    "type": "맹습",
+    "farm": [
+      "사냥"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 75,
+    "size": "소",
+    "growth": "엘뇽(유년기) → 리뇽(성장기) → 엘리뇽(성숙기)"
+  },
+  {
+    "no": 124,
+    "name": "리뇽",
+    "variants": [],
+    "names": "한국어: 리뇽\n일본어: ラザドゥーナ",
+    "description": "",
+    "classification": "특수 계열 - 용족",
+    "elements": [
+      "물",
+      "나무"
+    ],
+    "type": "맹습",
+    "farm": [
+      "사냥"
+    ],
+    "mount": [
+      "지상",
+      "비행"
+    ],
+    "stage": "성숙기",
+    "height": null,
+    "size": "",
+    "growth": "엘뇽(유년기) → 리뇽(성장기) → 엘리뇽(성숙기)"
+  },
+  {
+    "no": 125,
+    "name": "엘리뇽",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "125.webp"
+      }
+    ],
+    "names": "한국어: 엘리뇽\n중국어(간체): 碧羽灵龙\n일본어: アズドラーン",
+    "description": "",
+    "classification": "특수 계열 - 용족",
+    "elements": [
+      "물",
+      "나무"
+    ],
+    "type": "맹습",
+    "farm": [
+      "사냥"
+    ],
+    "mount": [
+      "지상",
+      "비행"
+    ],
+    "stage": "성숙기",
+    "height": 200,
+    "size": "중",
+    "growth": "엘뇽(유년기) → 리뇽(성장기) → 엘리뇽(성숙기)"
+  },
+  {
+    "no": 129,
+    "name": "눈솜솜",
+    "variants": [],
+    "names": "한국어: 눈솜솜\n일본어: スノボウ",
+    "description": "",
+    "classification": "환생류 정괴족",
+    "elements": [
+      "얼음"
+    ],
+    "type": "변환",
+    "farm": [
+      "수작업"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": null,
+    "size": "",
+    "growth": "눈솜솜(유년기) → 소르베(성장기) → 번시클(성숙기)"
+  },
+  {
+    "no": 130,
+    "name": "소르베",
+    "variants": [],
+    "names": "한국어: 소르베\n일본어: スノウミー",
+    "description": "",
+    "classification": "환생류 정괴족",
+    "elements": [
+      "얼음"
+    ],
+    "type": "변환",
+    "farm": [
+      "수작업"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": null,
+    "size": "",
+    "growth": "눈솜솜(유년기) → 소르베(성장기) → 번시클(성숙기)"
+  },
+  {
+    "no": 131,
+    "name": "번시클",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "131.webp"
+      }
+    ],
+    "names": "한국어: 번시클\n중국어(간체): 碎冰兔\n일본어: シャルビット",
+    "description": "",
+    "classification": "환생류 정괴족",
+    "elements": [
+      "얼음"
+    ],
+    "type": "변환",
+    "farm": [
+      "수작업"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 200,
+    "size": "중",
+    "growth": "눈솜솜(유년기) → 소르베(성장기) → 번시클(성숙기)"
+  },
+  {
+    "no": 138,
+    "name": "플로톤",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "138.webp"
+      },
+      {
+        "label": "이색",
+        "file": "138_이색.webp"
+      }
+    ],
+    "names": "한국어: 플로톤\n중국어(간체): 小浮蝶\n일본어: ハルウ\n영어: Floatoon",
+    "description": "",
+    "classification": "환수 계열 - 정령형",
+    "elements": [
+      "바람",
+      "빛"
+    ],
+    "type": "협동",
+    "farm": [
+      "수작업"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 40,
+    "size": "소",
+    "growth": "플로톤(유년기) → 버터 플로트(성장기) → 레피디릭(성숙기) → 팬텀플라이(초한체)"
+  },
+  {
+    "no": 139,
+    "name": "버터 플로트",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "139.webp"
+      },
+      {
+        "label": "이색",
+        "file": "139_이색.webp"
+      }
+    ],
+    "names": "한국어: 버터 플로트\n중국어(간체): 浮蝶\n일본어: ハルシィ\n영어: Butterfloat",
+    "description": "",
+    "classification": "환수 계열 - 정령형",
+    "elements": [
+      "바람",
+      "빛"
+    ],
+    "type": "협동",
+    "farm": [
+      "수작업"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": 55,
+    "size": "소",
+    "growth": "플로톤(유년기) → 버터 플로트(성장기) → 레피디릭(성숙기) → 팬텀플라이(초한체)"
+  },
+  {
+    "no": 140,
+    "name": "레피디릭",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "140.webp"
+      },
+      {
+        "label": "이색",
+        "file": "140_이색.webp"
+      }
+    ],
+    "names": "한국어: 레피디릭\n중국어(간체): 幻蝶\n일본어: ハルシヨン\n영어: Lepidelic",
+    "description": "레피디릭은 빙글빙글 도는 춤으로 의사소통을 하는데, 외부인들은 이를 '요정들의 비밀 의식'으로 착각하곤 한다. 레피디릭은 영역 의식이 강하고 외부인에게 까칠한 편이라 귀엽다고 무턱대고 다가가면… 독특한 마법 반격을 당할 수 있다.",
+    "classification": "환수 계열 - 정령형",
+    "elements": [
+      "바람",
+      "빛"
+    ],
+    "type": "협동",
+    "farm": [
+      "수작업"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 140,
+    "size": "소",
+    "growth": "플로톤(유년기) → 버터 플로트(성장기) → 레피디릭(성숙기) → 팬텀플라이(초한체)"
+  },
+  {
+    "no": 141,
+    "name": "팬텀플라이",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "141.webp"
+      },
+      {
+        "label": "이색",
+        "file": "141_이색.webp"
+      }
+    ],
+    "names": "한국어: 팬텀플라이\n중국어(간체): 森彩灵蝶\n일본어: モルフォーレ\n영어: Phantomfly",
+    "description": "안개 자욱한 깊은 숲속에 숨어있는 전설. 강한 집념으로 끌어드리고 경박하게 농락하기도 한다. 마치 진짜 같기도 하고 환상 같기도 한, 꿈같기도 하고 현실 같기도 한, 결코 닿을 수 없는 나비 요정이다.",
+    "classification": "환수 계열 - 정령형",
+    "elements": [
+      "바람",
+      "빛"
+    ],
+    "type": "협동",
+    "farm": [
+      "수작업"
+    ],
+    "mount": [],
+    "stage": "초한체",
+    "height": 260,
+    "size": "대",
+    "growth": "플로톤(유년기) → 버터 플로트(성장기) → 레피디릭(성숙기) → 팬텀플라이(초한체)"
+  },
+  {
+    "no": 142,
+    "name": "모카돈",
+    "variants": [],
+    "names": "한국어: 모카돈\n일본어: チョノコ",
+    "description": "",
+    "classification": "이생류 수형족",
+    "elements": [
+      "번개",
+      "땅"
+    ],
+    "type": "독렵",
+    "farm": [
+      "채굴"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": null,
+    "size": "",
+    "growth": "모카돈(유년기) → 라자돈(성장기) → 铁鬃霸主(초한체)"
+  },
+  {
+    "no": 143,
+    "name": "라자돈",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "143.webp"
+      },
+      {
+        "label": "이색",
+        "file": "143_이색.webp"
+      }
+    ],
+    "names": "한국어: 라자돈\n중국어(간체): 拉加野猪\n일본어: ボアラーガ",
+    "description": "",
+    "classification": "이생류 수형족",
+    "elements": [
+      "번개",
+      "땅"
+    ],
+    "type": "독렵",
+    "farm": [
+      "채굴"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": 140,
+    "size": "중",
+    "growth": "모카돈(유년기) → 라자돈(성장기) → 铁鬃霸主(초한체)"
+  },
+  {
+    "no": 144,
+    "name": "铁鬃霸主",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "144.webp"
+      },
+      {
+        "label": "이색",
+        "file": "144_이색.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 铁鬃霸主\n일본어: キングラーガ",
+    "description": "",
+    "classification": "이생류 수형족",
+    "elements": [
+      "번개",
+      "땅"
+    ],
+    "type": "독렵",
+    "farm": [
+      "사냥"
+    ],
+    "mount": [],
+    "stage": "초한체",
+    "height": 230,
+    "size": "대",
+    "growth": "모카돈(유년기) → 라자돈(성장기) → 铁鬃霸主(초한체)"
+  },
+  {
+    "no": 145,
+    "name": "铁球蜥",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "145.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 铁球蜥\n일본어: アイロ",
+    "description": "",
+    "classification": "이생류 인형족",
+    "elements": [
+      "땅"
+    ],
+    "type": "맹습",
+    "farm": [
+      "수작업"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 60,
+    "size": "소",
+    "growth": "铁球蜥(유년기) → 三角蜥(성장기) → 角斗蜥(초한체)"
+  },
+  {
+    "no": 146,
+    "name": "三角蜥",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "146.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 三角蜥",
+    "description": "",
+    "classification": "이생류 인형족",
+    "elements": [
+      "땅"
+    ],
+    "type": "맹습",
+    "farm": [
+      "수작업"
+    ],
+    "mount": [],
+    "stage": "성장기",
+    "height": 130,
+    "size": "중",
+    "growth": "铁球蜥(유년기) → 三角蜥(성장기) → 角斗蜥(초한체)"
+  },
+  {
+    "no": 147,
+    "name": "角斗蜥",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "147.webp"
+      }
+    ],
+    "names": "한국어: 미정\n중국어(간체): 角斗蜥\n일본어: ギガンシャウラ",
+    "description": "",
+    "classification": "이생류 인형족",
+    "elements": [
+      "땅"
+    ],
+    "type": "맹습",
+    "farm": [
+      "수작업"
+    ],
+    "mount": [
+      "지상"
+    ],
+    "stage": "초한체",
+    "height": 230,
+    "size": "대",
+    "growth": "铁球蜥(유년기) → 三角蜥(성장기) → 角斗蜥(초한체)"
+  },
+  {
+    "no": 149,
+    "name": "썬더야크",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "149.webp"
+      },
+      {
+        "label": "이색",
+        "file": "149_이색.webp"
+      }
+    ],
+    "names": "한국어: 썬더야크\n중국어(간체): 雷冠牦\n일본어: ライカウモ",
+    "description": "",
+    "classification": "이형 계열 - 야수형",
+    "elements": [
+      "번개",
+      "땅"
+    ],
+    "type": "맹습",
+    "farm": [
+      "채굴"
+    ],
+    "mount": [],
+    "stage": "성숙기",
+    "height": 240,
+    "size": "대",
+    "growth": "썬더야크(성숙기)"
+  },
+  {
+    "no": 161,
+    "name": "네뷸라 이온",
+    "variants": [
+      {
+        "label": "기본",
+        "file": "161.webp"
+      },
+      {
+        "label": "이색",
+        "file": "161_이색.webp"
+      }
+    ],
+    "names": "한국어: 네뷸라 이온\n중국어(간체): 星云伊欧\n일본어: ネビュリオン\n영어: Nebula Eon",
+    "description": "개체수가 매우 적으며, 유령처럼 행방이 불확실한 키보. 몸에는 복잡하고 아름다운 무늬가 있으며, 곡선이 더 유연하고 규칙적일수록 아름답다고 여겨진다.",
+    "classification": "이생류 수형족",
+    "elements": [
+      "어둠"
+    ],
+    "type": "변환",
+    "farm": [
+      "돌보기"
+    ],
+    "mount": [],
+    "stage": "유년기",
+    "height": 50,
+    "size": "소",
+    "growth": "네뷸라 이온(유년기)"
+  }
 ]

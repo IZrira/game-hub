@@ -5,7 +5,7 @@ import SEO from '../../common-hub/components/SEO';
 import PageHeader from '../../common-hub/components/PageHeader';
 import HubIntro from '../../common-hub/components/HubIntro';
 import { AzurShell, AzurTag } from '../components/AzurNavigation';
-import { AZUR_CHARACTERS, AZUR_ELEMENTS, AZUR_JOBS, AZUR_KIBO, azurCharacterPath, azurElementIcon, azurJobIcon, azurKiboImage, azurPortrait, isFilled, JOB_DESCRIPTIONS } from '../utils/azurData';
+import { AZUR_CHARACTERS, AZUR_ELEMENTS, AZUR_JOBS, AZUR_KIBO, azurCharacterPath, azurElementIcon, azurJobIcon, azurKiboImage, azurKiboPath, azurPortrait, isFilled, JOB_DESCRIPTIONS } from '../utils/azurData';
 
 const filled = AZUR_CHARACTERS.filter(isFilled);
 
@@ -45,7 +45,7 @@ const HubAzur: React.FC = () => <div className="min-h-[100dvh] bg-[#0a0a0a] text
         <h2 id="azur-kibo" className="text-2xl font-black">키보 도감</h2>
         <Link to="/gallery/azur/kibo" className="inline-flex min-h-11 items-center gap-1 text-sm text-sky-300 hover:text-white">전체 {AZUR_KIBO.length}종 <ArrowRight size={14} aria-hidden="true" /></Link>
       </div>
-      <div className="grid grid-cols-4 gap-3 sm:grid-cols-6 xl:grid-cols-8">{AZUR_KIBO.slice(0, 8).map(kibo => <Link key={kibo.no} to="/gallery/azur/kibo" className="grid gap-1 rounded-xl border border-white/5 bg-[#121212] p-2 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300">
+      <div className="grid grid-cols-4 gap-3 sm:grid-cols-6 xl:grid-cols-8">{AZUR_KIBO.filter(kibo => kibo.variants.length).slice(0, 8).map(kibo => <Link key={kibo.no} to={azurKiboPath(kibo.no)} className="grid gap-1 rounded-xl border border-white/5 bg-[#121212] p-2 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300">
         <img src={azurKiboImage(kibo.variants[0].file)} alt="" loading="lazy" referrerPolicy="no-referrer" className="aspect-square w-full object-contain" />
         <span className="truncate text-xs font-bold text-gray-300">{kibo.name}</span>
       </Link>)}</div>

@@ -21,9 +21,21 @@ export interface AzurCharacter {
   passive: string;
 }
 
-/** 키보 (azur-hub/data/kibo.json). 번호는 도감 번호, 이미지는 기본·이색·특수 그림. */
+/** 키보 (azur-hub/data/kibo.json, 원본은 Notion 「키보 DB」). 번호는 도감 번호, 이미지는 기본·이색·특수 그림. 빈 칸은 자료 미공개. */
 export interface AzurKibo {
   no: number;
   name: string;
   variants: Array<{ label: string; file: string }>;
+  names: string;
+  description: string;
+  classification: string;
+  elements: string[];
+  type: string;
+  farm: string[];
+  mount: string[];
+  stage: string;
+  height: number | null;
+  size: string;
+  /** "이름(단계) → 이름(단계)" */
+  growth: string;
 }
