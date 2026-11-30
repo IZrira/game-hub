@@ -23,7 +23,7 @@ const FilterRow: React.FC<{ label: string; param: string; values: readonly strin
 const Portrait: React.FC<{ name: string; eager: boolean }> = ({ name, eager }) => {
   const [failed, setFailed] = useState(false);
   return failed ? <span aria-hidden className="absolute inset-0 grid place-items-center bg-gradient-to-b from-[#13202a] to-[#0a0a0a] text-4xl font-black text-sky-200/40">{name.slice(0, 1)}</span>
-    : <img src={azurPortrait(name)} alt={`${name} 일러스트`} loading={eager ? 'eager' : 'lazy'} decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} className="absolute inset-0 h-full w-full object-cover object-top transition duration-700 group-hover:scale-110" />;
+    : <img src={azurPortrait(name)} alt={`${name} 일러스트`} loading={eager ? 'eager' : 'lazy'} decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} className="absolute inset-0 h-full w-full object-cover object-center transition duration-700 group-hover:scale-110" />;
 };
 
 const CharactersAzur: React.FC = () => {

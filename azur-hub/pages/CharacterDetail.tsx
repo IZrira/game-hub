@@ -23,9 +23,10 @@ const SKILLS = [
 ] as const;
 
 
-const HideOnError: React.FC<{ src: string; alt: string; className: string }> = ({ src, alt, className }) => {
+const HideOnError: React.FC<{ src: string; alt: string; className: string; eager?: boolean }> = ({ src, alt, className, eager }) => {
   const [failed, setFailed] = useState(false);
-  return failed ? null : <img src={src} alt={alt} loading="lazy" referrerPolicy="no-referrer" crossOrigin="anonymous" className={className} onError={() => setFailed(true)} />;
+  // 첫 화면의 대표 이미지는 바로 받아야 빈 상자가 보이지 않는다.
+  return failed ? null : <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} referrerPolicy="no-referrer" crossOrigin="anonymous" className={className} onError={() => setFailed(true)} />;
 };
 
 const IconBox: React.FC<{ src: string; label: string }> = ({ src, label }) => {
@@ -91,14 +92,12 @@ const CharacterDetailAzur: React.FC = () => {
     {tabs.length > 0 && <DetailStickyNav activeColor={AZUR_ACCENT} tabs={tabs} />}
 
     <div className="mx-auto mt-4 max-w-[1600px] space-y-6 px-4 md:px-8">
-      <p role="note" className="rounded-2xl border border-sky-400/20 bg-sky-400/5 px-4 py-3 text-sm text-sky-100">{AZUR_DATA_NOTE}</p>
-
       <div ref={cardRef} className="relative grid grid-cols-1 items-start gap-8 border-b border-white/5 pb-8 lg:grid-cols-[500px_1fr]">
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[#13202a] to-[#0f0f0f] aspect-[3/4.5] lg:aspect-auto lg:h-[min(750px,calc(100dvh-17rem))] lg:min-h-[480px]">
-          <HideOnError src={azurPortrait(character.name)} alt={`${character.name} 일러스트`} className="h-full w-full object-cover object-top" />
+        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[#13202a] to-[#0f0f0f] aspect-square lg:aspect-auto lg:h-[min(750px,calc(100dvh-17rem))] lg:min-h-[480px]">
+          {/* 대표 이미지는 가로로 넓은 전신 일러스트라 잘리지 않게 전체를 보여 준다. */}
+          <HideOnError eager src={azurPortrait(character.name)} alt={`${character.name} 일러스트`} className="h-full w-full object-contain" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-transparent" />
           <div className="absolute bottom-8 left-8 right-8 space-y-3">
-            <p className="text-xs font-black uppercase tracking-widest text-sky-300">{ready ? (character.job ? `직업 : ${character.job} | ${character.elements.join('·')}` : '직업·원소 미입력') : '정리 전'}</p>
             <h1 className="text-3xl font-black leading-tight tracking-tighter text-white drop-shadow-lg md:text-5xl">{character.name}</h1>
             {character.rarity && <HideOnError src={azurRarityIcon(character.rarity)} alt={character.rarity} className="h-5" />}
           </div>
@@ -180,6 +179,7 @@ const CharacterDetailAzur: React.FC = () => {
           <CharacterReviewBoard characterId={character.name} gameId="azur" />
         </Suspense>
       </>}
+      <p role="note" className="text-sm text-gray-400">{AZUR_DATA_NOTE}</p>
     </div>
 
     {isFeedbackOpen && <Suspense fallback={null}>

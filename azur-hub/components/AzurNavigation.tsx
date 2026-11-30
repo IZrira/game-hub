@@ -34,8 +34,8 @@ export const AzurShell: React.FC<{ children: React.ReactNode }> = ({ children })
   <main className="mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-12 px-4 pb-24 pt-10 sm:px-6 md:px-8 lg:grid-cols-[240px_minmax(0,1fr)]">
     <AzurSidebar />
     <div className="min-w-0 space-y-10">
-      <p role="note" className="rounded-2xl border border-sky-400/20 bg-sky-400/5 px-4 py-3 text-sm text-sky-100">{AZUR_DATA_NOTE}</p>
       {children}
+      <p role="note" className="text-sm text-gray-400">{AZUR_DATA_NOTE}</p>
     </div>
   </main>
 </>;
