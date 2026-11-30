@@ -124,8 +124,13 @@ describe('WW guide navigation and selected build', () => {
     const { container } = renderGuide('yinlin');
     await screen.findByRole('region', { name: '추천 세팅 요약' });
     fireEvent.click(screen.getByRole('button', { name: '떠오르는 구름 5세트' }));
-    const echoes = container.querySelector('[id="추천 에코"]') as HTMLElement;
-    expect(within(echoes).getByText('떠오르는 구름 5세트')).toBeTruthy();
+    // 에코 섹션은 선택 뒤 다시 그려지므로, 바뀐 세트가 나타날 때까지 기다린다(느린 CI 대비).
+    const echoes = await waitFor(() => {
+      const section = container.querySelector('[id="추천 에코"]') as HTMLElement | null;
+      expect(section).not.toBeNull();
+      expect(within(section as HTMLElement).getByText('떠오르는 구름 5세트')).toBeTruthy();
+      return section as HTMLElement;
+    });
     expect(within(echoes).getByText('음험한 백로')).toBeTruthy();
     expect(within(echoes).queryByText('악몽 · 천둥의 비늘')).toBeNull();
     const summary = screen.getByRole('region', { name: '추천 세팅 요약' });
