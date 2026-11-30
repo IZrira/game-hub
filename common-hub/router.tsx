@@ -7,6 +7,7 @@ import { Loader2 } from 'lucide-react';
 import i18n, { getGameLanguageScope, loadGameLanguageResources, SupportedLanguage } from './i18n';
 import { useTranslation } from 'react-i18next';
 import { getRouteTranslationPacks } from './utils/routeTranslations';
+import InitialPrerenderFallback from './components/InitialPrerenderFallback';
 import Home, { isHomeReady } from './pages/homeRuntime';
 
 // 1. 페이지 지연 로딩 (Lazy Loading)
@@ -119,13 +120,13 @@ const GuideArticleDispatcher = () => {
   return <GuideArticle />;
 };
 
-// 로딩 화면 폴백
-const PageFallback = () => (
+// 로딩 화면 폴백. 처음 연 페이지는 서버가 보낸 본문을 그대로 보여 주어 빈 로딩 화면이 되지 않게 한다.
+const PageFallback = () => <InitialPrerenderFallback>
   <div className="min-h-[70vh] flex flex-col items-center justify-center space-y-4">
     <Loader2 size={40} className="text-brand-primary-text animate-spin" />
     <span className="text-gray-400 font-black uppercase tracking-[0.3em] text-xs animate-pulse">Loading Archive...</span>
   </div>
-);
+</InitialPrerenderFallback>;
 
 const RouteLanguageGate: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const location = useLocation();

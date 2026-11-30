@@ -28,6 +28,7 @@ import {
 import * as htmlToImage from 'html-to-image';
 import { GLOBAL_SPECIAL_TERMS } from '../../hsr-hub/data/terms';
 import HsrItemIcon from '../components/HsrItemIcon';
+import InitialPrerenderFallback from '../../common-hub/components/InitialPrerenderFallback';
 import SkillAndEidolonSection from '../components/SkillAndEidolonSection';
 import SEO from '../../common-hub/components/SEO';
 import { getHsrCharacterSeo } from '../../common-hub/utils/guideSeo.js';
@@ -142,7 +143,7 @@ const CharacterDetail: React.FC = () => {
   }, [data, i18n.language, t]);
   if (!url) return <div className="p-20 text-center text-white font-black uppercase italic">{t('Character Registry Not Found')}</div>;
   if (failed) return <div className="p-20 text-center text-white"><button onClick={retry}>{t('다시 시도')}</button></div>;
-  if (!rawChar) return <DeferredFallback />;
+  if (!rawChar) return <InitialPrerenderFallback><DeferredFallback /></InitialPrerenderFallback>;
   return <CharacterDetailContent key={selected.id} rawChar={rawChar} />;
 };
 
@@ -312,7 +313,7 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
   const renderTextWithHighlights = (text: string) => {
     if (!text) return [];
     const noHtmlText = text.replace(/<[^>]*>/g, '');
-    const processedText = noHtmlText.replace(/\{F#([^}]*)\}=\{M#([^}]*)\}/g, (_, f, m) => gender === 'f' ? f : m);
+    const processedText = noHtmlText.replace(/\{F#([^}]*)\}=?\{M#([^}]*)\}/g, (_, f, m) => gender === 'f' ? f : m);
     
     // Add protected terms that shouldn't be broken up (e.g., character names with numbers)
     const protectedTerms = ["Mar. 7th", "Mar. 7th (수렵)"]; 

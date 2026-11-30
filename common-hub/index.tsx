@@ -6,9 +6,11 @@ import { consumeLegacyLanguageQuery, getInitialLanguage, loadLanguageResources }
 import App from './App';
 import { preloadHome } from './pages/homeRuntime';
 import { installChunkReloadHandler } from './utils/chunkReload';
+import { captureInitialPrerender } from './utils/initialPrerender';
 import './index.css';
 
 installChunkReloadHandler();
+captureInitialPrerender();
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

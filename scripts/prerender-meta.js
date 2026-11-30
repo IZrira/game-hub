@@ -201,9 +201,16 @@ function parseHsrCharacter(id) {
         speed, taunt, energy
       });
       const mockMaterial = (name, count, rarity) => ({ name, count, rarity });
-      const mockSkill = (name, tag, description, icon) => ({ name, tag, description, icon });
+      // Same signature as hsr-hub/data/dataFactory.ts createSkill.
+      const mockSkill = (name, tag, energyRegen, toughnessDMG, spRecovery, description, icon) => ({ name, tag, description, icon });
       fullChar = new Function('createHsrBaseStats', 'createMaterial', 'createSkill', code)(mockBaseStats, mockMaterial, mockSkill);
     } catch (e) {}
+
+    // Some characters keep translation keys in their data (the app resolves them with i18n).
+    const text = value => hsrText(typeof value === 'string' && Object.hasOwn(hsrKoData, value) ? hsrKoData[value] : value);
+    const localize = list => (list || []).map(item => ({ ...item, name: text(item.name), description: text(item.description) }));
+    // The regex reads the raw source string, so turn escaped "\n" back into line breaks.
+    const briefInfo = briefInfoMatch ? briefInfoMatch[1].replace(/\\n/g, '\n') : fullChar?.briefInfo || null;
 
     return {
       id,
@@ -212,12 +219,12 @@ function parseHsrCharacter(id) {
       attribute: attributeMatch ? attributeMatch[1] : fullChar?.attribute || null,
       path: pathMatch ? pathMatch[1] : fullChar?.path || null,
       rarity: rarityMatch ? parseInt(rarityMatch[1], 10) : fullChar?.rarity || 5,
-      briefInfo: briefInfoMatch ? briefInfoMatch[1] : fullChar?.briefInfo || null,
+      briefInfo: briefInfo ? text(briefInfo) : null,
       isTrailblazer,
       baseStats: fullChar?.baseStats,
-      skills: fullChar?.skills || [],
-      additionalAbilities: fullChar?.additionalAbilities || [],
-      eidolons: fullChar?.eidolons || [],
+      skills: localize(fullChar?.skills),
+      additionalAbilities: localize(fullChar?.additionalAbilities),
+      eidolons: localize(fullChar?.eidolons),
       materials_v2: fullChar?.materials_v2
     };
   } catch (error) {
@@ -870,6 +877,8 @@ function injectMetaAndContent(html, title, description, imageUrl, urlPath, inner
 
   // Keep prerendered content inside #root so React replaces it completely on mount.
   if (innerContent) {
+    // Tells the app which route this copy belongs to (the SPA fallback page carries the home copy).
+    injected = injected.replace('</head>', `    <meta name="rira-prerender-path" content="${escapeHtml(urlPath)}" />\n  </head>`);
     const startMarker = '<!-- PRERENDER_CONTENT_START -->';
     const endMarker = '<!-- PRERENDER_CONTENT_END -->';
     const startIndex = injected.indexOf(startMarker);
@@ -1170,6 +1179,8 @@ const HSR_KO_FILE = path.join(ROOT_DIR, 'common-hub', 'locales', 'hsr', 'hsr_cha
 const wwKoData = fs.existsSync(WW_KO_FILE) ? JSON.parse(fs.readFileSync(WW_KO_FILE, 'utf8')) : {};
 const wwWeaponKoData = fs.existsSync(WW_WEAPON_KO_FILE) ? JSON.parse(fs.readFileSync(WW_WEAPON_KO_FILE, 'utf8')) : {};
 const hsrKoData = fs.existsSync(HSR_KO_FILE) ? JSON.parse(fs.readFileSync(HSR_KO_FILE, 'utf8')) : {};
+// Trailblazer text uses the game's gender markup {F#소녀}{M#소년}; static HTML shows both forms.
+const hsrText = value => typeof value === 'string' ? value.replace(/\{F#([^{}]*)\}=?\{M#([^{}]*)\}/g, '$1/$2').replace(/\{M#([^{}]*)\}=?\{F#([^{}]*)\}/g, '$2/$1') : value;
 const wwGuideAnalysis = fs.existsSync(WW_GUIDE_ANALYSIS_FILE) ? sanitizePublicGuideData(JSON.parse(fs.readFileSync(WW_GUIDE_ANALYSIS_FILE, 'utf8'))) : {};
 
 function getRouteDisplayLabel(route) {
