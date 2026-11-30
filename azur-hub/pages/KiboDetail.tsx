@@ -63,6 +63,11 @@ const KiboDetailAzur: React.FC = () => {
         </div>
       </div>
 
+      {kibo.names && <section aria-labelledby="kibo-names-h">
+        <h2 id="kibo-names-h" className="text-2xl font-black">언어별 표기</h2>
+        <div className="mt-4 space-y-1 text-base text-gray-100">{splitLines(kibo.names).map(line => <p key={line}>{line}</p>)}</div>
+      </section>}
+
       {growth.length > 0 && <section aria-labelledby="kibo-growth-h">
         <h2 id="kibo-growth-h" className="text-2xl font-black">성장 경로</h2>
         <ol className="mt-4 flex flex-wrap items-stretch gap-3">{growth.map((step, stepIndex) => {
@@ -83,11 +88,7 @@ const KiboDetailAzur: React.FC = () => {
         })}</ol>
       </section>}
 
-      {kibo.names && <section aria-labelledby="kibo-names-h">
-        <h2 id="kibo-names-h" className="text-2xl font-black">언어별 표기</h2>
-        <div className="mt-4 space-y-1 text-base text-gray-100">{splitLines(kibo.names).map(line => <p key={line}>{line}</p>)}</div>
-        <p className="mt-6 text-sm text-gray-400">스킬과 특성은 정리 중입니다.</p>
-      </section>}
+      <p className="text-sm text-gray-400">스킬과 특성은 정리 중입니다.</p>
 
       <nav aria-label="이전·다음 키보" className="flex flex-wrap justify-between gap-3 border-t border-white/5 pt-6">
         {prev ? <Link to={azurKiboPath(prev.no)} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/10 px-4 text-sm font-bold text-gray-200 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300"><ChevronLeft size={16} aria-hidden="true" />{formatNo(prev.no)} {prev.name}</Link> : <span />}

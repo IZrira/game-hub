@@ -7,6 +7,7 @@ import PageHeader from '../../common-hub/components/PageHeader';
 import DetailStickyNav from '../../common-hub/components/DetailStickyNav';
 import NotFound from '../../common-hub/pages/NotFound';
 import { AzurTag, AZUR_PRIVATE_NOTE } from '../components/AzurNavigation';
+import { AzurTermProvider, AzurText, parseAzurTerms } from '../components/AzurTermText';
 import { AZUR_ACCENT, azurElementIcon, azurJobIcon, azurPortrait, azurRarityIcon, azurSkillImage, findAzurCharacter, isFilled, parsePositions, parseSkillBlocks, splitLines } from '../utils/azurData';
 
 const CharacterReviewBoard = lazy(() => import('../../common-hub/components/CharacterReviewBoard'));
@@ -20,8 +21,6 @@ const SKILLS = [
   { key: 'passive', label: '성사', image: '성사' },
 ] as const;
 
-/** 수치를 강조색으로 표시 */
-const Numbered: React.FC<{ text: string }> = ({ text }) => <>{text.split(/(\d+(?:\.\d+)?(?:%|초|개|회|단계|포인트|단))/).map((part, index) => index % 2 ? <span key={index} className="font-bold tabular-nums text-sky-300">{part}</span> : part)}</>;
 
 const HideOnError: React.FC<{ src: string; alt: string; className: string }> = ({ src, alt, className }) => {
   const [failed, setFailed] = useState(false);
@@ -79,11 +78,12 @@ const CharacterDetailAzur: React.FC = () => {
   };
 
   const positions = parsePositions(character.positions);
+  const terms = parseAzurTerms(character.terms || '');
   const profile = [['종족', character.race], ['소속', character.affiliation], ['무기', character.weapon], ['생일', character.birthday], ['출시 버전', character.releaseVersion], ['공개 순서', `${character.releaseOrder}번째`]].filter(([, value]) => value) as Array<[string, string]>;
   const gallery = [`${character.name} 남성`, `${character.name} 여성`, '일러스트 1', '일러스트 2', `${character.name} 섬네일`];
-  const tabs = ready ? [{ id: 'skills', label: '스킬' }, { id: 'positions', label: '전투 포지션' }, { id: 'profile', label: '프로필' }, { id: 'gallery', label: '일러스트' }] : [];
+  const tabs = ready ? [{ id: 'profile', label: '프로필' }, { id: 'skills', label: '스킬' }, { id: 'positions', label: '전투 포지션' }, { id: 'gallery', label: '일러스트' }, ...(terms.length ? [{ id: 'terms', label: '용어' }] : [])] : [];
 
-  return <div className="min-h-[100dvh] bg-[#0a0a0a] pb-24 text-white">
+  return <AzurTermProvider terms={terms}><div className="min-h-[100dvh] bg-[#0a0a0a] pb-24 text-white">
     <SEO title={`${character.name} - 아주르 프로밀리아 캐릭터 정보`} url={`/gallery/azur/character/${character.name}`} noindex />
     <PageHeader gameId="azur" category="캐릭터 도감" categoryUrl="/gallery/azur/characters" title={character.name} />
     {tabs.length > 0 && <DetailStickyNav activeColor={AZUR_ACCENT} tabs={tabs} />}
@@ -129,31 +129,7 @@ const CharacterDetailAzur: React.FC = () => {
       </div>
 
       {ready && <>
-        <Section id="skills" num={1} title="스킬">
-          <div className="space-y-4">{SKILLS.map(({ key, label, image }) => {
-            const blocks = parseSkillBlocks(character[key]);
-            if (!blocks.length) return null;
-            return <div key={key} className="rounded-2xl border border-white/10 bg-[#121212] p-5 md:p-8">
-              <article className="flex flex-col gap-5 md:flex-row md:gap-8">
-                <IconBox src={azurSkillImage(character.name, image)} label={label} />
-                <div className="min-w-0 flex-1 space-y-5">{blocks.map((block, index) => <div key={index}>
-                  {index === 0 && <p className="text-sm font-bold text-sky-300">{label}</p>}
-                  <h3 className={`${index === 0 ? 'text-3xl' : 'text-xl'} mt-1 font-black leading-tight text-white`}>{block.title}</h3>
-                  <div className="mt-3 max-w-[80ch] space-y-2 text-base leading-relaxed text-gray-200 md:text-lg">{block.lines.map((line, lineIndex) => <p key={lineIndex}><Numbered text={line} /></p>)}</div>
-                </div>)}</div>
-              </article>
-            </div>;
-          })}</div>
-        </Section>
-
-        <Section id="positions" num={2} title="전투 포지션">
-          {positions.length ? <ul className="grid gap-4 md:grid-cols-2">{positions.map(position => <li key={position.name} className="rounded-2xl border border-white/10 bg-[#121212] p-5">
-            <p className="text-lg font-black text-sky-200">{position.name}</p>
-            <p className="mt-2 text-base leading-relaxed text-gray-200">{position.text}</p>
-          </li>)}</ul> : <p className="rounded-2xl border border-white/10 bg-[#121212] p-5 text-base text-gray-300">전투 포지션 설명이 아직 공개되지 않았습니다.</p>}
-        </Section>
-
-        <Section id="profile" num={3} title="프로필">
+        <Section id="profile" num={1} title="프로필">
           <div className="grid gap-4 xl:grid-cols-2">
             <dl className="rounded-2xl border border-white/10 bg-[#121212] px-5 py-2">{profile.map(([label, value]) => <div key={label} className="flex gap-4 border-b border-white/5 py-3 text-base last:border-0"><dt className="w-20 shrink-0 font-semibold text-gray-400">{label}</dt><dd className="text-gray-100">{value}</dd></div>)}</dl>
             <div className="space-y-4 rounded-2xl border border-white/10 bg-[#121212] p-5">
@@ -163,9 +139,37 @@ const CharacterDetailAzur: React.FC = () => {
           </div>
         </Section>
 
+        <Section id="skills" num={2} title="스킬">
+          <div className="space-y-4">{SKILLS.map(({ key, label, image }) => {
+            const blocks = parseSkillBlocks(character[key]);
+            if (!blocks.length) return null;
+            return <div key={key} className="rounded-2xl border border-white/10 bg-[#121212] p-5 md:p-8">
+              <article className="flex flex-col gap-5 md:flex-row md:gap-8">
+                <IconBox src={azurSkillImage(character.name, image)} label={label} />
+                <div className="min-w-0 flex-1 space-y-5">{blocks.map((block, index) => <div key={index}>
+                  {index === 0 && <p className="text-sm font-bold text-sky-300">{label}</p>}
+                  <h3 className={`${index === 0 ? 'text-3xl' : 'text-xl'} mt-1 font-black leading-tight text-white`}>{block.title}</h3>
+                  <div className="mt-3 max-w-[80ch] space-y-2 text-base leading-relaxed text-gray-200 md:text-lg">{block.lines.map((line, lineIndex) => <p key={lineIndex}><AzurText text={line} /></p>)}</div>
+                </div>)}</div>
+              </article>
+            </div>;
+          })}</div>
+        </Section>
+
+        <Section id="positions" num={3} title="전투 포지션">
+          {positions.length ? <ul className="grid gap-4 md:grid-cols-2">{positions.map(position => <li key={position.name} className="rounded-2xl border border-white/10 bg-[#121212] p-5">
+            <p className="text-lg font-black text-sky-200">{position.name}</p>
+            <p className="mt-2 text-base leading-relaxed text-gray-200"><AzurText text={position.text} /></p>
+          </li>)}</ul> : <p className="rounded-2xl border border-white/10 bg-[#121212] p-5 text-base text-gray-300">전투 포지션 설명이 아직 공개되지 않았습니다.</p>}
+        </Section>
+
         <Section id="gallery" num={4} title="일러스트">
           <ul className="grid gap-4 md:grid-cols-2">{gallery.map(file => <li key={file} className="empty:hidden"><HideOnError src={azurSkillImage(character.name, file)} alt={`${character.name} ${file}`} className="w-full rounded-2xl border border-white/10 bg-[#121212]" /></li>)}</ul>
         </Section>
+
+        {terms.length > 0 && <Section id="terms" num={5} title="용어">
+          <dl className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-[#121212]">{terms.map(term => <div key={term.term} className="grid gap-1 px-5 py-4 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-5 sm:px-6"><dt className="text-base font-bold text-sky-200">{term.term}</dt><dd className="text-base leading-relaxed text-gray-200"><AzurText text={term.description} terms={false} /></dd></div>)}</dl>
+        </Section>}
 
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <button type="button" onClick={() => setIsFeedbackOpen(true)} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-widest text-gray-400 transition hover:border-sky-400/50 hover:bg-white/10 hover:text-white">
@@ -183,7 +187,7 @@ const CharacterDetailAzur: React.FC = () => {
     {isFeedbackOpen && <Suspense fallback={null}>
       <FeedbackReportModal isOpen={isFeedbackOpen} onClose={() => setIsFeedbackOpen(false)} contextData={{ gameId: 'azur', targetId: character.name, targetName: character.name, type: 'character' }} />
     </Suspense>}
-  </div>;
+  </div></AzurTermProvider>;
 };
 
 export default CharacterDetailAzur;
