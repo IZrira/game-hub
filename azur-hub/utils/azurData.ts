@@ -6,7 +6,7 @@ import type { AzurCharacter, AzurKibo } from '../types';
 export const AZUR_ACCENT = '#38bdf8';
 export const AZUR_CHARACTERS = (characterData as AzurCharacter[]).slice().sort((a, b) => a.releaseOrder - b.releaseOrder);
 export const AZUR_KIBO = (kiboData as AzurKibo[]).slice().sort((a, b) => a.no - b.no);
-export const AZUR_JOBS = ['폭발', '파괴', '강공', '증폭', '부여'] as const;
+export const AZUR_JOBS = ['폭발', '파괴', '맹공', '증폭', '부여'] as const;
 export const AZUR_ELEMENTS = ['불', '얼음', '나무', '바람', '땅', '번개', '물', '빛', '어둠', '무'] as const;
 
 /** 스킬·직업이 채워진 캐릭터만 「정리됨」으로 본다. */

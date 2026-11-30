@@ -109,7 +109,7 @@ export const azurKiboTitle = name => `${name} 키보 정보 | 아주르 프로�
 export const azurHubDescription = ({ characters, kibo }) =>
   `아주르 프로밀리아 캐릭터 ${characters}명의 스킬과 전투 포지션, 키보 ${kibo}종의 원소·유형·성장 경로, 10원소 상성을 정리한 도감 허브입니다. 직업과 원소로 캐릭터를 찾아 상세 정보로 이동할 수 있습니다.`;
 export const azurCharactersDescription = count =>
-  `아주르 프로밀리아 캐릭터 ${count}명을 전략 직업(폭발·파괴·강공·증폭·부여)과 원소로 찾고 등급, 스킬, 전투 포지션 정보를 확인하세요. 캐릭터를 선택하면 상세 도감으로 이동합니다.`;
+  `아주르 프로밀리아 캐릭터 ${count}명을 전략 직업(폭발·파괴·맹공·증폭·부여)과 원소로 찾고 등급, 스킬, 전투 포지션 정보를 확인하세요. 캐릭터를 선택하면 상세 도감으로 이동합니다.`;
 export const azurKiboListDescription = count =>
   `아주르 프로밀리아 키보 ${count}종의 도감 번호, 원소, 유형과 그림을 한곳에서 확인하세요. 키보를 선택하면 분류, 성장 단계, 농장 작업과 탈것 여부, 성장 경로를 볼 수 있습니다.`;
 export const AZUR_ELEMENTS_DESCRIPTION = '아주르 프로밀리아 7원소의 유리·불리 상성과 빛·어둠 관계, 적 원소별로 고를 공격 원소를 정리했습니다. 유리한 원소는 피해가 25% 늘고 불리한 원소는 25% 줄어듭니다.';
