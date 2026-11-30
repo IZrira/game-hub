@@ -24,7 +24,7 @@ const EMPTY_GAME_DATA = {
 export interface SearchResultItemData {
   name: string;
   type: string;
-  game: 'hsr' | 'ww' | 'nte' | 'aniimo';
+  game: 'hsr' | 'ww' | 'nte' | 'aniimo' | 'azur';
   gameLabel: string;
   routePath: string[];
   description?: string;
@@ -106,15 +106,35 @@ const SEARCH_CONFIG = {
     getWeapons: () => [],
     getGuides: () => [],
     getGuideName: (g: any) => g.characterName
+  },
+  azur: {
+    gameName: '아주르',
+    badgeColor: 'border-cyan-500/30 bg-cyan-500/10 text-cyan-300',
+    popularSearches: ['아비', '테라라', '키보', '원소 상성'],
+    weaponType: '키보',
+    relicType: '원소',
+    relicName: '원소',
+    // 아주르 허브에는 ?menu= 필터 주소가 없어 딥링크 점프를 쓰지 않는다.
+    paths: [] as string[],
+    attrs: ['불', '얼음', '나무', '바람', '땅', '번개', '물', '빛', '어둠', '무'],
+    placeholders: '아주르 캐릭터, 키보, 직업, 원소를 검색하세요...',
+    guideHero: '아비',
+    weaponRouteBase: 'kibo',
+    getCharacterPath: (c: any) => c.job || '',
+    getWeaponPath: (k: any) => k.type || '',
+    getWeapons: () => [],
+    getGuides: () => [],
+    getGuideName: (g: any) => g.name || ''
   }
 };
 
-const GAME_TABS: Array<{ id: 'all' | 'hsr' | 'ww' | 'nte' | 'aniimo'; label: string }> = [
+const GAME_TABS: Array<{ id: 'all' | 'hsr' | 'ww' | 'nte' | 'aniimo' | 'azur'; label: string }> = [
   { id: 'all', label: '전체 (All)' },
   { id: 'hsr', label: '스타레일' },
   { id: 'ww', label: '명조' },
   { id: 'nte', label: '이환' },
-  { id: 'aniimo', label: '아니모' }
+  { id: 'aniimo', label: '아니모' },
+  { id: 'azur', label: '아주르' }
 ];
 
 interface SearchModalProps {
@@ -129,7 +149,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
   useDialogFocus(dialogRef, isOpen);
   const { t, i18n } = useTranslation();
   const [query, setQuery] = useState(initialQuery);
-  const [activeTab, setActiveTab] = useState<'all' | 'hsr' | 'ww' | 'nte' | 'aniimo'>(
+  const [activeTab, setActiveTab] = useState<'all' | 'hsr' | 'ww' | 'nte' | 'aniimo' | 'azur'>(
     gameId === 'all' || gameId in SEARCH_CONFIG ? (gameId as any) : 'all'
   );
   const [recentSearches, setRecentSearches] = useState<string[]>(() => {
@@ -149,6 +169,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
   });
   const [gameData, setGameData] = useState<Record<string, SearchGameData>>({});
   const [aniimoData, setAniimoData] = useState<any[] | null>(null);
+  const [azurData, setAzurData] = useState<{ characters: any[]; kibo: any[] } | null>(null);
   const [isDataLoading, setIsDataLoading] = useState(false);
   const [dataLoadError, setDataLoadError] = useState(false);
 
@@ -223,14 +244,15 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
 
     const targetGames: SearchGameId[] = activeTab === 'all'
       ? ['hsr', 'ww', 'nte']
-      : activeTab === 'aniimo'
+      : activeTab === 'aniimo' || activeTab === 'azur'
         ? []
         : [activeTab];
     const getDataKey = (game: SearchGameId) => game === 'hsr' ? hsrDataKey : game;
     const missingGames = targetGames.filter(game => !gameData[getDataKey(game)]);
     const needsAniimo = (activeTab === 'all' || activeTab === 'aniimo') && !aniimoData;
+    const needsAzur = (activeTab === 'all' || activeTab === 'azur') && !azurData;
 
-    if (missingGames.length === 0 && !needsAniimo) {
+    if (missingGames.length === 0 && !needsAniimo && !needsAzur) {
       setIsDataLoading(false);
       setDataLoadError(false);
       return;
@@ -242,7 +264,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
 
     const loadRequestedData = async () => {
       try {
-        const [loadedGames, aniimoModule] = await Promise.all([
+        const [loadedGames, aniimoModule, azurModules] = await Promise.all([
           Promise.all(missingGames.map(async game => {
             if (game === 'hsr') {
               const module = await import('../data/search/hsr');
@@ -255,7 +277,8 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
             const module = await import('../data/search/nte');
             return [game, module.loadNteSearchData()] as const;
           })),
-          needsAniimo ? import('../../aniimo-hub/data/aniimo-summary.json') : Promise.resolve(null)
+          needsAniimo ? import('../../aniimo-hub/data/aniimo-summary.json') : Promise.resolve(null),
+          needsAzur ? Promise.all([import('../../azur-hub/data/characters.json'), import('../../azur-hub/data/kibo.json')]) : Promise.resolve(null)
         ]);
 
         if (cancelled) return;
@@ -273,6 +296,9 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
         if (aniimoModule) {
           setAniimoData(aniimoModule.default as any[]);
         }
+        if (azurModules) {
+          setAzurData({ characters: azurModules[0].default as any[], kibo: azurModules[1].default as any[] });
+        }
       } catch (error) {
         if (!cancelled) {
           console.error('검색 데이터 로드 실패:', error);
@@ -287,7 +313,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
     return () => {
       cancelled = true;
     };
-  }, [query, activeTab, currentLang, hsrDataKey, gameData, aniimoData]);
+  }, [query, activeTab, currentLang, hsrDataKey, gameData, aniimoData, azurData]);
 
   const hsrData = gameData[hsrDataKey] || EMPTY_GAME_DATA;
   const wwData = gameData.ww || EMPTY_GAME_DATA;
@@ -305,7 +331,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
     const routes: SearchResultItemData[] = [];
     const deepLinks: SearchResultItemData[] = [];
 
-    const shouldSearchGame = (gid: 'hsr' | 'ww' | 'nte' | 'aniimo') => {
+    const shouldSearchGame = (gid: 'hsr' | 'ww' | 'nte' | 'aniimo' | 'azur') => {
       return activeTab === 'all' || activeTab === gid;
     };
 
@@ -508,6 +534,40 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
         });
     }
 
+    // 4-2. 아주르 프로밀리아: 캐릭터(이름·직업·원소)와 키보(이름·원소·유형)
+    if (shouldSearchGame('azur')) {
+      const cfg = SEARCH_CONFIG.azur;
+      const norm = (value: string) => String(value || '').toLowerCase().replace(/\s+/g, '');
+      [...(azurData?.characters || [])]
+        .filter(c => norm(c.name).includes(q) || (c.job && norm(c.job).includes(q)) || (c.elements || []).some((el: string) => norm(el).includes(q)))
+        .sort((a, b) => a.releaseOrder - b.releaseOrder)
+        .slice(0, activeTab === 'all' ? 4 : 8)
+        .forEach(c => {
+          characters.push({
+            name: c.name,
+            type: '캐릭터',
+            game: 'azur',
+            gameLabel: cfg.gameName,
+            routePath: [cfg.gameName, '캐릭터 도감', [c.job, (c.elements || []).join('·')].filter(Boolean).join(' · ')].filter(Boolean),
+            url: `/gallery/azur/character/${encodeURIComponent(c.name)}`
+          });
+        });
+      (azurData?.kibo || [])
+        .filter(k => norm(k.name).includes(q) || (k.elements || []).some((el: string) => norm(el).includes(q)) || (k.type && norm(k.type).includes(q)))
+        .slice(0, activeTab === 'all' ? 3 : 8)
+        .forEach(k => {
+          weapons.push({
+            name: k.name,
+            type: '키보',
+            game: 'azur',
+            gameLabel: cfg.gameName,
+            routePath: [cfg.gameName, '키보 도감', `No.${String(k.no).padStart(3, '0')}`],
+            description: k.description ? k.description.slice(0, 70) + (k.description.length > 70 ? '...' : '') : undefined,
+            url: `/gallery/azur/kibo/${k.no}`
+          });
+        });
+    }
+
     // 5. 정적 메뉴 라우트 검색
     const allRoutes = [
       { name: '스타레일 메인 아카이브', url: '/gallery/hsr', routePath: ['메인 허브', '스타레일'], game: 'hsr' as const, gameLabel: '스타레일' },
@@ -517,7 +577,11 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
       { name: '이환 메인 아카이브', url: '/gallery/nte', routePath: ['메인 허브', '이환'], game: 'nte' as const, gameLabel: '이환' },
       { name: '이환 티어표', url: '/gallery/nte/tierlist', routePath: ['이환', '티어 랭킹'], game: 'nte' as const, gameLabel: '이환' },
       { name: '아니모 메인 허브', url: '/gallery/aniimo', routePath: ['메인 허브', '아니모'], game: 'aniimo' as const, gameLabel: '아니모' },
-      { name: '아니모 전체 도감', url: '/gallery/aniimo/characters', routePath: ['아니모', '도감'], game: 'aniimo' as const, gameLabel: '아니모' }
+      { name: '아니모 전체 도감', url: '/gallery/aniimo/characters', routePath: ['아니모', '도감'], game: 'aniimo' as const, gameLabel: '아니모' },
+      { name: '아주르 프로밀리아 메인 허브', url: '/gallery/azur', routePath: ['메인 허브', '아주르'], game: 'azur' as const, gameLabel: '아주르' },
+      { name: '아주르 캐릭터 도감', url: '/gallery/azur/characters', routePath: ['아주르', '캐릭터 도감'], game: 'azur' as const, gameLabel: '아주르' },
+      { name: '아주르 키보 도감', url: '/gallery/azur/kibo', routePath: ['아주르', '키보 도감'], game: 'azur' as const, gameLabel: '아주르' },
+      { name: '아주르 원소 상성', url: '/gallery/azur/elements', routePath: ['아주르', '원소 상성'], game: 'azur' as const, gameLabel: '아주르' }
     ];
 
     allRoutes.filter(r => shouldSearchGame(r.game) && r.name.replace(/\s+/g, '').toLowerCase().includes(q))
@@ -547,7 +611,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
     }
 
     return { characters, weapons, guides, routes, deepLinks };
-  }, [query, activeTab, hsrData, wwData, nteData, aniimoData, t]);
+  }, [query, activeTab, hsrData, wwData, nteData, aniimoData, azurData, t]);
 
   const hasResults = results && (
     results.characters.length > 0 ||
@@ -823,6 +887,7 @@ const SearchResultItem = ({
     item.game === 'ww' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' :
     item.game === 'nte' ? 'bg-sky-500/10 text-sky-400 border-sky-500/30' :
     item.game === 'aniimo' ? 'bg-amber-500/10 text-amber-400 border-amber-500/30' :
+    item.game === 'azur' ? 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30' :
     'bg-white/10 text-gray-300 border-white/10';
 
   return (

@@ -79,8 +79,9 @@ export default function GlobalSearch({ className = '', showText = true }: Global
   }, [openSearch, closeSearch]);
 
   // URL을 바탕으로 active gameId 유추
-  const getGameIdFromPath = (pathname: string): 'all' | 'hsr' | 'ww' | 'nte' | 'aniimo' => {
+  const getGameIdFromPath = (pathname: string): 'all' | 'hsr' | 'ww' | 'nte' | 'aniimo' | 'azur' => {
     if (pathname.includes('/aniimo')) return 'aniimo';
+    if (pathname.includes('/gallery/azur')) return 'azur';
     if (pathname.includes('/ww')) return 'ww';
     if (pathname.includes('/nte')) return 'nte';
     if (pathname.includes('/hsr')) return 'hsr';

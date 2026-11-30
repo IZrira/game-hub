@@ -81,7 +81,7 @@ const CharacterDetailAzur: React.FC = () => {
 
   const positions = parsePositions(character.positions);
   const terms = parseAzurTerms(character.terms || '');
-  const profile = [['종족', character.race], ['소속', character.affiliation], ['무기', character.weapon], ['생일', character.birthday], ['출시 버전', character.releaseVersion], ['공개 순서', `${character.releaseOrder}번째`]].filter(([, value]) => value) as Array<[string, string]>;
+  const profile = [['종족', character.race], ['소속', character.affiliation], ['생일', character.birthday], ['출시 버전', character.releaseVersion]].filter(([, value]) => value) as Array<[string, string]>;
   const gallery = [`${character.name} 남성`, `${character.name} 여성`, '일러스트 1', '일러스트 2', `${character.name} 섬네일`];
   const tabs = ready ? [{ id: 'profile', label: '프로필' }, { id: 'skills', label: '스킬' }, { id: 'positions', label: '전투 포지션' }, { id: 'gallery', label: '일러스트' }, ...(terms.length ? [{ id: 'terms', label: '용어' }] : [])] : [];
 
@@ -100,10 +100,7 @@ const CharacterDetailAzur: React.FC = () => {
           <div className="absolute bottom-8 left-8 right-8 space-y-3">
             <p className="text-xs font-black uppercase tracking-widest text-sky-300">{ready ? (character.job ? `직업 : ${character.job} | ${character.elements.join('·')}` : '직업·원소 미입력') : '정리 전'}</p>
             <h1 className="text-3xl font-black leading-tight tracking-tighter text-white drop-shadow-lg md:text-5xl">{character.name}</h1>
-            <div className="flex items-center justify-between gap-3">
-              {character.rarity ? <HideOnError src={azurRarityIcon(character.rarity)} alt={character.rarity} className="h-5" /> : <span />}
-              <span className="rounded-lg border border-white/10 px-2 py-0.5 text-[11px] font-bold tracking-wide text-gray-400">공개 {character.releaseOrder}번째</span>
-            </div>
+            {character.rarity && <HideOnError src={azurRarityIcon(character.rarity)} alt={character.rarity} className="h-5" />}
           </div>
         </div>
 
@@ -118,7 +115,7 @@ const CharacterDetailAzur: React.FC = () => {
 
           {!ready ? <div className="rounded-2xl border border-white/10 bg-[#121212] p-6">
             <p className="text-lg font-bold">아직 정리하지 않은 캐릭터입니다.</p>
-            <p className="mt-2 text-base leading-relaxed text-gray-300">공식 캐릭터 게시판 공개 순서와 이름만 등록되어 있습니다. 스킬·직업·원소는 정리하는 대로 채웁니다. <Link to="/gallery/azur/characters" className="text-sky-300 underline">캐릭터 도감</Link>에서 정리된 캐릭터를 볼 수 있습니다.</p>
+            <p className="mt-2 text-base leading-relaxed text-gray-300">이름만 등록되어 있습니다. 스킬·직업·원소는 정리하는 대로 채웁니다. <Link to="/gallery/azur/characters" className="text-sky-300 underline">캐릭터 도감</Link>에서 정리된 캐릭터를 볼 수 있습니다.</p>
           </div> : <>
             <dl className="grid gap-3 sm:grid-cols-3">
               <div className="rounded-2xl border border-white/10 bg-[#121212] px-4 py-3.5"><dt className="text-sm font-semibold text-gray-400">전략 직업</dt><dd className="mt-2">{character.job ? <AzurTag strong icon={azurJobIcon(character.job)} label={character.job} /> : <span className="text-base text-gray-400">미입력</span>}</dd></div>
@@ -173,11 +170,10 @@ const CharacterDetailAzur: React.FC = () => {
           <dl className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-[#121212]">{terms.map(term => <div key={term.term} className="grid gap-1 px-5 py-4 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-5 sm:px-6"><dt className="text-base font-bold text-sky-200">{term.term}</dt><dd className="text-base leading-relaxed text-gray-200"><AzurText text={term.description} terms={false} /></dd></div>)}</dl>
         </Section>}
 
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+        <div className="flex flex-col items-center gap-4 sm:flex-row">
           <button type="button" onClick={() => setIsFeedbackOpen(true)} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-widest text-gray-400 transition hover:border-sky-400/50 hover:bg-white/10 hover:text-white">
             <MessageSquareWarning size={14} />데이터 오류 제보
           </button>
-          <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400">공개 순서 {character.releaseOrder}번째</p>
         </div>
 
         <Suspense fallback={<div className="min-h-60" />}>
