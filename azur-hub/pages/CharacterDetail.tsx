@@ -3,12 +3,13 @@ import { Link, useParams } from 'react-router';
 import * as htmlToImage from 'html-to-image';
 import { Download, MessageSquareWarning, Share2 } from 'lucide-react';
 import SEO from '../../common-hub/components/SEO';
+import { azurCharacterDescription, azurCharacterTitle, isAzurCharacterIndexable } from '../../common-hub/utils/pageSeo.js';
 import PageHeader from '../../common-hub/components/PageHeader';
 import DetailStickyNav from '../../common-hub/components/DetailStickyNav';
 import NotFound from '../../common-hub/pages/NotFound';
-import { AzurTag, AZUR_PRIVATE_NOTE } from '../components/AzurNavigation';
+import { AzurTag, AZUR_DATA_NOTE } from '../components/AzurNavigation';
 import { AzurTermProvider, AzurText, parseAzurTerms } from '../components/AzurTermText';
-import { AZUR_ACCENT, azurElementIcon, azurJobIcon, azurPortrait, azurRarityIcon, azurSkillImage, findAzurCharacter, isFilled, parsePositions, parseSkillBlocks, splitLines } from '../utils/azurData';
+import { AZUR_ACCENT, azurElementIcon, azurJobIcon, azurPortrait, azurRarityIcon, azurSkillImage, findAzurCharacter, parsePositions, parseSkillBlocks, splitLines } from '../utils/azurData';
 
 const CharacterReviewBoard = lazy(() => import('../../common-hub/components/CharacterReviewBoard'));
 const FeedbackReportModal = lazy(() => import('../../common-hub/components/FeedbackReportModal'));
@@ -53,7 +54,8 @@ const CharacterDetailAzur: React.FC = () => {
   const cardRef = useRef<HTMLDivElement>(null);
 
   if (!character) return <NotFound />;
-  const ready = isFilled(character);
+  // 스킬이 하나라도 있으면 상세를 연다. 직업·원소가 비어 있으면 그 칸만 「미입력」으로 둔다.
+  const ready = Boolean(character.basicAttack || character.skill || character.ultimate || character.switchSkill || character.passive);
   const flash = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(''), 2500); };
   const handleShare = async () => {
     const url = window.location.href;
@@ -84,19 +86,19 @@ const CharacterDetailAzur: React.FC = () => {
   const tabs = ready ? [{ id: 'profile', label: '프로필' }, { id: 'skills', label: '스킬' }, { id: 'positions', label: '전투 포지션' }, { id: 'gallery', label: '일러스트' }, ...(terms.length ? [{ id: 'terms', label: '용어' }] : [])] : [];
 
   return <AzurTermProvider terms={terms}><div className="min-h-[100dvh] bg-[#0a0a0a] pb-24 text-white">
-    <SEO title={`${character.name} - 아주르 프로밀리아 캐릭터 정보`} url={`/gallery/azur/character/${character.name}`} noindex />
+    <SEO title={azurCharacterTitle(character.name)} description={azurCharacterDescription(character)} url={`/gallery/azur/character/${character.name}`} indexable={isAzurCharacterIndexable(character)} />
     <PageHeader gameId="azur" category="캐릭터 도감" categoryUrl="/gallery/azur/characters" title={character.name} />
     {tabs.length > 0 && <DetailStickyNav activeColor={AZUR_ACCENT} tabs={tabs} />}
 
     <div className="mx-auto mt-4 max-w-[1600px] space-y-6 px-4 md:px-8">
-      <p role="note" className="rounded-2xl border border-sky-400/20 bg-sky-400/5 px-4 py-3 text-sm text-sky-100">{AZUR_PRIVATE_NOTE}</p>
+      <p role="note" className="rounded-2xl border border-sky-400/20 bg-sky-400/5 px-4 py-3 text-sm text-sky-100">{AZUR_DATA_NOTE}</p>
 
       <div ref={cardRef} className="relative grid grid-cols-1 items-start gap-8 border-b border-white/5 pb-8 lg:grid-cols-[500px_1fr]">
         <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[#13202a] to-[#0f0f0f] aspect-[3/4.5] lg:aspect-auto lg:h-[min(750px,calc(100dvh-17rem))] lg:min-h-[480px]">
           <HideOnError src={azurPortrait(character.name)} alt={`${character.name} 일러스트`} className="h-full w-full object-cover object-top" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-transparent" />
           <div className="absolute bottom-8 left-8 right-8 space-y-3">
-            <p className="text-xs font-black uppercase tracking-widest text-sky-300">{ready ? `직업 : ${character.job} | ${character.elements.join('·')}` : '정리 전'}</p>
+            <p className="text-xs font-black uppercase tracking-widest text-sky-300">{ready ? (character.job ? `직업 : ${character.job} | ${character.elements.join('·')}` : '직업·원소 미입력') : '정리 전'}</p>
             <h1 className="text-3xl font-black leading-tight tracking-tighter text-white drop-shadow-lg md:text-5xl">{character.name}</h1>
             <div className="flex items-center justify-between gap-3">
               {character.rarity ? <HideOnError src={azurRarityIcon(character.rarity)} alt={character.rarity} className="h-5" /> : <span />}
@@ -119,9 +121,9 @@ const CharacterDetailAzur: React.FC = () => {
             <p className="mt-2 text-base leading-relaxed text-gray-300">공식 캐릭터 게시판 공개 순서와 이름만 등록되어 있습니다. 스킬·직업·원소는 정리하는 대로 채웁니다. <Link to="/gallery/azur/characters" className="text-sky-300 underline">캐릭터 도감</Link>에서 정리된 캐릭터를 볼 수 있습니다.</p>
           </div> : <>
             <dl className="grid gap-3 sm:grid-cols-3">
-              <div className="rounded-2xl border border-white/10 bg-[#121212] px-4 py-3.5"><dt className="text-sm font-semibold text-gray-400">전략 직업</dt><dd className="mt-2"><AzurTag strong icon={azurJobIcon(character.job)} label={character.job} /></dd></div>
-              <div className="rounded-2xl border border-white/10 bg-[#121212] px-4 py-3.5"><dt className="text-sm font-semibold text-gray-400">원소</dt><dd className="mt-2 flex flex-wrap gap-x-4">{character.elements.map(element => <AzurTag key={element} strong icon={azurElementIcon(element)} label={element} />)}</dd></div>
-              <div className="rounded-2xl border border-white/10 bg-[#121212] px-4 py-3.5"><dt className="text-sm font-semibold text-gray-400">등급</dt><dd className="mt-2 text-base font-bold">{character.rarity}</dd></div>
+              <div className="rounded-2xl border border-white/10 bg-[#121212] px-4 py-3.5"><dt className="text-sm font-semibold text-gray-400">전략 직업</dt><dd className="mt-2">{character.job ? <AzurTag strong icon={azurJobIcon(character.job)} label={character.job} /> : <span className="text-base text-gray-400">미입력</span>}</dd></div>
+              <div className="rounded-2xl border border-white/10 bg-[#121212] px-4 py-3.5"><dt className="text-sm font-semibold text-gray-400">원소</dt><dd className="mt-2 flex flex-wrap gap-x-4">{character.elements.length ? character.elements.map(element => <AzurTag key={element} strong icon={azurElementIcon(element)} label={element} />) : <span className="text-base text-gray-400">미입력</span>}</dd></div>
+              <div className="rounded-2xl border border-white/10 bg-[#121212] px-4 py-3.5"><dt className="text-sm font-semibold text-gray-400">등급</dt><dd className="mt-2 text-base font-bold">{character.rarity || <span className="font-normal text-gray-400">미입력</span>}</dd></div>
             </dl>
             {character.description && <div className="max-w-[72ch] space-y-2 text-base leading-relaxed text-gray-200 md:text-lg">{splitLines(character.description).map((line, index) => <p key={index}>{line}</p>)}</div>}
           </>}

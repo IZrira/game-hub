@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Search } from 'lucide-react';
 import SEO from '../../common-hub/components/SEO';
+import { AZUR_TITLES, azurCharactersDescription } from '../../common-hub/utils/pageSeo.js';
 import PageHeader from '../../common-hub/components/PageHeader';
 import { AzurShell } from '../components/AzurNavigation';
 import { AZUR_CHARACTERS, AZUR_ELEMENTS, AZUR_JOBS, azurCharacterPath, azurElementIcon, azurJobIcon, azurPortrait, isFilled } from '../utils/azurData';
@@ -39,7 +40,7 @@ const CharactersAzur: React.FC = () => {
   const list = useMemo(() => AZUR_CHARACTERS.filter(character => (!search.trim() || character.name.includes(search.trim())) && (!job || character.job === job) && (!element || character.elements.includes(element))), [search, job, element]);
 
   return <div className="min-h-[100dvh] bg-[#0a0a0a] text-white">
-    <SEO title="아주르 프로밀리아 캐릭터 도감" url="/gallery/azur/characters" noindex />
+    <SEO title={AZUR_TITLES.characters} description={azurCharactersDescription(AZUR_CHARACTERS.length)} url="/gallery/azur/characters" />
     <PageHeader gameId="azur" category="허브" categoryUrl="/gallery/azur" title="캐릭터 도감" />
     <AzurShell>
       <div>

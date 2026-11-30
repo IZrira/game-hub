@@ -11,6 +11,7 @@ import { attachNteGuideAnalysis } from './lib/nte-guide-analysis.js';
 import { loadEquipmentRecommendations } from './lib/equipment-recommendations.js';
 import { submitChangedUrlsToIndexNow } from './lib/indexnow.js';
 import { loadAllNotices } from './lib/notices.js';
+import { isAzurCharacterIndexable, isAzurKiboIndexable } from '../common-hub/utils/pageSeo.js';
 
 createUnknownWebp();
 
@@ -29,6 +30,8 @@ const HSR_ORNAMENTS_FILE = path.join(ROOT_DIR, 'hsr-hub', 'data', 'ornaments.ts'
 const WEAPONS_FILE = path.join(ROOT_DIR, 'ww-hub', 'data', 'weapons.ts');
 const NOTION_DATA_FILE = path.join(ROOT_DIR, 'common-hub', 'data', 'notion-data.json');
 const ANIIMO_DATA_FILE = path.join(ROOT_DIR, 'aniimo-hub', 'data', 'aniimo.json');
+const AZUR_CHARACTER_FILE = path.join(ROOT_DIR, 'azur-hub', 'data', 'characters.json');
+const AZUR_KIBO_FILE = path.join(ROOT_DIR, 'azur-hub', 'data', 'kibo.json');
 const GUIDE_ARTICLES_FILE = path.join(ROOT_DIR, 'common-hub', 'data', 'guideArticles.json');
 const EDGE_ROUTE_MANIFEST_FILE = path.join(ROOT_DIR, 'functions', 'generated-routes.ts');
 
@@ -263,7 +266,10 @@ function validateGeneratedUrls(urlList, wwCharacterIds) {
     /^\/gallery\/nte\/(?:character|weapon)\/[^/]+$/,
     /^\/gallery\/aniimo(?:\/(?:characters|locations|type-chart|personality|party-builder))?$/,
     /^\/gallery\/aniimo\/character\/[^/]+$/,
-    /^\/gallery\/aniimo\/location\/[^/]+$/
+    /^\/gallery\/aniimo\/location\/[^/]+$/,
+    /^\/gallery\/azur(?:\/(?:characters|kibo|elements))?$/,
+    /^\/gallery\/azur\/character\/[^/]+$/,
+    /^\/gallery\/azur\/kibo\/\d+$/
   ];
   const invalidRouteUrls = urlList.filter(url => {
     const pathname = new URL(url).pathname;
@@ -365,6 +371,7 @@ async function generateSitemap() {
     const wwEntries = [];
     const nteEntries = [];
     const aniimoEntries = [];
+    const azurEntries = [];
     const blogEntries = [];
 
     const defaultBanner = `${BASE_URL}/assets/brand/rira-fox.webp`;
@@ -396,6 +403,7 @@ async function generateSitemap() {
     addEntry(mainEntries, `${BASE_URL}/gallery/ww`, null, '0.9', 'daily', [defaultBanner]);
     addEntry(mainEntries, `${BASE_URL}/gallery/nte`, null, '0.9', 'daily', [defaultBanner]);
     addEntry(mainEntries, `${BASE_URL}/gallery/aniimo`, null, '0.9', 'daily', [defaultBanner]);
+    addEntry(mainEntries, `${BASE_URL}/gallery/azur`, null, '0.9', 'daily', [defaultBanner]);
 
     // 2. Honkai: Star Rail -> sitemap-hsr.xml
     addEntry(hsrEntries, `${BASE_URL}/gallery/hsr/tierlist`, null, '0.9', 'daily', [defaultBanner]);
@@ -602,7 +610,24 @@ ${entries.map(e => e.xmlNode).join('')}</urlset>
     writeSubSitemap('sitemap-hsr.xml', hsrEntries);
     writeSubSitemap('sitemap-ww.xml', wwEntries);
     writeSubSitemap('sitemap-nte.xml', nteEntries);
+    // 6. Azur Promilia -> sitemap-azur.xml (정리된 캐릭터와 설명이 있는 키보만, 나머지는 열 수 있되 noindex)
+    const azurCharacterLastmod = getFileLastmod(AZUR_CHARACTER_FILE);
+    const azurKiboLastmod = getFileLastmod(AZUR_KIBO_FILE);
+    for (const sub of ['characters', 'kibo', 'elements']) addEntry(azurEntries, `${BASE_URL}/gallery/azur/${sub}`, sub === 'kibo' ? azurKiboLastmod : azurCharacterLastmod, '0.8', 'weekly', [defaultBanner]);
+    const azurCharacters = JSON.parse(fs.readFileSync(AZUR_CHARACTER_FILE, 'utf8')).sort((a, b) => a.releaseOrder - b.releaseOrder);
+    for (const character of azurCharacters) {
+      const url = `${BASE_URL}/gallery/azur/character/${encodeURIComponent(character.name.normalize('NFC'))}`;
+      if (isAzurCharacterIndexable(character)) addEntry(azurEntries, url, azurCharacterLastmod, '0.8', 'weekly');
+      else appOnlyPaths.add('/gallery/azur/character/' + character.name.normalize('NFC'));
+    }
+    const azurKibo = JSON.parse(fs.readFileSync(AZUR_KIBO_FILE, 'utf8')).sort((a, b) => a.no - b.no);
+    for (const kibo of azurKibo) {
+      if (isAzurKiboIndexable(kibo)) addEntry(azurEntries, `${BASE_URL}/gallery/azur/kibo/${kibo.no}`, azurKiboLastmod, '0.6', 'weekly');
+      else appOnlyPaths.add('/gallery/azur/kibo/' + kibo.no);
+    }
+
     writeSubSitemap('sitemap-aniimo.xml', aniimoEntries);
+    writeSubSitemap('sitemap-azur.xml', azurEntries);
     writeSubSitemap('sitemap-blog.xml', blogEntries);
 
     // Build & Write master sitemap index (sitemap.xml)
@@ -612,6 +637,7 @@ ${entries.map(e => e.xmlNode).join('')}</urlset>
       { name: 'sitemap-ww.xml', entries: wwEntries },
       { name: 'sitemap-nte.xml', entries: nteEntries },
       { name: 'sitemap-aniimo.xml', entries: aniimoEntries },
+      { name: 'sitemap-azur.xml', entries: azurEntries },
       { name: 'sitemap-blog.xml', entries: blogEntries },
     ];
 
@@ -642,13 +668,6 @@ ${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}  </sitemap>
     appOnlyPaths.add('/gallery/gf2');
     appOnlyPaths.add('/gallery/gf2/dolls');
     for (const doll of gf2Summary) appOnlyPaths.add('/gallery/gf2/character/' + doll.name.normalize('NFC'));
-
-    // 아주르 프로밀리아 허브도 같은 비공개 단계다.
-    const azurCharacters = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'azur-hub', 'data', 'characters.json'), 'utf8'));
-    for (const sub of ['', '/characters', '/kibo', '/elements']) appOnlyPaths.add('/gallery/azur' + sub);
-    for (const character of azurCharacters) appOnlyPaths.add('/gallery/azur/character/' + character.name.normalize('NFC'));
-    const azurKibo = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'azur-hub', 'data', 'kibo.json'), 'utf8'));
-    for (const kibo of azurKibo) appOnlyPaths.add('/gallery/azur/kibo/' + kibo.no);
 
     const edgeRoutes = [...new Set([
       ...allUrls.map(entry => decodeURI(new URL(entry).pathname)),

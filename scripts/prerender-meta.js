@@ -27,6 +27,7 @@ import { formatGuideBasis, GUIDE_REVIEW_POLICY } from '../common-hub/utils/guide
 import { loadEquipmentRecommendations } from './lib/equipment-recommendations.js';
 import { getRecommendations } from '../common-hub/utils/equipmentRecommendations.js';
 import { regionSummaryParagraphs, summarizeRegion } from '../aniimo-hub/utils/regionSummary.js';
+import { getAzurPrerender } from './lib/azur-prerender.js';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -970,6 +971,7 @@ function getSitemapRoutes() {
     'sitemap-ww.xml',
     'sitemap-nte.xml',
     'sitemap-aniimo.xml',
+    'sitemap-azur.xml',
     'sitemap-blog.xml'
   ];
 
@@ -2436,6 +2438,9 @@ function runPrerender() {
     },
     aniimo: {
       characters: sitemapRoutes.filter(route => /^\/gallery\/aniimo\/character\/[^/]+$/.test(route)).length
+    },
+    azur: {
+      characters: sitemapRoutes.filter(route => /^\/gallery\/azur\/character\/[^/]+$/.test(route)).length
     }
   };
 
@@ -2448,6 +2453,7 @@ function runPrerender() {
       <li><a href="/gallery/ww">명조: 워더링 웨이브 허브</a> — 공명자 ${homeGameStats.ww.characters}명과 육성 공략 ${homeGameStats.ww.guides}편, 무기·에코 및 반주 시너지 조합</li>
       <li><a href="/gallery/nte">이환 허브</a> — 캐릭터 ${homeGameStats.nte.characters}명, 아크·카트리지·이동 수단 및 에스퍼 사이클 분석</li>
       <li><a href="/gallery/aniimo">애니모 허브</a> — 애니모 ${homeGameStats.aniimo.characters}종의 형태·진화·능력치, 9원소 상성과 공식 서식지 도감</li>
+      <li><a href="/gallery/azur">아주르 프로밀리아 허브</a> — 캐릭터 ${homeGameStats.azur.characters}명의 스킬·전투 포지션, 키보 도감과 원소 상성</li>
     </ul>
     <nav aria-label="빠른 접근">
       <h2>빠른 접근</h2>
@@ -2779,7 +2785,7 @@ function runPrerender() {
       path: '/about',
       title: PAGE_TITLES.about,
       desc: PAGE_DESCRIPTIONS.about,
-      content: `<article><h1>RIRA ARCHIVE 사이트 소개</h1><p>RIRA ARCHIVE는 여러 서브컬처 게임의 도감과 공략을 한곳에서 확인할 수 있도록 직접 운영하는 비공식 팬 아카이브입니다. 게임에서 확인할 수 있는 사실 정보와 편집자의 추천·분석을 구분하고, 적용 버전과 검토 시점을 관리하며 내용을 보완합니다.</p><h2>제공하는 정보</h2><p>캐릭터와 장비 도감에는 명칭, 속성, 능력치와 스킬 효과를 정리합니다. 세팅 가이드는 장비·목표 능력치·육성 순서를 빠르게 확인할 수 있도록 구성하고, 분석 가이드는 추천 이유와 적용 조건, 실전 운용 순서와 대안을 설명합니다.</p><ul><li><a href="/gallery/hsr">붕괴: 스타레일 허브</a> — 캐릭터, 광추, 유물, 차원 장신구와 세팅 공략</li><li><a href="/gallery/ww">명조: 워더링 웨이브 허브</a> — 공명자, 무기, 에코와 파티 조합</li><li><a href="/gallery/nte">이환 허브</a> — 캐릭터, 아크, 카트리지, 이동 수단과 에스퍼 사이클</li><li><a href="/gallery/aniimo">애니모 허브</a> — 형태별 도감, 진화 계보, 서식지, 성격과 원소 상성</li></ul>${aboutCoverageHtml}<h2>정보 검수 원칙</h2><p>게임 내 설명과 공개된 패치 정보를 기준으로 데이터를 정리하고 자동 생성 결과는 검증 후 반영합니다. 확인되지 않은 내용은 사실처럼 단정하지 않으며, 패치로 달라진 수치와 공략은 우선순위에 따라 갱신합니다.</p><h2>오류 제보와 업데이트</h2><p>누락되거나 오래된 정보는 페이지의 오류 제보 기능을 통해 다시 확인하고 수정합니다. 중요한 데이터 변경과 사이트 업데이트는 <a href="/notices">공지사항</a>에 기록하며, 저작권이나 사이트 이용 관련 내용은 <a href="/contact">문의하기</a>에서 접수합니다.</p></article>`
+      content: `<article><h1>RIRA ARCHIVE 사이트 소개</h1><p>RIRA ARCHIVE는 여러 서브컬처 게임의 도감과 공략을 한곳에서 확인할 수 있도록 직접 운영하는 비공식 팬 아카이브입니다. 게임에서 확인할 수 있는 사실 정보와 편집자의 추천·분석을 구분하고, 적용 버전과 검토 시점을 관리하며 내용을 보완합니다.</p><h2>제공하는 정보</h2><p>캐릭터와 장비 도감에는 명칭, 속성, 능력치와 스킬 효과를 정리합니다. 세팅 가이드는 장비·목표 능력치·육성 순서를 빠르게 확인할 수 있도록 구성하고, 분석 가이드는 추천 이유와 적용 조건, 실전 운용 순서와 대안을 설명합니다.</p><ul><li><a href="/gallery/hsr">붕괴: 스타레일 허브</a> — 캐릭터, 광추, 유물, 차원 장신구와 세팅 공략</li><li><a href="/gallery/ww">명조: 워더링 웨이브 허브</a> — 공명자, 무기, 에코와 파티 조합</li><li><a href="/gallery/nte">이환 허브</a> — 캐릭터, 아크, 카트리지, 이동 수단과 에스퍼 사이클</li><li><a href="/gallery/aniimo">애니모 허브</a> — 형태별 도감, 진화 계보, 서식지, 성격과 원소 상성</li><li><a href="/gallery/azur">아주르 프로밀리아 허브</a> — 캐릭터 스킬과 전투 포지션, 키보 도감, 원소 상성</li></ul>${aboutCoverageHtml}<h2>정보 검수 원칙</h2><p>게임 내 설명과 공개된 패치 정보를 기준으로 데이터를 정리하고 자동 생성 결과는 검증 후 반영합니다. 확인되지 않은 내용은 사실처럼 단정하지 않으며, 패치로 달라진 수치와 공략은 우선순위에 따라 갱신합니다.</p><h2>오류 제보와 업데이트</h2><p>누락되거나 오래된 정보는 페이지의 오류 제보 기능을 통해 다시 확인하고 수정합니다. 중요한 데이터 변경과 사이트 업데이트는 <a href="/notices">공지사항</a>에 기록하며, 저작권이나 사이트 이용 관련 내용은 <a href="/contact">문의하기</a>에서 접수합니다.</p></article>`
     },
     {
       path: '/privacy',
@@ -2996,6 +3002,7 @@ function runPrerender() {
             <li><a href="/gallery/ww">명조: 워더링 웨이브 허브</a></li>
             <li><a href="/gallery/nte">이환 허브</a></li>
             <li><a href="/gallery/aniimo">애니모 허브</a></li>
+            <li><a href="/gallery/azur">아주르 프로밀리아 허브</a></li>
           </ul>
         </nav>
         <p>누락된 데이터나 잘못된 공략은 <a href="/contact">문의하기</a>를 통해 제보할 수 있습니다.</p>
@@ -3331,6 +3338,10 @@ function runPrerender() {
         meta.content = generateRichAniimoCharacterHtml(item, aniimoEvolutionData)
           + generateAdjacentRouteNavigation(routePath, aniimoCharacterRoutes, '다른 애니모 도감');
       }
+    } else if (routePath.startsWith('/gallery/azur')) {
+      const azurMeta = getAzurPrerender(routePath, ROOT_DIR);
+      if (!azurMeta) throw new Error(`No Azur data to prerender for ${routePath}`);
+      Object.assign(meta, azurMeta);
     } else if (/^\/gallery\/hsr\/(lightcone|relic|ornament)\//.test(routePath)) {
       meta.content += '<p><a href="/gallery/hsr">붕괴: 스타레일 장비 도감으로 돌아가기</a></p>';
     }

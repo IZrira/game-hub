@@ -472,10 +472,11 @@ const wwGuideDisplayCount = searchData.wwGuides.length
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 fs.writeFileSync(outputPath, `${JSON.stringify(searchData, null, 2)}\n`, 'utf8');
 
+const azurCharacters = JSON.parse(fs.readFileSync(path.join(projectRoot, 'azur-hub', 'data', 'characters.json'), 'utf8'));
 const homeStats = {
   global: {
-    games: 4,
-    characters: hsrCharacters.length + searchData.wwCharacters.length + searchData.nteCharacters.length + aniimoData.length,
+    games: 5,
+    characters: hsrCharacters.length + searchData.wwCharacters.length + searchData.nteCharacters.length + aniimoData.length + azurCharacters.length,
     guides: hsrGuides.length + wwGuideDisplayCount + publishedNteGuideCount + 5,
     items: 2098
   },
@@ -483,7 +484,8 @@ const homeStats = {
     hsr: { characters: hsrCharacters.length, guides: hsrGuides.length },
     ww: { characters: searchData.wwCharacters.length, guides: wwGuideDisplayCount },
     nte: { characters: searchData.nteCharacters.length, guides: publishedNteGuideCount },
-    aniimo: { characters: aniimoData.length, guides: 5 }
+    aniimo: { characters: aniimoData.length, guides: 5 },
+    azur: { characters: azurCharacters.length, guides: 0 }
   }
 };
 fs.writeFileSync(homeStatsPath, `${JSON.stringify(homeStats, null, 2)}\n`, 'utf8');

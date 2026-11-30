@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import SEO from '../../common-hub/components/SEO';
+import { azurKiboDescription, azurKiboTitle, isAzurKiboIndexable } from '../../common-hub/utils/pageSeo.js';
 import PageHeader from '../../common-hub/components/PageHeader';
 import NotFound from '../../common-hub/pages/NotFound';
 import { AzurShell, AzurTag } from '../components/AzurNavigation';
@@ -41,7 +42,7 @@ const KiboDetailAzur: React.FC = () => {
   const current = kibo.variants[variant] || kibo.variants[0];
 
   return <div className="min-h-[100dvh] bg-[#0a0a0a] text-white">
-    <SEO title={`${kibo.name} - 아주르 프로밀리아 키보 도감`} url={azurKiboPath(kibo.no)} noindex />
+    <SEO title={azurKiboTitle(kibo.name)} description={azurKiboDescription(kibo)} url={azurKiboPath(kibo.no)} indexable={isAzurKiboIndexable(kibo)} />
     <PageHeader gameId="azur" category="키보 도감" categoryUrl="/gallery/azur/kibo" title={kibo.name} />
     <AzurShell>
       <div className="grid items-start gap-8 border-b border-white/5 pb-10 md:grid-cols-[minmax(0,340px)_1fr]">

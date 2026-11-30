@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { Link } from 'react-router';
 import SEO from '../../common-hub/components/SEO';
+import { AZUR_TITLES, azurKiboListDescription } from '../../common-hub/utils/pageSeo.js';
 import PageHeader from '../../common-hub/components/PageHeader';
 import { AzurShell } from '../components/AzurNavigation';
 import { AZUR_KIBO, azurKiboImage, azurKiboPath } from '../utils/azurData';
@@ -28,7 +29,7 @@ const KiboAzur: React.FC = () => {
   const [search, setSearch] = useState('');
   const list = useMemo(() => AZUR_KIBO.filter(kibo => !search.trim() || kibo.name.includes(search.trim()) || String(kibo.no) === search.trim()), [search]);
   return <div className="min-h-[100dvh] bg-[#0a0a0a] text-white">
-    <SEO title="아주르 프로밀리아 키보 도감" url="/gallery/azur/kibo" noindex />
+    <SEO title={AZUR_TITLES.kibo} description={azurKiboListDescription(AZUR_KIBO.length)} url="/gallery/azur/kibo" />
     <PageHeader gameId="azur" category="허브" categoryUrl="/gallery/azur" title="키보 도감" />
     <AzurShell>
       <div>

@@ -62,7 +62,7 @@ describe('Tier 2: Boundary & Corner Cases — PageSpeed Insights Optimization', 
 
     it('2.6 should verify the game-card grid has stable responsive columns', () => {
       const content = fs.readFileSync(homePath, 'utf8');
-      expect(content).toContain('md:grid-cols-2 xl:grid-cols-4');
+      expect(content).toContain('md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5');
     });
 
     it('2.7 should verify LazyImage component passes width and height through ...props to underlying <img> tag', () => {

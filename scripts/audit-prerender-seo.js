@@ -17,6 +17,7 @@ const SITEMAP_FILES = [
   'sitemap-ww.xml',
   'sitemap-nte.xml',
   'sitemap-aniimo.xml',
+    'sitemap-azur.xml',
   'sitemap-blog.xml',
 ];
 

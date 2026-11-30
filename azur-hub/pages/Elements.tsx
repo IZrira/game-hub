@@ -1,5 +1,6 @@
 import React from 'react';
 import SEO from '../../common-hub/components/SEO';
+import { AZUR_TITLES, AZUR_ELEMENTS_DESCRIPTION } from '../../common-hub/utils/pageSeo.js';
 import PageHeader from '../../common-hub/components/PageHeader';
 import { AzurShell, AzurTag } from '../components/AzurNavigation';
 import { AZUR_ELEMENTS, ELEMENT_MATCHUPS, ELEMENT_SEALS, azurElementIcon, azurGuideImage } from '../utils/azurData';
@@ -13,7 +14,7 @@ const defenders = (element: string) => ({
 const Names: React.FC<{ list: string[] }> = ({ list }) => list.length ? <span className="inline-flex flex-wrap gap-x-3 gap-y-1">{list.map(name => <AzurTag key={name} icon={azurElementIcon(name)} label={name} />)}</span> : <span className="text-sm text-gray-400">없음</span>;
 
 const ElementsAzur: React.FC = () => <div className="min-h-[100dvh] bg-[#0a0a0a] text-white">
-  <SEO title="아주르 프로밀리아 원소 상성" url="/gallery/azur/elements" noindex />
+  <SEO title={AZUR_TITLES.elements} description={AZUR_ELEMENTS_DESCRIPTION} url="/gallery/azur/elements" />
   <PageHeader gameId="azur" category="허브" categoryUrl="/gallery/azur" title="원소 상성" />
   <AzurShell>
     <div className="space-y-10">

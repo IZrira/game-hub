@@ -29,6 +29,13 @@ export const ARCHIVE_DATA: ArchiveData = {
       subTitle: 'Aniimo Archive',
       bannerImage: '/assets/unknown.webp',
       posts: []
+    },
+    {
+      id: 'azur',
+      title: '아주르 프로밀리아',
+      subTitle: 'Azur Promilia Archive',
+      bannerImage: '/assets/unknown.webp',
+      posts: []
     }
   ]
 };

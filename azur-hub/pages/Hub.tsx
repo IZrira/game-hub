@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
 import SEO from '../../common-hub/components/SEO';
+import { AZUR_TITLES, azurHubDescription } from '../../common-hub/utils/pageSeo.js';
 import PageHeader from '../../common-hub/components/PageHeader';
 import HubIntro from '../../common-hub/components/HubIntro';
 import { AzurShell, AzurTag } from '../components/AzurNavigation';
@@ -10,7 +11,7 @@ import { AZUR_CHARACTERS, AZUR_ELEMENTS, AZUR_JOBS, AZUR_KIBO, azurCharacterPath
 const filled = AZUR_CHARACTERS.filter(isFilled);
 
 const HubAzur: React.FC = () => <div className="min-h-[100dvh] bg-[#0a0a0a] text-white">
-  <SEO title="아주르 프로밀리아 허브" url="/gallery/azur" noindex />
+  <SEO title={AZUR_TITLES.hub} description={azurHubDescription({ characters: AZUR_CHARACTERS.length, kibo: AZUR_KIBO.length })} url="/gallery/azur" />
   <PageHeader gameId="azur" title="아주르 프로밀리아 허브" />
   <AzurShell>
     <HubIntro title="아주르 프로밀리아" description="캐릭터의 스킬과 전투 포지션, 키보 도감, 원소 상성과 실서 인장을 정리한 도감입니다. 정식 서비스 자료로 계속 보완합니다." searchPath="/gallery/azur/characters" searchLabel="캐릭터 이름으로 검색"

@@ -21,6 +21,7 @@ import {
   Waves,
   Building2,
   PawPrint,
+  Sparkles,
   type LucideIcon
 } from 'lucide-react';
 
@@ -68,14 +69,15 @@ const Home: React.FC = () => {
     ww: { eyebrow: '명조: 워더링 웨이브 공략 허브', categories: '공명자 · 무기 · 에코 · 파티', accent: 'border-emerald-400/30 hover:border-emerald-400/70', icon: Waves },
     nte: { eyebrow: '이환 공략·데이터 허브', categories: '캐릭터 · 아크 · 카트리지 · 이동 수단', accent: 'border-sky-400/30 hover:border-sky-400/70', icon: Building2 },
     aniimo: { eyebrow: '애니모 도감 허브', categories: '애니모 · 진화 · 성격 · 서식지', accent: 'border-amber-400/30 hover:border-amber-400/70', icon: PawPrint },
+    azur: { eyebrow: '아주르 프로밀리아 도감 허브', categories: '캐릭터 · 키보 · 원소 상성', accent: 'border-cyan-400/30 hover:border-cyan-400/70', icon: Sparkles },
   };
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white selection:bg-brand-primary font-sans">
       <SEO
         title={PAGE_TITLES.home}
-        description="리라 아카이브는 애니모(Aniimo), 명조(Wuthering Waves), 붕괴: 스타레일, 이환의 캐릭터 도감, 능력치 비교, 티어표와 육성 가이드를 제공하는 통합 게임 데이터베이스입니다."
-        keywords="리라 아카이브, 서브컬쳐 데이터베이스, 애니모, Aniimo, 애니모 도감, 애니모 능력치 비교, 명조, Wuthering Waves, 붕괴 스타레일, Honkai Star Rail, 이환, Neverness to Everness, 게임 공략, 티어표, 위키, DB"
+        description="리라 아카이브는 애니모(Aniimo), 명조(Wuthering Waves), 붕괴: 스타레일, 이환, 아주르 프로밀리아의 캐릭터 도감, 능력치 비교, 티어표와 육성 가이드를 제공하는 통합 게임 데이터베이스입니다."
+        keywords="리라 아카이브, 서브컬쳐 데이터베이스, 애니모, Aniimo, 애니모 도감, 애니모 능력치 비교, 명조, Wuthering Waves, 붕괴 스타레일, Honkai Star Rail, 이환, Neverness to Everness, 아주르 프로밀리아, Azur Promilia, 게임 공략, 티어표, 위키, DB"
         isHomepage={true}
         name="RIRA ARCHIVE"
         googleVerification={import.meta.env.VITE_GOOGLE_VERIFICATION}
@@ -130,7 +132,7 @@ const Home: React.FC = () => {
           </div>
           <span className="hidden text-xs text-gray-500 sm:block">{t('도감 · 세팅 · 분석 가이드')}</span>
         </div>
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {ARCHIVE_DATA.games.map((game) => {
             const meta = gameDescriptions[game.id];
             return <Link key={game.id} to={`/gallery/${game.id}`} className={`group flex min-h-[158px] flex-col justify-between rounded-2xl border bg-[#121212] p-5 transition hover:-translate-y-0.5 hover:bg-white/[0.045] ${meta.accent}`}>

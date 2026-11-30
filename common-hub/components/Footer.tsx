@@ -58,6 +58,7 @@ const Footer: React.FC = () => {
               <li><Link to="/gallery/ww" className="hover:text-brand-primary-text transition-colors">Wuthering Waves</Link></li>
               <li><Link to="/gallery/nte" className="hover:text-brand-primary-text transition-colors">Neverness to Everness</Link></li>
               <li><Link to="/gallery/aniimo" className="hover:text-brand-primary-text transition-colors">Aniimo</Link></li>
+              <li><Link to="/gallery/azur" className="hover:text-brand-primary-text transition-colors">Azur Promilia</Link></li>
             </ul>
           </div>
 

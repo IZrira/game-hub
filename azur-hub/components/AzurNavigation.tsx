@@ -27,14 +27,14 @@ export const AzurTag: React.FC<{ icon: string; label: string; strong?: boolean }
   <img src={icon} alt="" width={strong ? 24 : 18} height={strong ? 24 : 18} loading="lazy" referrerPolicy="no-referrer" className="shrink-0 object-contain" onError={event => { event.currentTarget.style.display = 'none'; }} />{label}
 </span>;
 
-export const AZUR_PRIVATE_NOTE = '준비 중인 허브입니다. 검색에 노출되지 않으며, 중국 CBT 자료 기준이라 정식 서비스와 다를 수 있습니다.';
+export const AZUR_DATA_NOTE = '일부 항목은 정식 서비스 전 중국 CBT 자료로 정리해 실제 게임과 다를 수 있습니다. 정식 서비스 화면으로 확인하는 대로 고칩니다.';
 
 export const AzurShell: React.FC<{ children: React.ReactNode }> = ({ children }) => <>
   <AzurMobileNav />
   <main className="mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-12 px-4 pb-24 pt-10 sm:px-6 md:px-8 lg:grid-cols-[240px_minmax(0,1fr)]">
     <AzurSidebar />
     <div className="min-w-0 space-y-10">
-      <p role="note" className="rounded-2xl border border-sky-400/20 bg-sky-400/5 px-4 py-3 text-sm text-sky-100">{AZUR_PRIVATE_NOTE}</p>
+      <p role="note" className="rounded-2xl border border-sky-400/20 bg-sky-400/5 px-4 py-3 text-sm text-sky-100">{AZUR_DATA_NOTE}</p>
       {children}
     </div>
   </main>

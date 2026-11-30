@@ -1,7 +1,7 @@
 {
   "global": {
-    "games": 4,
-    "characters": 291,
+    "games": 5,
+    "characters": 315,
     "guides": 188,
     "items": 2098
   },
@@ -21,6 +21,10 @@
     "aniimo": {
       "characters": 111,
       "guides": 5
+    },
+    "azur": {
+      "characters": 24,
+      "guides": 0
     }
   }
 }
