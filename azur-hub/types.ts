@@ -6,7 +6,6 @@ export interface AzurCharacter {
   elements: string[];
   job: string;
   positions: string;
-  weapon: string;
   race: string;
   affiliation: string;
   birthday: string;
