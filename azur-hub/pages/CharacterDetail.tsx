@@ -81,7 +81,7 @@ const CharacterDetailAzur: React.FC = () => {
 
   const positions = parsePositions(character.positions);
   const terms = parseAzurTerms(character.terms || '');
-  const profile = [['종족', character.race], ['소속', character.affiliation], ['생일', character.birthday], ['출시 버전', character.releaseVersion]].filter(([, value]) => value) as Array<[string, string]>;
+  const profile = [['종족', character.race], ['소속', character.affiliation], ['생일', character.birthday], ['키보 친구', character.kiboPartner], ['출시 버전', character.releaseVersion]].filter(([, value]) => value) as Array<[string, string]>;
   const gallery = [`${character.name} 남성`, `${character.name} 여성`, '일러스트 1', '일러스트 2', `${character.name} 섬네일`];
   const tabs = ready ? [{ id: 'profile', label: '프로필' }, { id: 'skills', label: '스킬' }, { id: 'positions', label: '전투 포지션' }, { id: 'gallery', label: '일러스트' }, ...(terms.length ? [{ id: 'terms', label: '용어' }] : [])] : [];
 

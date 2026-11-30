@@ -20,6 +20,8 @@ export interface AzurCharacter {
   switchSkill: string;
   passive: string;
   terms: string;
+  /** 게임 프로필의 「키보 친구」 */
+  kiboPartner: string;
 }
 
 /** 키보 (azur-hub/data/kibo.json, 원본은 Notion 「키보 DB」). 번호는 도감 번호, 이미지는 기본·이색·특수 그림. 빈 칸은 자료 미공개. */

@@ -36,7 +36,7 @@ const FIELDS = {
   name: '이름', releaseOrder: '출시 순서', rarity: '등급', elements: '속성', job: '직업', positions: '전투 포지션',
   weapon: '무기', race: '종족', affiliation: '소속', birthday: '생일', releaseVersion: '출시 버전',
   names: '언어별 표기', voice: '성우', description: '캐릭터 간단 정보',
-  basicAttack: '기본 공격', skill: '성명기', ultimate: '성결기', switchSkill: '성휴기', passive: '성사', terms: '용어',
+  basicAttack: '기본 공격', skill: '성명기', ultimate: '성결기', switchSkill: '성휴기', passive: '성사', terms: '용어', kiboPartner: '키보 친구',
 };
 
 async function main() {

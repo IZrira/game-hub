@@ -26,7 +26,7 @@ export function loadAzurData(rootDir) {
 }
 
 const characterHtml = (character, characters) => {
-  const profile = [['등급', character.rarity], ['전략 직업', character.job], ['원소', character.elements.join('·')], ['종족', character.race], ['소속', character.affiliation], ['생일', character.birthday], ['출시 버전', character.releaseVersion]].filter(([, value]) => value);
+  const profile = [['등급', character.rarity], ['전략 직업', character.job], ['원소', character.elements.join('·')], ['종족', character.race], ['소속', character.affiliation], ['생일', character.birthday], ['키보 친구', character.kiboPartner], ['출시 버전', character.releaseVersion]].filter(([, value]) => value);
   const skills = SKILLS.map(([key, label]) => {
     const parts = blocks(character[key]);
     if (!parts.length) return '';
