@@ -31,14 +31,9 @@ it('reports parties only for characters that have them', async () => {
 });
 
 it('gates the party tab and section on registered parties in every character page', () => {
-  // 공용 상세 뼈대로 옮긴 페이지는 파티 칸 자체를 hasParties일 때만 넘긴다(번호·바로 가기는 뼈대가 만든다).
-  for (const page of ['hsr-hub/pages/CharacterDetail.tsx', 'ww-hub/pages/CharacterDetail.tsx']) {
+  // 공용 상세 뼈대는 파티 칸 자체를 hasParties일 때만 넘긴다(번호·바로 가기는 뼈대가 만든다).
+  for (const page of ['hsr-hub/pages/CharacterDetail.tsx', 'ww-hub/pages/CharacterDetail.tsx', 'nte-hub/pages/CharacterDetail.tsx']) {
     expect(fs.readFileSync(page, 'utf8')).toMatch(/\.\.\.\(hasParties \? \{\s*party:/);
-  }
-  for (const page of ['nte-hub/pages/CharacterDetail.tsx']) {
-    const source = fs.readFileSync(page, 'utf8');
-    expect(source).toContain("...(hasParties ? [{ id: 'synergy', label: t('추천 파티') }] : [])");
-    expect(source).toMatch(/\{hasParties && \(\s*<div id="synergy"/);
   }
 });
 

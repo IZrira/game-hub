@@ -33,7 +33,7 @@ const NTEConsoleLayoutSection: React.FC<NTEConsoleLayoutSectionProps> = ({ chara
           <Boxes size={22} />
         </div>
         <div>
-          <h2 className="text-2xl font-black text-white">콘솔 배치</h2>
+          <h3 className="text-2xl font-black text-white">콘솔 배치</h3>
           <p className="mt-1 text-sm text-gray-400">캐릭터의 콘솔 판 유형과 블록 배치 영역을 확인합니다.</p>
         </div>
       </div>

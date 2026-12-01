@@ -91,7 +91,7 @@ export default function NTESkillAndAwakeningSection({
             <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10" style={{ boxShadow: `0 0 20px ${theme.shadow}` }}>
               <Zap size={20} style={{ color: readableTextColor(theme.primary) }} />
             </div>
-            <h2 className="text-2xl font-black text-white/90 tracking-tight">{t("스킬 정보")}</h2>
+            <h3 className="text-2xl font-black text-white/90 tracking-tight">{t("스킬 정보")}</h3>
           </div>
 
           <div className="flex flex-wrap gap-4 mb-8 justify-center md:justify-start">
@@ -191,7 +191,7 @@ export default function NTESkillAndAwakeningSection({
             <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10" style={{ boxShadow: `0 0 20px ${theme.shadow}` }}>
               <Sparkles size={20} style={{ color: readableTextColor(theme.primary) }} />
             </div>
-            <h2 className="text-2xl font-black text-white/90 tracking-tight">{t("각성")}</h2>
+            <h3 className="text-2xl font-black text-white/90 tracking-tight">{t("각성")}</h3>
           </div>
             
             <div className="grid gap-4">
@@ -226,7 +226,7 @@ export default function NTESkillAndAwakeningSection({
               <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10" style={{ boxShadow: `0 0 20px ${theme.shadow}` }}>
                 <Zap size={20} style={{ color: readableTextColor(theme.primary) }} />
               </div>
-              <h2 className="text-2xl font-black text-white/90 tracking-tight">{t("공명")}</h2>
+              <h3 className="text-2xl font-black text-white/90 tracking-tight">{t("공명")}</h3>
             </div>
             
             <div className="grid gap-4">
