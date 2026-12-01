@@ -203,7 +203,7 @@ const DollDetailGF2: React.FC = () => {
   />;
 
   const sections = parsed ? {
-    ...(parsed.stats.length ? { stats: { note: '기본 능력치', content: <LevelStats accent={ACCENT} levels={[]} index={0} onIndexChange={() => {}} rows={parsed.stats.map(stat => ({ label: stat.label, value: stat.value }))} /> } } : {}),
+    ...(parsed.stats.length ? { stats: { note: '기본 능력치', content: <LevelStats accent={ACCENT} levels={[]} index={0} onIndexChange={() => {}} rows={parsed.stats.map(stat => ({ label: stat.label, value: stat.value, icon: <HideOnError src={gf2StatIcon(stat.label)} alt="" className="h-5 w-5" /> }))} /> } } : {}),
     skills: { content: <>
       <div className="space-y-4">{parsed.skills.map(({ key, label, image, parts }) => {
         const [main, ...rest] = parts;

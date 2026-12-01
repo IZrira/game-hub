@@ -8,9 +8,9 @@ export interface LevelStatsProps {
   levels: number[];
   index: number;
   onIndexChange: (index: number) => void;
-  rows: Array<{ label: string; value: string | number }>;
+  rows: Array<{ label: string; value: string | number; icon?: React.ReactNode }>;
   /** 레벨이 없는 보조 수치(속도·치명 확률 등). */
-  extra?: Array<{ label: string; value: string | number }>;
+  extra?: Array<{ label: string; value: string | number; icon?: React.ReactNode }>;
 }
 
 /** ② 능력치 칸: 왼쪽 위 레벨 조절 + 넓은 화면에서 나란히 놓이는 기초 수치. */
@@ -40,7 +40,7 @@ const LevelStats: React.FC<LevelStatsProps> = ({ accent, levels, index, onIndexC
         )}
       </div>}
       <div className="grid gap-x-8 md:grid-cols-3">
-        {[...rows, ...extra].map((row) => <StatRow key={row.label} label={row.label} value={row.value} color={accent} />)}
+        {[...rows, ...extra].map((row) => <StatRow key={row.label} label={row.label} value={row.value} color={accent} icon={row.icon} />)}
       </div>
     </div>
   );

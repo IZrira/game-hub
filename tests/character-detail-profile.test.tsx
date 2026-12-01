@@ -61,4 +61,9 @@ describe('shared character profile pieces', () => {
     expect(document.querySelector('[data-level-header]')).toBeNull();
     expect(document.body.textContent).toContain('기초 HP100');
   });
+
+  it('keeps a row icon when the hub supplies one', () => {
+    render(<LevelStats accent="#f00" levels={[]} index={0} onIndexChange={() => {}} rows={[{ label: '공격', value: 670, icon: <img alt="" data-testid="stat-icon" /> }]} />);
+    expect(screen.getByTestId('stat-icon')).toBeTruthy();
+  });
 });
