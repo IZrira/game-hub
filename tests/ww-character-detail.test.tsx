@@ -43,10 +43,10 @@ describe('WW character detail on the shared layout', () => {
     expect(profile).toContain('언어별 표기');
     expect(profile).toContain('전투 역할');
     expect(document.getElementById('resonance-chain')).toBeNull();
-    // Lv.90 능력치만 있으면 빈 레벨(---)로 가는 슬라이더 대신 기준 레벨만 보여 준다.
+    // 슬라이더는 Notion「성장 스텟」에 있는 레벨(1~90, 9단계)만 오가고 빈 값(---)이 없다.
     const stats = document.getElementById('stats')!;
-    expect(stats.querySelector('input[type="range"]')).toBeNull();
-    expect(stats.textContent).toContain('Lv.90 기준');
+    expect(stats.querySelector('input[type="range"]')!.getAttribute('max')).toBe('8');
+    expect(stats.textContent).toContain('Lv.90');
     expect(stats.textContent).not.toContain('---');
     // 용어 칸: 툴팁 사전 중 이 캐릭터 본문에 나온 용어만 모아 마지막 번호로 둔다.
     expect(labels.at(-1)).toMatch(/ 용어$/);

@@ -263,7 +263,9 @@ export const getGameData = (targetId: string) => {
       const parsedBaseStats: any = {};
       if (item.growthStats) {
         const lines = item.growthStats.split('\n');
-        lines.forEach((line: string) => {
+        lines.forEach((rawLine: string) => {
+          // Notion에서 일부 숫자가 굵게(**) 적혀 있어 표시만 지우고 숫자를 읽는다.
+          const line = rawLine.replace(/\*\*/g, '');
           const match = line.match(/(\d+)\s*:\s*([\d,]+)\s+([\d,]+)\s+([\d,]+)/);
           if (match) {
             const level = match[1];
