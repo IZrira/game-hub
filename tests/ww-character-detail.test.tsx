@@ -1,4 +1,3 @@
-import fs from 'node:fs';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
@@ -17,7 +16,9 @@ import CharacterDetail from '../ww-hub/pages/CharacterDetail';
 const ID = '3bf95fae-3dc7-80c1-8d1e-faa7793ca6a4'; // 청초: 전투 역할·언어별 표기 있음
 
 beforeEach(() => {
-  vi.stubGlobal('fetch', vi.fn(async (url: string) => new Response(fs.readFileSync(`public${decodeURIComponent(url)}`, 'utf8'), { status: 200 })));
+  // 런타임 JSON(public/assets/data/ww/characters)은 빌드 때 생성되어 저장소에 없으므로 추적되는 원본에서 돌려준다.
+  const character = (characters as Array<{ id: string }>).find((c) => c.id === ID);
+  vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(character), { status: 200 })));
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
