@@ -1,11 +1,12 @@
 import React from 'react';
-import { Home, PawPrint, Sparkles, Users } from 'lucide-react';
+import { Dna, Home, PawPrint, Sparkles, Users } from 'lucide-react';
 import { NavLink } from 'react-router';
 
 const items = [
   { label: '허브 홈', path: '/gallery/azur', icon: Home, end: true },
   { label: '캐릭터 도감', path: '/gallery/azur/characters', icon: Users, end: false },
   { label: '키보 도감', path: '/gallery/azur/kibo', icon: PawPrint, end: false },
+  { label: '인자 도감', path: '/gallery/azur/genes', icon: Dna, end: false },
   { label: '원소 상성', path: '/gallery/azur/elements', icon: Sparkles, end: false },
 ];
 

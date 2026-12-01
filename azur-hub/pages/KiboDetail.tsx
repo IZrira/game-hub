@@ -7,10 +7,11 @@ import PageHeader from '../../common-hub/components/PageHeader';
 import NotFound from '../../common-hub/pages/NotFound';
 import { AzurShell, AzurTag } from '../components/AzurNavigation';
 import {
-  AZUR_KIBO, azurElementIcon, azurGeneTypeIcon, azurKiboImage, azurKiboPath, azurWorkIcon, fillKiboSkill, findAzurKibo,
-  findAzurKiboById, formatKiboNo, loadAzurKiboDetails, splitLines,
+  AZUR_KIBO, azurElementIcon, azurGenesPath, azurKiboImage, azurKiboPath, azurWorkIcon, fillKiboSkill, findAzurKibo,
+  findAzurKiboById, formatKiboNo, loadAzurKiboDetails, loadAzurKiboGenes, splitLines,
 } from '../utils/azurData';
-import type { AzurKibo, AzurKiboDetails, AzurKiboPlace, AzurKiboSkill } from '../types';
+import type { AzurKibo, AzurKiboDetails, AzurKiboGene, AzurKiboPlace, AzurKiboSkill } from '../types';
+import { GeneGradeSwitch, KiboGeneChip, type GeneGrade } from '../components/KiboGeneChip';
 
 const MIN_LEVEL = 1;
 const MAX_LEVEL = 5;
@@ -55,11 +56,17 @@ const KiboDetailAzur: React.FC = () => {
   const { kiboNo = '' } = useParams<{ kiboNo: string }>();
   const kibo = findAzurKibo(kiboNo);
   const [details, setDetails] = useState<AzurKiboDetails | null>(null);
+  const [genes, setGenes] = useState<Map<string, AzurKiboGene> | null>(null);
+  const [grade, setGrade] = useState<GeneGrade>(2);
   const [failed, setFailed] = useState(false);
   const [level, setLevel] = useState(1);
   useEffect(() => {
     let alive = true;
-    loadAzurKiboDetails().then(data => { if (alive) setDetails(data); }).catch(() => { if (alive) setFailed(true); });
+    Promise.all([loadAzurKiboDetails(), loadAzurKiboGenes()]).then(([data, geneList]) => {
+      if (!alive) return;
+      setDetails(data);
+      setGenes(new Map(geneList.map(gene => [gene.id, gene])));
+    }).catch(() => { if (alive) setFailed(true); });
     return () => { alive = false; };
   }, []);
   if (!kibo) return <NotFound />;
@@ -150,16 +157,15 @@ const KiboDetailAzur: React.FC = () => {
           <SkillList skills={detail.duelSkills} level={1} />
         </Section>
 
-        {geneGroups.length > 0 && <Section id="kibo-genes" title="인자">
-          <div className="space-y-6">{geneGroups.map(([label, note, ids]) => <div key={label}>
+        {geneGroups.length > 0 && genes && <Section id="kibo-genes" title="인자">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <GeneGradeSwitch value={grade} onChange={setGrade} />
+            <Link to={azurGenesPath} className="inline-flex min-h-11 items-center text-sm font-bold text-sky-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300">인자 도감에서 모든 인자 보기</Link>
+          </div>
+          <div className="mt-5 space-y-6">{geneGroups.map(([label, note, ids]) => <div key={label}>
             <h3 className="text-lg font-black">{label}{note && <span className="ml-2 text-sm font-semibold text-gray-400">{note}</span>}</h3>
-            <ul className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">{ids.map(id => details!.genes[id]).filter(Boolean).map(gene => <li key={gene.name} className="rounded-2xl border border-white/10 bg-[#121212] p-4">
-              <div className="flex items-center gap-2">
-                <img src={azurGeneTypeIcon(gene.family)} alt="" width={24} height={24} loading="lazy" referrerPolicy="no-referrer" className="h-6 w-6 object-contain" onError={event => { event.currentTarget.style.display = 'none'; }} />
-                <h4 className="text-base font-black">{gene.name}</h4>
-              </div>
-              <p className="mt-1 text-sm text-gray-400">{[gene.family, gene.element, gene.grades].filter(Boolean).join(' · ')}</p>
-              <p className="mt-2 text-base leading-relaxed text-gray-200">{gene.text}</p>
+            <ul className="mt-4 grid gap-x-3 gap-y-4 md:grid-cols-2">{ids.map(id => genes.get(id)).filter((gene): gene is AzurKiboGene => Boolean(gene)).map(gene => <li key={gene.id}>
+              <KiboGeneChip gene={gene} grade={grade} showKindTag={gene.kind === '선천'} />
             </li>)}</ul>
           </div>)}</div>
         </Section>}

@@ -267,7 +267,7 @@ function validateGeneratedUrls(urlList, wwCharacterIds) {
     /^\/gallery\/aniimo(?:\/(?:characters|locations|type-chart|personality|party-builder))?$/,
     /^\/gallery\/aniimo\/character\/[^/]+$/,
     /^\/gallery\/aniimo\/location\/[^/]+$/,
-    /^\/gallery\/azur(?:\/(?:characters|kibo|elements))?$/,
+    /^\/gallery\/azur(?:\/(?:characters|kibo|elements|genes))?$/,
     /^\/gallery\/azur\/character\/[^/]+$/,
     /^\/gallery\/azur\/kibo\/\d+[a-z]?$/
   ];
@@ -613,7 +613,7 @@ ${entries.map(e => e.xmlNode).join('')}</urlset>
     // 6. Azur Promilia -> sitemap-azur.xml (정리된 캐릭터와 설명이 있는 키보만, 나머지는 열 수 있되 noindex)
     const azurCharacterLastmod = getFileLastmod(AZUR_CHARACTER_FILE);
     const azurKiboLastmod = getFileLastmod(AZUR_KIBO_FILE);
-    for (const sub of ['characters', 'kibo', 'elements']) addEntry(azurEntries, `${BASE_URL}/gallery/azur/${sub}`, sub === 'kibo' ? azurKiboLastmod : azurCharacterLastmod, '0.8', 'weekly', [defaultBanner]);
+    for (const sub of ['characters', 'kibo', 'elements', 'genes']) addEntry(azurEntries, `${BASE_URL}/gallery/azur/${sub}`, sub === 'kibo' || sub === 'genes' ? azurKiboLastmod : azurCharacterLastmod, '0.8', 'weekly', [defaultBanner]);
     const azurCharacters = JSON.parse(fs.readFileSync(AZUR_CHARACTER_FILE, 'utf8')).sort((a, b) => a.releaseOrder - b.releaseOrder);
     for (const character of azurCharacters) {
       const url = `${BASE_URL}/gallery/azur/character/${encodeURIComponent(character.name.normalize('NFC'))}`;

@@ -168,6 +168,7 @@ export const INDEXABLE_AND_APP_PATHS = new Set([
   "/gallery/azur/character/한요요",
   "/gallery/azur/characters",
   "/gallery/azur/elements",
+  "/gallery/azur/genes",
   "/gallery/azur/kibo",
   "/gallery/azur/kibo/1",
   "/gallery/azur/kibo/10",

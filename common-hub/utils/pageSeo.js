@@ -102,6 +102,7 @@ export const AZUR_TITLES = Object.freeze({
   characters: '아주르 프로밀리아 캐릭터 도감 | 직업·원소·스킬',
   kibo: '아주르 프로밀리아 키보 도감 | 스킬·인자·진화·서식지',
   elements: '아주르 프로밀리아 원소 상성 | 유리·불리 원소 정리',
+  genes: '아주르 프로밀리아 인자 도감 | 선천·일반·반짝·디버프 인자',
 });
 export const azurCharacterTitle = name => `${name} 스킬·전투 포지션 | 아주르 프로밀리아 캐릭터`;
 export const azurKiboTitle = name => `${name} 키보 정보 | 아주르 프로밀리아 키보 도감`;
@@ -110,6 +111,8 @@ export const azurHubDescription = ({ characters, kibo }) =>
   `아주르 프로밀리아 캐릭터 ${characters}명의 스킬과 전투 포지션, 키보 ${kibo}종의 스킬·인자·진화, 10원소 상성을 정리한 도감 허브입니다. 직업과 원소로 캐릭터를 찾아 상세 정보로 이동할 수 있습니다.`;
 export const azurCharactersDescription = count =>
   `아주르 프로밀리아 캐릭터 ${count}명을 전략 직업(폭발·파괴·맹공·증폭·부여)과 원소로 찾고 등급, 스킬, 전투 포지션 정보를 확인하세요. 캐릭터를 선택하면 상세 도감으로 이동합니다.`;
+export const azurGenesDescription = count =>
+  `아주르 프로밀리아 키보 인자 ${count}종을 선천·일반·반짝·디버프와 계열, 속성별로 찾아보세요. 등급이 나뉘는 인자는 일반·우수·희귀 수치를 바꿔 볼 수 있고, 인자를 가진 키보로 바로 이동할 수 있습니다.`;
 export const azurKiboListDescription = count =>
   `아주르 프로밀리아 키보 ${count}종을 도감 번호 순서로 원소와 전투 역할별로 찾아보세요. 키보를 선택하면 스킬, 인자, 하우징 재능, 진화와 서식지를 볼 수 있습니다.`;
 export const AZUR_ELEMENTS_DESCRIPTION = '아주르 프로밀리아 7원소의 유리·불리 상성과 빛·어둠 관계, 적 원소별로 고를 공격 원소를 정리했습니다. 유리한 원소는 피해가 25% 늘고 불리한 원소는 25% 줄어듭니다.';

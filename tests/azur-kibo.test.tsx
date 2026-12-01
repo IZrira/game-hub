@@ -63,3 +63,42 @@ describe('Azur kibo pages', () => {
     expect(screen.getByText('No.011A')).toBeTruthy();
   });
 });
+
+describe('Azur kibo genes', () => {
+  it('picks the grade value out of graded gene text', async () => {
+    const { splitGeneText } = await import('../azur-hub/components/KiboGeneChip');
+    const parts = splitGeneText('공격력 +⟦3 / 4.5 / 6⟧%, 치명 피해 +⟦8.3 / 12.5 / 16.6⟧%', 0);
+    expect(parts.map(part => part.value).join('')).toBe('공격력 +3%, 치명 피해 +8.3%');
+    expect(splitGeneText('공격력 +⟦3 / 4.5 / 6⟧%', 2).filter(part => part.strong).map(part => part.value)).toEqual(['6']);
+    expect(splitGeneText('방어 관통 +17%', 2)).toEqual([{ value: '방어 관통 +17%', strong: false }]);
+  });
+
+  it('keeps 122 genes in four kinds, grades only on innate and normal genes', async () => {
+    const { default: genes } = await import('../azur-hub/data/kibo-genes.json');
+    const { AZUR_GENE_COUNT } = await import('../azur-hub/utils/azurData');
+    expect(genes).toHaveLength(AZUR_GENE_COUNT);
+    expect(new Set(genes.map(gene => gene.kind))).toEqual(new Set(['선천', '일반', '반짝', '디버프']));
+    expect(genes.filter(gene => gene.graded).every(gene => gene.kind === '선천' || gene.kind === '일반')).toBe(true);
+    for (const gene of genes) expect(gene.graded).toBe(gene.text.includes('⟦'));
+  });
+
+  it('switches gene grade on the kibo page', async () => {
+    renderDetail('1');
+    expect(await screen.findByText('분위기 메이커')).toBeTruthy();
+    const genes = document.getElementById('kibo-genes-h')!.parentElement!;
+    expect(genes.textContent).toContain('치명타율 +5% (10초 지속)');
+    fireEvent.click(within(genes).getByRole('button', { name: '일반' }));
+    expect(genes.textContent).toContain('치명타율 +3% (10초 지속)');
+    expect(within(genes).getByRole('link', { name: /인자 도감/ }).getAttribute('href')).toBe('/gallery/azur/genes');
+  });
+
+  it('filters the gene dex by kind', async () => {
+    const { default: GenesAzur } = await import('../azur-hub/pages/Genes');
+    render(<MemoryRouter><GenesAzur /></MemoryRouter>);
+    await screen.findByText('용감');
+    const cards = () => document.querySelectorAll('ul.grid > li').length;
+    expect(cards()).toBe(122);
+    fireEvent.click(within(screen.getByRole('group', { name: '종류' })).getByRole('button', { name: '디버프' }));
+    expect(cards()).toBe(12);
+  });
+});

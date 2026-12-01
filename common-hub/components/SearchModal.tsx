@@ -581,7 +581,8 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
       { name: '아주르 프로밀리아 메인 허브', url: '/gallery/azur', routePath: ['메인 허브', '아주르'], game: 'azur' as const, gameLabel: '아주르' },
       { name: '아주르 캐릭터 도감', url: '/gallery/azur/characters', routePath: ['아주르', '캐릭터 도감'], game: 'azur' as const, gameLabel: '아주르' },
       { name: '아주르 키보 도감', url: '/gallery/azur/kibo', routePath: ['아주르', '키보 도감'], game: 'azur' as const, gameLabel: '아주르' },
-      { name: '아주르 원소 상성', url: '/gallery/azur/elements', routePath: ['아주르', '원소 상성'], game: 'azur' as const, gameLabel: '아주르' }
+      { name: '아주르 원소 상성', url: '/gallery/azur/elements', routePath: ['아주르', '원소 상성'], game: 'azur' as const, gameLabel: '아주르' },
+      { name: '아주르 인자 도감', url: '/gallery/azur/genes', routePath: ['아주르', '인자 도감'], game: 'azur' as const, gameLabel: '아주르' }
     ];
 
     allRoutes.filter(r => shouldSearchGame(r.game) && r.name.replace(/\s+/g, '').toLowerCase().includes(q))

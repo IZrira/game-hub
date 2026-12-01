@@ -1,7 +1,7 @@
 import { REPOSITORY_IMAGE_BASE } from '../../common-hub/utils/imageSources';
 import characterData from '../data/characters.json';
 import kiboData from '../data/kibo.json';
-import type { AzurCharacter, AzurKibo, AzurKiboDetails } from '../types';
+import type { AzurCharacter, AzurKibo, AzurKiboDetails, AzurKiboGene } from '../types';
 
 export const AZUR_ACCENT = '#38bdf8';
 export const AZUR_CHARACTERS = (characterData as AzurCharacter[]).slice().sort((a, b) => a.releaseOrder - b.releaseOrder);
@@ -22,9 +22,12 @@ export const azurJobIcon = (job: string) => image(`common/class/${job}.webp`);
 export const azurRarityIcon = (rarity: string) => image(`common/rarity/${rarity}.webp`);
 /** 키보 그림: art(배경 없는 일러스트)·card(목록 카드)·bg(서식 배경)·icon(작은 얼굴)·skill(스킬 아이콘). */
 export const azurKiboImage = (kind: 'art' | 'card' | 'bg' | 'icon' | 'skill', file: string) => image(`kibo/${kind}/${file}.webp`);
-export const azurGeneTypeIcon = (family: string) => image(`common/gene-type/${GENE_FAMILY_ICON[family] ?? 1}.webp`);
+export const azurGeneTypeIcon = (familyIcon: number) => image(`common/gene-type/${familyIcon}.webp`);
+export const azurGenesPath = '/gallery/azur/genes';
+/** 인자 도감 인자 수(주소 설명용). 데이터를 바꾸면 테스트가 이 값을 확인한다. */
+export const AZUR_GENE_COUNT = 122;
+export const loadAzurKiboGenes = () => import('../data/kibo-genes.json').then(module => module.default as unknown as AzurKiboGene[]);
 export const azurWorkIcon = (work: string) => image(`common/housing/labor-${WORK_ICON[work] ?? 5}.webp`);
-const GENE_FAMILY_ICON: Record<string, number> = { '피해 증가 계열': 1, '특수 효과 계열': 2, '생존 강화 계열': 3 };
 const WORK_ICON: Record<string, number> = { 점화: 1, 수작업: 2, 벌목: 3, 원소: 4, 경작: 5, 물주기: 6, 채굴: 7, 시터: 9, 단조: 11 };
 export const AZUR_KIBO_ROLES = ['화력', '격파', '보조', '회복'] as const;
 export const formatKiboNo = (kibo: Pick<AzurKibo, 'no'>) => `No.${kibo.no}`;

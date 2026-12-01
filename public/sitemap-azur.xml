@@ -29,6 +29,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://riragamehub.com/gallery/azur/genes</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://riragamehub.com/assets/brand/rira-fox.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://riragamehub.com/gallery/azur/character/%EC%95%84%EB%B9%84</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>

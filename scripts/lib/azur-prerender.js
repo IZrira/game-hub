@@ -2,7 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 import {
-  AZUR_TITLES, AZUR_ELEMENTS_DESCRIPTION, azurCharacterDescription, azurCharacterTitle, azurCharactersDescription,
+  AZUR_TITLES, AZUR_ELEMENTS_DESCRIPTION, azurGenesDescription, azurCharacterDescription, azurCharacterTitle, azurCharactersDescription,
   azurHubDescription, azurKiboDescription, azurKiboListDescription, azurKiboTitle, isAzurCharacterIndexable, isAzurKiboIndexable,
 } from '../../common-hub/utils/pageSeo.js';
 import { ELEMENT_MATCHUPS, JOB_DESCRIPTIONS } from '../../azur-hub/data/azurGuideData.js';
@@ -13,7 +13,7 @@ const blocks = value => String(value || '').split(/\n\s*\n/).map(lines).filter(b
 const characterPath = name => `/gallery/azur/character/${encodeURIComponent(name)}`;
 const kiboPath = no => `/gallery/azur/kibo/${no}`;
 const kiboNo = no => `No.${no}`;
-const HUB_NAV = '<nav aria-label="아주르 프로밀리아 메뉴"><ul><li><a href="/gallery/azur">아주르 프로밀리아 허브</a></li><li><a href="/gallery/azur/characters">캐릭터 도감</a></li><li><a href="/gallery/azur/kibo">키보 도감</a></li><li><a href="/gallery/azur/elements">원소 상성</a></li></ul></nav>';
+const HUB_NAV = '<nav aria-label="아주르 프로밀리아 메뉴"><ul><li><a href="/gallery/azur">아주르 프로밀리아 허브</a></li><li><a href="/gallery/azur/characters">캐릭터 도감</a></li><li><a href="/gallery/azur/kibo">키보 도감</a></li><li><a href="/gallery/azur/elements">원소 상성</a></li><li><a href="/gallery/azur/genes">인자 도감</a></li></ul></nav>';
 const SKILLS = [['basicAttack', '기본 공격'], ['skill', '성명기'], ['ultimate', '성결기'], ['switchSkill', '성휴기'], ['passive', '성사']];
 const ELEMENTS = ['불', '얼음', '나무', '바람', '땅', '번개', '물', '빛', '어둠', '무'];
 
@@ -23,6 +23,7 @@ export function loadAzurData(rootDir) {
     characters: read('characters.json').sort((a, b) => a.releaseOrder - b.releaseOrder),
     kibo: read('kibo.json'),
     kiboDetails: read('kibo-details.json'),
+    genes: read('kibo-genes.json'),
   };
 }
 
@@ -46,7 +47,9 @@ const characterHtml = (character, characters) => {
     + `<h2>다른 캐릭터</h2><ul>${others}</ul>${HUB_NAV}</article>`;
 };
 
-const kiboHtml = (kibo, allKibo, details) => {
+const geneLine = gene => `${gene.name}(${gene.kind}): ${gene.text.replace(/⟦([^⟧]*)⟧/g, '$1')}`;
+
+const kiboHtml = (kibo, allKibo, details, geneMap) => {
   const habitat = kibo.bossOnly ? '우두머리로만 나옴' : kibo.habitats ? `${kibo.regions.join(', ')} · ${kibo.habitats}곳` : '지도에 서식지 없음';
   const facts = [['원소', kibo.elements.join('·')], ['전투 역할', kibo.role], ['계열', kibo.race.join(' · ')], ['크기', kibo.size], ['대전 성향', kibo.duel.join(' · ')], ['탈것', kibo.mount.join(' · ') || '불가'], ['하우징', kibo.works.join(', ') || '없음'], ['서식지', habitat], ['별빛 이름', kibo.starName], ['조사 보상', kibo.rewards.join(' · ')], ['획득', kibo.hint]].filter(([, value]) => value);
   const byId = new Map(allKibo.map(item => [item.id, item]));
@@ -58,8 +61,8 @@ const kiboHtml = (kibo, allKibo, details) => {
   const detail = details?.kibo?.[kibo.id];
   const fill = (skill, level) => skill.text.replace(/\{(\d+)\}/g, (match, index) => skill.levels?.[level]?.[Number(index)] ?? match);
   const skills = list => list.map(skill => `<li><h3>${escapeHtml(`${skill.kind} · ${skill.name}`)}</h3><p>${escapeHtml(fill(skill, 0))}</p></li>`).join('');
-  const genes = detail ? [...detail.genes.innate, ...detail.genes.recommended, ...detail.genes.shiny].map(id => details.genes[id]).filter(Boolean)
-    .map(gene => `<li>${escapeHtml(`${gene.name}(${gene.kind}): ${gene.text}`)}</li>`).join('') : '';
+  const genes = detail ? [...detail.genes.innate, ...detail.genes.recommended, ...detail.genes.shiny].map(id => geneMap.get(id)).filter(Boolean)
+    .map(gene => `<li>${escapeHtml(geneLine(gene))}</li>`).join('') : '';
   const talents = detail ? detail.talents.map(talent => `<li>${escapeHtml(`${talent.name}: ${talent.text}`)}</li>`).join('') : '';
   const others = allKibo.filter(other => other.id !== kibo.id && isAzurKiboIndexable(other)).map(other => `<li><a href="${kiboPath(other.slug)}">${escapeHtml(`${kiboNo(other.no)} ${other.name}`)}</a></li>`).join('');
   return `<article><p><a href="/gallery/azur">아주르 프로밀리아 허브</a> &gt; <a href="/gallery/azur/kibo">키보 도감</a></p><h1>${escapeHtml(kibo.name)}</h1><p>${kiboNo(kibo.no)}</p>`
@@ -76,7 +79,8 @@ const kiboHtml = (kibo, allKibo, details) => {
 /** 아주르 경로면 { title, description, content }, 아니면 null. */
 export function getAzurPrerender(routePath, rootDir) {
   if (!routePath.startsWith('/gallery/azur')) return null;
-  const { characters, kibo, kiboDetails } = loadAzurData(rootDir);
+  const { characters, kibo, kiboDetails, genes } = loadAzurData(rootDir);
+  const geneMap = new Map(genes.map(gene => [gene.id, gene]));
   const filled = characters.filter(isAzurCharacterIndexable);
   const characterList = list => `<ul>${list.map(character => `<li><a href="${characterPath(character.name)}">${escapeHtml(`${character.name} · ${character.rarity} ${character.job} · ${character.elements.join('·')}`)}</a></li>`).join('')}</ul>`;
   const jobList = `<ul>${Object.entries(JOB_DESCRIPTIONS).map(([job, text]) => `<li><strong>${job}</strong> — ${escapeHtml(text)}</li>`).join('')}</ul>`;
@@ -112,6 +116,22 @@ export function getAzurPrerender(routePath, rootDir) {
       content: `<article><p><a href="/gallery/azur">아주르 프로밀리아 허브</a></p><h1>원소 상성</h1><p>${escapeHtml(AZUR_ELEMENTS_DESCRIPTION)}</p><h2>공격하는 원소 기준</h2><ul>${rows}</ul><p>무 원소는 상성 관계가 없습니다.</p>${HUB_NAV}</article>`,
     };
   }
+  if (routePath === '/gallery/azur/genes') {
+    const description = azurGenesDescription(genes.length);
+    const byId = new Map(kibo.map(item => [item.id, item]));
+    const groups = ['선천', '일반', '반짝', '디버프'].map(kind => {
+      const items = genes.filter(gene => gene.kind === kind).map(gene => {
+        const holders = [...(gene.innateKibo || []), ...(gene.recommendedKibo || [])].map(id => byId.get(id)).filter(item => item && isAzurKiboIndexable(item));
+        const links = holders.length ? ` (${holders.slice(0, 5).map(item => `<a href="${kiboPath(item.slug)}">${escapeHtml(item.name)}</a>`).join(', ')}${holders.length > 5 ? ` 외 ${holders.length - 5}마리` : ''})` : '';
+        return `<li>${escapeHtml(`${geneLine(gene)} · ${gene.family}`)}${links}</li>`;
+      }).join('');
+      return `<h2>${kind} 인자</h2><ul>${items}</ul>`;
+    }).join('');
+    return {
+      title: AZUR_TITLES.genes, description,
+      content: `<article><p><a href="/gallery/azur">아주르 프로밀리아 허브</a></p><h1>아주르 프로밀리아 인자 도감</h1><p>${escapeHtml(description)}</p>${groups}${HUB_NAV}</article>`,
+    };
+  }
   const characterMatch = routePath.match(/^\/gallery\/azur\/character\/([^/]+)$/);
   if (characterMatch) {
     const name = decodeURIComponent(characterMatch[1]).normalize('NFC');
@@ -123,7 +143,7 @@ export function getAzurPrerender(routePath, rootDir) {
   if (kiboMatch) {
     const item = kibo.find(candidate => candidate.slug === kiboMatch[1]);
     if (!item) return null;
-    return { title: azurKiboTitle(item.name), description: azurKiboDescription(item), content: kiboHtml(item, kibo, kiboDetails) };
+    return { title: azurKiboTitle(item.name), description: azurKiboDescription(item), content: kiboHtml(item, kibo, kiboDetails, geneMap) };
   }
   return null;
 }

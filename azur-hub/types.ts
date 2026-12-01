@@ -74,13 +74,25 @@ export interface AzurKiboSkill {
   levels?: string[][];
 }
 
+/** 인자 한 종 (azur-hub/data/kibo-genes.json). 등급이 있는 인자는 문장에 ⟦일반 / 우수 / 희귀⟧ 값이 들어 있다. */
 export interface AzurKiboGene {
+  id: string;
   name: string;
-  kind: string;
+  /** 선천·일반·반짝·디버프 */
+  kind: '선천' | '일반' | '반짝' | '디버프';
   family: string;
-  element?: string;
-  grades?: string;
+  /** 계열 아이콘 번호(1~5) */
+  familyIcon: number;
+  /** 일반·우수·희귀 등급이 나뉘는 인자 */
+  graded: boolean;
   text: string;
+  element?: string;
+  /** 이 인자를 주는 열매 */
+  fruit?: string;
+  /** 선천 인자로 가진 키보 id */
+  innateKibo?: string[];
+  /** 추천 인자로 가진 키보 id */
+  recommendedKibo?: string[];
 }
 
 export interface AzurKiboPlace { region: string; near: string; count: number; day?: boolean; night?: boolean }
@@ -99,6 +111,5 @@ export interface AzurKiboDetail {
 }
 
 export interface AzurKiboDetails {
-  genes: Record<string, AzurKiboGene>;
   kibo: Record<string, AzurKiboDetail>;
 }
