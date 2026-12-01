@@ -683,6 +683,15 @@ const CharacterDetail: React.FC = () => {
     );
   }
 
+  // 용어 칸: 툴팁 사전 가운데 이 캐릭터의 스킬·공명 체인 본문에 실제로 나오는 용어만 모은다.
+  const termBody = [
+    ...(char.skills?.map((s: any) => s.description) || []),
+    ...(char.eidolons?.map((e: any) => e.description) || []),
+  ].filter((text: unknown) => typeof text === 'string').join('\n');
+  const termEntries = Object.entries(specialTerms as Record<string, unknown>)
+    .filter(([term, desc]) => typeof desc === 'string' && desc.trim() && !term.startsWith('「') && !/\d/.test(term) && termBody.includes(term))
+    .sort(([a], [b]) => a.localeCompare(b, 'ko')) as Array<[string, string]>;
+
   const galleryItems: Array<{ key: string; label: string; src: string; base: boolean }> = [
     { key: 'base', label: t('기본'), src: getIllustrationUrl(null), base: true },
     ...availableSkins.map(skin => ({ key: skin, label: t(skinLabel(skin)), src: skinUrls[skin], base: false })),
@@ -819,6 +828,21 @@ const CharacterDetail: React.FC = () => {
         </ul>
       ),
     },
+    ...(termEntries.length ? {
+      terms: {
+        note: `${termEntries.length}${t('개')}`,
+        content: (
+          <dl className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-[#121212]">
+            {termEntries.map(([term, desc]) => (
+              <div key={term} className="grid gap-1 px-5 py-4 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-5 sm:px-6">
+                <dt className="text-base font-bold" style={{ color: readableTextColor(theme.primary) }}>{term.replace(/[「」]/g, '')}</dt>
+                <dd className="whitespace-pre-line text-base leading-relaxed text-gray-200">{desc.replace(/\*\*|==/g, '')}</dd>
+              </div>
+            ))}
+          </dl>
+        ),
+      },
+    } : {}),
   };
 
   return (

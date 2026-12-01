@@ -43,6 +43,9 @@ describe('WW character detail on the shared layout', () => {
     expect(profile).toContain('언어별 표기');
     expect(profile).toContain('전투 역할');
     expect(document.getElementById('resonance-chain')).toBeNull();
+    // 용어 칸: 툴팁 사전 중 이 캐릭터 본문에 나온 용어만 모아 마지막 번호로 둔다.
+    expect(labels.at(-1)).toMatch(/ 용어$/);
+    expect(document.querySelectorAll('#terms dt').length).toBeGreaterThan(0);
   });
 
   it('requires a skill input guide for every character', () => {
