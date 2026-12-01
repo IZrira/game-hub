@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router';
 import { Search } from 'lucide-react';
 import SEO from '../../common-hub/components/SEO';
 import PageHeader from '../../common-hub/components/PageHeader';
-import { Gf2MobileNav, Gf2Sidebar, GF2_PRIVATE_NOTE } from '../components/Gf2Navigation';
+import { Gf2MobileNav, GF2_PRIVATE_NOTE } from '../components/Gf2Navigation';
 import { GF2_DOLLS, GF2_ELEMENTS, GF2_JOBS, gf2DollPath, gf2ElementIcon, gf2JobIcon, gf2Portrait } from '../utils/gf2Data';
 
 const weaponType = (weapon: string) => weapon.split('/')[0].replace(/\s+/g, '').trim();
@@ -50,8 +50,7 @@ const DollsGF2: React.FC = () => {
     <SEO title="소녀전선2 인형 도감" url="/gallery/gf2/dolls" noindex />
     <PageHeader gameId="gf2" category="허브" categoryUrl="/gallery/gf2" title="인형 도감" />
     <Gf2MobileNav />
-    <main className="mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-12 px-4 pb-24 pt-10 sm:px-6 md:px-8 lg:grid-cols-[240px_minmax(0,1fr)]">
-      <Gf2Sidebar />
+    <main className="mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-6 px-4 pb-24 pt-8 sm:px-6 md:px-8">
       <div className="min-w-0">
         <p role="note" className="mb-6 rounded-2xl border border-orange-400/20 bg-orange-400/5 px-4 py-3 text-sm text-orange-100">{GF2_PRIVATE_NOTE}</p>
         <h1 className="text-3xl font-black">인형 도감</h1>

@@ -8,7 +8,7 @@ import GallerySidebar from '../components/GallerySidebar';
 import { getPublishedGuides } from '../data/guideSummaries';
 import { formatGuideBasis, GUIDE_REVIEW_POLICY } from '../utils/guideVerification.js';
 import guideLanding from '../data/guideLanding.json';
-import { AniimoMobileNav, AniimoSidebar } from '../../aniimo-hub/components/AniimoNavigation';
+import { AniimoMobileNav } from '../../aniimo-hub/components/AniimoNavigation';
 
 const GAME_LABELS: Record<string, string> = {
   hsr: '붕괴: 스타레일',
@@ -31,8 +31,8 @@ const GuideList: React.FC = () => {
     <SEO title={`${gameLabel} 공략 모음`} description={guideListDescription(gameLabel)} url={`/gallery/${gameId}/guides`} gameCategory={gameLabel} noindex={guides.length === 0} breadcrumbData={[{ name: '홈', url: '/' }, { name: gameLabel, url: `/gallery/${gameId}` }, { name: '공략', url: `/gallery/${gameId}/guides` }]} />
     <PageHeader gameId={gameId} title={`${gameLabel} 공략`} />
     {isAniimo && <AniimoMobileNav />}
-    <main className="mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-12 px-4 pb-24 pt-10 sm:px-6 md:px-8 lg:grid-cols-[240px_minmax(0,1fr)]">
-      {isAniimo ? <AniimoSidebar /> : <GallerySidebar />}
+    <main className="mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-6 px-4 pb-24 pt-6 sm:px-6 md:px-8">
+      {!isAniimo && <GallerySidebar />}
       <div className="min-w-0 space-y-8">
         <section className="rounded-3xl border border-white/10 bg-gradient-to-br from-violet-500/10 via-[#121212] to-transparent p-7 sm:p-10">
           <div className="flex items-center gap-2 text-violet-300"><ShieldCheck size={18} /><span className="text-xs font-black uppercase tracking-[0.25em]">Reviewed Guides</span></div>

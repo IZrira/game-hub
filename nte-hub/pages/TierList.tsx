@@ -121,17 +121,17 @@ const NTETierList: React.FC = () => {
   }, [currentCategory, searchQuery, roleFilter, attrFilter]);
 
   return (
-    <div className="flex flex-col lg:flex-row bg-[#0a0a0a] min-h-screen text-gray-200">
+    <div className="flex flex-col bg-[#0a0a0a] min-h-screen text-gray-200">
       <SEO 
         title={t("이환(NTE) 티어표 및 에스퍼 등급표 - 최신 메타 순위")}
         description={t("헤테로 시티 최고의 에스퍼 티어표. 종합 메타, 왜곡 토벌 보스전, 도시 탐색 필드 3대 모드별 S+ ~ B 등급 완벽 정리.")}
         keywords="이환, Neverness to Everness, 티어표, 등급표, 잔홍 티어, 구원 티어, 라크리모사, 리라 아카이브"
       />
-      <GallerySidebar />
       <div className="flex-1 flex flex-col min-w-0">
         <PageHeader gameId={gameId || 'nte'} title={t("NTE Tier List")} />
 
-        <main className="flex-1 max-w-7xl mx-auto w-full p-4 sm:p-6 md:p-12 space-y-8 sm:space-y-10">
+        <main className="flex-1 max-w-7xl mx-auto w-full p-4 sm:p-6 md:px-8 md:pt-6 md:pb-12 space-y-8 sm:space-y-10">
+          <GallerySidebar />
           {/* Header Description */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-white/5 pb-8">
             <div>

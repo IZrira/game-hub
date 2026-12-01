@@ -1,7 +1,6 @@
 
 import React from 'react';
-import { useNavigate, useParams, useSearchParams } from 'react-router';
-import AdPlaceholder from './AdPlaceholder';
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { 
   Home as HomeIcon, 
   Users, 
@@ -38,6 +37,7 @@ const GallerySidebar: React.FC<GallerySidebarProps> = ({ activeMenu, setActiveMe
   const { gameId } = useParams<{ gameId: string }>();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const { pathname: currentPath } = useLocation();
   const { hasUnread } = useNoticeBadge();
 
   const gameNotices = GLOBAL_NOTICES.filter(n => n.gameId === gameId || n.gameId === 'common');
@@ -72,14 +72,13 @@ const GallerySidebar: React.FC<GallerySidebarProps> = ({ activeMenu, setActiveMe
   };
 
   return (
-    <aside className="min-w-0 lg:space-y-12">
-      <div className="lg:sticky lg:top-[calc(5rem+var(--rira-page-header-height,0px))] lg:space-y-3">
-        <h2 className="hidden lg:block text-[11px] font-black text-gray-400 uppercase tracking-[0.4em] px-4 mb-4">MENU</h2>
-        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide lg:block lg:space-y-3 lg:overflow-visible lg:pb-0">
-          {MAIN_NAVIGATION.map(item => {
+    // 모든 화면 크기에서 본문 위 가로 메뉴 한 줄. 넘치면 가로로 스크롤한다.
+    <nav aria-label={t('허브 메뉴')} className="min-w-0 border-b border-white/5 pb-3">
+      <div className="flex gap-2 overflow-x-auto scrollbar-hide">
+        {MAIN_NAVIGATION.map(item => {
           let displayLabel = item.label;
           let menuKey = item.menuKey;
-          
+
           if (gameId === 'ww') {
             if (displayLabel === '광추') {
               displayLabel = '무기';
@@ -101,42 +100,34 @@ const GallerySidebar: React.FC<GallerySidebarProps> = ({ activeMenu, setActiveMe
             }
           }
 
-          const currentPath = window.location.pathname;
           const currentMenu = searchParams.get('menu') || activeMenu || '홈';
-          
-          const isActive = item.path 
+
+          const isActive = item.path
             ? currentPath === item.path
             : (currentPath === `/gallery/${gameId}` && currentMenu === menuKey);
 
           return (
             <button
               key={item.label}
+              type="button"
+              aria-current={isActive ? 'page' : undefined}
               onClick={() => handleItemClick({ ...item, menuKey })}
-              className={`w-auto shrink-0 flex items-center gap-2 px-3 py-2.5 rounded-xl transition border lg:w-full lg:gap-5 lg:px-5 lg:py-4 lg:rounded-2xl ${
-                isActive 
-                  ? 'bg-brand-primary/10 text-brand-accent border-brand-primary/20' 
-                  : 'text-gray-400 hover:bg-white/[0.05] border-transparent'
+              className={`flex min-h-11 shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-sm font-black tracking-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent ${
+                isActive
+                  ? 'border-brand-primary/30 bg-brand-primary/15 text-brand-accent'
+                  : 'border-white/5 bg-white/[0.03] text-gray-400 hover:bg-white/[0.06] hover:text-gray-200'
               }`}
             >
-              <div className={`p-2 rounded-lg lg:p-2.5 lg:rounded-xl ${isActive ? 'bg-brand-primary text-white shadow-lg shadow-brand-primary/50' : 'bg-white/5'}`}>
-                {item.icon}
-              </div>
-              <div className="flex-1 flex items-center justify-between">
-                <span className="text-sm font-black tracking-tight">{t(displayLabel)}</span>
-                {item.label === '공지사항' && showNewBadge && (
-                  <span className="flex h-2 w-2 rounded-full bg-red-500 animate-pulse" />
-                )}
-              </div>
+              <span aria-hidden="true" className={isActive ? 'text-brand-accent' : ''}>{item.icon}</span>
+              <span>{t(displayLabel)}</span>
+              {item.label === '공지사항' && showNewBadge && (
+                <span className="flex h-2 w-2 rounded-full bg-red-500 animate-pulse" />
+              )}
             </button>
           );
-          })}
-        </div>
-        
-        <div className="hidden pt-8 lg:block">
-          <AdPlaceholder type="skyscraper" />
-        </div>
+        })}
       </div>
-    </aside>
+    </nav>
   );
 };
 

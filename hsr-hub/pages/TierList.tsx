@@ -380,7 +380,7 @@ const TierList: React.FC = () => {
       />
       <PageHeader gameId={gameId} title="종합 메타 랭킹" />
 
-      <div className="max-w-[1600px] mx-auto w-full px-4 sm:px-6 md:px-8 pt-10 pb-24 grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-12">
+      <div className="max-w-[1600px] mx-auto w-full px-4 sm:px-6 md:px-8 pt-6 pb-24 grid grid-cols-1 gap-6">
         <GallerySidebar />
 
         <div className="space-y-12">

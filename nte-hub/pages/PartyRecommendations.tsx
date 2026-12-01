@@ -71,18 +71,18 @@ const NTEPartyRecommendations: React.FC = () => {
   }, [parties, gameId]);
 
   return (
-    <div className="flex flex-col lg:flex-row bg-[#0a0a0a] min-h-screen text-gray-200">
+    <div className="flex flex-col bg-[#0a0a0a] min-h-screen text-gray-200">
       <SEO 
         title={t(NTE_PARTY_SEO.title)}
         description={t(NTE_PARTY_SEO.description)}
         url={NTE_PARTY_SEO.url}
         keywords="이환, Neverness to Everness, 파티 추천, 추천 조합, 구원 파티, 민트 파티, 6대 속성 시너지, 리라 아카이브"
       />
-      <GallerySidebar />
       <div className="flex-1 flex flex-col min-w-0">
         <PageHeader gameId={gameId || 'nte'} category={t("파티")} title={t("추천 파티 조합")} />
 
-        <main className="flex-1 max-w-7xl mx-auto w-full p-4 sm:p-6 md:p-12 space-y-8">
+        <main className="flex-1 max-w-7xl mx-auto w-full p-4 sm:p-6 md:px-8 md:pt-6 md:pb-12 space-y-8">
+          <GallerySidebar />
           <header className="space-y-2 border-b border-white/5 pb-6">
             <h1 className="text-3xl font-black tracking-tight text-white break-keep sm:text-4xl">
               {t(NTE_PARTY_SEO.heading)}

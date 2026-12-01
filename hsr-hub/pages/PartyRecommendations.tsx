@@ -123,10 +123,8 @@ const PartyRecommendations: React.FC = () => {
       <SEO title={PAGE_TITLES.hsrParties} description={PAGE_DESCRIPTIONS.hsrParties} url="/gallery/hsr/parties" />
       <PageHeader gameId={gameId} category={t("파티")} title={t("추천 파티 조합")} />
 
-      <div className="max-w-[1600px] mx-auto w-full px-4 md:px-8 pt-10 pb-24 grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-12">
-        <aside className="hidden lg:block">
-          <GallerySidebar />
-        </aside>
+      <div className="max-w-[1600px] mx-auto w-full px-4 md:px-8 pt-6 pb-24 grid grid-cols-1 gap-6">
+        <GallerySidebar />
 
         <div className="min-w-0 space-y-8">
           <header className="space-y-2 border-b border-white/5 pb-6">

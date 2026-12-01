@@ -4,7 +4,7 @@ import { BarChart3, Check, ExternalLink, Search, Swords, X } from 'lucide-react'
 import SEO from '../../common-hub/components/SEO';
 import { aniimoCharactersDescription } from '../../common-hub/utils/pageSeo.js';
 import PageHeader from '../../common-hub/components/PageHeader';
-import { AniimoMobileNav, AniimoSidebar } from '../components/AniimoNavigation';
+import { AniimoMobileNav } from '../components/AniimoNavigation';
 import aniimoData from '../data/aniimo-summary.json';
 import type { AniimoEntry, AniimoForm, AniimoStats } from '../types';
 import { getAniimoEnglishName, EVOLUTION_STAGES, getAniimoEvolutionStage } from '../utils/evolutionStage';
@@ -77,8 +77,7 @@ const GalleryAniimo: React.FC = () => {
       <PageHeader gameId="aniimo" category="허브" categoryUrl="/gallery/aniimo" title="애니모 도감" />
       <AniimoMobileNav />
 
-      <main className="max-w-[1500px] mx-auto grid gap-8 px-4 sm:px-6 py-10 sm:py-16 lg:grid-cols-[230px_minmax(0,1fr)]">
-        <AniimoSidebar />
+      <main className="max-w-[1500px] mx-auto grid gap-8 px-4 sm:px-6 py-10 sm:py-16">
         <div className="min-w-0 space-y-10">
         <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-violet-500/15 via-[#121212] to-cyan-400/10 p-5 sm:p-7">
           <div className="relative max-w-3xl space-y-4">

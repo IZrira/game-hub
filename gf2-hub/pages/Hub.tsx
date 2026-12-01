@@ -5,7 +5,7 @@ import SEO from '../../common-hub/components/SEO';
 import PageHeader from '../../common-hub/components/PageHeader';
 import HubIntro from '../../common-hub/components/HubIntro';
 import LazyImage from '../../common-hub/components/LazyImage';
-import { Gf2MobileNav, Gf2Sidebar, Gf2Tag, GF2_PRIVATE_NOTE } from '../components/Gf2Navigation';
+import { Gf2MobileNav, Gf2Tag, GF2_PRIVATE_NOTE } from '../components/Gf2Navigation';
 import { GF2_DOLLS, GF2_ELEMENTS, GF2_JOBS, gf2DollPath, gf2ElementIcon, gf2JobIcon, gf2Portrait, gf2StatIcon } from '../utils/gf2Data';
 
 const latest = [...GF2_DOLLS].reverse();
@@ -16,8 +16,7 @@ const HubGF2: React.FC = () => <div className="min-h-[100dvh] bg-[#0a0a0a] text-
   <SEO title="소녀전선2: 망명 허브" url="/gallery/gf2" noindex />
   <PageHeader gameId="gf2" title="소녀전선2 허브" />
   <Gf2MobileNav />
-  <main className="mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-12 px-4 pb-24 pt-10 sm:px-6 md:px-8 lg:grid-cols-[240px_minmax(0,1fr)]">
-    <Gf2Sidebar />
+  <main className="mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-6 px-4 pb-24 pt-8 sm:px-6 md:px-8">
     <div className="min-w-0 space-y-10">
       <p role="note" className="rounded-2xl border border-orange-400/20 bg-orange-400/5 px-4 py-3 text-sm text-orange-100">{GF2_PRIVATE_NOTE}</p>
       <HubIntro title="소녀전선2: 망명" description="전술인형의 스킬, 마인드 보강, 뉴럴 헬릭스와 결합키를 정리한 도감입니다. 직업과 위상 속성으로 인형을 찾고 약점과 육성 정보를 확인하세요." searchPath="/gallery/gf2/dolls" searchLabel="인형 이름으로 검색"

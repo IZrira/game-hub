@@ -3,7 +3,7 @@ import { Shield, Swords } from 'lucide-react';
 import SEO from '../../common-hub/components/SEO';
 import { PAGE_DESCRIPTIONS } from '../../common-hub/utils/pageSeo.js';
 import PageHeader from '../../common-hub/components/PageHeader';
-import { AniimoMobileNav, AniimoSidebar } from '../components/AniimoNavigation';
+import { AniimoMobileNav } from '../components/AniimoNavigation';
 import {
   ANIIMO_ELEMENTS,
   ELEMENT_CHART,
@@ -40,8 +40,7 @@ const TypeChartAniimo: React.FC = () => {
       <PageHeader gameId="aniimo" category="도감" categoryUrl="/gallery/aniimo" title="원소 상성표" />
       <AniimoMobileNav />
 
-      <main className="mx-auto grid max-w-[1500px] gap-8 px-4 py-10 sm:px-6 sm:py-16 lg:grid-cols-[230px_minmax(0,1fr)]">
-        <AniimoSidebar />
+      <main className="mx-auto grid max-w-[1500px] gap-8 px-4 py-10 sm:px-6 sm:py-16">
         <div className="min-w-0 space-y-8">
         <section className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-violet-500/15 via-[#121212] to-cyan-400/10 p-7 sm:p-10">
           <p className="text-xs font-black uppercase tracking-[0.3em] text-violet-300">Aniimo Battle Guide</p>

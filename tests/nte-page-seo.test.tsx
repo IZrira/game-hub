@@ -75,7 +75,7 @@ describe('NTE page canonical inputs', () => {
     expect(screen.getAllByRole('heading', { level: 2 }).map(heading => heading.textContent)).toEqual(NTE_PARTY_COMBINATIONS.map(party => party.name));
   });
 
-  it('stacks the sidebar above party content on mobile while retaining the desktop row layout', () => {
+  it('stacks the hub menu above party content at every width', () => {
     const { container } = render(<MemoryRouter initialEntries={['/gallery/nte/parties']}><Routes>
       <Route path="/gallery/:gameId/parties" element={<NTEPartyRecommendations />} />
     </Routes></MemoryRouter>);
@@ -83,7 +83,7 @@ describe('NTE page canonical inputs', () => {
     const root = container.firstElementChild!;
     expect(root.classList.contains('flex')).toBe(true);
     expect(root.classList.contains('flex-col')).toBe(true);
-    expect(root.classList.contains('lg:flex-row')).toBe(true);
+    expect(root.classList.contains('lg:flex-row')).toBe(false);
     expect(root.querySelector('main')!.parentElement!.classList.contains('min-w-0')).toBe(true);
     expect(screen.getAllByRole('heading', { level: 2 }).map(heading => heading.textContent)).toEqual(NTE_PARTY_COMBINATIONS.map(party => party.name));
   });

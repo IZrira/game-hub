@@ -210,7 +210,7 @@ const GalleryHSR: React.FC = () => {
       />
       <PageHeader gameId="hsr" title={activeMenu === '홈' ? '' : activeMenu} />
 
-      <div className="max-w-[1600px] mx-auto w-full px-4 sm:px-6 md:px-8 pt-10 pb-24 grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-12">
+      <div className="max-w-[1600px] mx-auto w-full px-4 sm:px-6 md:px-8 pt-6 pb-24 grid grid-cols-1 gap-6">
         <GallerySidebar activeMenu={activeMenu} setActiveMenu={handleSetActiveMenu} />
         <main className="min-h-[800px] space-y-16 relative z-10 min-w-0">
           {activeMenu !== '홈' && <h1 className="sr-only">{game.title} {activeMenu}</h1>}
