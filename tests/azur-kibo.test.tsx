@@ -47,7 +47,8 @@ describe('Azur kibo pages', () => {
     renderDetail('1');
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('새싹 여우');
     expect(await screen.findByText(/최대 16\.2%에 해당하는 나무 속성 피해/)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: '5' }));
+    fireEvent.change(screen.getByRole('slider', { name: '스킬 레벨' }), { target: { value: '5' } });
+    expect(screen.getByText('Lv.5')).toBeTruthy();
     expect(screen.getByText(/최대 32\.4%에 해당하는 나무 속성 피해/)).toBeTruthy();
     expect(screen.getByText('분위기 메이커')).toBeTruthy();
     expect(screen.getByText('재배 선도자')).toBeTruthy();

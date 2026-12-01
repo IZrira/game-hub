@@ -12,7 +12,8 @@ import {
 } from '../utils/azurData';
 import type { AzurKibo, AzurKiboDetails, AzurKiboPlace, AzurKiboSkill } from '../types';
 
-const LEVELS = [1, 2, 3, 4, 5];
+const MIN_LEVEL = 1;
+const MAX_LEVEL = 5;
 
 /** 그림이 없거나 불러오지 못하면 같은 크기의 빈 틀을 남긴다. */
 const KiboImage: React.FC<{ kibo: AzurKibo; kind: 'art' | 'card' | 'icon'; className: string; alt?: string }> = ({ kibo, kind, className, alt }) => {
@@ -93,7 +94,8 @@ const KiboDetailAzur: React.FC = () => {
     <SEO title={azurKiboTitle(kibo.name)} description={azurKiboDescription(kibo)} url={azurKiboPath(kibo)} indexable={isAzurKiboIndexable(kibo)} />
     <PageHeader gameId="azur" category="키보 도감" categoryUrl="/gallery/azur/kibo" title={kibo.name} />
     <AzurShell>
-      <div className="grid items-start gap-8 border-b border-white/5 pb-10 md:grid-cols-[minmax(0,340px)_1fr]">
+      <div className="border-b border-white/5 pb-10">
+      <div className="grid items-start gap-8 md:grid-cols-[minmax(0,340px)_1fr]">
         <div className="relative aspect-square overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[#13202a] to-[#0d0d0d]">
           {kibo.art && <img src={azurKiboImage('bg', kibo.id)} alt="" loading="lazy" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover opacity-40" onError={event => { event.currentTarget.style.display = 'none'; }} />}
           <div className="relative h-full w-full p-6"><KiboImage key={kibo.id} kibo={kibo} kind="art" alt={kibo.name} className="h-full w-full object-contain" /></div>
@@ -103,11 +105,12 @@ const KiboDetailAzur: React.FC = () => {
           <p className="flex flex-wrap items-center gap-x-2 text-sm font-bold tabular-nums text-sky-300">{formatKiboNo(kibo)}{kibo.special && <span className="text-amber-300">특이체</span>}</p>
           <h1 className="mt-1 text-3xl font-black md:text-4xl">{kibo.name}</h1>
           <p className="mt-4 max-w-[66ch] text-base leading-relaxed text-gray-200 md:text-lg">{kibo.description}</p>
-          <dl className="mt-6 divide-y divide-white/5 border-y border-white/5">{facts.filter(([, value]) => value).map(([label, value]) => <div key={label} className="flex gap-4 py-3 text-base">
-            <dt className="w-24 shrink-0 font-semibold text-gray-400">{label}</dt>
-            <dd className="min-w-0 text-gray-100">{value}</dd>
-          </div>)}</dl>
         </div>
+      </div>
+      <dl className="mt-6 grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-4">{facts.filter(([, value]) => value).map(([label, value]) => <div key={label} className="min-w-0 rounded-xl border border-white/10 bg-[#121212] px-3 py-2.5">
+        <dt className="text-xs font-semibold text-gray-400">{label}</dt>
+        <dd className="mt-0.5 break-keep text-base font-semibold text-gray-100">{value}</dd>
+      </div>)}</dl>
       </div>
 
       {chain.length > 0 && <Section id="kibo-growth" title="진화" note={kibo.evolution!.group}>
@@ -132,9 +135,13 @@ const KiboDetailAzur: React.FC = () => {
 
       {!detail ? <p className="text-base text-gray-400" role="status">{failed ? '스킬·인자 정보를 불러오지 못했습니다. 새로고침해 주세요.' : '스킬·인자 정보를 불러오는 중입니다.'}</p> : <>
         <Section id="kibo-field-skills" title="스킬" note="필드 전투">
-          <div className="mb-4 flex flex-wrap items-center gap-1.5" role="group" aria-label="스킬 레벨">
-            <span className="mr-1 text-sm font-bold text-gray-400">스킬 레벨</span>
-            {LEVELS.map(value => <button key={value} type="button" aria-pressed={level === value} onClick={() => setLevel(value)} className={`min-h-9 min-w-9 rounded-full border px-3 text-sm font-bold tabular-nums transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300 ${level === value ? 'border-sky-400 bg-sky-400 text-black' : 'border-white/10 text-gray-300 hover:text-white'}`}>{value}</button>)}
+          <div data-level-header className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="rounded-md bg-sky-400 px-2 py-0.5 text-sm font-black tabular-nums text-black">Lv.{level}</span>
+            <div className="flex min-w-[12rem] max-w-sm flex-1 items-center gap-3">
+              <span className="text-xs font-bold tabular-nums text-gray-400">{MIN_LEVEL}</span>
+              <input type="range" min={MIN_LEVEL} max={MAX_LEVEL} step={1} value={level} onChange={event => setLevel(Number(event.target.value))} aria-label="스킬 레벨" className="range-slider w-full text-sky-300" />
+              <span className="text-xs font-bold tabular-nums text-gray-400">{MAX_LEVEL}</span>
+            </div>
           </div>
           <SkillList skills={detail.fieldSkills} level={level} />
         </Section>
