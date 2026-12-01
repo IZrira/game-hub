@@ -33,7 +33,7 @@ import SkillAndEidolonSection from '../components/SkillAndEidolonSection';
 import SEO from '../../common-hub/components/SEO';
 import { getHsrCharacterSeo } from '../../common-hub/utils/guideSeo.js';
 import PageHeader from '../../common-hub/components/PageHeader';
-import DetailStickyNav from '../../common-hub/components/DetailStickyNav';
+import CharacterDetailLayout from '../../common-hub/components/characterDetail/CharacterDetailLayout';
 import characterSummary from '../data/generated/detail-character-summary.json';
 import characterManifest from '../data/generated/character-runtime-manifest.json';
 import guideManifest from '../data/generated/guide-runtime-manifest.json';
@@ -153,8 +153,6 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
   const currentLang = i18n.language || 'ko';
   
   const CHARACTER_DB = useMemo(() => characterSummary.map(c => currentLang === 'en' ? { ...c, name: t(c.name), path: t(c.path), attribute: t(c.attribute) } : c), [currentLang, t]);
-  const [isMetadataExpanded, setIsMetadataExpanded] = useState(true); // Default expanded
-  const [isProfileExpanded, setIsProfileExpanded] = useState(true);   // Default expanded
   const [levelIdx, setLevelIdx] = useState(7);
   
   const [gender, setGender] = useState<'m' | 'f'>('f');
@@ -163,7 +161,7 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
   const [selectedItem, setSelectedItem] = useState<string | null>(null);
   const [isCopied, setIsCopied] = useState(false);
   const [isFeedbackModalOpen, setIsFeedbackModalOpen] = useState(false);
-  const characterCardRef = useRef<HTMLDivElement>(null);
+  const characterCardRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const handleGlobalClick = () => {
@@ -293,10 +291,6 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
   const hasParties = useHasRecommendedParties('hsr', char?.id || charName || '');
   if (!char) return <div className="p-20 text-center text-white font-black uppercase italic">{t('Character Registry Not Found')}</div>;
 
-  // SkillAndEidolonSection numbers 성혼 07(또는 기억 정령 보유 시 08), EX 성혼이 있으면 그 다음 번호를
-  // 하나 더 쓴다. 추천 파티 섹션은 그 바로 다음 번호를 이어받아야 "08"이 두 번 나오지 않는다.
-  const hasServantSection = Boolean(char.skills?.some((s: any) => s.tag?.includes('기억 정령') || s.tag?.toLowerCase?.().includes('memokeeper')));
-  const hsrSynergySectionNum = String((hasServantSection ? 8 : 7) + (char.exEidolon ? 2 : 1)).padStart(2, '0');
 
   const currentLevel = LEVEL_STEPS[levelIdx];
 
@@ -615,9 +609,177 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
     return questions;
   }, [char, t]);
 
+  const handleIllustrationError = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const CDN_URL = 'https://raw.githubusercontent.com/IZrira/riragameinfo/main';
+    if (e.currentTarget.src.includes('art01_as.webp')) {
+      e.currentTarget.src = e.currentTarget.src.replace('art01_as.webp', 'art01.webp');
+    } else if (char.isTrailblazer && !e.currentTarget.src.includes('%EA%B0%9C%EC%B2%99%EC%9E%90/')) {
+      // 개척자 이미지 로드 실패 시 공통 폴더('개척자')에서 시도
+      const baseFolderName = safeEncodeURIComponent('개척자');
+      const currentFileName = gender === 'f' ? "art01.webp" : "art01-01.webp";
+      e.currentTarget.src = `${CDN_URL}/hsr%20images/캐릭터/${baseFolderName}/${currentFileName}`;
+    }
+  };
+
+  // 용어 칸: 툴팁 사전 가운데 이 캐릭터의 스킬·행적·성혼 본문에 실제로 나오는 용어만 모은다.
+  const termBody = [
+    ...(char.skills?.map((s: any) => s.description) || []),
+    ...(char.eidolons?.map((e: any) => e.description) || []),
+    ...((char.additionalAbilities || char.bonusAbilities || []).map((a: any) => a.description) || []),
+    typeof char.exEidolon?.description === 'string' ? char.exEidolon.description : '',
+  ].filter(Boolean).join('\n');
+  const termEntries = Object.entries(specialTerms as Record<string, unknown>)
+    .filter(([term, desc]) => typeof desc === 'string' && desc.trim() && !term.startsWith('「') && !/\d/.test(term) && termBody.includes(term))
+    .sort(([a], [b]) => a.localeCompare(b, 'ko')) as Array<[string, string]>;
+
+  const detailSections = {
+    stats: {
+      content: (
+        <div className="space-y-6 rounded-2xl border border-white/10 bg-[#121212] p-6">
+          <div className="flex justify-end border-b border-white/5 pb-6">
+            <div className="flex flex-col gap-1.5 flex-1 max-w-md relative pt-6">
+              {/* Floating Level Label */}
+              <div
+                className="pointer-events-none absolute top-0 -translate-x-1/2 rounded px-2 py-0.5 text-xs font-black text-black transition-[left] duration-75"
+                style={{
+                  left: `${(levelIdx / 7) * 100}%`,
+                  backgroundColor: theme.primary,
+                  color: textOn(theme.primary),
+                  boxShadow: `0 0 10px ${theme.primary}40`
+                }}
+              >
+                Lv.{currentLevel}
+              </div>
+              <input type="range" min="0" max="7" value={levelIdx} onChange={(e) => setLevelIdx(parseInt(e.target.value))} aria-label={t('레벨')} className="range-slider w-full" style={{ color: readableTextColor(theme.primary) }} />
+              <div className="flex justify-between text-[11px] font-black uppercase text-gray-400 px-0.5">
+                <span>1</span>
+                <span>80</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Vertical Stats List */}
+          <div className="flex flex-col">
+            <StatRow label={t("기초 HP")} value={calculateStat('hp')} color={theme.primary} />
+            <StatRow label={t("기초 공격력")} value={calculateStat('atk')} color={theme.primary} />
+            <StatRow label={t("기초 방어력")} value={calculateStat('def')} color={theme.primary} />
+            <div className="grid grid-cols-3 gap-2.5">
+              <div className="flex flex-col items-center justify-center py-4 border-t border-white/10">
+                <span className="text-[11px] font-bold text-gray-400 mb-1">{t("속도")}</span>
+                <span className="text-xl font-black text-white tabular-nums">{char.baseStats?.speed || 0}</span>
+              </div>
+              <div className="flex flex-col items-center justify-center py-4 border-t border-white/10">
+                <span className="text-[11px] font-bold text-gray-400 mb-1">{t("도발")}</span>
+                <span className="text-xl font-black text-white tabular-nums">{char.baseStats?.taunt || 0}</span>
+              </div>
+              <div className="flex flex-col items-center justify-center py-4 border-t border-white/10">
+                <span className="text-[11px] font-bold text-gray-400 mb-1">{t("에너지")}</span>
+                <span className="text-xl font-black text-white tabular-nums">{char.baseStats?.energy || 0}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      ),
+    },
+    growth: {
+      note: t('육성 재료'),
+      content: (
+        <div className="flex flex-col gap-6">
+          <div className="space-y-8 rounded-2xl border border-white/10 bg-[#121212] p-6 md:p-10">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-6">
+              <div className="flex items-center gap-4">
+                <Package size={22} className="text-gray-400" />
+                <span className="text-xl font-black">{t("돌파 재료")}</span>
+              </div>
+              <button onClick={handleCopyMaterials} className="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs font-bold text-gray-400 hover:text-white transition">
+                {isCopied ? <CheckCircle2 size={14} className="text-green-500" /> : <Copy size={14} />}
+                {isCopied ? t('복사 완료!') : t('재료 리스트 복사')}
+              </button>
+            </div>
+            <div className="flex flex-wrap justify-center gap-8 px-4">
+              {char.materials_v2?.ascension?.map((m: any, i: number) => (<HsrItemIcon key={i} name={m.name} count={m.count} rarityOverride={m.rarity} onClick={() => setSelectedItem(m.name)} />)) || <p className="text-gray-400 italic">{t('데이터가 없습니다.')}</p>}
+            </div>
+          </div>
+          <div className="space-y-8 rounded-2xl border border-white/10 bg-[#121212] p-6 md:p-10">
+            <div className="flex items-center gap-4 border-b border-white/5 pb-6">
+              <Sparkles size={22} className="text-gray-400" />
+              <span className="text-xl font-black">{t("행적 재료")}</span>
+            </div>
+            <div className="flex flex-nowrap overflow-x-auto gap-6 pb-4 scrollbar-hide items-start justify-center">
+              {char.materials_v2?.traces?.map((m: any, i: number) => (<HsrItemIcon key={i} name={m.name} count={m.count} rarityOverride={m.rarity} onClick={() => setSelectedItem(m.name)} />)) || <p className="text-gray-400 italic">{t('데이터가 없습니다.')}</p>}
+              <div className="w-8 shrink-0" />
+            </div>
+          </div>
+        </div>
+      ),
+    },
+    skills: {
+      note: t('스킬 · 행적 · 성혼'),
+      content: (
+        <SkillAndEidolonSection
+          char={char}
+          gender={gender}
+          setGender={setGender}
+          theme={theme}
+          renderContent={renderTextWithHighlights}
+          setTooltip={setTooltip}
+        />
+      ),
+    },
+    gear: {
+      note: t('광추 · 유물 · 차원 장신구'),
+      content: (
+        <DeferredSection minHeight={320}>
+          <Suspense fallback={<DeferredFallback />}>
+            <HsrEntityGraphSection character={char} theme={theme} />
+          </Suspense>
+        </DeferredSection>
+      ),
+    },
+    ...(hasParties ? {
+      party: {
+        note: t('추천 파티 조합'),
+        content: (
+          <DeferredSection minHeight={320}>
+            <Suspense fallback={<DeferredFallback />}>
+              <SynergyDeck characterName={char?.id || charName || ''} gameId="hsr" theme={theme} hideHeader className="!mt-0" />
+            </Suspense>
+          </DeferredSection>
+        ),
+      },
+    } : {}),
+    gallery: {
+      content: (
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <li className="overflow-hidden rounded-2xl border border-white/10 bg-[#121212]">
+            <div className="aspect-[3/4] bg-[#0f0f0f]">
+              <img src={getIllustrationUrl()} alt={`${t(char.name)} ${t('기본 일러스트')}`} loading="lazy" decoding="async" className="h-full w-full object-cover object-top" onError={handleIllustrationError} />
+            </div>
+            <p className="flex items-center justify-between gap-2 px-4 py-3 text-base font-bold">{t(char.name)}<span className="shrink-0 text-sm font-semibold text-gray-400">{t('기본')}</span></p>
+          </li>
+        </ul>
+      ),
+    },
+    ...(termEntries.length ? {
+      terms: {
+        note: `${termEntries.length}${t('개')}`,
+        content: (
+          <dl className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-[#121212]">
+            {termEntries.map(([term, desc]) => (
+              <div key={term} className="grid gap-1 px-5 py-4 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-5 sm:px-6">
+                <dt className="text-base font-bold" style={{ color: readableTextColor(theme.primary) }}>{term.replace(/[「」]/g, '')}</dt>
+                <dd className="whitespace-pre-line text-base leading-relaxed text-gray-200">{desc.replace(/\*\*|==/g, '')}</dd>
+              </div>
+            ))}
+          </dl>
+        ),
+      },
+    } : {}),
+  };
+
   return (
     <div className="min-h-[100dvh] bg-[#0a0a0a] pb-24 font-sans selection:bg-brand-primary text-white overflow-visible break-keep">
-      <SEO 
+      <SEO
         title={characterSeo.title}
         description={characterSeo.description}
         image={getIllustrationUrl()}
@@ -646,10 +808,10 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
 
       {/* Tooltip / Popover */}
       {tooltip && (
-        <div 
+        <div
           className="fixed z-[1000] max-w-[calc(100vw-32px)] sm:max-w-[480px] w-max bg-[#121216]/95 backdrop-blur-2xl border border-white/20 rounded-2xl p-4 sm:p-5 shadow-[0_20px_50px_rgba(0,0,0,0.8)] animate-in fade-in zoom-in-95 duration-200"
-          style={{ 
-            left: Math.max(16, Math.min(window.innerWidth - 16, tooltip.x)), 
+          style={{
+            left: Math.max(16, Math.min(window.innerWidth - 16, tooltip.x)),
             top: tooltip.y + 8,
             transform: tooltip.x > window.innerWidth * 0.7 ? 'translateX(-85%)' : tooltip.x < window.innerWidth * 0.3 ? 'translateX(-15%)' : 'translateX(-50%)'
           }}
@@ -659,8 +821,8 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
             <span className="font-black text-brand-accent text-sm flex items-center gap-1.5" style={{ color: readableTextColor(theme.primary) }}>
               <span>✦</span> {tooltip.title || t('용어 설명')}
             </span>
-            <button 
-              onClick={() => setTooltip(null)} 
+            <button
+              onClick={() => setTooltip(null)}
               className="w-6 h-6 rounded-lg bg-white/5 hover:bg-white/15 text-gray-400 hover:text-white flex items-center justify-center text-xs transition-colors"
             >
               ✕
@@ -675,287 +837,99 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
       {/* Page Header */}
       <PageHeader gameId={gameId} category={t("캐릭터")} title={t(char.name)} />
 
-      <DetailStickyNav
-        tabs={[
-          { id: 'overview', label: t('개요') },
-          { id: 'stats', label: t('기본 스탯') },
-          { id: 'materials', label: t('육성 재료') },
-          { id: 'skills', label: t('행적 & 스킬') },
-          { id: 'equipment', label: t('종결 장비') },
-          ...(hasParties ? [{ id: 'synergy', label: t('추천 파티') }] : [])
-        ]}
-        activeColor={theme.primary}
-      />
-
-      <div className="max-w-[1600px] mx-auto px-4 md:px-8 mt-4 space-y-6">
-        {/* Profile Header: Image & Consolidated Info */}
-        <div id="overview" className="relative grid grid-cols-1 lg:grid-cols-[500px_1fr] gap-8 items-start border-b border-white/5 pb-8 scroll-mt-28">
-          
-          {/* Left: Image with Integrated Info Overlay */}
-          <div className="relative group overflow-hidden rounded-3xl border border-white/10 bg-[#0f0f0f] aspect-[3/4.5] lg:aspect-auto lg:h-[min(750px,calc(100dvh-17rem))] lg:min-h-[480px]">
-            <img 
-              src={getIllustrationUrl()} 
-              alt={`${t(char.name)} - ${t('리라 아카이브 캐릭터 정보 및 세팅 가이드')}`} 
-              className="w-full h-full object-cover lg:object-top group-hover:scale-105 transition-transform duration-1000"
-              fetchPriority="high"
-              decoding="async"
-              onError={(e) => {
-                const CDN_URL = 'https://raw.githubusercontent.com/IZrira/riragameinfo/main';
-                if (e.currentTarget.src.includes('art01_as.webp')) {
-                  e.currentTarget.src = e.currentTarget.src.replace('art01_as.webp', 'art01.webp');
-                } else if (char.isTrailblazer && !e.currentTarget.src.includes('%EA%B0%9C%EC%B2%99%EC%9E%90/')) {
-                  // 개척자 이미지 로드 실패 시 공통 폴더('개척자')에서 시도
-                  const baseFolderName = safeEncodeURIComponent('개척자');
-                  const currentFileName = gender === 'f' ? "art01.webp" : "art01-01.webp";
-                  e.currentTarget.src = `${CDN_URL}/hsr%20images/캐릭터/${baseFolderName}/${currentFileName}`;
-                }
-              }}
-            />
-            {/* Overlay Gradient */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-transparent" />
-            
-            {/* Integrated Info Overlay (Bottom-Left) */}
-            <div className="absolute bottom-8 left-8 right-8 space-y-3">
-              <div className="space-y-0.5">
-                <div className="flex items-center gap-2 text-brand-primary-text font-black text-xs opacity-80" style={{ color: readableTextColor(theme.primary) }}>
-                  {t('운명의 길')} : {t(char.path)} | {t(char.attribute)}
-                </div>
-                <div className="flex items-end justify-between gap-4">
-                  <h1 className="text-3xl md:text-5xl font-black text-white tracking-tighter leading-tight drop-shadow-lg">
-                    {t(char.name)}
-                  </h1>
-                  {(guideManifest as Record<string, string>)[char.id] && <Link
-                    to={`/gallery/${gameId}/character/${char.id}/guide`} 
-                    className="mb-1 flex items-center gap-2 rounded-xl border border-white/20 bg-brand-primary px-5 py-2.5 text-xs font-black text-white transition-colors hover:brightness-110 whitespace-nowrap"
-                    style={{ backgroundColor: theme.primary, color: textOn(theme.primary) }}
-                  >
-                    <BookOpen size={14} /> {t('세팅 공략')}
-                  </Link>}
-                </div>
+      <div className="max-w-[1600px] mx-auto px-4 md:px-8">
+        <CharacterDetailLayout
+          accent={theme.primary}
+          heroRef={characterCardRef}
+          art={
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0f0f0f] aspect-[3/4]">
+              <img
+                src={getIllustrationUrl()}
+                alt={`${t(char.name)} - ${t('리라 아카이브 캐릭터 정보 및 세팅 가이드')}`}
+                className="w-full h-full object-cover object-top"
+                fetchPriority="high"
+                decoding="async"
+                onError={handleIllustrationError}
+              />
+            </div>
+          }
+          heading={
+            <>
+              <p className="text-sm text-gray-400">{t('붕괴: 스타레일')} {t('캐릭터')}</p>
+              <div className="mt-1 flex flex-wrap items-end justify-between gap-4">
+                <h1 className="text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
+                  {t(char.name)}
+                </h1>
+                {(guideManifest as Record<string, string>)[char.id] && <Link
+                  to={`/gallery/${gameId}/character/${char.id}/guide`}
+                  className="mb-1 flex items-center gap-2 rounded-xl border border-white/20 bg-brand-primary px-5 py-2.5 text-xs font-black text-white transition-colors hover:brightness-110 whitespace-nowrap"
+                  style={{ backgroundColor: theme.primary, color: textOn(theme.primary) }}
+                >
+                  <BookOpen size={14} /> {t('세팅 공략')}
+                </Link>}
               </div>
-              
-              <div className="flex items-center justify-between">
-                <div className="flex gap-1">
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <span className="flex gap-0.5" aria-label={`${char.rarity}${t('성')}`}>
                   {Array.from({ length: char.rarity }).map((_, i) => (
-                    <Star key={i} size={18} fill={theme.primary} style={{ color: readableTextColor(theme.primary) }} className="drop-shadow-[0_0_8px_rgba(var(--theme-primary-rgb),0.6)]" />
+                    <Star key={i} size={18} fill={theme.primary} style={{ color: readableTextColor(theme.primary) }} />
                   ))}
-                </div>
-                <div className="rounded-lg border border-white/10 px-2 py-0.5 text-[11px] font-bold tracking-wide text-gray-400 opacity-70">
-                   Ver {char.releaseVersion || '1.0'}
-                </div>
+                </span>
+                <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm"><span className="text-gray-400">{t('운명의 길')}</span> <span className="font-semibold">{t(char.path)}</span></span>
+                <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm"><span className="text-gray-400">{t('전투 속성')}</span> <span className="font-semibold" style={{ color: readableTextColor(theme.primary) }}>{t(char.attribute)}</span></span>
+                <span className="rounded-lg border border-white/10 px-2 py-0.5 text-[11px] font-bold tracking-wide text-gray-400">Ver {char.releaseVersion || '1.0'}</span>
               </div>
-            </div>
-          </div>
-
-          {/* Right: Consolidated Controls and Summary */}
-          <div className="space-y-6 h-full flex flex-col">
-            
-            {/* 01. Active Controls (AS Mode / Gender) */}
-            <div className="flex flex-wrap items-center gap-3 px-2">
-              {rawChar?.hasASBuff && (
-                <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10 shadow-inner">
-                  <button onClick={() => setIsASMode(false)} className={`px-4 py-1 rounded-lg text-[11px] font-black transition ${!isASMode ? 'bg-white/10 text-white' : 'text-gray-400'}`}>{t('Original')}</button>
-                  <button onClick={() => setIsASMode(true)} className={`px-4 py-1 rounded-lg text-[11px] font-black transition ${isASMode ? 'bg-brand-primary text-white shadow-lg' : 'text-gray-400'}`}>{t('AS Remake')}</button>
+              {(rawChar?.hasASBuff || char.isTrailblazer) && (
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  {rawChar?.hasASBuff && (
+                    <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10 shadow-inner">
+                      <button onClick={() => setIsASMode(false)} className={`px-4 py-1 rounded-lg text-[11px] font-black transition ${!isASMode ? 'bg-white/10 text-white' : 'text-gray-400'}`}>{t('Original')}</button>
+                      <button onClick={() => setIsASMode(true)} className={`px-4 py-1 rounded-lg text-[11px] font-black transition ${isASMode ? 'bg-brand-primary text-white shadow-lg' : 'text-gray-400'}`}>{t('AS Remake')}</button>
+                    </div>
+                  )}
+                  {char.isTrailblazer && (
+                    <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10 shadow-inner">
+                      <button onClick={() => setGender('m')} className={`px-5 py-1 rounded-lg text-[11px] font-black transition ${gender === 'm' ? 'bg-brand-primary text-white' : 'text-gray-400'}`}>{t('남성')}</button>
+                      <button onClick={() => setGender('f')} className={`px-5 py-1 rounded-lg text-[11px] font-black transition ${gender === 'f' ? 'bg-brand-primary text-white' : 'text-gray-400'}`}>{t('여성')}</button>
+                    </div>
+                  )}
                 </div>
               )}
-              {char.isTrailblazer && (
-                <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10 shadow-inner">
-                  <button onClick={() => setGender('m')} className={`px-5 py-1 rounded-lg text-[11px] font-black transition ${gender === 'm' ? 'bg-brand-primary text-white' : 'text-gray-400'}`}>{t('남성')}</button>
-                  <button onClick={() => setGender('f')} className={`px-5 py-1 rounded-lg text-[11px] font-black transition ${gender === 'f' ? 'bg-brand-primary text-white' : 'text-gray-400'}`}>{t('여성')}</button>
-                </div>
-              )}
-            </div>
-
-            {/* 02. Level Slider & Visual Stats Card */}
-            <section id="stats" className="space-y-6 rounded-2xl border border-white/10 bg-[#121212] p-6 scroll-mt-28">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/5 pb-6">
-                <div className="flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border-2 text-lg font-black" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>01</div>
-                  <h2 className="text-2xl font-black text-white">{t('기본 스탯')}</h2>
-                </div>
-                <div className="flex flex-col gap-1.5 flex-1 max-w-md relative pt-6">
-                  {/* Floating Level Label */}
-                  <div 
-                    className="pointer-events-none absolute top-0 -translate-x-1/2 rounded px-2 py-0.5 text-xs font-black text-black transition-[left] duration-75"
-                    style={{ 
-                      left: `${(levelIdx / 7) * 100}%`,
-                      backgroundColor: theme.primary,
-                      color: textOn(theme.primary),
-                      boxShadow: `0 0 10px ${theme.primary}40`
-                    }}
-                  >
-                    Lv.{currentLevel}
-                  </div>
-                  <input type="range" min="0" max="7" value={levelIdx} onChange={(e) => setLevelIdx(parseInt(e.target.value))} className="range-slider w-full" style={{ color: readableTextColor(theme.primary) }} />
-                  <div className="flex justify-between text-[11px] font-black uppercase text-gray-400 px-0.5">
-                    <span>1</span>
-                    <span>80</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Vertical Stats List */}
-              <div className="flex flex-col">
-                <StatRow label={t("기초 HP")} value={calculateStat('hp')} color={theme.primary} />
-                <StatRow label={t("기초 공격력")} value={calculateStat('atk')} color={theme.primary} />
-                <StatRow label={t("기초 방어력")} value={calculateStat('def')} color={theme.primary} />
-                <div className="grid grid-cols-3 gap-2.5">
-                  <div className="flex flex-col items-center justify-center py-4 border-t border-white/10">
-                    <span className="text-[11px] font-bold text-gray-400 mb-1">{t("속도")}</span>
-                    <span className="text-xl font-black text-white tabular-nums">{char.baseStats?.speed || 0}</span>
-                  </div>
-                  <div className="flex flex-col items-center justify-center py-4 border-t border-white/10">
-                    <span className="text-[11px] font-bold text-gray-400 mb-1">{t("도발")}</span>
-                    <span className="text-xl font-black text-white tabular-nums">{char.baseStats?.taunt || 0}</span>
-                  </div>
-                  <div className="flex flex-col items-center justify-center py-4 border-t border-white/10">
-                    <span className="text-[11px] font-bold text-gray-400 mb-1">{t("에너지")}</span>
-                    <span className="text-xl font-black text-white tabular-nums">{char.baseStats?.energy || 0}</span>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* 03. Profile/Story Section (Toggle) */}
-            <section className="overflow-hidden rounded-2xl border border-white/10 bg-[#121212]">
-              <button 
-                onClick={() => setIsProfileExpanded(!isProfileExpanded)}
-                className="group flex w-full items-center justify-between p-6 transition-colors hover:bg-white/[0.02]"
-              >
-                <div className="flex items-center gap-4">
-                   <span className="text-lg font-black" style={{ color: readableTextColor(theme.primary) }}>02</span>
-                   <h2 className="text-lg font-black text-white">{t('캐릭터 소개')}</h2>
-                </div>
-                <div className={`text-gray-400 transition-transform duration-300 ${isProfileExpanded ? 'rotate-180' : ''}`}>
-                   <ChevronDown size={18} />
-                </div>
-              </button>
-              <div className={`transition-[max-height,opacity,padding] duration-300 ${isProfileExpanded ? 'max-h-[1000px] opacity-100 pb-6' : 'max-h-0 opacity-0'}`}>
-                <div className="border-t border-white/5 px-6 pt-6">
-                  <div className="max-w-3xl whitespace-pre-line text-base leading-relaxed text-gray-300">
-                    {t(char.autoDescription || char.briefInfo || char.brief || '프로필 정보가 등록되지 않았습니다.')}
-                  </div>
-                </div>
-              </div>
-            </section>
-
-          </div>
-        </div>
-
-        {/* 03 Metadata */}
-        <section className="space-y-8">
-          <SectionHeader 
-            num="03" 
-            title={t("캐릭터 프로필 & 성우 정보")} 
-            theme={theme} 
-            expanded={isMetadataExpanded} 
-            onToggle={() => setIsMetadataExpanded(!isMetadataExpanded)} 
-          />
-          <div className={`overflow-hidden transition-[max-height,opacity,padding] duration-700 ease-in-out ${isMetadataExpanded ? 'max-h-[1200px] opacity-100' : 'max-h-0 opacity-0'}`}>
-            <div className="space-y-6">
-              {/* Metadata Cards Grid */}
-              <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            </>
+          }
+          profile={
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
                 <MetadataCard label={t("운명의 길")} value={t(char.path)} icon={<Compass size={20} />} theme={theme} />
                 <MetadataCard label={t("전투 속성")} value={t(char.attribute)} icon={<Zap size={20} />} theme={theme} />
                 <MetadataCard label={t("소속 세력")} value={t(char.affiliation || 'Unknown')} icon={<MapPin size={20} />} theme={theme} />
                 <MetadataCard label={t("출시 버전")} value={`v${char.releaseVersion || '1.0'}`} icon={<History size={20} />} theme={theme} />
               </div>
-
-              {/* Voice Actors Card */}
-              <div className="space-y-6 rounded-2xl border border-white/10 bg-[#121212] p-8">
-                <div className="flex items-center gap-3 border-b border-white/5 pb-4">
-                  <Globe size={18} className="text-gray-400" />
-                  <h3 className="text-sm font-black text-white">{t("성우 정보 리스트")}</h3>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                  {char.voiceActors?.split('/').map((n: string, i: number) => (
-                    <div key={i} className="flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.03] p-4 transition-colors hover:bg-white/[0.06]">
-                      <div className="flex items-center gap-3">
-                        <Flag code={['kr', 'us', 'cn', 'jp'][i] || 'un'} />
-                        <span className="text-[11px] font-black text-gray-400 uppercase tracking-widest">{['KR', 'EN', 'CN', 'JP'][i]}</span>
-                      </div>
-                      <span className="text-lg font-black text-gray-200 group-hover:text-white">{t(n.trim())}</span>
-                    </div>
-                  ))}
-                </div>
+              <div className="max-w-3xl whitespace-pre-line text-base leading-relaxed text-gray-300">
+                {t(char.autoDescription || char.briefInfo || char.brief || '프로필 정보가 등록되지 않았습니다.')}
               </div>
+              {char.voiceActors && (
+                <div className="space-y-4 rounded-2xl border border-white/10 bg-[#121212] p-5">
+                  <div className="flex items-center gap-3">
+                    <Globe size={18} className="text-gray-400" />
+                    <h3 className="text-sm font-black text-white">{t("성우 정보 리스트")}</h3>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {char.voiceActors.split('/').map((n: string, i: number) => (
+                      <div key={i} className="flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.03] p-4">
+                        <div className="flex items-center gap-3">
+                          <Flag code={['kr', 'us', 'cn', 'jp'][i] || 'un'} />
+                          <span className="text-[11px] font-black text-gray-400 uppercase tracking-widest">{['KR', 'EN', 'CN', 'JP'][i]}</span>
+                        </div>
+                        <span className="text-lg font-black text-gray-200">{t(n.trim())}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
-          </div>
-        </section>
-
-        {/* 04 Materials */}
-        <section id="materials" className="space-y-8 scroll-mt-28">
-          <SectionHeader num="04" title={t("육성 재료")} theme={theme} />
-          <div className="flex flex-col gap-10">
-            <div className="space-y-8 rounded-2xl border border-white/10 bg-[#121212] p-6 md:p-10">
-               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-6">
-                 <div className="flex items-center gap-4">
-                   <Package size={22} className="text-gray-400" />
-                   <span className="text-xl font-black">{t("돌파 재료")}</span>
-                 </div>
-                 <button onClick={handleCopyMaterials} className="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs font-bold text-gray-400 hover:text-white transition">
-                   {isCopied ? <CheckCircle2 size={14} className="text-green-500" /> : <Copy size={14} />}
-                   {isCopied ? t('복사 완료!') : t('재료 리스트 복사')}
-                 </button>
-               </div>
-               <div className="flex flex-wrap justify-center gap-8 px-4">
-                  {char.materials_v2?.ascension?.map((m: any, i: number) => (<HsrItemIcon key={i} name={m.name} count={m.count} rarityOverride={m.rarity} onClick={() => setSelectedItem(m.name)} />)) || <p className="text-gray-400 italic">{t('데이터가 없습니다.')}</p>}
-
-               </div>
-            </div>
-            <div className="space-y-8 rounded-2xl border border-white/10 bg-[#121212] p-6 md:p-10">
-               <div className="flex items-center gap-4 border-b border-white/5 pb-6">
-                 <Sparkles size={22} className="text-gray-400" />
-                 <span className="text-xl font-black">{t("행적 재료")}</span>
-               </div>
-               <div className="flex flex-nowrap overflow-x-auto gap-6 pb-4 scrollbar-hide items-start justify-center">
-                  {char.materials_v2?.traces?.map((m: any, i: number) => (<HsrItemIcon key={i} name={m.name} count={m.count} rarityOverride={m.rarity} onClick={() => setSelectedItem(m.name)} />)) || <p className="text-gray-400 italic">{t('데이터가 없습니다.')}</p>}
-                  <div className="w-8 shrink-0" />
-               </div>
-            </div>
-          </div>
-        </section>
-        
-        <div id="skills" className="scroll-mt-28">
-          <SkillAndEidolonSection 
-            char={char} 
-            gender={gender} 
-            setGender={setGender}
-            theme={theme} 
-            renderContent={renderTextWithHighlights} 
-            setTooltip={setTooltip}
-          />
-        </div>
-
-        {/* Recommended Synergy / Team Formations */}
-        {hasParties && (
-          <div id="synergy" className="scroll-mt-28">
-            <DeferredSection minHeight={320}>
-              <Suspense fallback={<DeferredFallback />}>
-                <SynergyDeck
-                  characterName={char?.id || charName || ''}
-                  gameId="hsr"
-                  theme={theme}
-                  sectionNum={hsrSynergySectionNum}
-                />
-              </Suspense>
-            </DeferredSection>
-          </div>
-        )}
-
-        {/* Entity Graph: Recommended Equipment & Synergies */}
-        <div id="equipment" className="scroll-mt-28">
-          <DeferredSection minHeight={320}>
-            <Suspense fallback={<DeferredFallback />}>
-              <HsrEntityGraphSection
-                character={char}
-                theme={theme}
-              />
-            </Suspense>
-          </DeferredSection>
-        </div>
-        
-
+          }
+          sections={detailSections}
+        >
         {/* E-E-A-T Authorship & Methodology Note */}
         <section className="mt-12 pt-8 border-t border-white/5">
           <div className="flex flex-col items-center justify-between gap-6 rounded-2xl border border-white/5 bg-white/[0.02] px-6 py-8 md:flex-row">
@@ -974,7 +948,7 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
           </div>
           {char && (
             <div className="mt-4 flex flex-col sm:flex-row justify-between items-center gap-4">
-              <button 
+              <button
                 onClick={() => setIsFeedbackModalOpen(true)}
                 className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-gray-400 hover:text-white hover:bg-white/10 hover:border-brand-primary/50 transition uppercase tracking-widest"
               >
@@ -996,9 +970,8 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
               />
             </Suspense>
           </DeferredSection>
-
-
         </section>
+        </CharacterDetailLayout>
 
         {isFeedbackModalOpen && (
           <Suspense fallback={null}>
@@ -1018,22 +991,6 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
     </div>
   );
 };
-
-const SectionHeader: React.FC<{ 
-  num: string; 
-  title: string; 
-  theme: { primary: string; secondary: string; shadow: string }; 
-  expanded?: boolean; 
-  onToggle?: () => void 
-}> = ({ num, title, theme, expanded, onToggle }) => (
-  <div className="flex items-center justify-between w-full group">
-    <div className="flex items-center gap-4 md:gap-6">
-      <div className="flex h-12 w-12 items-center justify-center rounded-xl border-2 text-lg font-black md:h-14 md:w-14 md:text-xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>{num}</div>
-      <h2 className="py-1 text-xl font-black leading-none text-white md:text-2xl">{title}</h2>
-    </div>
-    {onToggle && (<button type="button" onClick={onToggle} aria-expanded={expanded} aria-label={`${title} ${expanded ? '접기' : '펼치기'}`} className="rounded-xl border border-white/10 bg-white/5 p-3 transition-colors hover:bg-white/10">{expanded ? <ChevronUp size={24} /> : <ChevronDown size={24} />}</button>)}
-  </div>
-);
 
 const MetadataCard: React.FC<{ 
   label: string; 

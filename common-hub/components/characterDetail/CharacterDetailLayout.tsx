@@ -71,8 +71,17 @@ export const CharacterDetailLayout: React.FC<CharacterDetailLayoutProps> = ({
       window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 140 });
     };
     scrollToHash();
+    // 위쪽 칸이 늦게 그려지면(지연 로딩) 대상이 밀리므로, 사용자가 직접 스크롤하기 전까지 두 번 더 맞춘다.
+    const timers = window.location.hash ? [500, 1500].map((ms) => window.setTimeout(scrollToHash, ms)) : [];
+    const stop = () => timers.forEach((id) => window.clearTimeout(id));
+    const userEvents = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+    userEvents.forEach((type) => window.addEventListener(type, stop, { once: true, passive: true }));
     window.addEventListener('hashchange', scrollToHash);
-    return () => window.removeEventListener('hashchange', scrollToHash);
+    return () => {
+      stop();
+      userEvents.forEach((type) => window.removeEventListener(type, stop));
+      window.removeEventListener('hashchange', scrollToHash);
+    };
   }, [sectionKeys]);
 
   return (

@@ -101,21 +101,13 @@ export const HsrEntityGraphSection: React.FC<HsrEntityGraphSectionProps> = ({ ch
   return (
     <section className="space-y-8">
       <div className="flex items-center justify-between w-full group">
-        <div className="flex items-center gap-6">
-          <div
-            className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl shadow-2xl transition-transform group-hover:scale-110"
-            style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}
-          >
-            ✦
-          </div>
-          <div>
-            <h2 className="text-2xl font-black text-white tracking-tighter uppercase leading-none py-1">
-              추천 세팅 &amp; 장비 연결 (Entity Graph)
-            </h2>
-            <p className="text-xs text-gray-400 pl-6 mt-1">
-              {character.name}에게 최적화된 종결 광추, 유물 및 차원 장신구 데이터베이스 링크입니다.
-            </p>
-          </div>
+        <div>
+          <h3 className="text-lg font-bold text-white">
+            추천 세팅 &amp; 장비 연결
+          </h3>
+          <p className="text-sm text-gray-400 mt-1">
+            {character.name}에게 최적화된 종결 광추, 유물 및 차원 장신구 데이터베이스 링크입니다.
+          </p>
         </div>
 
         <Link

@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef, useLayoutEffect, useId } from 'react';
+import DetailSubHeading from '../../common-hub/components/characterDetail/DetailSubHeading';
 import { SkillDetail } from '../../common-hub/types';
 import { HsrCharacter } from '../types';
 import { ShieldAlert, PlusCircle, MinusCircle, Sparkles, Zap } from 'lucide-react';
@@ -168,12 +169,9 @@ export default function SkillAndEidolonSection({
 
   return (
     <div className="hsr-skill-details space-y-16">
-      {/* 05 스킬 정보 */}
+      {/* 스킬 정보 */}
       <section className="space-y-10">
-        <div className="flex items-center gap-6 px-4">
-          <div className="flex items-center justify-center w-12 h-12 rounded-3xl border-2 font-black text-lg shadow-lg" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>05</div>
-          <h2 className="text-2xl font-black text-white tracking-tight uppercase leading-none py-1.5">{t('스킬 정보', { keySeparator: false, nsSeparator: false })}</h2>
-        </div>
+        <DetailSubHeading title={t('스킬 정보', { keySeparator: false, nsSeparator: false })} />
         
         <div className="flex flex-col gap-10">
           <div className="flex flex-wrap gap-4 justify-center md:justify-start">
@@ -287,13 +285,10 @@ export default function SkillAndEidolonSection({
         </div>
       </section>
 
-      {/* 06 기억 정령 (Optional) */}
+      {/* 기억 정령 (있을 때) */}
       {hasServant && (
         <section className="space-y-10">
-          <div className="flex items-center gap-6 px-4">
-            <div className="flex items-center justify-center w-12 h-12 rounded-3xl border-2 font-black text-lg shadow-lg" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>06</div>
-            <h2 className="text-2xl font-black text-white tracking-tight uppercase leading-none py-1.5">{t('기억 정령', { keySeparator: false, nsSeparator: false })}</h2>
-          </div>
+          <DetailSubHeading title={t('기억 정령', { keySeparator: false, nsSeparator: false })} />
 
           <div className="grid grid-cols-1 gap-10">
             {groupedSkills.memo_info.map(({ skill, filename }, idx) => (
@@ -378,12 +373,9 @@ export default function SkillAndEidolonSection({
         </section>
       )}
 
-      {/* 07 추가 능력 & 속성 보너스 */}
+      {/* 추가 능력 & 속성 보너스 */}
       <section className="space-y-10">
-        <div className="flex items-center gap-6 px-4">
-          <div className="flex items-center justify-center w-12 h-12 rounded-3xl border-2 font-black text-lg shadow-lg" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>{hasServant ? '07' : '06'}</div>
-          <h2 className="text-2xl font-black text-white tracking-tight uppercase leading-none py-1.5">{t('추가 능력 & 속성 보너스', { keySeparator: false, nsSeparator: false })}</h2>
-        </div>
+        <DetailSubHeading title={t('추가 능력 & 속성 보너스', { keySeparator: false, nsSeparator: false })} />
         
         <div className="flex flex-col gap-6">
           {(char.additionalAbilities || char.bonusAbilities || []).map((ability, idx) => (
@@ -421,12 +413,9 @@ export default function SkillAndEidolonSection({
         </div>
       </section>
 
-      {/* 성혼: 기억 정령 유무에 따라 섹션 번호 07/08 */}
+      {/* 성혼 */}
       <section className="space-y-10">
-        <div className="flex items-center gap-6 px-4">
-          <div className="flex items-center justify-center w-12 h-12 rounded-3xl border-2 font-black text-lg shadow-lg" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>{hasServant ? '08' : '07'}</div>
-          <h2 className="text-2xl font-black text-white tracking-tight uppercase leading-none py-1.5">{t('성혼', { keySeparator: false, nsSeparator: false })}</h2>
-        </div>
+        <DetailSubHeading title={t('성혼', { keySeparator: false, nsSeparator: false })} />
         <div className="grid grid-cols-1 gap-8">
           {char.eidolons?.map((eidolon: any, idx) => {
             const iconKey = char.isTrailblazer 
@@ -464,13 +453,10 @@ export default function SkillAndEidolonSection({
         </div>
       </section>
 
-      {/* EX 성혼: 일부 캐릭터만 보유. 기존 성혼 섹션 다음 번호를 그대로 이어받는다 */}
+      {/* EX 성혼: 일부 캐릭터만 보유 */}
       {char.exEidolon && (
         <section className="space-y-10">
-          <div className="flex items-center gap-6 px-4">
-            <div className="flex items-center justify-center w-12 h-12 rounded-3xl border-2 font-black text-lg shadow-lg" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>{hasServant ? '09' : '08'}</div>
-            <h2 className="text-2xl font-black text-white tracking-tight uppercase leading-none py-1.5">{t('EX 성혼', { keySeparator: false, nsSeparator: false })}</h2>
-          </div>
+          <DetailSubHeading title={t('EX 성혼', { keySeparator: false, nsSeparator: false })} />
 
           <div className="glass-card rounded-3xl border border-white/5 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <div className="relative aspect-[8/5] bg-black/40 overflow-hidden">

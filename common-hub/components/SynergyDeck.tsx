@@ -34,6 +34,8 @@ export interface SynergyDeckProps {
     shadow?: string;
   };
   sectionNum?: string;
+  /** 공용 상세 뼈대가 칸 머리글을 그릴 때 true. */
+  hideHeader?: boolean;
   className?: string;
 }
 
@@ -69,6 +71,7 @@ export const SynergyDeck: React.FC<SynergyDeckProps> = ({
   gameId,
   theme,
   sectionNum,
+  hideHeader = false,
   className = ''
 }) => {
   const parties: UnifiedParty[] = useMemo(() => {
@@ -154,7 +157,7 @@ export const SynergyDeck: React.FC<SynergyDeckProps> = ({
         style={{ backgroundColor: theme?.primary || glow.primary }}
       />
 
-      <SectionHeader num={defaultNum} title="추천 파티 조합" theme={theme} />
+      {!hideHeader && <SectionHeader num={defaultNum} title="추천 파티 조합" theme={theme} />}
 
       <div ref={partyCardRef} className="bg-[#0f0f0f]/40 backdrop-blur-xl border border-white/10 shadow-2xl rounded-3xl p-5 md:p-6 relative overflow-hidden">
         
