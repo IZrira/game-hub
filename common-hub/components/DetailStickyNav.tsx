@@ -4,18 +4,23 @@ export interface StickyNavTab {
   id: string;
   label: string;
   icon?: React.ReactNode;
+  /** variant="numbered"에서 칸 번호. */
+  num?: number;
 }
 
 interface DetailStickyNavProps {
   tabs: StickyNavTab[];
   activeColor?: string;
   className?: string;
+  /** pills: 기존 둥근 알약 탭. numbered: 공용 상세 화면의 번호형 탭. */
+  variant?: 'pills' | 'numbered';
 }
 
 export const DetailStickyNav: React.FC<DetailStickyNavProps> = ({
   tabs,
   activeColor = '#7E30E1',
-  className = ''
+  className = '',
+  variant = 'pills'
 }) => {
   const [activeTab, setActiveTab] = useState<string>(tabs[0]?.id || '');
   const navRef = useRef<HTMLDivElement>(null);
@@ -105,6 +110,40 @@ export const DetailStickyNav: React.FC<DetailStickyNavProps> = ({
   };
 
   if (tabs.length === 0) return null;
+
+  if (variant === 'numbered') {
+    return (
+      <div
+        ref={navRef}
+        style={{ top: 'calc(4rem + var(--rira-page-header-height, 0px))' }}
+        className={`sticky z-30 -mx-4 sm:-mx-6 md:-mx-8 px-4 sm:px-6 md:px-8 py-2 backdrop-blur-xl bg-[#0a0a0a]/90 border-b border-white/10 ${className}`}
+      >
+        <div
+          className="max-w-[1600px] mx-auto flex gap-2 overflow-x-auto scrollbar-none lg:grid lg:overflow-visible"
+          style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
+        >
+          {tabs.map(tab => {
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => scrollToSection(tab.id)}
+                aria-current={isActive ? 'location' : undefined}
+                className={`shrink-0 rounded-xl border px-3 py-2 text-sm text-left transition select-none ${
+                  isActive ? 'text-white' : 'border-white/10 bg-[#121212] text-gray-200 hover:border-white/30'
+                }`}
+                style={isActive ? { borderColor: activeColor, backgroundColor: `color-mix(in srgb, ${activeColor} 18%, #121212)` } : undefined}
+              >
+                {tab.num != null && <><span className="text-xs font-bold tabular-nums" style={{ color: activeColor }}>{tab.num}</span>{' '}</>}
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

@@ -49,4 +49,11 @@ describe('detail navigation scroll work', () => {
     act(() => notifyResize());
     expect(screen.getByRole('button', {name:'One'}).className).toContain('text-black');
   });
+  it('renders numbered tabs in an even grid', () => {
+    render(<><section id="profile"/><section id="skills"/><DetailStickyNav variant="numbered" tabs={[{ id: 'profile', label: '프로필', num: 1 }, { id: 'skills', label: '스킬', num: 2 }]}/></>);
+    expect(screen.getByRole('button', { name: '1 프로필' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '2 스킬' })).toBeTruthy();
+    const grid = screen.getByRole('button', { name: '1 프로필' }).parentElement!;
+    expect(grid.style.gridTemplateColumns).toBe('repeat(2, minmax(0, 1fr))');
+  });
 });
