@@ -206,11 +206,11 @@ it('renders numbered tabs in an even grid', () => {
 - profile: 기존 overview 오른쪽 정보 + "캐릭터 프로필 & 성우 정보" 내용 + 가이드 버튼(히어로 heading).
 - stats, growth(육성 재료), gear(종결 장비), party(추천 파티, `hasParties`일 때).
 - skills 안 순서: 스킬 정보 → 기억 정령(있을 때) → 행적(추가 능력 & 속성 보너스) → 성혼 → EX 성혼(있을 때).
-- gallery: HSR 데이터에 일러스트 목록 필드가 없으면 넘기지 않는다.
+- gallery: 캐릭터 기본 이미지(히어로에 쓰는 것과 같은 파일)를 넣는다. 항상 보인다.
 - terms: `specialTerms` 중 이 캐릭터 스킬·행적·성혼 본문에 실제로 나오는 용어만. 하나도 없으면 칸을 넘기지 않는다.
 - `hsrSynergySectionNum` 계산은 지운다.
 
-- [ ] **Step 1: 실패하는 테스트** — 파티 있는 캐릭터 하나: 바로 가기에 `'6 파티'`가 있다. 파티 없는 캐릭터 하나: 파티 버튼이 없고 마지막 번호가 하나 줄어든다. 스킬 칸 h3 순서에서 "추가 능력 & 속성 보너스"가 "성혼"보다 앞.
+- [ ] **Step 1: 실패하는 테스트** — 바로 가기에 `일러스트`가 있고 그 칸에 기본 이미지 `img`가 있다. 파티 있는 캐릭터 하나: 바로 가기에 `'6 파티'`가 있다. 파티 없는 캐릭터 하나: 파티 버튼이 없고 마지막 번호가 하나 줄어든다. 스킬 칸 h3 순서에서 "추가 능력 & 속성 보너스"가 "성혼"보다 앞.
 - [ ] **Step 2: 실패 확인.**
 - [ ] **Step 3: 구현.**
 - [ ] **Step 4: 남은 번호 검사** — `grep -nE "'0[0-9]'|sectionNum|hasServant \? '0" hsr-hub/components/SkillAndEidolonSection.tsx hsr-hub/pages/CharacterDetail.tsx` → 결과 없음. 테스트 + `npm test` PASS.
@@ -228,10 +228,10 @@ it('renders numbered tabs in an even grid', () => {
 칸 매핑:
 - profile: overview 정보 + 프로필 & 성우 정보 + 언어별 표기 + 전투 역할.
 - stats, growth, gear(무기·에코), party(`SynergyDeck hideHeader`).
-- skills 안 순서: 스킬 정보 → 공명 체인 → 포르테.
+- skills 안 순서: 스킬 입력 가이드 → 스킬 정보 → 공명 체인. 포르테는 넣지 않는다(장비 세팅에 있음).
+- gallery: 기본 일러스트 + 스킨(있을 때).
 
-- [ ] **Step 0: 사용자 확인** — 현재 WW 화면에 "포르테"라는 이름의 칸이 없다. "스킬 입력 가이드"(포르테 게이지 포함, `WuwaSkillInput`)가 포르테인지 사용자에게 확인한 뒤 진행한다. 답에 따라 하위 제목 이름을 정한다.
-- [ ] **Step 1: 실패하는 테스트** — 스킬 칸 h3 순서 `['스킬 정보', '공명 체인', <Step 0 이름>]`, 바로 가기 번호 연속, 프로필 칸 안에 "언어별 표기"·"전투 역할" 텍스트.
+- [ ] **Step 1: 실패하는 테스트** — 스킬 칸 h3 순서 `['스킬 입력 가이드', '스킬 정보', '공명 체인']`, 바로 가기에 `일러스트` 존재, 번호 연속, 프로필 칸 안에 "언어별 표기"·"전투 역할" 텍스트. 데이터 테스트 하나 추가: `ww-hub/data/generated/characters.json`의 모든 캐릭터가 `skillInput.overview`(빈 문자열 아님)와 `skillInput.inputs`(1개 이상)를 가진다 — 스킬 입력 가이드는 필수.
 - [ ] **Step 2~4:** 실패 확인 → 구현 → `grep -n 'sectionNum="0' ww-hub/pages/CharacterDetail.tsx` 결과 없음 + 테스트 PASS.
 - [ ] **Step 5: 화면 확인** — 1280px·375px, `#resonance-chain` 주소 이동, 스크린샷.
 - [ ] **Step 6: 검증·배포** — `rira-seo-check` 메타 비교, commit `feat(ww): shared character-detail layout`, 공지 초안.
