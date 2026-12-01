@@ -115,6 +115,7 @@ export const DetailStickyNav: React.FC<DetailStickyNavProps> = ({
     return (
       <div
         ref={navRef}
+        data-detail-nav
         style={{ top: 'calc(4rem + var(--rira-page-header-height, 0px))' }}
         className={`sticky z-30 -mx-4 sm:-mx-6 md:-mx-8 px-4 sm:px-6 md:px-8 py-2 backdrop-blur-xl bg-[#0a0a0a]/90 border-b border-white/10 ${className}`}
       >

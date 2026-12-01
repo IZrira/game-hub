@@ -68,7 +68,11 @@ export const CharacterDetailLayout: React.FC<CharacterDetailLayoutProps> = ({
       if (!target) return;
       const el = document.getElementById(target);
       if (!el) return;
-      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 140 });
+      // 고정 바로 가기가 붙는 위치(top)와 높이만큼 비워 칸 제목이 가려지지 않게 한다.
+      const nav = document.querySelector<HTMLElement>('[data-detail-nav]');
+      const navTop = nav ? parseFloat(getComputedStyle(nav).top) : NaN;
+      const offset = nav && Number.isFinite(navTop) && nav.offsetHeight ? navTop + nav.offsetHeight + 24 : 140;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset });
     };
     scrollToHash();
     // 위쪽 칸이 늦게 그려지면(지연 로딩) 대상이 밀리므로, 사용자가 직접 스크롤하기 전까지 두 번 더 맞춘다.

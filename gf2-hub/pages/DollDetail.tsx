@@ -6,6 +6,8 @@ import SEO from '../../common-hub/components/SEO';
 import PageHeader from '../../common-hub/components/PageHeader';
 import CharacterDetailLayout from '../../common-hub/components/characterDetail/CharacterDetailLayout';
 import DetailSubHeading from '../../common-hub/components/characterDetail/DetailSubHeading';
+import { DetailHeading, DetailProfile, splitLabeledList } from '../../common-hub/components/characterDetail/DetailProfile';
+import LevelStats from '../../common-hub/components/characterDetail/LevelStats';
 import NotFound from '../../common-hub/pages/NotFound';
 import { Gf2Tag, GF2_PRIVATE_NOTE } from '../components/Gf2Navigation';
 import { Gf2TermProvider, Gf2Text } from '../components/Gf2RichText';
@@ -114,7 +116,6 @@ const DollDetailGF2: React.FC = () => {
     skins: splitLines(doll.skins),
     terms: parseTerms(doll.terms),
     voices: doll.voice.split('/').map(part => part.replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '').trim()).filter(Boolean),
-    otherNames: splitLines(doll.names).map(line => line.replace(/^[^:]+:\s*/, '')),
   }), [doll]);
 
   if (!summary) return <NotFound />;
@@ -160,23 +161,21 @@ const DollDetailGF2: React.FC = () => {
     }} />
   </div>;
 
-  const heading = <>
-    <div className="flex items-start gap-3">
-      <div className="min-w-0">
-        <p className="text-sm text-gray-400">소녀전선2 인형</p>
-        <h1 className="mt-1 text-4xl font-black leading-tight tracking-tight text-white md:text-5xl">{summary.name}</h1>
-        {parsed && parsed.otherNames.length > 0 && <p className="mt-1 text-base font-semibold text-gray-400">{parsed.otherNames.join(' · ')}</p>}
-      </div>
-      <div className="ml-auto flex shrink-0 items-center gap-2">
-        <button type="button" onClick={handleShare} aria-label="공유하기" title="공유하기" className="rounded-xl border border-white/10 bg-white/5 p-2 text-gray-400 transition-colors hover:text-white"><Share2 size={14} /></button>
-        <button type="button" onClick={handleDownloadImage} aria-label="이미지 저장" title="이미지 저장" className="rounded-xl border border-white/10 bg-white/5 p-2 text-gray-400 transition-colors hover:text-white"><Download size={14} /></button>
-      </div>
-    </div>
-    <div className="mt-3 flex flex-wrap items-center gap-2">
-      <span className="rounded-lg border border-orange-400/40 bg-orange-400/15 px-2.5 py-1 text-xs font-black text-orange-200">{summary.rarity}</span>
-      <span className="rounded-lg border border-white/10 px-2 py-0.5 text-[11px] font-bold tracking-wide text-gray-400">출시 {summary.releaseOrder}번째</span>
-    </div>
-    {skins.length > 1 && <div className="relative z-30 mt-4 flex w-fit items-center gap-2 rounded-xl border border-white/10 bg-white/5 p-1.5 shadow-inner">
+  const heading = <DetailHeading
+    accent={ACCENT}
+    label="소녀전선2 인형"
+    name={summary.name}
+    badges={[
+      { label: '등급', value: summary.rarity },
+      { label: '직업', value: <Gf2Tag icon={gf2JobIcon(summary.job)} label={summary.job} /> },
+      { label: '위상 속성', accent: true, value: <Gf2Tag icon={gf2ElementIcon(summary.element)} label={summary.element} /> },
+      { label: '약점', value: summary.weakness ? <span className="inline-flex flex-wrap gap-x-3">{ammo && <Gf2Tag icon={gf2StatIcon(ammo)} label={ammo} />}{weakElement && <Gf2Tag icon={gf2ElementIcon(weakElement)} label={weakElement} />}</span> : '미확인' },
+    ]}
+    actions={<>
+      <button type="button" onClick={handleShare} aria-label="공유하기" title="공유하기" className="rounded-xl border border-white/10 bg-white/5 p-2 text-gray-400 transition-colors hover:text-white"><Share2 size={14} /></button>
+      <button type="button" onClick={handleDownloadImage} aria-label="이미지 저장" title="이미지 저장" className="rounded-xl border border-white/10 bg-white/5 p-2 text-gray-400 transition-colors hover:text-white"><Download size={14} /></button>
+    </>}
+    controls={skins.length > 1 ? <div className="flex w-fit items-center gap-2 rounded-xl border border-white/10 bg-white/5 p-1.5 shadow-inner">
       <span className="pl-2 pr-1 text-xs font-black text-gray-400">의상</span>
       <div className="relative">
         <button type="button" aria-haspopup="listbox" aria-expanded={isSkinOpen} onClick={() => setIsSkinOpen(open => !open)} className="flex min-w-[140px] items-center justify-between rounded-lg bg-orange-500 px-4 py-1 text-xs font-black text-black">
@@ -189,25 +188,22 @@ const DollDetailGF2: React.FC = () => {
           </div>
         </>}
       </div>
-    </div>}
+    </div> : undefined}
+  >
     {notice && <p role="status" className="mt-3 text-sm font-semibold text-orange-200">{notice}</p>}
-    <dl className="mt-4 grid gap-3 sm:grid-cols-3">
-      <div className="rounded-2xl border border-white/10 bg-[#121212] px-4 py-3.5"><dt className="text-sm font-semibold text-gray-400">직업</dt><dd className="mt-2"><Gf2Tag strong icon={gf2JobIcon(summary.job)} label={summary.job} /></dd></div>
-      <div className="rounded-2xl border border-white/10 bg-[#121212] px-4 py-3.5"><dt className="text-sm font-semibold text-gray-400">위상 속성</dt><dd className="mt-2"><Gf2Tag strong icon={gf2ElementIcon(summary.element)} label={summary.element} /></dd></div>
-      <div className="rounded-2xl border border-white/10 bg-[#121212] px-4 py-3.5"><dt className="text-sm font-semibold text-gray-400">약점</dt><dd className="mt-2 flex flex-wrap gap-x-4 gap-y-1">{summary.weakness ? <>{ammo && <Gf2Tag strong icon={gf2StatIcon(ammo)} label={ammo} />}{weakElement && <Gf2Tag strong icon={gf2ElementIcon(weakElement)} label={weakElement} />}</> : <span className="text-base text-gray-400">미확인</span>}</dd></div>
-    </dl>
-  </>;
+  </DetailHeading>;
 
-  const profileContent = failed ? null : <div className="space-y-4">
-    <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">{profile.map(([label, value]) => <div key={label} className="rounded-xl border border-white/10 bg-[#121212] px-3 py-2.5"><dt className="text-xs font-semibold text-gray-400">{label}</dt><dd className="mt-0.5 text-base text-gray-100">{value}</dd></div>)}</dl>
-    {doll?.description && <p className="max-w-[72ch] text-base leading-relaxed text-gray-200">{doll.description}</p>}
-  </div>;
+  const profileContent = failed ? null : <DetailProfile
+    facts={profile.filter(([label]) => label !== '성우').map(([label, value]) => ({ label, value }))}
+    intro={doll?.description || undefined}
+    lists={[
+      { title: '언어별 표기', items: splitLabeledList(doll?.names) },
+      { title: '성우', items: splitLabeledList(doll?.voice) },
+    ]}
+  />;
 
   const sections = parsed ? {
-    ...(parsed.stats.length ? { stats: { note: '기본 능력치', content: <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">{parsed.stats.map(stat => <div key={stat.label} className="rounded-xl border border-white/10 bg-[#121212] px-4 py-3">
-      <dt className="flex items-center gap-2 text-sm font-semibold text-gray-400"><HideOnError src={gf2StatIcon(stat.label)} alt="" className="h-5 w-5" />{stat.label}</dt>
-      <dd className="mt-1.5 text-xl font-black tabular-nums">{stat.value}</dd>
-    </div>)}</dl> } } : {}),
+    ...(parsed.stats.length ? { stats: { note: '기본 능력치', content: <LevelStats accent={ACCENT} levels={[]} index={0} onIndexChange={() => {}} rows={parsed.stats.map(stat => ({ label: stat.label, value: stat.value }))} /> } } : {}),
     skills: { content: <>
       <div className="space-y-4">{parsed.skills.map(({ key, label, image, parts }) => {
         const [main, ...rest] = parts;

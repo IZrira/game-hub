@@ -6,6 +6,7 @@ import SEO from '../../common-hub/components/SEO';
 import { azurCharacterDescription, azurCharacterTitle, isAzurCharacterIndexable } from '../../common-hub/utils/pageSeo.js';
 import PageHeader from '../../common-hub/components/PageHeader';
 import CharacterDetailLayout from '../../common-hub/components/characterDetail/CharacterDetailLayout';
+import { DetailHeading, DetailProfile, splitLabeledList } from '../../common-hub/components/characterDetail/DetailProfile';
 import NotFound from '../../common-hub/pages/NotFound';
 import { AzurTag, AZUR_DATA_NOTE } from '../components/AzurNavigation';
 import { AzurTermProvider, AzurText, parseAzurTerms } from '../components/AzurTermText';
@@ -79,44 +80,36 @@ const CharacterDetailAzur: React.FC = () => {
     <HideOnError eager src={azurPortrait(character.name)} alt={`${character.name} 일러스트`} className="h-full w-full object-contain" />
   </div>;
 
-  const heading = <>
-    <div className="flex items-start gap-3">
-      <div className="min-w-0">
-        <p className="text-sm text-gray-400">아주르 프로밀리아 캐릭터</p>
-        <h1 className="mt-1 text-4xl font-black leading-tight tracking-tight text-white md:text-5xl">{character.name}</h1>
-      </div>
-      <div className="ml-auto flex shrink-0 items-center gap-2">
-        <button type="button" onClick={handleShare} aria-label="공유하기" title="공유하기" className="rounded-xl border border-white/10 bg-white/5 p-2 text-gray-400 transition-colors hover:text-white"><Share2 size={14} /></button>
-        <button type="button" onClick={handleDownloadImage} aria-label="이미지 저장" title="이미지 저장" className="rounded-xl border border-white/10 bg-white/5 p-2 text-gray-400 transition-colors hover:text-white"><Download size={14} /></button>
-      </div>
-    </div>
-    {character.rarity && <HideOnError src={azurRarityIcon(character.rarity)} alt={character.rarity} className="mt-3 h-5 w-fit" />}
+  const heading = <DetailHeading
+    accent={AZUR_ACCENT}
+    label="아주르 프로밀리아 캐릭터"
+    name={character.name}
+    badges={ready ? [
+      { label: '등급', value: character.rarity ? <><HideOnError src={azurRarityIcon(character.rarity)} alt="" className="h-4 w-auto" />{character.rarity}</> : '미입력' },
+      { label: '전략 직업', value: character.job ? <AzurTag icon={azurJobIcon(character.job)} label={character.job} /> : '미입력' },
+      { label: '원소', accent: true, value: character.elements.length ? <span className="inline-flex flex-wrap gap-x-3">{character.elements.map(element => <AzurTag key={element} icon={azurElementIcon(element)} label={element} />)}</span> : '미입력' },
+    ] : []}
+    actions={<>
+      <button type="button" onClick={handleShare} aria-label="공유하기" title="공유하기" className="rounded-xl border border-white/10 bg-white/5 p-2 text-gray-400 transition-colors hover:text-white"><Share2 size={14} /></button>
+      <button type="button" onClick={handleDownloadImage} aria-label="이미지 저장" title="이미지 저장" className="rounded-xl border border-white/10 bg-white/5 p-2 text-gray-400 transition-colors hover:text-white"><Download size={14} /></button>
+    </>}
+  >
     {notice && <p role="status" className="mt-3 text-sm font-semibold text-sky-200">{notice}</p>}
-    {!ready ? <div className="mt-6 rounded-2xl border border-white/10 bg-[#121212] p-6">
+    {!ready && <div className="mt-6 rounded-2xl border border-white/10 bg-[#121212] p-6">
       <p className="text-lg font-bold">아직 정리하지 않은 캐릭터입니다.</p>
       <p className="mt-2 text-base leading-relaxed text-gray-300">이름만 등록되어 있습니다. 스킬·직업·원소는 정리하는 대로 채웁니다. <Link to="/gallery/azur/characters" className="text-sky-300 underline">캐릭터 도감</Link>에서 정리된 캐릭터를 볼 수 있습니다.</p>
-    </div> : <dl className="mt-4 grid gap-3 sm:grid-cols-3">
-      <div className="rounded-2xl border border-white/10 bg-[#121212] px-4 py-3.5"><dt className="text-sm font-semibold text-gray-400">전략 직업</dt><dd className="mt-2">{character.job ? <AzurTag strong icon={azurJobIcon(character.job)} label={character.job} /> : <span className="text-base text-gray-400">미입력</span>}</dd></div>
-      <div className="rounded-2xl border border-white/10 bg-[#121212] px-4 py-3.5"><dt className="text-sm font-semibold text-gray-400">원소</dt><dd className="mt-2 flex flex-wrap gap-x-4">{character.elements.length ? character.elements.map(element => <AzurTag key={element} strong icon={azurElementIcon(element)} label={element} />) : <span className="text-base text-gray-400">미입력</span>}</dd></div>
-      <div className="rounded-2xl border border-white/10 bg-[#121212] px-4 py-3.5"><dt className="text-sm font-semibold text-gray-400">등급</dt><dd className="mt-2 text-base font-bold">{character.rarity || <span className="font-normal text-gray-400">미입력</span>}</dd></div>
-    </dl>}
-  </>;
-
-  const profileContent = ready ? <div className="space-y-4">
-    {profile.length > 0 && <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">{profile.map(([label, value]) => <div key={label} className="rounded-xl border border-white/10 bg-[#121212] px-3 py-2.5"><dt className="text-xs font-semibold text-gray-400">{label}</dt><dd className="mt-0.5 text-base text-gray-100">{value}</dd></div>)}</dl>}
-    {(character.names || character.voice) && <div className="grid gap-4 rounded-2xl border border-white/10 bg-[#121212] p-4 sm:grid-cols-2">
-      {character.names && <div><p className="text-sm font-bold text-gray-400">언어별 표기</p><div className="mt-2 space-y-1 text-base text-gray-100">{splitLines(character.names).map(line => <p key={line}>{line}</p>)}</div></div>}
-      {character.voice && <div><p className="text-sm font-bold text-gray-400">성우</p><div className="mt-2 space-y-1 text-base text-gray-100">{splitLines(character.voice).map(line => <p key={line}>{line}</p>)}</div></div>}
     </div>}
-    <div>
-      <p className="text-sm font-bold text-gray-400">전투 포지션</p>
-      {positions.length ? <>
-        <div className="mt-2 flex flex-wrap gap-2">{positions.map(position => <span key={position.name} className="rounded-full border border-sky-400/30 bg-sky-400/10 px-3 py-1 text-sm font-bold text-sky-200">{position.name}</span>)}</div>
-        <ul className="mt-3 space-y-2">{positions.map(position => <li key={position.name} className="rounded-xl border border-white/10 bg-[#121212] px-4 py-3 text-base leading-relaxed text-gray-200"><span className="font-bold text-sky-200">{position.name}</span> · <AzurText text={position.text} /></li>)}</ul>
-      </> : <p className="mt-2 text-base text-gray-300">전투 포지션 설명이 아직 공개되지 않았습니다.</p>}
-    </div>
-    {character.description && <div className="max-w-[72ch] space-y-2 text-base leading-relaxed text-gray-200">{splitLines(character.description).map((line, index) => <p key={index}>{line}</p>)}</div>}
-  </div> : null;
+  </DetailHeading>;
+
+  const profileContent = ready ? <DetailProfile
+    facts={profile.map(([label, value]) => ({ label, value }))}
+    tags={{ title: '전투 포지션', items: positions.map(position => ({ name: position.name, text: <AzurText text={position.text} /> })) }}
+    intro={character.description ? splitLines(character.description).map((line, index) => <p key={index}>{line}</p>) : undefined}
+    lists={[
+      { title: '언어별 표기', items: splitLabeledList(character.names) },
+      { title: '성우', items: splitLabeledList(character.voice) },
+    ]}
+  /> : null;
 
   const sections = ready ? {
     skills: { content: <div className="space-y-4">{SKILLS.map(({ key, label, image }) => {
