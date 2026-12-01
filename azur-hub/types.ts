@@ -23,21 +23,82 @@ export interface AzurCharacter {
   kiboPartner: string;
 }
 
-/** 키보 (azur-hub/data/kibo.json, 원본은 Notion 「키보 DB」). 번호는 도감 번호, 이미지는 기본·이색·특수 그림. 빈 칸은 자료 미공개. */
+/** 키보 한 종 (azur-hub/data/kibo.json). 번호는 현재 게임 도감 번호("001", 특이체 "011A"), id는 게임 내부 ID로 이미지 파일 이름이다. */
 export interface AzurKibo {
-  no: number;
+  id: string;
+  no: string;
+  /** 주소에 쓰는 번호: "1", "11a" */
+  slug: string;
   name: string;
-  variants: Array<{ label: string; file: string }>;
-  names: string;
-  description: string;
-  classification: string;
+  /** 특이체 */
+  special: boolean;
   elements: string[];
-  type: string;
-  farm: string[];
-  mount: string[];
-  stage: string;
-  height: number | null;
+  /** 전투 역할: 화력·격파·보조·회복 */
+  role: string;
+  /** 계열, 예: ["이형 계열", "야수형"] */
+  race: string[];
   size: string;
-  /** "이름(단계) → 이름(단계)" */
-  growth: string;
+  /** 대전 성향, 예: ["원거리", "성장"] */
+  duel: string[];
+  description: string;
+  starName: string;
+  /** 도감 조사 보상 재료 */
+  rewards: string[];
+  /** 획득 안내 문구 */
+  hint: string;
+  /** 탈것 이동 방식: 지상·글라이더·비행·수영 */
+  mount: string[];
+  /** 하우징 작업 */
+  works: string[];
+  regions: string[];
+  habitats: number;
+  nightOnly: boolean;
+  bossOnly: boolean;
+  hasBoss: boolean;
+  evolution: { group: string; chain: Array<{ id: string; level: number | null }> } | null;
+  /** 언어별 표기(있는 키보만) */
+  names: string;
+  /** 일러스트·카드 그림이 있는지 */
+  art: boolean;
+  card: boolean;
+}
+
+export interface AzurKiboSkill {
+  kind: string;
+  name: string;
+  icon: string;
+  color: string;
+  /** {0}, {1} 자리에 레벨별 수치가 들어간다. */
+  text: string;
+  /** 레벨 1~5 수치. 없으면 문장에 수치가 이미 들어 있다. */
+  levels?: string[][];
+}
+
+export interface AzurKiboGene {
+  name: string;
+  kind: string;
+  family: string;
+  element?: string;
+  grades?: string;
+  text: string;
+}
+
+export interface AzurKiboPlace { region: string; near: string; count: number; day?: boolean; night?: boolean }
+
+/** 키보 상세 (azur-hub/data/kibo-details.json, 상세 화면에서만 불러온다). */
+export interface AzurKiboDetail {
+  fieldSkills: AzurKiboSkill[];
+  duelSkills: AzurKiboSkill[];
+  genes: { innate: string[]; recommended: string[]; shiny: string[] };
+  work: Array<{ work: string; baseScore: string }>;
+  talentNote: string;
+  talents: Array<{ work: string; name: string; text: string; levels: string[] }>;
+  places: AzurKiboPlace[];
+  bossPlaces: AzurKiboPlace[];
+  mates: string[];
+}
+
+export interface AzurKiboDetails {
+  genes: Record<string, AzurKiboGene>;
+  kibo: Record<string, AzurKiboDetail>;
 }

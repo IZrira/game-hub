@@ -269,7 +269,7 @@ function validateGeneratedUrls(urlList, wwCharacterIds) {
     /^\/gallery\/aniimo\/location\/[^/]+$/,
     /^\/gallery\/azur(?:\/(?:characters|kibo|elements))?$/,
     /^\/gallery\/azur\/character\/[^/]+$/,
-    /^\/gallery\/azur\/kibo\/\d+$/
+    /^\/gallery\/azur\/kibo\/\d+[a-z]?$/
   ];
   const invalidRouteUrls = urlList.filter(url => {
     const pathname = new URL(url).pathname;
@@ -620,10 +620,10 @@ ${entries.map(e => e.xmlNode).join('')}</urlset>
       if (isAzurCharacterIndexable(character)) addEntry(azurEntries, url, azurCharacterLastmod, '0.8', 'weekly');
       else appOnlyPaths.add('/gallery/azur/character/' + character.name.normalize('NFC'));
     }
-    const azurKibo = JSON.parse(fs.readFileSync(AZUR_KIBO_FILE, 'utf8')).sort((a, b) => a.no - b.no);
+    const azurKibo = JSON.parse(fs.readFileSync(AZUR_KIBO_FILE, 'utf8'));
     for (const kibo of azurKibo) {
-      if (isAzurKiboIndexable(kibo)) addEntry(azurEntries, `${BASE_URL}/gallery/azur/kibo/${kibo.no}`, azurKiboLastmod, '0.6', 'weekly');
-      else appOnlyPaths.add('/gallery/azur/kibo/' + kibo.no);
+      if (isAzurKiboIndexable(kibo)) addEntry(azurEntries, `${BASE_URL}/gallery/azur/kibo/${kibo.slug}`, azurKiboLastmod, '0.6', 'weekly');
+      else appOnlyPaths.add('/gallery/azur/kibo/' + kibo.slug);
     }
 
     writeSubSitemap('sitemap-aniimo.xml', aniimoEntries);

@@ -1,11 +1,11 @@
 import { REPOSITORY_IMAGE_BASE } from '../../common-hub/utils/imageSources';
 import characterData from '../data/characters.json';
 import kiboData from '../data/kibo.json';
-import type { AzurCharacter, AzurKibo } from '../types';
+import type { AzurCharacter, AzurKibo, AzurKiboDetails } from '../types';
 
 export const AZUR_ACCENT = '#38bdf8';
 export const AZUR_CHARACTERS = (characterData as AzurCharacter[]).slice().sort((a, b) => a.releaseOrder - b.releaseOrder);
-export const AZUR_KIBO = (kiboData as AzurKibo[]).slice().sort((a, b) => a.no - b.no);
+export const AZUR_KIBO = kiboData as AzurKibo[];
 export const AZUR_JOBS = ['폭발', '파괴', '맹공', '증폭', '부여'] as const;
 export const AZUR_ELEMENTS = ['불', '얼음', '나무', '바람', '땅', '번개', '물', '빛', '어둠', '무'] as const;
 
@@ -20,15 +20,20 @@ export const azurSkillImage = (name: string, file: string) => image(`skills/${na
 export const azurElementIcon = (element: string) => image(`common/attribute/${element}.webp`);
 export const azurJobIcon = (job: string) => image(`common/class/${job}.webp`);
 export const azurRarityIcon = (rarity: string) => image(`common/rarity/${rarity}.webp`);
-export const azurKiboImage = (file: string) => image(`kibo/${file}`);
-export const azurKiboPath = (no: number) => `/gallery/azur/kibo/${no}`;
-export const findAzurKibo = (no: number) => AZUR_KIBO.find(kibo => kibo.no === no);
-/** "새싹 여우(유년기) → 솜꼬리 여우(성장기)" → [{ name, stage, kibo }] */
-export const parseKiboGrowth = (growth: string) => growth.split('→').map(part => part.trim()).filter(Boolean).map(part => {
-  const match = part.match(/^(.*)\(([^()]*)\)$/);
-  const name = (match ? match[1] : part).trim();
-  return { name, stage: match ? match[2] : '', kibo: AZUR_KIBO.find(kibo => kibo.name === name) };
-});
+/** 키보 그림: art(배경 없는 일러스트)·card(목록 카드)·bg(서식 배경)·icon(작은 얼굴)·skill(스킬 아이콘). */
+export const azurKiboImage = (kind: 'art' | 'card' | 'bg' | 'icon' | 'skill', file: string) => image(`kibo/${kind}/${file}.webp`);
+export const azurGeneTypeIcon = (family: string) => image(`common/gene-type/${GENE_FAMILY_ICON[family] ?? 1}.webp`);
+export const azurWorkIcon = (work: string) => image(`common/housing/labor-${WORK_ICON[work] ?? 5}.webp`);
+const GENE_FAMILY_ICON: Record<string, number> = { '피해 증가 계열': 1, '특수 효과 계열': 2, '생존 강화 계열': 3 };
+const WORK_ICON: Record<string, number> = { 점화: 1, 수작업: 2, 벌목: 3, 원소: 4, 경작: 5, 물주기: 6, 채굴: 7, 시터: 9, 단조: 11 };
+export const AZUR_KIBO_ROLES = ['화력', '격파', '보조', '회복'] as const;
+export const formatKiboNo = (kibo: Pick<AzurKibo, 'no'>) => `No.${kibo.no}`;
+export const azurKiboPath = (kibo: Pick<AzurKibo, 'slug'>) => `/gallery/azur/kibo/${kibo.slug}`;
+export const findAzurKibo = (slug: string) => AZUR_KIBO.find(kibo => kibo.slug === slug.toLowerCase());
+export const findAzurKiboById = (id: string) => AZUR_KIBO.find(kibo => kibo.id === id);
+/** 스킬 문장의 {0}, {1} 자리에 고른 레벨의 수치를 넣는다. */
+export const fillKiboSkill = (text: string, values: string[] = []) => text.replace(/\{(\d+)\}/g, (match, index) => values[Number(index)] ?? match);
+export const loadAzurKiboDetails = () => import('../data/kibo-details.json').then(module => module.default as unknown as AzurKiboDetails);
 export const azurGuideImage = (file: string) => image(`guides/attribute/${file}.webp`);
 
 export const splitLines = (value: string) => value.split('\n').map(line => line.trim()).filter(Boolean);

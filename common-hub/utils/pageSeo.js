@@ -100,20 +100,20 @@ export const isAzurKiboIndexable = kibo => Boolean(kibo.description);
 export const AZUR_TITLES = Object.freeze({
   hub: '아주르 프로밀리아 허브 | 캐릭터·키보 도감과 원소 상성',
   characters: '아주르 프로밀리아 캐릭터 도감 | 직업·원소·스킬',
-  kibo: '아주르 프로밀리아 키보 도감 | 원소·유형·성장 경로',
+  kibo: '아주르 프로밀리아 키보 도감 | 스킬·인자·진화·서식지',
   elements: '아주르 프로밀리아 원소 상성 | 유리·불리 원소 정리',
 });
 export const azurCharacterTitle = name => `${name} 스킬·전투 포지션 | 아주르 프로밀리아 캐릭터`;
 export const azurKiboTitle = name => `${name} 키보 정보 | 아주르 프로밀리아 키보 도감`;
 
 export const azurHubDescription = ({ characters, kibo }) =>
-  `아주르 프로밀리아 캐릭터 ${characters}명의 스킬과 전투 포지션, 키보 ${kibo}종의 원소·유형·성장 경로, 10원소 상성을 정리한 도감 허브입니다. 직업과 원소로 캐릭터를 찾아 상세 정보로 이동할 수 있습니다.`;
+  `아주르 프로밀리아 캐릭터 ${characters}명의 스킬과 전투 포지션, 키보 ${kibo}종의 스킬·인자·진화, 10원소 상성을 정리한 도감 허브입니다. 직업과 원소로 캐릭터를 찾아 상세 정보로 이동할 수 있습니다.`;
 export const azurCharactersDescription = count =>
   `아주르 프로밀리아 캐릭터 ${count}명을 전략 직업(폭발·파괴·맹공·증폭·부여)과 원소로 찾고 등급, 스킬, 전투 포지션 정보를 확인하세요. 캐릭터를 선택하면 상세 도감으로 이동합니다.`;
 export const azurKiboListDescription = count =>
-  `아주르 프로밀리아 키보 ${count}종의 도감 번호, 원소, 유형과 그림을 한곳에서 확인하세요. 키보를 선택하면 분류, 성장 단계, 농장 작업과 탈것 여부, 성장 경로를 볼 수 있습니다.`;
+  `아주르 프로밀리아 키보 ${count}종을 도감 번호 순서로 원소와 전투 역할별로 찾아보세요. 키보를 선택하면 스킬, 인자, 하우징 재능, 진화와 서식지를 볼 수 있습니다.`;
 export const AZUR_ELEMENTS_DESCRIPTION = '아주르 프로밀리아 7원소의 유리·불리 상성과 빛·어둠 관계, 적 원소별로 고를 공격 원소를 정리했습니다. 유리한 원소는 피해가 25% 늘고 불리한 원소는 25% 줄어듭니다.';
 export const azurCharacterDescription = ({ name, job, elements, rarity }) =>
   `아주르 프로밀리아 ${name}(${[rarity, job, elements.join('·')].filter(Boolean).join(' ')})의 기본 공격, 성명기, 성결기, 성휴기, 성사 스킬 효과와 전투 포지션, 프로필을 정리했습니다.`;
-export const azurKiboDescription = ({ name, no, elements, type }) =>
-  `아주르 프로밀리아 키보 ${name}(No.${String(no).padStart(3, '0')}${[elements.join('·'), type].filter(Boolean).length ? `, ${[elements.join('·'), type].filter(Boolean).join(' ')}` : ''})의 도감 설명, 분류, 성장 단계, 농장 작업, 탈것 여부와 성장 경로를 확인하세요.`;
+export const azurKiboDescription = ({ name, no, elements, role }) =>
+  `아주르 프로밀리아 키보 ${name}(No.${no}${[elements.join('·'), role].filter(Boolean).length ? `, ${[elements.join('·'), role].filter(Boolean).join(' ')}` : ''})의 필드 전투·대전 스킬, 인자, 하우징 재능, 진화와 서식지를 확인하세요.`;

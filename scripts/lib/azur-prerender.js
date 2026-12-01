@@ -12,7 +12,7 @@ const lines = value => String(value || '').split('\n').map(line => line.trim()).
 const blocks = value => String(value || '').split(/\n\s*\n/).map(lines).filter(block => block.length);
 const characterPath = name => `/gallery/azur/character/${encodeURIComponent(name)}`;
 const kiboPath = no => `/gallery/azur/kibo/${no}`;
-const kiboNo = no => `No.${String(no).padStart(3, '0')}`;
+const kiboNo = no => `No.${no}`;
 const HUB_NAV = '<nav aria-label="아주르 프로밀리아 메뉴"><ul><li><a href="/gallery/azur">아주르 프로밀리아 허브</a></li><li><a href="/gallery/azur/characters">캐릭터 도감</a></li><li><a href="/gallery/azur/kibo">키보 도감</a></li><li><a href="/gallery/azur/elements">원소 상성</a></li></ul></nav>';
 const SKILLS = [['basicAttack', '기본 공격'], ['skill', '성명기'], ['ultimate', '성결기'], ['switchSkill', '성휴기'], ['passive', '성사']];
 const ELEMENTS = ['불', '얼음', '나무', '바람', '땅', '번개', '물', '빛', '어둠', '무'];
@@ -21,7 +21,8 @@ export function loadAzurData(rootDir) {
   const read = file => JSON.parse(fs.readFileSync(path.join(rootDir, 'azur-hub', 'data', file), 'utf8'));
   return {
     characters: read('characters.json').sort((a, b) => a.releaseOrder - b.releaseOrder),
-    kibo: read('kibo.json').sort((a, b) => a.no - b.no),
+    kibo: read('kibo.json'),
+    kiboDetails: read('kibo-details.json'),
   };
 }
 
@@ -45,17 +46,29 @@ const characterHtml = (character, characters) => {
     + `<h2>다른 캐릭터</h2><ul>${others}</ul>${HUB_NAV}</article>`;
 };
 
-const kiboHtml = (kibo, allKibo) => {
-  const facts = [['원소', kibo.elements.join('·')], ['유형', kibo.type], ['분류', kibo.classification], ['성장 단계', kibo.stage], ['신장·체형', [kibo.height ? `${kibo.height}cm` : '', kibo.size ? `${kibo.size}형` : ''].filter(Boolean).join(' · ')], ['농장 작업', kibo.farm.join(', ') || '없음'], ['탈것', kibo.mount.join(', ') || '불가']].filter(([, value]) => value);
-  const growth = String(kibo.growth || '').split('→').map(part => part.trim()).filter(Boolean).map(part => {
-    const name = part.replace(/\([^()]*\)$/, '').trim();
-    const target = allKibo.find(candidate => candidate.name === name);
-    return `<li>${target && target.no !== kibo.no && isAzurKiboIndexable(target) ? `<a href="${kiboPath(target.no)}">${escapeHtml(part)}</a>` : escapeHtml(part)}</li>`;
+const kiboHtml = (kibo, allKibo, details) => {
+  const habitat = kibo.bossOnly ? '우두머리로만 나옴' : kibo.habitats ? `${kibo.regions.join(', ')} · ${kibo.habitats}곳` : '지도에 서식지 없음';
+  const facts = [['원소', kibo.elements.join('·')], ['전투 역할', kibo.role], ['계열', kibo.race.join(' · ')], ['크기', kibo.size], ['대전 성향', kibo.duel.join(' · ')], ['탈것', kibo.mount.join(' · ') || '불가'], ['하우징', kibo.works.join(', ') || '없음'], ['서식지', habitat], ['별빛 이름', kibo.starName], ['조사 보상', kibo.rewards.join(' · ')], ['획득', kibo.hint]].filter(([, value]) => value);
+  const byId = new Map(allKibo.map(item => [item.id, item]));
+  const growth = (kibo.evolution?.chain || []).map(step => {
+    const target = byId.get(step.id);
+    const label = `${target ? target.name : step.id}${step.level != null ? ` (Lv.${step.level}에 진화)` : ''}`;
+    return `<li>${target && target.id !== kibo.id && isAzurKiboIndexable(target) ? `<a href="${kiboPath(target.slug)}">${escapeHtml(label)}</a>` : escapeHtml(label)}</li>`;
   }).join('');
-  const others = allKibo.filter(other => other.no !== kibo.no && isAzurKiboIndexable(other)).map(other => `<li><a href="${kiboPath(other.no)}">${escapeHtml(`${kiboNo(other.no)} ${other.name}`)}</a></li>`).join('');
+  const detail = details?.kibo?.[kibo.id];
+  const fill = (skill, level) => skill.text.replace(/\{(\d+)\}/g, (match, index) => skill.levels?.[level]?.[Number(index)] ?? match);
+  const skills = list => list.map(skill => `<li><h3>${escapeHtml(`${skill.kind} · ${skill.name}`)}</h3><p>${escapeHtml(fill(skill, 0))}</p></li>`).join('');
+  const genes = detail ? [...detail.genes.innate, ...detail.genes.recommended, ...detail.genes.shiny].map(id => details.genes[id]).filter(Boolean)
+    .map(gene => `<li>${escapeHtml(`${gene.name}(${gene.kind}): ${gene.text}`)}</li>`).join('') : '';
+  const talents = detail ? detail.talents.map(talent => `<li>${escapeHtml(`${talent.name}: ${talent.text}`)}</li>`).join('') : '';
+  const others = allKibo.filter(other => other.id !== kibo.id && isAzurKiboIndexable(other)).map(other => `<li><a href="${kiboPath(other.slug)}">${escapeHtml(`${kiboNo(other.no)} ${other.name}`)}</a></li>`).join('');
   return `<article><p><a href="/gallery/azur">아주르 프로밀리아 허브</a> &gt; <a href="/gallery/azur/kibo">키보 도감</a></p><h1>${escapeHtml(kibo.name)}</h1><p>${kiboNo(kibo.no)}</p>`
     + `<p>${escapeHtml(kibo.description)}</p><dl>${facts.map(([label, value]) => `<dt>${label}</dt><dd>${escapeHtml(value)}</dd>`).join('')}</dl>`
-    + (growth ? `<h2>성장 경로</h2><ol>${growth}</ol>` : '')
+    + (growth ? `<h2>진화</h2><ol>${growth}</ol>` : '')
+    + (detail?.fieldSkills.length ? `<h2>필드 전투 스킬 (레벨 1)</h2><ul>${skills(detail.fieldSkills)}</ul>` : '')
+    + (detail?.duelSkills.length ? `<h2>키보 대전 스킬</h2><ul>${skills(detail.duelSkills)}</ul>` : '')
+    + (genes ? `<h2>인자</h2><ul>${genes}</ul>` : '')
+    + (talents ? `<h2>하우징 재능</h2><ul>${talents}</ul>` : '')
     + (kibo.names ? `<h2>언어별 표기</h2>${lines(kibo.names).map(line => `<p>${escapeHtml(line)}</p>`).join('')}` : '')
     + `<h2>다른 키보</h2><ul>${others}</ul>${HUB_NAV}</article>`;
 };
@@ -63,7 +76,7 @@ const kiboHtml = (kibo, allKibo) => {
 /** 아주르 경로면 { title, description, content }, 아니면 null. */
 export function getAzurPrerender(routePath, rootDir) {
   if (!routePath.startsWith('/gallery/azur')) return null;
-  const { characters, kibo } = loadAzurData(rootDir);
+  const { characters, kibo, kiboDetails } = loadAzurData(rootDir);
   const filled = characters.filter(isAzurCharacterIndexable);
   const characterList = list => `<ul>${list.map(character => `<li><a href="${characterPath(character.name)}">${escapeHtml(`${character.name} · ${character.rarity} ${character.job} · ${character.elements.join('·')}`)}</a></li>`).join('')}</ul>`;
   const jobList = `<ul>${Object.entries(JOB_DESCRIPTIONS).map(([job, text]) => `<li><strong>${job}</strong> — ${escapeHtml(text)}</li>`).join('')}</ul>`;
@@ -86,7 +99,7 @@ export function getAzurPrerender(routePath, rootDir) {
     const description = azurKiboListDescription(kibo.length);
     return {
       title: AZUR_TITLES.kibo, description,
-      content: `<article><p><a href="/gallery/azur">아주르 프로밀리아 허브</a></p><h1>아주르 프로밀리아 키보 도감</h1><p>${escapeHtml(description)}</p><ul>${kibo.map(item => `<li>${isAzurKiboIndexable(item) ? `<a href="${kiboPath(item.no)}">${escapeHtml(`${kiboNo(item.no)} ${item.name}`)}</a>` : escapeHtml(`${kiboNo(item.no)} ${item.name}`)}${item.elements.length ? ` · ${escapeHtml(item.elements.join('·'))}` : ''}${item.type ? ` · ${escapeHtml(item.type)}` : ''}</li>`).join('')}</ul>${HUB_NAV}</article>`,
+      content: `<article><p><a href="/gallery/azur">아주르 프로밀리아 허브</a></p><h1>아주르 프로밀리아 키보 도감</h1><p>${escapeHtml(description)}</p><ul>${kibo.map(item => `<li>${isAzurKiboIndexable(item) ? `<a href="${kiboPath(item.slug)}">${escapeHtml(`${kiboNo(item.no)} ${item.name}`)}</a>` : escapeHtml(`${kiboNo(item.no)} ${item.name}`)}${item.elements.length ? ` · ${escapeHtml(item.elements.join('·'))}` : ''}${item.role ? ` · ${escapeHtml(item.role)}` : ''}</li>`).join('')}</ul>${HUB_NAV}</article>`,
     };
   }
   if (routePath === '/gallery/azur/elements') {
@@ -106,11 +119,11 @@ export function getAzurPrerender(routePath, rootDir) {
     if (!character) return null;
     return { title: azurCharacterTitle(character.name), description: azurCharacterDescription(character), content: characterHtml(character, characters) };
   }
-  const kiboMatch = routePath.match(/^\/gallery\/azur\/kibo\/(\d+)$/);
+  const kiboMatch = routePath.match(/^\/gallery\/azur\/kibo\/(\d+[a-z]?)$/);
   if (kiboMatch) {
-    const item = kibo.find(candidate => candidate.no === Number(kiboMatch[1]));
+    const item = kibo.find(candidate => candidate.slug === kiboMatch[1]);
     if (!item) return null;
-    return { title: azurKiboTitle(item.name), description: azurKiboDescription(item), content: kiboHtml(item, kibo) };
+    return { title: azurKiboTitle(item.name), description: azurKiboDescription(item), content: kiboHtml(item, kibo, kiboDetails) };
   }
   return null;
 }

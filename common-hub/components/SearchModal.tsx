@@ -553,7 +553,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
           });
         });
       (azurData?.kibo || [])
-        .filter(k => norm(k.name).includes(q) || (k.elements || []).some((el: string) => norm(el).includes(q)) || (k.type && norm(k.type).includes(q)))
+        .filter(k => norm(k.name).includes(q) || (k.elements || []).some((el: string) => norm(el).includes(q)) || (k.role && norm(k.role).includes(q)))
         .slice(0, activeTab === 'all' ? 3 : 8)
         .forEach(k => {
           weapons.push({
@@ -561,9 +561,9 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
             type: '키보',
             game: 'azur',
             gameLabel: cfg.gameName,
-            routePath: [cfg.gameName, '키보 도감', `No.${String(k.no).padStart(3, '0')}`],
+            routePath: [cfg.gameName, '키보 도감', `No.${k.no}`],
             description: k.description ? k.description.slice(0, 70) + (k.description.length > 70 ? '...' : '') : undefined,
-            url: `/gallery/azur/kibo/${k.no}`
+            url: `/gallery/azur/kibo/${k.slug}`
           });
         });
     }
