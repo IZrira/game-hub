@@ -23,6 +23,8 @@ export interface CharacterDetailLayoutProps {
   sections: Partial<Record<BodySlotId, DetailSlotContent>>;
   /** 칸 아래 공통 꼬리(오류 제보·리뷰 보드 등). */
   children?: React.ReactNode;
+  /** 히어로 영역 참조(이미지 저장 캡처 등). */
+  heroRef?: React.Ref<HTMLElement>;
 }
 
 const SlotBadge: React.FC<{ num: number; accent: string; size: 'sm' | 'md' }> = ({ num, accent, size }) => (
@@ -45,6 +47,7 @@ export const CharacterDetailLayout: React.FC<CharacterDetailLayoutProps> = ({
   profile,
   sections,
   children,
+  heroRef,
 }) => {
   const hasProfile = profile != null;
   const sectionKeys = Object.keys(sections).sort().join(',');
@@ -77,6 +80,7 @@ export const CharacterDetailLayout: React.FC<CharacterDetailLayoutProps> = ({
       {tabs.length > 0 && <DetailStickyNav variant="numbered" tabs={tabs} activeColor={accent} />}
 
       <section
+        ref={heroRef}
         id={hasProfile ? 'profile' : undefined}
         aria-labelledby={hasProfile ? 'profile-h' : undefined}
         className="mt-4 grid gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
