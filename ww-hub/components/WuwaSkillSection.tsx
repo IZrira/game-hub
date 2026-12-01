@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import DetailSubHeading from '../../common-hub/components/characterDetail/DetailSubHeading';
 import { SkillDetail } from '../../common-hub/types';
 import { WuwaCharacter } from '../types';
 import { Shield, Sparkles, Zap, Sword, Activity, Flame } from 'lucide-react';
@@ -120,10 +121,7 @@ const WuwaSkillSection: React.FC<WuwaSkillSectionProps> = ({ char, theme, render
   return (
     <div className="space-y-16">
       <section className="space-y-10">
-        <div className="flex items-center gap-6 px-4">
-          <div className="flex items-center justify-center w-12 h-12 rounded-3xl border-2 font-black text-lg shadow-lg" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>06</div>
-          <h2 className="text-2xl font-black text-white tracking-tight uppercase leading-none py-1.5">{t('스킬 정보')}</h2>
-        </div>
+        <DetailSubHeading title={t('스킬 정보')} />
         
         <div className="flex flex-col gap-10">
           <div className="flex flex-wrap gap-4 justify-center md:justify-start">

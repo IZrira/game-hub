@@ -1,4 +1,5 @@
 import React from 'react';
+import DetailSubHeading from '../../common-hub/components/characterDetail/DetailSubHeading';
 import { useTranslation } from 'react-i18next';
 import { CDN_URL, safeEncodeURIComponent } from '../../common-hub/utils/assetManager';
 import { readableTextColor } from '../../common-hub/utils/colorContrast';
@@ -17,10 +18,7 @@ const WuwaResonanceChain: React.FC<WuwaResonanceChainProps> = ({ char, theme, re
 
   return (
     <section className="space-y-8">
-      <div className="flex items-center gap-6 px-4">
-        <div className="w-12 h-12 rounded-3xl border-2 flex items-center justify-center font-black text-lg shadow-lg" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>07</div>
-        <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight uppercase leading-none py-1.5">{t('공명 체인')}</h2>
-      </div>
+      <DetailSubHeading title={t('공명 체인')} />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {char.eidolons.map((eidolon: any, index: number) => {

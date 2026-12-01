@@ -34,7 +34,7 @@ import WuwaResonanceChain from '../components/WuwaResonanceChain';
 import SEO from '../../common-hub/components/SEO';
 import { getWwCharacterSeo } from '../../common-hub/utils/wwCharacterSeo.js';
 import PageHeader from '../../common-hub/components/PageHeader';
-import DetailStickyNav from '../../common-hub/components/DetailStickyNav';
+import CharacterDetailLayout from '../../common-hub/components/characterDetail/CharacterDetailLayout';
 import { useTranslation } from 'react-i18next';
 import { WuwaCharacter } from '../types';
 import { ELEMENT_COLORS } from '../data/formatter';
@@ -130,8 +130,6 @@ const CharacterDetail: React.FC = () => {
   );
   const [rawChar, setRawChar] = useState<any>(null);
   const [loadFailed, setLoadFailed] = useState(false);
-  const [isMetadataExpanded, setIsMetadataExpanded] = useState(false); // Default collapsed
-  const [isProfileExpanded, setIsProfileExpanded] = useState(false);   // New: Profile toggle
   const [levelIdx, setLevelIdx] = useState(8);
   
   const [gender, setGender] = useState<'m' | 'f'>('f');
@@ -139,7 +137,7 @@ const CharacterDetail: React.FC = () => {
   const [tooltip, setTooltip] = useState<{ title?: string; text: string; x: number; y: number; pinned?: boolean } | null>(null);
   const [selectedItem, setSelectedItem] = useState<string | null>(null);
   const [isCopied, setIsCopied] = useState(false);
-  const characterCardRef = useRef<HTMLDivElement>(null);
+  const characterCardRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const handleOutsideClick = () => {
@@ -512,13 +510,13 @@ const CharacterDetail: React.FC = () => {
     });
   };
 
-  const getIllustrationUrl = () => {
+  const getIllustrationUrl = (skin: string | null = selectedSkin) => {
     const folder = char.folderName || t(char.name);
     const roverInfo = resolveRoverImageInfo(folder, char.attribute, gender);
     if (roverInfo) {
       return char.fixedUrl || roverInfo.url;
     }
-    if (selectedSkin && skinUrls[selectedSkin]) return skinUrls[selectedSkin];
+    if (skin && skinUrls[skin]) return skinUrls[skin];
 
     const base = `${CDN_URL}/ww%20images/skills/${safeEncodeURIComponent(folder)}/`;
     const fileName = `${safeEncodeURIComponent(folder)}.webp`;
@@ -685,9 +683,147 @@ const CharacterDetail: React.FC = () => {
     );
   }
 
+  const galleryItems: Array<{ key: string; label: string; src: string; base: boolean }> = [
+    { key: 'base', label: t('기본'), src: getIllustrationUrl(null), base: true },
+    ...availableSkins.map(skin => ({ key: skin, label: t(skinLabel(skin)), src: skinUrls[skin], base: false })),
+  ];
+
+  const detailSections = {
+    stats: {
+      content: (
+        <div className="space-y-6 rounded-2xl border border-white/10 bg-[#121212] p-6">
+          <div className="flex justify-end border-b border-white/5 pb-6">
+            <div className="flex flex-col gap-1.5 flex-1 max-w-md relative pt-6">
+              {/* Floating Level Label */}
+              <div
+                className="pointer-events-none absolute top-0 -translate-x-1/2 rounded px-2 py-0.5 text-xs font-black text-black transition-[left] duration-75"
+                style={{
+                  left: `${(levelIdx / 8) * 100}%`,
+                  backgroundColor: theme.primary,
+                  color: textOn(theme.primary),
+                  boxShadow: `0 0 10px ${theme.primary}40`
+                }}
+              >
+                Lv.{currentLevel}
+              </div>
+              <input type="range" min="0" max="8" value={levelIdx} onChange={(e) => setLevelIdx(parseInt(e.target.value))} aria-label={t('레벨')} className="range-slider w-full" style={{ color: readableTextColor(theme.primary) }} />
+              <div className="flex justify-between text-[11px] font-black uppercase text-gray-400 px-0.5">
+                <span>1</span>
+                <span>90</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col">
+            <StatRow label={t("기초 HP")} value={calculateStat('hp')} color={theme.primary} />
+            <StatRow label={t("기초 공격력")} value={calculateStat('atk')} color={theme.primary} />
+            <StatRow label={t("기초 방어력")} value={calculateStat('def')} color={theme.primary} />
+          </div>
+        </div>
+      ),
+    },
+    growth: {
+      note: t('육성 재료'),
+      content: (
+        <div className="flex flex-col gap-6">
+          <div className="space-y-8 rounded-2xl border border-white/10 bg-[#121212] p-6 md:p-10">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-6">
+              <div className="flex items-center gap-4">
+                <Package size={22} className="text-gray-400" />
+                <span className="text-xl font-black">{t("돌파 재료")}</span>
+              </div>
+              <button onClick={handleCopyMaterials} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-gray-400 transition-colors hover:bg-white/10 hover:text-white">
+                {isCopied ? <CheckCircle2 size={14} className="text-green-500" /> : <Copy size={14} />}
+                {isCopied ? t('복사 완료!') : t('재료 리스트 복사')}
+              </button>
+            </div>
+            <div className="flex flex-wrap justify-center gap-8 px-4">
+              {char.materials_v2?.ascension?.map((m: any, i: number) => (<ItemIcon key={i} name={m.name} count={m.count} onClick={() => setSelectedItem(m.name)} />)) || <p className="text-gray-400">{t('데이터가 없습니다.')}</p>}
+            </div>
+          </div>
+          <div className="space-y-8 rounded-2xl border border-white/10 bg-[#121212] p-6 md:p-10">
+            <div className="flex items-center gap-4 border-b border-white/5 pb-6">
+              <Sparkles size={22} className="text-gray-400" />
+              <span className="text-xl font-black">{t("행적 재료")}</span>
+            </div>
+            <div className="flex flex-nowrap overflow-x-auto gap-6 pb-4 scrollbar-hide items-start justify-center">
+              {char.materials_v2?.traces?.map((m: any, i: number) => (<ItemIcon key={i} name={m.name} count={m.count} onClick={() => setSelectedItem(m.name)} />)) || <p className="text-gray-400">{t('데이터가 없습니다.')}</p>}
+              <div className="w-8 shrink-0" />
+            </div>
+          </div>
+        </div>
+      ),
+    },
+    skills: {
+      note: t('입력 가이드 · 스킬 · 공명 체인'),
+      content: (
+        <div className="space-y-12">
+          <div>
+            <WuwaSkillInput
+              char={char}
+              specialTerms={specialTerms}
+              setTooltip={setTooltip}
+              theme={theme}
+            />
+          </div>
+          <WuwaSkillSection
+            char={char}
+            theme={theme}
+            renderContent={renderTextWithHighlights}
+            setTooltip={setTooltip}
+            concertDissipation={char.concertDissipation}
+          />
+          <WuwaResonanceChain
+            char={char}
+            theme={theme}
+            renderContent={renderTextWithHighlights}
+            setTooltip={setTooltip}
+          />
+        </div>
+      ),
+    },
+    gear: {
+      note: t('무기 · 에코'),
+      content: (
+        <DeferredSection minHeight={320}>
+          <Suspense fallback={<DeferredFallback />}>
+            <WwEntityGraphSection character={char} theme={theme} />
+          </Suspense>
+        </DeferredSection>
+      ),
+    },
+    ...(hasParties ? {
+      party: {
+        note: t('추천 파티 조합'),
+        content: (
+          <DeferredSection minHeight={320}>
+            <Suspense fallback={<DeferredFallback />}>
+              <SynergyDeck characterName={char?.id || charName || ''} gameId="ww" theme={theme} hideHeader className="!mt-0" />
+            </Suspense>
+          </DeferredSection>
+        ),
+      },
+    } : {}),
+    gallery: {
+      note: galleryItems.length > 1 ? `${t('스킨')} ${galleryItems.length - 1}${t('종')}` : undefined,
+      content: (
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {galleryItems.map(item => (
+            <li key={item.key} className="overflow-hidden rounded-2xl border border-white/10 bg-[#121212]">
+              <div className="aspect-[3/4] bg-[#0f0f0f]">
+                <RecoverableImage src={item.src} alt={`${t(char.name)} ${item.label}`} loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
+              </div>
+              <p className="flex items-center justify-between gap-2 px-4 py-3 text-base font-bold">{item.base ? t(char.name) : item.label}<span className="shrink-0 text-sm font-semibold text-gray-400">{item.base ? t('기본') : t('스킨')}</span></p>
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+  };
+
   return (
     <div className="min-h-[100dvh] bg-[#0a0a0a] pb-24 font-sans selection:bg-brand-primary text-white overflow-visible break-keep relative">
-      <SEO 
+      <SEO
         title={getWwCharacterSeo({ name: t(char.name), attribute: t(char.attribute), weaponType: t(char.weaponType) }).title}
         description={getWwCharacterSeo({ name: t(char.name), attribute: t(char.attribute), weaponType: t(char.weaponType) }).description}
         image={getIllustrationUrl()}
@@ -705,10 +841,10 @@ const CharacterDetail: React.FC = () => {
       />
       {/* Tooltip / Popover */}
       {tooltip && (
-        <div 
+        <div
           className="fixed z-[1000] max-w-[calc(100vw-32px)] sm:max-w-[480px] w-max bg-[#121216]/95 backdrop-blur-2xl border border-white/20 rounded-2xl p-4 sm:p-5 shadow-[0_20px_50px_rgba(0,0,0,0.8)] animate-in fade-in zoom-in-95 duration-200"
-          style={{ 
-            left: Math.max(16, Math.min(window.innerWidth - 16, tooltip.x)), 
+          style={{
+            left: Math.max(16, Math.min(window.innerWidth - 16, tooltip.x)),
             top: tooltip.y + 8,
             transform: tooltip.x > window.innerWidth * 0.7 ? 'translateX(-85%)' : tooltip.x < window.innerWidth * 0.3 ? 'translateX(-15%)' : 'translateX(-50%)'
           }}
@@ -718,8 +854,8 @@ const CharacterDetail: React.FC = () => {
             <span className="font-black text-amber-400 text-sm flex items-center gap-1.5">
               <span>✦</span> {tooltip.title || t('용어 설명')}
             </span>
-            <button 
-              onClick={() => setTooltip(null)} 
+            <button
+              onClick={() => setTooltip(null)}
               className="w-6 h-6 rounded-lg bg-white/5 hover:bg-white/15 text-gray-400 hover:text-white flex items-center justify-center text-xs transition-colors"
             >
               ✕
@@ -741,205 +877,110 @@ const CharacterDetail: React.FC = () => {
         </Suspense>
       )}
 
-
-
       {/* Page Header */}
       <PageHeader gameId={gameId} category={t("캐릭터")} title={t(char.name)} />
 
-      <DetailStickyNav
-        tabs={[
-          { id: 'overview', label: t('개요') },
-          { id: 'stats', label: t('기본 스탯') },
-          { id: 'materials', label: t('육성 재료') },
-          { id: 'skills', label: t('스킬') },
-          { id: 'resonance-chain', label: t('공명 체인') },
-          { id: 'equipment', label: t('종결 장비') },
-          ...(hasParties ? [{ id: 'synergy', label: t('추천 파티') }] : [])
-        ]}
-        activeColor={theme.primary}
-      />
-
-      <div className="max-w-[1600px] mx-auto px-4 md:px-8 mt-4 space-y-6">
-        {/* Profile Header: Image & Consolidated Info */}
-        <div id="overview" className="relative grid grid-cols-1 lg:grid-cols-[500px_1fr] gap-8 items-start border-b border-white/5 pb-8 scroll-mt-28">
-          
-          {/* Left: Image with Integrated Info Overlay */}
-          <div className="relative group overflow-hidden rounded-3xl border border-white/10 bg-[#0f0f0f] aspect-[3/4.5] lg:aspect-auto lg:h-[min(750px,calc(100dvh-17rem))] lg:min-h-[480px]">
-            <RecoverableImage
-              src={getIllustrationUrl()} 
-              alt={`${t(char.name)} - ${t('리라 아카이브 캐릭터 정보 및 세팅 가이드')}`} 
-              className="w-full h-full object-cover lg:object-top group-hover:scale-105 transition-transform duration-1000"
-              fetchPriority="high"
-              decoding="async"
-            />
-            {/* Overlay Gradient */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-transparent" />
-            
-            {/* Integrated Info Overlay (Bottom-Left) */}
-            <div className="absolute bottom-8 left-8 right-8 space-y-3">
-              <div className="space-y-0.5">
-                <div className="flex items-center gap-2 text-brand-primary-text font-black uppercase text-xs tracking-widest opacity-80" style={{ color: readableTextColor(theme.primary) }}>
-                  <img key={char.attribute} src={`${ICON_COMMON_BASE}${safeEncodeURIComponent(`${char.attribute} 피해 부스트`)}.webp`} className="w-3.5 h-3.5 object-contain" alt="" onError={event => { event.currentTarget.hidden = true; }} />
-                  {t((char as any).weaponType || '')} | {t(char.attribute)}
-                </div>
-                <div className="flex items-end justify-between gap-4">
-                  <h1 className="text-3xl md:text-5xl font-black text-white tracking-tighter leading-tight drop-shadow-lg">
-                    {t(char.name)}
-                  </h1>
-                  <Link 
-                    to={`/gallery/${gameId}/character/${char.id}/guide`} 
-                    className="mb-1 flex items-center gap-2 rounded-xl border border-white/20 bg-brand-primary px-5 py-2.5 text-xs font-black text-white transition-colors hover:brightness-110 whitespace-nowrap"
-                    style={{ backgroundColor: theme.primary, color: textOn(theme.primary) }}
-                  >
-                    <BookOpen size={14} /> {t('세팅 공략')}
-                  </Link>
+      <div className="max-w-[1600px] mx-auto px-4 md:px-8">
+        <CharacterDetailLayout
+          accent={theme.primary}
+          heroRef={characterCardRef}
+          art={
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0f0f0f] aspect-[3/4]">
+              <RecoverableImage
+                src={getIllustrationUrl()}
+                alt={`${t(char.name)} - ${t('리라 아카이브 캐릭터 정보 및 세팅 가이드')}`}
+                className="w-full h-full object-cover object-top"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </div>
+          }
+          heading={
+            <>
+              <div className="flex items-start gap-3">
+                <p className="text-sm text-gray-400">{t('명조 (Wuthering Waves)')} {t('캐릭터')}</p>
+                <div className="flex items-center gap-2 ml-auto">
+                  <button onClick={handleShare} className="p-2 rounded-xl bg-white/5 border border-white/10 text-gray-400 hover:text-white transition-colors" title={t('공유하기')} aria-label={t('공유하기')}><Share2 size={14} /></button>
+                  <button onClick={handleDownloadImage} className="p-2 rounded-xl bg-white/5 border border-white/10 text-gray-400 hover:text-white transition-colors" title={t('이미지 저장')} aria-label={t('이미지 저장')}><Download size={14} /></button>
                 </div>
               </div>
-              
-              <div className="flex items-center justify-between">
-                <div className="flex gap-1">
+              <div className="mt-1 flex flex-wrap items-end justify-between gap-4">
+                <h1 className="text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
+                  {t(char.name)}
+                </h1>
+                <Link
+                  to={`/gallery/${gameId}/character/${char.id}/guide`}
+                  className="mb-1 flex items-center gap-2 rounded-xl border border-white/20 bg-brand-primary px-5 py-2.5 text-xs font-black text-white transition-colors hover:brightness-110 whitespace-nowrap"
+                  style={{ backgroundColor: theme.primary, color: textOn(theme.primary) }}
+                >
+                  <BookOpen size={14} /> {t('세팅 공략')}
+                </Link>
+              </div>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <span className="flex gap-0.5" aria-label={`${char.rarity}${t('성')}`}>
                   {Array.from({ length: char.rarity }).map((_, i) => (
-                    <Star key={i} size={18} fill={theme.primary} style={{ color: readableTextColor(theme.primary) }} className="drop-shadow-[0_0_8px_rgba(var(--theme-primary-rgb),0.6)]" />
+                    <Star key={i} size={18} fill={theme.primary} style={{ color: readableTextColor(theme.primary) }} />
                   ))}
-                </div>
-                {!char.unlockCondition && (
-                  <div className="rounded-lg border border-white/10 px-2 py-0.5 text-[11px] font-bold tracking-wide text-gray-400 opacity-70">
-                     Ver {char.releaseVersion || '1.0'}
-                  </div>
-                )}
+                </span>
+                <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm"><span className="text-gray-400">{t('무기 유형')}</span> <span className="font-semibold">{t((char as any).weaponType || '')}</span></span>
+                <span className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm">
+                  <img key={char.attribute} src={`${ICON_COMMON_BASE}${safeEncodeURIComponent(`${char.attribute} 피해 부스트`)}.webp`} className="w-3.5 h-3.5 object-contain" alt="" onError={event => { event.currentTarget.hidden = true; }} />
+                  <span className="text-gray-400">{t('전투 속성')}</span> <span className="font-semibold" style={{ color: readableTextColor(theme.primary) }}>{t(char.attribute)}</span>
+                </span>
+                {!char.unlockCondition && <span className="rounded-lg border border-white/10 px-2 py-0.5 text-[11px] font-bold tracking-wide text-gray-400">Ver {char.releaseVersion || '1.0'}</span>}
               </div>
-            </div>
-          </div>
-
-          {/* Right: Consolidated Controls and Summary */}
-          <div className="space-y-6 h-full flex flex-col">
-            
-            {/* 01. Active Controls (Gender / Share) */}
-            <div className="flex flex-wrap items-center gap-3 px-2">
-              {char.isRover && (
-                <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10 shadow-inner">
-                  <button onClick={() => setGender('m')} className={`rounded-lg px-5 py-1 text-[11px] font-black transition-colors ${gender === 'm' ? 'bg-brand-primary text-white' : 'text-gray-500 hover:text-gray-300'}`} style={gender === 'm' ? { backgroundColor: theme.primary } : {}}>{t('남성')}</button>
-                  <button onClick={() => setGender('f')} className={`rounded-lg px-5 py-1 text-[11px] font-black transition-colors ${gender === 'f' ? 'bg-brand-primary text-white' : 'text-gray-500 hover:text-gray-300'}`} style={gender === 'f' ? { backgroundColor: theme.primary } : {}}>{t('여성')}</button>
+              {(char.isRover || availableSkins.length > 0) && (
+                <div className="relative z-30 mt-4 flex flex-wrap items-center gap-3">
+                  {char.isRover && (
+                    <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10 shadow-inner">
+                      <button onClick={() => setGender('m')} className={`rounded-lg px-5 py-1 text-[11px] font-black transition-colors ${gender === 'm' ? 'bg-brand-primary text-white' : 'text-gray-500 hover:text-gray-300'}`} style={gender === 'm' ? { backgroundColor: theme.primary } : {}}>{t('남성')}</button>
+                      <button onClick={() => setGender('f')} className={`rounded-lg px-5 py-1 text-[11px] font-black transition-colors ${gender === 'f' ? 'bg-brand-primary text-white' : 'text-gray-500 hover:text-gray-300'}`} style={gender === 'f' ? { backgroundColor: theme.primary } : {}}>{t('여성')}</button>
+                    </div>
+                  )}
+                  {availableSkins.length > 0 && (
+                    <div className="flex items-center gap-2 bg-white/5 p-1 rounded-xl border border-white/10 shadow-inner">
+                      <span className="text-[11px] font-black text-gray-400 pl-2">{t('스킨')}</span>
+                      <div className="relative">
+                        <button
+                          type="button"
+                          onClick={() => setIsSkinDropdownOpen(open => !open)}
+                          aria-haspopup="listbox"
+                          aria-expanded={isSkinDropdownOpen}
+                          className="flex min-w-[140px] items-center justify-between rounded-lg px-4 py-1 text-[11px] font-black transition-colors hover:brightness-110"
+                          style={{ backgroundColor: theme.primary, color: textOn(theme.primary) }}
+                        >
+                          <span className="max-w-[140px] truncate">{selectedSkin ? t(skinLabel(selectedSkin)) : t('기본')}</span>
+                          <ChevronDown size={14} className={`ml-2 flex-shrink-0 transition-transform ${isSkinDropdownOpen ? 'rotate-180' : ''}`} />
+                        </button>
+                        {isSkinDropdownOpen && (
+                          <>
+                            <div className="fixed inset-0 z-40" onClick={() => setIsSkinDropdownOpen(false)} />
+                            <div role="listbox" className="absolute left-0 top-full z-50 mt-2 flex w-max min-w-full flex-col overflow-hidden rounded-xl border border-white/10 bg-[#121212] py-1 shadow-2xl">
+                              {[null, ...availableSkins].map(skin => (
+                                <button
+                                  key={skin || 'base'}
+                                  type="button"
+                                  role="option"
+                                  aria-selected={selectedSkin === skin}
+                                  onClick={() => { setSelectedSkin(skin); setIsSkinDropdownOpen(false); }}
+                                  className={`px-4 py-2.5 text-left text-xs font-black transition-colors ${selectedSkin === skin ? 'bg-white/10 text-white' : 'text-gray-400 hover:bg-white/5 hover:text-white'}`}
+                                >
+                                  {skin ? t(skinLabel(skin)) : t('기본')}
+                                </button>
+                              ))}
+                            </div>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
-              {availableSkins.length > 0 && (
-                <div className="flex items-center gap-2 bg-white/5 p-1 rounded-xl border border-white/10 shadow-inner">
-                  <span className="text-[11px] font-black text-gray-400 pl-2">{t('스킨')}</span>
-                  <div className="relative">
-                    <button
-                      type="button"
-                      onClick={() => setIsSkinDropdownOpen(open => !open)}
-                      aria-haspopup="listbox"
-                      aria-expanded={isSkinDropdownOpen}
-                      className="flex min-w-[140px] items-center justify-between rounded-lg px-4 py-1 text-[11px] font-black transition-colors hover:brightness-110"
-                      style={{ backgroundColor: theme.primary, color: textOn(theme.primary) }}
-                    >
-                      <span className="max-w-[140px] truncate">{selectedSkin ? t(skinLabel(selectedSkin)) : t('기본')}</span>
-                      <ChevronDown size={14} className={`ml-2 flex-shrink-0 transition-transform ${isSkinDropdownOpen ? 'rotate-180' : ''}`} />
-                    </button>
-                    {isSkinDropdownOpen && (
-                      <>
-                        <div className="fixed inset-0 z-40" onClick={() => setIsSkinDropdownOpen(false)} />
-                        <div role="listbox" className="absolute left-0 top-full z-50 mt-2 flex w-max min-w-full flex-col overflow-hidden rounded-xl border border-white/10 bg-[#121212] py-1 shadow-2xl">
-                          {[null, ...availableSkins].map(skin => (
-                            <button
-                              key={skin || 'base'}
-                              type="button"
-                              role="option"
-                              aria-selected={selectedSkin === skin}
-                              onClick={() => { setSelectedSkin(skin); setIsSkinDropdownOpen(false); }}
-                              className={`px-4 py-2.5 text-left text-xs font-black transition-colors ${selectedSkin === skin ? 'bg-white/10 text-white' : 'text-gray-400 hover:bg-white/5 hover:text-white'}`}
-                            >
-                              {skin ? t(skinLabel(skin)) : t('기본')}
-                            </button>
-                          ))}
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              <div className="flex items-center gap-2 ml-auto">
-                 <button onClick={handleShare} className="p-2 rounded-xl bg-white/5 border border-white/10 text-gray-400 hover:text-white transition-colors" title={t('공유하기')}><Share2 size={14} /></button>
-                 <button onClick={handleDownloadImage} className="p-2 rounded-xl bg-white/5 border border-white/10 text-gray-400 hover:text-white transition-colors" title={t('이미지 저장')}><Download size={14} /></button>
-              </div>
-            </div>
-
-            {/* 02. Level Slider & Visual Stats Card */}
-            <div id="stats" className="space-y-6 rounded-2xl border border-white/10 bg-[#121212] p-6 scroll-mt-28">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/5 pb-6">
-                <div className="flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border-2 text-lg font-black" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>01</div>
-                  <h2 className="text-2xl font-black text-white">{t('기본 스탯')}</h2>
-                </div>
-                <div className="flex flex-col gap-1.5 flex-1 max-w-md relative pt-6">
-                  {/* Floating Level Label */}
-                  <div 
-                    className="pointer-events-none absolute top-0 -translate-x-1/2 rounded px-2 py-0.5 text-xs font-black text-black transition-[left] duration-75"
-                    style={{ 
-                      left: `${(levelIdx / 8) * 100}%`,
-                      backgroundColor: theme.primary,
-                      color: textOn(theme.primary),
-                      boxShadow: `0 0 10px ${theme.primary}40`
-                    }}
-                  >
-                    Lv.{currentLevel}
-                  </div>
-                  <input type="range" min="0" max="8" value={levelIdx} onChange={(e) => setLevelIdx(parseInt(e.target.value))} className="range-slider w-full" style={{ color: readableTextColor(theme.primary) }} />
-                  <div className="flex justify-between text-[11px] font-black uppercase text-gray-400 px-0.5">
-                    <span>1</span>
-                    <span>90</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-col">
-                <StatRow label={t("기초 HP")} value={calculateStat('hp')} color={theme.primary} />
-                <StatRow label={t("기초 공격력")} value={calculateStat('atk')} color={theme.primary} />
-                <StatRow label={t("기초 방어력")} value={calculateStat('def')} color={theme.primary} />
-              </div>
-            </div>
-
-            {/* 03. Profile/Story Section (Toggle) */}
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#121212]">
-              <button 
-                onClick={() => setIsProfileExpanded(!isProfileExpanded)}
-                className="w-full p-6 flex items-center justify-between group hover:bg-white/[0.02] transition-colors"
-              >
-                <div className="flex items-center gap-4">
-                   <span className="text-lg font-black" style={{ color: readableTextColor(theme.primary) }}>02</span>
-                   <h2 className="text-lg font-black text-white">{t('캐릭터 소개')}</h2>
-                </div>
-                <div className={`p-2 rounded-full border border-white/10 transition-transform duration-500 ${isProfileExpanded ? 'rotate-180 border-brand-primary' : ''}`}>
-                   <ChevronDown size={18} />
-                </div>
-              </button>
-              <div className={`transition-[max-height,opacity,padding] duration-500 ${isProfileExpanded ? 'max-h-[1000px] opacity-100 pb-8' : 'max-h-0 opacity-0'}`}>
-                <div className="px-6 border-t border-white/5 pt-6">
-                  <div className="whitespace-pre-line text-base leading-relaxed text-gray-300">
-                    {renderTextWithHighlights(t(char.autoDescription || char.briefInfo || char.brief || '프로필 정보가 등록되지 않았습니다.'))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        {/* 03 Metadata */}
-        <section className="space-y-8">
-          <SectionHeader 
-            num="03" 
-            title={t("캐릭터 프로필 & 성우 정보")} 
-            theme={theme} 
-            expanded={isMetadataExpanded} 
-            onToggle={() => setIsMetadataExpanded(!isMetadataExpanded)} 
-          />
-          <div className={`overflow-hidden transition-[max-height,opacity,padding] duration-700 ease-in-out ${isMetadataExpanded ? 'max-h-[1200px] opacity-100' : 'max-h-0 opacity-0'}`}>
-            <div className="space-y-6">
-              {/* Metadata Cards Grid */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            </>
+          }
+          profile={
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
                 <MetadataCard label={t("무기 유형")} value={t((char as any).weaponType) || ''} icon={<Compass size={20} />} theme={theme} />
                 <MetadataCard label={t("전투 속성")} value={t(char.attribute)} icon={<Zap size={20} />} theme={theme} />
                 <MetadataCard label={t("소속 세력")} value={t(char.affiliation || 'Unknown').replace(/\*/g, '')} icon={<MapPin size={20} />} theme={theme} />
@@ -947,178 +988,83 @@ const CharacterDetail: React.FC = () => {
                   ? <MetadataCard label={t("개방 조건")} value={char.unlockCondition} icon={<History size={20} />} theme={theme} />
                   : <MetadataCard label={t("출시 버전")} value={`v${char.releaseVersion || '1.0'}`} icon={<History size={20} />} theme={theme} />}
               </div>
-              
-
-              {/* Voice Actors & Locales Cards */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Voice Actors Card */}
-                {char.voiceActors && (
-                  <div className="space-y-6 rounded-2xl border border-white/10 bg-[#121212] p-8">
-                    <div className="flex items-center gap-3 border-b border-white/5 pb-4">
-                      <Globe size={18} className="text-gray-500" />
-                      <h3 className="text-sm font-black text-white">{t("성우 정보")}</h3>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {char.voiceActors.split(/[\n/,]+/).filter(Boolean).map((n: string, i: number) => (
-                        <div key={`va-${i}`} className="flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.03] p-4 transition-colors hover:bg-white/[0.06]">
-                          <div className="flex items-center gap-3">
-                            <Flag code={['kr', 'us', 'cn', 'jp'][i] || 'un'} />
-                            <span className="text-[11px] font-black text-gray-500 uppercase tracking-widest">{['KR', 'EN', 'CN', 'JP'][i] || 'ETC'}</span>
-                          </div>
-                          <span className="text-sm font-black text-gray-200 group-hover:text-white text-right break-words max-w-[120px]">{t(n.trim()).replace(/\*/g, '')}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Locales Card */}
-                {char.locales && (
-                  <div className="space-y-6 rounded-2xl border border-white/10 bg-[#121212] p-8">
-                    <div className="flex items-center gap-3 border-b border-white/5 pb-4">
-                      <Globe size={18} className="text-gray-500" />
-                      <h3 className="text-sm font-black text-white">{t("언어별 표기")}</h3>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {char.locales.split(/[\n/,]+/).filter(Boolean).map((n: string, i: number) => (
-                        <div key={`loc-${i}`} className="flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.03] p-4 transition-colors hover:bg-white/[0.06]">
-                          <div className="flex items-center gap-3">
-                            <Flag code={['kr', 'us', 'cn', 'jp'][i] || 'un'} />
-                            <span className="text-[11px] font-black text-gray-500 uppercase tracking-widest">{['KR', 'EN', 'CN', 'JP'][i] || 'ETC'}</span>
-                          </div>
-                          <span className="text-sm font-black text-gray-200 group-hover:text-white text-right break-words max-w-[120px]">{t(n.trim())}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
+              <div className="whitespace-pre-line text-base leading-relaxed text-gray-300">
+                {renderTextWithHighlights(t(char.autoDescription || char.briefInfo || char.brief || '프로필 정보가 등록되지 않았습니다.'))}
               </div>
-            </div>
-          </div>
-        </section>
 
-        {/* 04 Battle Roles (Moved from Profile) */}
-        {char.roles && char.roles.length > 0 && (
-          <section className="space-y-8">
-            <div className="flex items-center gap-6 px-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl border-2 text-lg font-black" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>04</div>
-              <h2 className="py-1.5 text-2xl font-black leading-none text-white md:text-3xl">{t('전투 역할')}</h2>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {char.roles.map((role: any, idx: number) => {
-                const ICON_BASE = 'https://raw.githubusercontent.com/IZrira/riragameinfo/main/ww%20images/common/position/';
-                return (
-                  <div key={idx} className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#121212] p-8 transition-colors hover:bg-[#171717]">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-xl border border-white/10 bg-white/5 p-3">
-                       <img 
-                         src={`${ICON_BASE}${encodeURIComponent(t(role.label))}.webp`} 
-                         className="w-full h-full object-contain brightness-110" 
-                         alt={t(role.label).replace(/\*/g, '')} 
-                         onError={(e) => (e.currentTarget.style.opacity = '0.3')}
-                       />
-                    </div>
-                    <div className="space-y-1 relative z-10">
-                      <span className="text-lg font-black text-brand-primary-text">{t(role.label).replace(/\*/g, '')}</span>
-                      <p className="text-gray-300 text-base leading-relaxed font-medium">{t(role.description).replace(/\*/g, '')}</p>
-                    </div>
+              {char.roles && char.roles.length > 0 && (
+                <div className="space-y-3">
+                  <h3 className="text-sm font-black text-white">{t('전투 역할')}</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+                    {char.roles.map((role: any, idx: number) => {
+                      const ICON_BASE = 'https://raw.githubusercontent.com/IZrira/riragameinfo/main/ww%20images/common/position/';
+                      return (
+                        <div key={idx} className="flex gap-4 rounded-2xl border border-white/10 bg-[#121212] p-4">
+                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 p-2">
+                            <img
+                              src={`${ICON_BASE}${encodeURIComponent(t(role.label))}.webp`}
+                              className="w-full h-full object-contain brightness-110"
+                              alt={t(role.label).replace(/\*/g, '')}
+                              onError={(e) => (e.currentTarget.style.opacity = '0.3')}
+                            />
+                          </div>
+                          <div className="min-w-0 space-y-1">
+                            <span className="text-base font-black text-brand-primary-text">{t(role.label).replace(/\*/g, '')}</span>
+                            <p className="text-gray-300 text-base leading-relaxed font-medium">{t(role.description).replace(/\*/g, '')}</p>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
-                );
-              })}
+                </div>
+              )}
+
+              {(char.voiceActors || char.locales) && (
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  {char.voiceActors && (
+                    <div className="space-y-4 rounded-2xl border border-white/10 bg-[#121212] p-5">
+                      <div className="flex items-center gap-3">
+                        <Globe size={18} className="text-gray-500" />
+                        <h3 className="text-sm font-black text-white">{t("성우 정보")}</h3>
+                      </div>
+                      <div className="grid grid-cols-1 gap-3">
+                        {char.voiceActors.split(/[\n/,]+/).filter(Boolean).map((n: string, i: number) => (
+                          <div key={`va-${i}`} className="flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.03] p-3">
+                            <div className="flex items-center gap-3">
+                              <Flag code={['kr', 'us', 'cn', 'jp'][i] || 'un'} />
+                              <span className="text-[11px] font-black text-gray-500 uppercase tracking-widest">{['KR', 'EN', 'CN', 'JP'][i] || 'ETC'}</span>
+                            </div>
+                            <span className="text-sm font-black text-gray-200 text-right break-words">{t(n.trim()).replace(/\*/g, '')}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {char.locales && (
+                    <div className="space-y-4 rounded-2xl border border-white/10 bg-[#121212] p-5">
+                      <div className="flex items-center gap-3">
+                        <Globe size={18} className="text-gray-500" />
+                        <h3 className="text-sm font-black text-white">{t("언어별 표기")}</h3>
+                      </div>
+                      <div className="grid grid-cols-1 gap-3">
+                        {char.locales.split(/[\n/,]+/).filter(Boolean).map((n: string, i: number) => (
+                          <div key={`loc-${i}`} className="flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.03] p-3">
+                            <div className="flex items-center gap-3">
+                              <Flag code={['kr', 'us', 'cn', 'jp'][i] || 'un'} />
+                              <span className="text-[11px] font-black text-gray-500 uppercase tracking-widest">{['KR', 'EN', 'CN', 'JP'][i] || 'ETC'}</span>
+                            </div>
+                            <span className="text-sm font-black text-gray-200 text-right break-words">{t(n.trim())}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
-          </section>
-        )}
-
-        {/* 05 Materials */}
-        <section id="materials" className="space-y-8 scroll-mt-28">
-          <SectionHeader num="05" title={t("육성 재료")} theme={theme} />
-          <div className="flex flex-col gap-10">
-            <div className="space-y-8 rounded-2xl border border-white/10 bg-[#121212] p-6 md:p-10">
-               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-6">
-                 <div className="flex items-center gap-4">
-                   <Package size={22} className="text-gray-400" />
-                   <span className="text-xl font-black">{t("돌파 재료")}</span>
-                 </div>
-                 <button onClick={handleCopyMaterials} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-gray-400 transition-colors hover:bg-white/10 hover:text-white">
-                   {isCopied ? <CheckCircle2 size={14} className="text-green-500" /> : <Copy size={14} />}
-                   {isCopied ? t('복사 완료!') : t('재료 리스트 복사')}
-                 </button>
-               </div>
-               <div className="flex flex-wrap justify-center gap-8 px-4">
-                  {char.materials_v2?.ascension?.map((m: any, i: number) => (<ItemIcon key={i} name={m.name} count={m.count} onClick={() => setSelectedItem(m.name)} />)) || <p className="text-gray-400">{t('데이터가 없습니다.')}</p>}
-
-               </div>
-            </div>
-            <div className="space-y-8 rounded-2xl border border-white/10 bg-[#121212] p-6 md:p-10">
-               <div className="flex items-center gap-4 border-b border-white/5 pb-6">
-                 <Sparkles size={22} className="text-gray-400" />
-                 <span className="text-xl font-black">{t("행적 재료")}</span>
-               </div>
-               <div className="flex flex-nowrap overflow-x-auto gap-6 pb-4 -mx-10 px-10 scrollbar-hide items-start justify-center">
-                  {char.materials_v2?.traces?.map((m: any, i: number) => (<ItemIcon key={i} name={m.name} count={m.count} onClick={() => setSelectedItem(m.name)} />)) || <p className="text-gray-400">{t('데이터가 없습니다.')}</p>}
-                  <div className="w-8 shrink-0" />
-               </div>
-            </div>
-          </div>
-        </section>
-
-        <div id="skills" className="space-y-8 scroll-mt-28">
-          <WuwaSkillInput 
-            char={char} 
-            specialTerms={specialTerms} 
-            setTooltip={setTooltip} 
-            theme={theme}
-          />
-
-          <WuwaSkillSection 
-            char={char} 
-            theme={theme} 
-            renderContent={renderTextWithHighlights} 
-            setTooltip={setTooltip}
-            concertDissipation={char.concertDissipation}
-          />
-        </div>
-
-        <div id="resonance-chain" className="scroll-mt-28">
-          <WuwaResonanceChain
-            char={char}
-            theme={theme}
-            renderContent={renderTextWithHighlights}
-            setTooltip={setTooltip}
-          />
-        </div>
-
-        {/* 06 Endgame Equipment Entity Graph */}
-        <div id="equipment" className="scroll-mt-28">
-          <DeferredSection minHeight={320}>
-            <Suspense fallback={<DeferredFallback />}>
-              <WwEntityGraphSection
-                character={char}
-                theme={theme}
-              />
-            </Suspense>
-          </DeferredSection>
-        </div>
-
-        {/* Team Formations & Synergies */}
-        {hasParties && (
-          <div id="synergy" className="scroll-mt-28">
-            <DeferredSection minHeight={320}>
-              <Suspense fallback={<DeferredFallback />}>
-                <SynergyDeck
-                  characterName={char?.id || charName || ''}
-                  gameId="ww"
-                  sectionNum="08"
-                  theme={theme}
-                />
-              </Suspense>
-            </DeferredSection>
-          </div>
-        )}
-
-
-        
-
+          }
+          sections={detailSections}
+        >
         {/* E-E-A-T Authorship & Methodology Note */}
         <section className="mt-12 pt-8 border-t border-white/5">
           <div className="flex flex-col items-center justify-between gap-6 rounded-2xl border border-white/5 bg-white/[0.02] px-6 py-8 md:flex-row">
@@ -1145,36 +1091,21 @@ const CharacterDetail: React.FC = () => {
         </section>
 
         {/* Review Board (Comments) */}
-        <DeferredSection minHeight={240}>
-          <Suspense fallback={<DeferredFallback />}>
-            <CharacterReviewBoard
-              characterId={char?.id || charName || ''}
-              gameId={gameId || 'ww'}
-            />
-          </Suspense>
-        </DeferredSection>
-
-
+        <div className="mt-6">
+          <DeferredSection minHeight={240}>
+            <Suspense fallback={<DeferredFallback />}>
+              <CharacterReviewBoard
+                characterId={char?.id || charName || ''}
+                gameId={gameId || 'ww'}
+              />
+            </Suspense>
+          </DeferredSection>
+        </div>
+        </CharacterDetailLayout>
       </div>
     </div>
   );
 };
-
-const SectionHeader: React.FC<{ 
-  num: string; 
-  title: string; 
-  theme: { primary: string; secondary: string; shadow: string }; 
-  expanded?: boolean; 
-  onToggle?: () => void 
-}> = ({ num, title, theme, expanded, onToggle }) => (
-  <div className="flex items-center justify-between w-full group">
-    <div className="flex items-center gap-4 md:gap-6">
-      <div className="flex h-12 w-12 items-center justify-center rounded-xl border-2 text-lg font-black md:h-14 md:w-14 md:text-xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>{num}</div>
-      <h2 className="py-1 text-xl font-black leading-none text-white md:text-2xl">{title}</h2>
-    </div>
-    {onToggle && (<button type="button" onClick={onToggle} aria-expanded={expanded} aria-label={`${title} ${expanded ? '접기' : '펼치기'}`} className="rounded-xl border border-white/10 bg-white/5 p-3 transition-colors hover:bg-white/10">{expanded ? <ChevronUp size={24} /> : <ChevronDown size={24} />}</button>)}
-  </div>
-);
 
 const MetadataCard: React.FC<{ 
   label: string; 

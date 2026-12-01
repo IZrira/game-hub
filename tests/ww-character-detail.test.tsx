@@ -1,0 +1,53 @@
+import fs from 'node:fs';
+import React from 'react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router';
+import characters from '../ww-hub/data/generated/characters.json';
+
+vi.mock('../common-hub/components/SEO', () => ({ default: () => null }));
+vi.mock('../common-hub/components/PageHeader', () => ({ default: () => null }));
+vi.mock('../common-hub/components/CharacterReviewBoard', () => ({ default: () => null }));
+vi.mock('../common-hub/components/SynergyDeck', () => ({ default: () => null }));
+vi.mock('../ww-hub/components/WwEntityGraphSection', () => ({ default: () => null }));
+vi.mock('../common-hub/hooks/useHasRecommendedParties', () => ({ useHasRecommendedParties: () => false }));
+
+import CharacterDetail from '../ww-hub/pages/CharacterDetail';
+
+const ID = '3bf95fae-3dc7-80c1-8d1e-faa7793ca6a4'; // 청초: 전투 역할·언어별 표기 있음
+
+beforeEach(() => {
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => new Response(fs.readFileSync(`public${decodeURIComponent(url)}`, 'utf8'), { status: 200 })));
+});
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+
+const navLabels = () => screen.queryAllByRole('button').map((b) => b.textContent ?? '').filter((t) => /^\d+ /.test(t));
+
+describe('WW character detail on the shared layout', () => {
+  it('keeps skill input, skills and resonance chain in order inside skills', async () => {
+    render(
+      <MemoryRouter initialEntries={[`/gallery/ww/character/${ID}`]}>
+        <Routes><Route path="/gallery/:gameId/character/:charName" element={<CharacterDetail />} /></Routes>
+      </MemoryRouter>,
+    );
+    await screen.findByRole('heading', { level: 2, name: '스킬' });
+    const labels = navLabels();
+    expect(labels.some((t) => t.endsWith('일러스트'))).toBe(true);
+    expect(labels.map((t) => Number(t.split(' ')[0]))).toEqual(labels.map((_, i) => i + 1));
+    const h3 = [...document.getElementById('skills')!.querySelectorAll('h3')].map((h) => h.textContent?.trim());
+    const order = ['스킬 입력 가이드', '스킬 정보', '공명 체인'].map((title) => h3.indexOf(title));
+    expect(order.every((i) => i >= 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    const profile = document.getElementById('profile')!.textContent!;
+    expect(profile).toContain('언어별 표기');
+    expect(profile).toContain('전투 역할');
+    expect(document.getElementById('resonance-chain')).toBeNull();
+  });
+
+  it('requires a skill input guide for every character', () => {
+    for (const c of characters as Array<{ name: string; skillInput?: { overview?: string; inputs?: unknown[] } }>) {
+      expect(c.skillInput?.overview?.trim(), c.name).toBeTruthy();
+      expect(c.skillInput?.inputs?.length ?? 0, c.name).toBeGreaterThan(0);
+    }
+  });
+});

@@ -164,10 +164,10 @@ const WuwaSkillInput: React.FC<WuwaSkillInputProps> = ({ char, specialTerms = {}
        {/* Background Accent */}
       <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-white/[0.02] to-transparent rounded-bl-[100px] pointer-events-none" />
 
-      <h2 className="text-white text-xl font-black italic tracking-tighter uppercase mb-6 flex items-center gap-3">
+      <h3 className="text-white text-xl font-black italic tracking-tighter uppercase mb-6 flex items-center gap-3">
         <div className="w-1.5 h-5 bg-brand-primary rounded-full" style={{ backgroundColor: '#a89969' }} />
         {t('스킬 입력 가이드')}
-      </h2>
+      </h3>
 
       {(!char.skillInput?.hideGauge && char?.folderName) && (
         <div className="mb-10 bg-white/[0.02] p-4 rounded-3xl border border-white/5 flex justify-center items-center overflow-hidden">

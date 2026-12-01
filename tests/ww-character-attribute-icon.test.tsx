@@ -24,11 +24,13 @@ describe('WW character attribute asset and text fallback', () => {
     expect(icon).toBeTruthy();
     expect(icon.alt).toBe('');
     const label = icon.parentElement!;
-    expect(label.textContent).toContain('증폭기 | 응결');
+    expect(label.textContent).toContain('응결');
+    // 공용 상세 히어로는 무기 유형과 속성을 별도 배지로 보여 준다.
+    expect(container.textContent).toContain('증폭기');
     const originalSrc = icon.src;
     fireEvent.error(icon);
     await waitFor(() => expect(icon.hidden).toBe(true));
-    expect(label.textContent).toContain('증폭기 | 응결');
+    expect(label.textContent).toContain('응결');
     expect(icon.src).toBe(originalSrc);
   });
 });
