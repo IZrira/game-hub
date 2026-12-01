@@ -41,10 +41,11 @@ it('has valid, correctly sized WebP files with matching content-hash filenames',
   }
 });
 
-it.each([0, 1, 3, 4])('prioritizes only the first list image and defers below-fold cards: %s', index => {
+// 넓은 화면 첫 줄(7장)은 바로 읽고, 그 아래 카드는 미룬다.
+it.each([0, 1, 6, 7])('prioritizes only the first list image and defers below-fold cards: %s', index => {
   renderCard(index);
   const image = screen.getByRole('img');
-  expect(image.getAttribute('loading')).toBe(index < 4 ? 'eager' : 'lazy');
+  expect(image.getAttribute('loading')).toBe(index < 7 ? 'eager' : 'lazy');
   expect(image.getAttribute('fetchpriority')).toBe(index === 0 ? 'high' : 'auto');
   expect(image.getAttribute('srcset')).toMatch(/192w, .*384w/);
   expect(image.getAttribute('sizes')).toContain('180px');

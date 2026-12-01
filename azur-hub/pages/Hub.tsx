@@ -24,7 +24,10 @@ const HubAzur: React.FC = () => <div className="min-h-[100dvh] bg-[#0a0a0a] text
         <Link to="/gallery/azur/characters" className="inline-flex min-h-11 items-center gap-1 text-sm text-sky-300 hover:text-white">전체 {AZUR_CHARACTERS.length}명 <ArrowRight size={14} aria-hidden="true" /></Link>
       </div>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{filled.map(character => <Link key={character.name} to={azurCharacterPath(character.name)} className="grid grid-cols-[120px_minmax(0,1fr)] items-center gap-5 rounded-3xl border border-white/10 bg-[#121212] p-4 transition-colors hover:border-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300">
-        <img src={azurPortrait(character.name)} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-40 w-full rounded-2xl bg-[#0f0f0f] object-cover object-center" />
+        <span className="block h-40 w-full overflow-hidden rounded-2xl bg-[#0f0f0f]">
+          {/* 초상이 아직 없는 캐릭터는 깨진 그림 대신 같은 크기의 빈 칸을 남긴다. */}
+          <img src={azurPortrait(character.name)} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-cover object-center" onError={event => { event.currentTarget.style.visibility = 'hidden'; }} />
+        </span>
         <div className="min-w-0 space-y-2">
           <span className="text-sm font-bold text-sky-300">{character.rarity}</span>
           <h3 className="text-2xl font-black">{character.name}</h3>

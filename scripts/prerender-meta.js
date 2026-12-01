@@ -3135,7 +3135,7 @@ function runPrerender() {
             <li><a href="/gallery/nte?menu=캐릭터">캐릭터 도감 (${characterRoutes.length}명)</a></li>
             <li><a href="/gallery/nte?menu=무기">아크 도감 (${weaponRoutes.length}개)</a></li>
             <li><a href="/gallery/nte?menu=공략">캐릭터 육성 공략</a></li>
-            <li><a href="/gallery/nte?menu=티어표">최신 티어표</a></li>
+            <li><a href="/gallery/nte/tierlist">최신 티어표</a></li>
             <li><a href="/gallery/nte/parties">추천 파티 조합</a></li>
           </ul>
         </nav>

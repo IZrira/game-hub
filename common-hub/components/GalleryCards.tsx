@@ -64,7 +64,8 @@ export const CharacterPremiumCard = ({ char, index = 0 }: { char: any, index?: n
           imageRendering: '-webkit-optimize-contrast',
           backfaceVisibility: 'hidden',
         }}
-        loading={isCharacterList && index < 4 ? 'eager' : 'lazy'}
+        // 넓은 화면은 한 줄에 7장까지 보이므로 첫 줄 전체를 바로 읽는다.
+        loading={isCharacterList && index < 7 ? 'eager' : 'lazy'}
         fetchPriority={isCharacterList && index === 0 ? 'high' : 'auto'}
         decoding="async"
         onError={(e) => {

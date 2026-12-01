@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { resolveGalleryMenu } from '../../common-hub/utils/galleryMenu';
 import { useNavigate, useParams, Link, useSearchParams } from 'react-router';
 import { 
   Search, Home as HomeIcon, ChevronRight, Filter, Book, Activity as ActivityIcon, ArrowLeft,
@@ -31,7 +32,7 @@ const GalleryWW: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   
   const [activeMenu, setActiveMenu] = useState<string>(() => {
-    return searchParams.get('menu') || '홈';
+    return resolveGalleryMenu('ww', searchParams.get('menu'));
   });
 
   const [searchQuery, setSearchQuery] = useState(() => {
@@ -48,7 +49,7 @@ const GalleryWW: React.FC = () => {
   const currentLang = i18n.language || 'ko';
 
   useEffect(() => {
-    const menuParam = searchParams.get('menu') || '홈';
+    const menuParam = resolveGalleryMenu('ww', searchParams.get('menu'));
     if (menuParam !== activeMenu) setActiveMenu(menuParam);
     const searchParam = searchParams.get('search');
     if (searchParam !== null && searchParam !== searchQuery) setSearchQuery(searchParam);

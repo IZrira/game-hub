@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { resolveGalleryMenu } from '../../common-hub/utils/galleryMenu';
 import { useNavigate, useSearchParams, Link } from 'react-router';
 import { Search, Users, Zap, Shield, Backpack, Bell, ChevronRight, Book, Filter, Star, Sparkles, ArrowRight, Boxes, CarFront, Gauge, Timer, Wrench, MapPin } from 'lucide-react';
 import { ARCHIVE_DATA } from '../../common-hub/data/archive';
@@ -27,7 +28,7 @@ const GalleryNTE: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   
-  const [activeMenu, setActiveMenu] = useState<string>(() => searchParams.get('menu') || '홈');
+  const [activeMenu, setActiveMenu] = useState<string>(() => resolveGalleryMenu('nte', searchParams.get('menu')));
   const [searchQuery, setSearchQuery] = useState(() => searchParams.get('search') || '');
   const [attrFilter, setAttrFilter] = useState(() => searchParams.get('attr') || '전체');
   const [secondFilter, setSecondFilter] = useState(() => searchParams.get('weapon') || '전체');
@@ -40,7 +41,7 @@ const GalleryNTE: React.FC = () => {
   const { markAsRead } = useNoticeBadge();
 
   useEffect(() => {
-    const menuParam = searchParams.get('menu') || '홈';
+    const menuParam = resolveGalleryMenu('nte', searchParams.get('menu'));
     if (menuParam !== activeMenu) setActiveMenu(menuParam);
 
     const searchParam = searchParams.get('search') || '';
