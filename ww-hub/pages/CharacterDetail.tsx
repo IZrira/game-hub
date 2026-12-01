@@ -328,7 +328,11 @@ const CharacterDetail: React.FC = () => {
 
   const ICON_COMMON_BASE = `${CDN_URL}/ww%20images/common/position/`;
 
-  const currentLevel = LEVEL_STEPS[levelIdx];
+  // 대부분의 캐릭터는 Lv.90 능력치만 있다. 데이터가 있는 레벨만 슬라이더에 넣어 빈 값(---)이 나오지 않게 한다.
+  const storedLevels = LEVEL_STEPS.filter(level => char?.baseStats?.[`lv${level}`]);
+  const statLevels = storedLevels.length ? storedLevels : [LEVEL_STEPS[LEVEL_STEPS.length - 1]];
+  const statLevelIdx = Math.min(levelIdx, statLevels.length - 1);
+  const currentLevel = statLevels[statLevelIdx];
 
   const calculateStat = (statType: 'hp' | 'atk' | 'def'): string | number => {
     // 데이터의 스탯 키는 한국어이므로 번역하지 않은 이름으로 찾는다.
@@ -701,26 +705,31 @@ const CharacterDetail: React.FC = () => {
     stats: {
       content: (
         <div className="space-y-6 rounded-2xl border border-white/10 bg-[#121212] p-6">
-          <div className="flex justify-end border-b border-white/5 pb-6">
-            <div className="flex flex-col gap-1.5 flex-1 max-w-md relative pt-6">
-              {/* Floating Level Label */}
-              <div
-                className="pointer-events-none absolute top-0 -translate-x-1/2 rounded px-2 py-0.5 text-xs font-black text-black transition-[left] duration-75"
-                style={{
-                  left: `${(levelIdx / 8) * 100}%`,
-                  backgroundColor: theme.primary,
-                  color: textOn(theme.primary),
-                  boxShadow: `0 0 10px ${theme.primary}40`
-                }}
-              >
-                Lv.{currentLevel}
+          <div className="flex flex-col gap-4 border-b border-white/5 pb-6 sm:flex-row sm:items-end sm:justify-between">
+            <p className="text-sm font-semibold text-gray-400">
+              {statLevels.length > 1 ? t('레벨별 기초 능력치') : `Lv.${currentLevel} ${t('기준 기초 능력치')}`}
+            </p>
+            {statLevels.length > 1 && (
+              <div className="flex flex-col gap-1.5 flex-1 max-w-md relative pt-6">
+                {/* Floating Level Label */}
+                <div
+                  className="pointer-events-none absolute top-0 -translate-x-1/2 rounded px-2 py-0.5 text-xs font-black text-black transition-[left] duration-75"
+                  style={{
+                    left: `${(statLevelIdx / (statLevels.length - 1)) * 100}%`,
+                    backgroundColor: theme.primary,
+                    color: textOn(theme.primary),
+                    boxShadow: `0 0 10px ${theme.primary}40`
+                  }}
+                >
+                  Lv.{currentLevel}
+                </div>
+                <input type="range" min="0" max={statLevels.length - 1} value={statLevelIdx} onChange={(e) => setLevelIdx(parseInt(e.target.value))} aria-label={t('레벨')} className="range-slider w-full" style={{ color: readableTextColor(theme.primary) }} />
+                <div className="flex justify-between text-[11px] font-black uppercase text-gray-400 px-0.5">
+                  <span>{statLevels[0]}</span>
+                  <span>{statLevels[statLevels.length - 1]}</span>
+                </div>
               </div>
-              <input type="range" min="0" max="8" value={levelIdx} onChange={(e) => setLevelIdx(parseInt(e.target.value))} aria-label={t('레벨')} className="range-slider w-full" style={{ color: readableTextColor(theme.primary) }} />
-              <div className="flex justify-between text-[11px] font-black uppercase text-gray-400 px-0.5">
-                <span>1</span>
-                <span>90</span>
-              </div>
-            </div>
+            )}
           </div>
 
           <div className="flex flex-col">
