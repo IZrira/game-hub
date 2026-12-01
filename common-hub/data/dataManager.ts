@@ -266,7 +266,8 @@ export const getGameData = (targetId: string) => {
         lines.forEach((rawLine: string) => {
           // Notion에서 일부 숫자가 굵게(**) 적혀 있어 표시만 지우고 숫자를 읽는다.
           const line = rawLine.replace(/\*\*/g, '');
-          const match = line.match(/(\d+)\s*:\s*([\d,]+)\s+([\d,]+)\s+([\d,]+)/);
+          // 경연은 방어력이 0으로 고정이라 Notion에 "- 0"으로 적혀 있다.
+          const match = line.match(/(\d+)\s*:\s*([\d,]+)\s+([\d,]+)\s+(?:-\s*)?([\d,]+)/);
           if (match) {
             const level = match[1];
             parsedBaseStats[`lv${level}`] = {

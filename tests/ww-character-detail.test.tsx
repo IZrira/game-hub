@@ -17,8 +17,10 @@ const ID = '3bf95fae-3dc7-80c1-8d1e-faa7793ca6a4'; // 청초: 전투 역할·언
 
 beforeEach(() => {
   // 런타임 JSON(public/assets/data/ww/characters)은 빌드 때 생성되어 저장소에 없으므로 추적되는 원본에서 돌려준다.
-  const character = (characters as Array<{ id: string }>).find((c) => c.id === ID);
-  vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(character), { status: 200 })));
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+    const id = decodeURIComponent(url.split('/').pop()!.replace(/\.json$/, ''));
+    return new Response(JSON.stringify((characters as Array<{ id: string }>).find((c) => c.id === id)), { status: 200 });
+  }));
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
@@ -58,5 +60,17 @@ describe('WW character detail on the shared layout', () => {
       expect(c.skillInput?.overview?.trim(), c.name).toBeTruthy();
       expect(c.skillInput?.inputs?.length ?? 0, c.name).toBeGreaterThan(0);
     }
+  });
+
+  it('shows 경연 fixed defense 0 as 0, not a blank', async () => {
+    render(
+      <MemoryRouter initialEntries={['/gallery/ww/character/3be95fae-3dc7-809a-848d-cf54b30c697b']}>
+        <Routes><Route path="/gallery/:gameId/character/:charName" element={<CharacterDetail />} /></Routes>
+      </MemoryRouter>,
+    );
+    await screen.findByRole('heading', { level: 2, name: '스킬' });
+    const stats = document.getElementById('stats')!.textContent!;
+    expect(stats).not.toContain('---');
+    expect(stats).toMatch(/기초 방어력\s*0/);
   });
 });

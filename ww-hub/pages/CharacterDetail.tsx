@@ -340,7 +340,8 @@ const CharacterDetail: React.FC = () => {
     const label = labelMap[statType];
     const lvKey = `lv${currentLevel}` as keyof typeof char.baseStats;
     const lvData = char.baseStats?.[lvKey] as Record<string, number> | undefined;
-    if (lvData && lvData[label]) return lvData[label];
+    // 0도 실제 값이다(경연 방어력 고정 0). 값이 없을 때만 ---로 둔다.
+    if (lvData && lvData[label] != null) return lvData[label];
     return '---';
   };
 
