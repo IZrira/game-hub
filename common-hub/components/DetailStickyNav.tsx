@@ -42,9 +42,16 @@ export const DetailStickyNav: React.FC<DetailStickyNavProps> = ({
     let positions: { id: string; top: number }[] = [];
     let offset = stuckOffset();
     const canObserveResize = typeof ResizeObserver !== 'undefined';
-    const measurePositions = () => tabs.flatMap(tab => {
+    const measurePositions = () => tabs.flatMap((tab, index) => {
       const el = document.getElementById(tab.id);
-      return el ? [{ id: tab.id, top: el.getBoundingClientRect().top + window.scrollY }] : [];
+      if (!el) return [];
+      // 스크롤을 따라오는 오른쪽 열의 칸은 늘 화면 위에 있으므로, 옆 본문을 다 읽은 뒤에만 현재 칸으로 본다.
+      const side = el.closest<HTMLElement>('[data-detail-side]');
+      if (side?.parentElement) {
+        const end = side.parentElement.getBoundingClientRect().bottom + window.scrollY - window.innerHeight / 2;
+        return [{ id: tab.id, top: end + index }];
+      }
+      return [{ id: tab.id, top: el.getBoundingClientRect().top + window.scrollY }];
     });
     const handleScroll = () => {
       if (isClickScrolling.current) return;

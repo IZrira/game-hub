@@ -1,6 +1,11 @@
 import React, { useEffect, useMemo } from 'react';
 import DetailStickyNav from '../DetailStickyNav';
 import { type DetailSlotId, numberSlots, resolveDetailAnchor } from './slots';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
+
+/** 넓은 화면에서 스킬 옆 오른쪽 열로 보내는 칸(맨 끝 번호라 읽는 순서가 그대로다). 좁은 폭에서도 깨지지 않는 칸만 둔다. 좁은 화면은 번호 순서대로 쌓는다. */
+const SIDE_SLOTS: ReadonlySet<DetailSlotId> = new Set(['gallery', 'terms']);
+const TWO_COLUMN_QUERY = '(min-width: 1280px)';
 
 type BodySlotId = Exclude<DetailSlotId, 'profile'>;
 
@@ -60,6 +65,33 @@ export const CharacterDetailLayout: React.FC<CharacterDetailLayoutProps> = ({
   }, [hasProfile, sectionKeys]);
   const tabs = useMemo(() => slots.map((s) => ({ id: s.id, label: s.title, num: s.num })), [slots]);
   const profileNum = slots.find((s) => s.id === 'profile')?.num;
+  const twoColumns = useMediaQuery(TWO_COLUMN_QUERY);
+  const bodySlots = slots.filter((s) => s.id !== 'profile');
+  const mainSlots = bodySlots.filter((s) => !SIDE_SLOTS.has(s.id));
+  const sideSlots = bodySlots.filter((s) => SIDE_SLOTS.has(s.id));
+  // 스킬 앞의 칸(능력치·육성)은 열을 나누지 않고 전체 폭으로 둔다.
+  const skillsIndex = mainSlots.findIndex((s) => s.id === 'skills');
+  const fullSlots = skillsIndex > 0 ? mainSlots.slice(0, skillsIndex) : [];
+  const columnSlots = skillsIndex > 0 ? mainSlots.slice(skillsIndex) : mainSlots;
+
+  const renderSlot = (slot: (typeof slots)[number]) => {
+    const data = sections[slot.id as BodySlotId]!;
+    return (
+      <section
+        key={slot.id}
+        id={slot.id}
+        aria-labelledby={`${slot.id}-h`}
+        className="mt-4 scroll-mt-40 border-t border-white/5"
+      >
+        <div className="flex items-center gap-3 py-4">
+          <SlotBadge num={slot.num} accent={accent} size="md" />
+          <h2 id={`${slot.id}-h`} className="text-xl font-bold text-white">{slot.title}</h2>
+          {data.note && <span className="text-sm text-gray-400">{data.note}</span>}
+        </div>
+        <div className="pb-6">{data.content}</div>
+      </section>
+    );
+  };
 
   // 옛 앵커(#overview, #synergy 등)나 새 앵커로 들어오면 해당 칸으로 스크롤한다.
   useEffect(() => {
@@ -113,26 +145,27 @@ export const CharacterDetailLayout: React.FC<CharacterDetailLayoutProps> = ({
         </div>
       </section>
 
-      {slots
-        .filter((s) => s.id !== 'profile')
-        .map((slot) => {
-          const data = sections[slot.id as BodySlotId]!;
-          return (
-            <section
-              key={slot.id}
-              id={slot.id}
-              aria-labelledby={`${slot.id}-h`}
-              className="mt-4 scroll-mt-40 border-t border-white/5"
+      {twoColumns && sideSlots.length > 0 && columnSlots.length > 0 ? (
+        // 넓은 화면: 능력치·육성은 전체 폭, 그 아래 스킬·장비·파티 옆에 일러스트·용어 열을 붙인다.
+        // 오른쪽 열은 스크롤해도 따라와 스킬을 읽는 동안 용어를 볼 수 있다.
+        <>
+          {fullSlots.map(renderSlot)}
+          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,24rem)] gap-x-10">
+            <div className="min-w-0">{columnSlots.map(renderSlot)}</div>
+            <div
+              data-detail-side
+              role="region"
+              aria-label={sideSlots.map((s) => s.title).join('·')}
+              tabIndex={0}
+              className="sticky top-[calc(8rem+var(--rira-page-header-height,0px))] max-h-[calc(100vh-9rem-var(--rira-page-header-height,0px))] min-w-0 self-start overflow-y-auto rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent"
             >
-              <div className="flex items-center gap-3 py-4">
-                <SlotBadge num={slot.num} accent={accent} size="md" />
-                <h2 id={`${slot.id}-h`} className="text-xl font-bold text-white">{slot.title}</h2>
-                {data.note && <span className="text-sm text-gray-400">{data.note}</span>}
-              </div>
-              <div className="pb-6">{data.content}</div>
-            </section>
-          );
-        })}
+              {sideSlots.map(renderSlot)}
+            </div>
+          </div>
+        </>
+      ) : (
+        bodySlots.map(renderSlot)
+      )}
 
       {children}
     </>

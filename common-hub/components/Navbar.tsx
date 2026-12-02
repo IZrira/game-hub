@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { isAdmin } from '../lib/admin';
 import { useAuth } from '../context/AuthContext';
 import GlobalSearch from './GlobalSearch';
+import GameSwitcher, { currentGameId } from './GameSwitcher';
+import { ARCHIVE_DATA } from '../data/archive';
 import { changeAppLanguage } from '../i18n';
 
 const LoginModal = React.lazy(() => import('./LoginModal'));
@@ -66,12 +68,18 @@ const Navbar: React.FC = () => {
       style={{ backfaceVisibility: 'hidden', transform: 'translateZ(0)' }}
     >
       <div className="max-w-7xl mx-auto px-4 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center text-white shadow-lg shadow-brand-primary/20 group-hover:scale-110 transition-transform shrink-0">
-            <img src="/assets/brand/rira-fox-icon.webp" alt="" width={40} height={40} className="w-full h-full rounded-xl object-contain" />
+        <div className="flex min-w-0 items-center gap-3 lg:gap-4">
+          <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center text-white shadow-lg shadow-brand-primary/20 group-hover:scale-110 transition-transform shrink-0">
+              <img src="/assets/brand/rira-fox-icon.webp" alt="" width={40} height={40} className="w-full h-full rounded-xl object-contain" />
+            </div>
+            <span className="text-base sm:text-lg md:text-xl font-black text-white tracking-tighter uppercase truncate">RIRA GAME HUB</span>
+          </Link>
+          {/* 다른 게임 허브로 바로 가기(넓은 화면). 좁은 화면은 메뉴 서랍 맨 위에 같은 목록이 있다. */}
+          <div className="hidden md:block">
+            <GameSwitcher />
           </div>
-          <span className="text-base sm:text-lg md:text-xl font-black text-white tracking-tighter uppercase truncate">RIRA GAME HUB</span>
-        </Link>
+        </div>
 
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-4 lg:gap-6">
@@ -177,6 +185,27 @@ const Navbar: React.FC = () => {
               </span>
               <kbd className="px-2 py-0.5 text-xs font-mono text-brand-primary-text bg-brand-primary/20 rounded">⌘K</kbd>
             </button>
+
+            <nav aria-label={t('게임 허브')}>
+              <p className="mb-2 text-xs font-bold text-gray-400">{t('게임 허브')}</p>
+              <ul className="grid grid-cols-2 gap-2">
+                {ARCHIVE_DATA.games.map(game => {
+                  const current = currentGameId(location.pathname) === game.id;
+                  return (
+                    <li key={game.id}>
+                      <Link
+                        to={`/gallery/${game.id}`}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        aria-current={current ? 'page' : undefined}
+                        className={`flex min-h-11 items-center rounded-xl border px-3 text-sm font-bold ${current ? 'border-brand-primary/30 bg-brand-primary/10 text-brand-accent' : 'border-white/10 bg-white/5 text-gray-200'}`}
+                      >
+                        {t(game.title)}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
 
             <Link
               to="/"
