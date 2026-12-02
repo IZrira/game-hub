@@ -10,6 +10,24 @@
     </image:image>
   </url>
   <url>
+    <loc>https://riragamehub.com/notices/notice-20261203-readability</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://riragamehub.com/assets/brand/rira-fox.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://riragamehub.com/notices/notice-20261202-site-refresh</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://riragamehub.com/assets/brand/rira-fox.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://riragamehub.com/notices/notice-20261201-character-detail</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -388,7 +406,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://riragamehub.com/notices/notice-20260419-01</loc>
+    <loc>https://riragamehub.com/notices/notice-20260419-02</loc>
     <lastmod>2026-09-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -397,7 +415,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://riragamehub.com/notices/notice-20260419-02</loc>
+    <loc>https://riragamehub.com/notices/notice-20260419-01</loc>
     <lastmod>2026-09-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -424,7 +442,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://riragamehub.com/notices/ww_upd_260404</loc>
+    <loc>https://riragamehub.com/notices/hsr_upd_4_1_ornaments</loc>
     <lastmod>2026-09-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -433,7 +451,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://riragamehub.com/notices/hsr_upd_4_1_ornaments</loc>
+    <loc>https://riragamehub.com/notices/ww_upd_260404</loc>
     <lastmod>2026-09-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
