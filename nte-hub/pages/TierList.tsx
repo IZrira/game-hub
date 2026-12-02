@@ -181,7 +181,7 @@ const NTETierList: React.FC = () => {
           {/* Role & Attribute Filter Pills */}
           <div className="flex flex-wrap items-center gap-3 sm:gap-4 bg-[#121212] p-3 sm:p-4 rounded-2xl border border-white/5">
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <span className="text-xs font-black text-gray-500 uppercase tracking-wider mr-1">포지션:</span>
+              <span className="text-xs font-black text-gray-400 uppercase tracking-wider mr-1">포지션:</span>
               {['전체', '메인 딜러', '서브 딜러', '서포터', '탱커/힐러'].map(role => (
                 <button
                   key={role}
@@ -198,13 +198,13 @@ const NTETierList: React.FC = () => {
             <div className="h-4 w-[1px] bg-white/10 hidden md:block" />
 
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <span className="text-xs font-black text-gray-500 uppercase tracking-wider mr-1">속성:</span>
+              <span className="text-xs font-black text-gray-400 uppercase tracking-wider mr-1">속성:</span>
               {['전체', '혼', '령', '암', '빛', '주', '상'].map(attr => (
                 <button
                   key={attr}
                   onClick={() => setAttrFilter(attr)}
                   className={`px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold transition ${
-                    attrFilter === attr ? 'bg-brand-accent text-white' : 'text-gray-400 hover:text-white'
+                    attrFilter === attr ? 'bg-brand-primary text-white' : 'text-gray-400 hover:text-white'
                   }`}
                 >
                   {attr}

@@ -116,7 +116,7 @@ const Home: React.FC = () => {
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-primary/15 text-brand-primary-text"><Search size={20} /></span>
             <span className="min-w-0 flex-1">
               <strong className="block text-sm text-white">{t('전체 게임에서 검색')}</strong>
-              <span className="mt-0.5 block truncate text-xs text-gray-500">{t('캐릭터·장비·공략 이름을 입력하세요')}</span>
+              <span className="mt-0.5 block truncate text-xs text-gray-400">{t('캐릭터·장비·공략 이름을 입력하세요')}</span>
             </span>
             <kbd className="hidden rounded-lg border border-white/10 bg-black/30 px-2.5 py-1.5 text-xs font-bold text-gray-400 sm:block">⌘ K</kbd>
           </button>
@@ -130,7 +130,7 @@ const Home: React.FC = () => {
             <span className="text-xs font-black text-brand-accent">{t('게임 선택')}</span>
             <h2 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">{t('플레이 중인 게임')}</h2>
           </div>
-          <span className="hidden text-xs text-gray-500 sm:block">{t('도감 · 세팅 · 분석 가이드')}</span>
+          <span className="hidden text-xs text-gray-400 sm:block">{t('도감 · 세팅 · 분석 가이드')}</span>
         </div>
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {ARCHIVE_DATA.games.map((game) => {
@@ -142,7 +142,7 @@ const Home: React.FC = () => {
                   <span>{meta.eyebrow}</span>
                 </div>
                 <h3 className="mt-3 text-xl font-black text-white">{game.title}</h3>
-                <p className="mt-1.5 text-[11px] font-medium leading-5 text-gray-500">{meta.categories}</p>
+                <p className="mt-1.5 text-xs font-medium leading-5 text-gray-400">{meta.categories}</p>
               </div>
               <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/5 pt-3">
                 <span className="text-[11px] font-bold text-gray-400">{t('캐릭터')} {gameStats[game.id]?.characters ?? 0} · {t('가이드')} {gameStats[game.id]?.guides ?? 0}</span>
