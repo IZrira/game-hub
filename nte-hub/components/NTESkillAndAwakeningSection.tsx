@@ -201,7 +201,7 @@ export default function NTESkillAndAwakeningSection({
                 const name = titled ? firstLine.replace(/\*\*/g, '').trim() : (awakening.name && awakening.name !== step ? awakening.name : step);
                 const desc = titled ? restLines.join('\n').trim() : awakening.description;
                 return { key: String(idx), label: step, content: (
-                  <ChainCard index={idx} iconSrc={`${CDN_BASE}${safeEncodeURIComponent(awakening.iconKey)}.webp`} badge={step} name={name}>
+                  <ChainCard index={idx} iconSrc={`${CDN_BASE}${safeEncodeURIComponent(awakening.iconKey)}.webp`} glyphIcon badge={step} name={name}>
                     {renderContent(desc)}
                   </ChainCard>
                 ) };

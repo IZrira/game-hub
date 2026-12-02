@@ -47,9 +47,10 @@ const ChainCard: React.FC<ChainCardProps> = ({ index, iconSrc, glyphIcon = false
       <div className="py-6 px-3 sm:px-6 md:w-[360px] shrink-0 flex flex-col items-center justify-center gap-4 relative overflow-hidden border-b md:border-b-0 md:border-r border-white/5 bg-black/20">
         <span className="absolute top-0 right-0 text-[100px] font-black text-white/[0.02] leading-none -mr-4 -mt-4 select-none" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
         <div className="relative w-24 h-24 z-10">
-          <div className="relative w-full h-full rounded-full border border-white/10 flex items-center justify-center p-3 group-hover:border-brand-primary/50 overflow-hidden transition duration-500">
+          {/* 흰색 단색 아이콘은 흰 배경에서도 보이게 원 전체를 어둡게 칠한다(어두운 배경에서는 그대로). */}
+          <div className={`relative w-full h-full rounded-full border border-white/10 flex items-center justify-center p-3 group-hover:border-brand-primary/50 overflow-hidden transition duration-500 ${glyphIcon ? 'bg-[light-dark(#2a2a32,transparent)]' : ''}`}>
             {iconSrc && !failed
-              ? <img src={iconSrc} className={`${glyphIcon ? 'glyph-icon ' : ''}w-full h-full object-contain ${iconClassName}`} alt="" loading="lazy" decoding="async" onError={() => setFailed(true)} />
+              ? <img src={iconSrc} className={`w-full h-full object-contain ${iconClassName}`} alt="" loading="lazy" decoding="async" onError={() => setFailed(true)} />
               : <span className="text-2xl font-black text-gray-400" aria-hidden="true">{index + 1}</span>}
           </div>
         </div>
