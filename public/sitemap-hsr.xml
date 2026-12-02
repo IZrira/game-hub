@@ -26,6 +26,46 @@
     </image:image>
   </url>
   <url>
+    <loc>https://riragamehub.com/gallery/hsr/characters</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://riragamehub.com/assets/brand/rira-fox.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://riragamehub.com/gallery/hsr/lightcones</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://riragamehub.com/assets/brand/rira-fox.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://riragamehub.com/gallery/hsr/relics</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://riragamehub.com/assets/brand/rira-fox.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://riragamehub.com/gallery/hsr/character-guides</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://riragamehub.com/assets/brand/rira-fox.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://riragamehub.com/gallery/hsr/inventory</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://riragamehub.com/assets/brand/rira-fox.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://riragamehub.com/gallery/hsr/character/acheron</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>daily</changefreq>

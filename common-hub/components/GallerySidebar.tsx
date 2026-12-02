@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
+import { useLocation, useNavigate, useParams } from 'react-router';
 import { 
   Home as HomeIcon, 
   Users, 
@@ -20,6 +20,7 @@ import { GLOBAL_NOTICES } from '../data/notices';
 import { Notice } from '../data/types';
 import { getPublishedGuides } from '../data/guideSummaries';
 import { useHubNavPortal } from './HubNavSlot';
+import { galleryMenuPath } from '../utils/galleryMenu';
 
 interface SidebarItem {
   label: string;
@@ -37,7 +38,6 @@ const GallerySidebar: React.FC<GallerySidebarProps> = ({ activeMenu, setActiveMe
   const { t } = useTranslation();
   const { gameId } = useParams<{ gameId: string }>();
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
   const { pathname: currentPath } = useLocation();
   const { hasUnread } = useNoticeBadge();
   const { inBar, render } = useHubNavPortal();
@@ -64,9 +64,8 @@ const GallerySidebar: React.FC<GallerySidebarProps> = ({ activeMenu, setActiveMe
     if (item.path) {
       navigate(item.path);
     } else if (item.menuKey) {
-      // Use query parameter for menu selection
-      // This allows direct navigation from other pages
-      navigate(`/gallery/${gameId}?menu=${item.menuKey}`);
+      // 메뉴마다 이름이 드러나는 경로 주소로 간다(예: /gallery/hsr/lightcones).
+      navigate(galleryMenuPath(gameId ?? '', item.menuKey));
       if (setActiveMenu) {
         setActiveMenu(item.menuKey);
       }
@@ -102,11 +101,11 @@ const GallerySidebar: React.FC<GallerySidebarProps> = ({ activeMenu, setActiveMe
             }
           }
 
-          const currentMenu = searchParams.get('menu') || activeMenu || '홈';
+          const currentMenu = activeMenu || '홈';
 
           const isActive = item.path
             ? currentPath === item.path
-            : (currentPath === `/gallery/${gameId}` && currentMenu === menuKey);
+            : currentPath === galleryMenuPath(gameId ?? '', menuKey ?? '');
 
           return (
             <button

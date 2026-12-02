@@ -1,6 +1,7 @@
 import { INDEXABLE_AND_APP_PATHS } from './generated-routes';
 import { withSecurityHeaders } from './security-headers';
 import { latestDataPathFor } from './data-fallback';
+import { GALLERY_MENU_PATHS } from '../scripts/lib/gallery-menu-paths.js';
 
 interface PagesFunctionContext {
   request: Request;
@@ -241,6 +242,16 @@ const handleRequest = async (context: PagesFunctionContext): Promise<Response> =
       const destinationUrl = new URL(encodeURI(destinationPath) + url.search + url.hash, url.origin);
       return Response.redirect(destinationUrl.toString(), 301);
     }
+  }
+  // 옛 허브 메뉴 주소(/gallery/hsr?menu=광추)를 경로 주소(/gallery/hsr/lightcones)로 옮긴다(2026-12-02).
+  const menuGame = normalizedPath.match(/^\/gallery\/(hsr|ww|nte)$/)?.[1] as keyof typeof GALLERY_MENU_PATHS | undefined;
+  if (menuGame && url.searchParams.has('menu')) {
+    const slug = (GALLERY_MENU_PATHS[menuGame] as Record<string, string>)[url.searchParams.get('menu') || ''];
+    const params = new URLSearchParams(url.search);
+    params.delete('menu');
+    const rest = params.toString();
+    const destination = new URL(`/gallery/${menuGame}${slug ? `/${slug}` : ''}${rest ? `?${rest}` : ''}${url.hash}`, url.origin);
+    return Response.redirect(destination.toString(), 301);
   }
   // 1. Single-hop legacy 301 redirects (handles both decoded & percent-encoded, with or without trailing slash)
   if (LEGACY_ANIIMO_REDIRECTS[normalizedPath]) {

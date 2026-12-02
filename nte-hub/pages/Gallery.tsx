@@ -1,8 +1,8 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import ListSummary from '../../common-hub/components/ListSummary';
 import FilterChips, { countBy } from '../../common-hub/components/FilterChips';
-import { resolveGalleryMenu } from '../../common-hub/utils/galleryMenu';
-import { useNavigate, useSearchParams, Link } from 'react-router';
+import { galleryMenuFromSlug, galleryMenuPath } from '../../common-hub/utils/galleryMenu';
+import { useNavigate, useParams, useSearchParams, Link } from 'react-router';
 import { Search, Users, Zap, Shield, Backpack, Bell, ChevronRight, Book, Filter, Star, Sparkles, ArrowRight, Boxes, CarFront, Gauge, Timer, Wrench, MapPin } from 'lucide-react';
 import { ARCHIVE_DATA } from '../../common-hub/data/archive';
 import { useTranslation } from 'react-i18next';
@@ -29,8 +29,11 @@ const GalleryNTE: React.FC = () => {
   const gameId = 'nte';
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+  // 메뉴는 주소 경로(/gallery/nte/lightcones 등)에서 읽는다. 홈은 /gallery/nte.
+  const { menuSlug } = useParams<{ menuSlug?: string }>();
+  const routeMenu = galleryMenuFromSlug('nte', menuSlug) ?? '홈';
   
-  const [activeMenu, setActiveMenu] = useState<string>(() => resolveGalleryMenu('nte', searchParams.get('menu')));
+  const [activeMenu, setActiveMenu] = useState<string>(() => routeMenu);
   const [searchQuery, setSearchQuery] = useState(() => searchParams.get('search') || '');
   const [attrFilter, setAttrFilter] = useState(() => searchParams.get('attr') || '전체');
   const [secondFilter, setSecondFilter] = useState(() => searchParams.get('weapon') || '전체');
@@ -43,7 +46,7 @@ const GalleryNTE: React.FC = () => {
   const { markAsRead } = useNoticeBadge();
 
   useEffect(() => {
-    const menuParam = resolveGalleryMenu('nte', searchParams.get('menu'));
+    const menuParam = routeMenu;
     if (menuParam !== activeMenu) setActiveMenu(menuParam);
 
     const searchParam = searchParams.get('search') || '';
@@ -60,7 +63,7 @@ const GalleryNTE: React.FC = () => {
 
     const categoryParam = searchParams.get('category') || '전체';
     if (categoryParam !== categoryFilter) setCategoryFilter(categoryParam);
-  }, [searchParams]);
+  }, [searchParams, routeMenu]);
 
   const updateFilterParams = (key: string, value: string) => {
     const newParams = new URLSearchParams(window.location.search);
@@ -69,11 +72,9 @@ const GalleryNTE: React.FC = () => {
     setSearchParams(newParams);
   };
 
+  // 메뉴 이동은 허브 메뉴가 경로 주소(/gallery/<게임>/<메뉴>)로 한다. 여기서는 화면 상태만 맞춘다.
   const handleSetActiveMenu = (menu: string) => {
     setActiveMenu(menu);
-    const newParams: any = { menu };
-    if (searchQuery) newParams.search = searchQuery;
-    setSearchParams(newParams);
   };
 
   const handleSearchChange = (val: string) => {
@@ -174,7 +175,7 @@ const GalleryNTE: React.FC = () => {
     : `${t('이환')} ${t(activeMenu)} 도감 및 데이터베이스`;
   const seoUrl = activeMenu === '홈'
     ? `/gallery/${gameId}`
-    : `/gallery/${gameId}?menu=${encodeURIComponent(activeMenu)}`;
+    : galleryMenuPath(gameId, activeMenu);
   const breadcrumbs = activeMenu === '홈'
     ? [{ name: t('홈'), url: '/' }, { name: game.title, url: `/gallery/${gameId}` }]
     : [
@@ -200,7 +201,7 @@ const GalleryNTE: React.FC = () => {
           {activeMenu !== '홈' && <h1 className="sr-only">{game.title} {t(activeMenu)}</h1>}
           {activeMenu === '홈' ? (
             <div className="space-y-8 sm:space-y-10">
-              <HubIntro title={t('이환')} description={t('캐릭터·아크 도감부터 에스퍼 사이클, 콘솔 카트리지와 이동 수단까지 확인하세요.')} stats={[{ label: t('캐릭터'), value: CHARACTER_DB.length }, { label: t('아크'), value: NTE_ARC_COUNT }, { label: t('콘솔'), value: NTE_CARTRIDGES.length }, { label: t('이동 수단'), value: NTE_VEHICLES.length }, { label: t('인벤토리'), value: NTE_INVENTORY_COUNT }]} searchPath="/gallery/nte?menu=캐릭터" searchLabel={t('캐릭터 이름 검색')} links={[{ label: t('캐릭터 도감'), to: '/gallery/nte?menu=캐릭터' }, { label: t('에스퍼 사이클'), to: '/gallery/nte/guides/esper-cycle-combat-guide' }, { label: t('콘솔 카트리지'), to: '/gallery/nte?menu=콘솔' }, { label: t('이동 수단'), to: '/gallery/nte?menu=이동%20수단' }]} />
+              <HubIntro title={t('이환')} description={t('캐릭터·아크 도감부터 에스퍼 사이클, 콘솔 카트리지와 이동 수단까지 확인하세요.')} stats={[{ label: t('캐릭터'), value: CHARACTER_DB.length }, { label: t('아크'), value: NTE_ARC_COUNT }, { label: t('콘솔'), value: NTE_CARTRIDGES.length }, { label: t('이동 수단'), value: NTE_VEHICLES.length }, { label: t('인벤토리'), value: NTE_INVENTORY_COUNT }]} searchPath="/gallery/nte/characters" searchLabel={t('캐릭터 이름 검색')} links={[{ label: t('캐릭터 도감'), to: '/gallery/nte/characters' }, { label: t('에스퍼 사이클'), to: '/gallery/nte/guides/esper-cycle-combat-guide' }, { label: t('콘솔 카트리지'), to: '/gallery/nte/consoles' }, { label: t('이동 수단'), to: '/gallery/nte/mobility' }]} />
               <section className="space-y-6">
                 <div className="flex items-center gap-3 px-2">
                   <h2 className="text-xl font-bold text-white">{t('최근 업데이트')}</h2>
@@ -225,7 +226,7 @@ const GalleryNTE: React.FC = () => {
                     {
                       title: t('캐릭터 도감'),
                       description: t('이환 세계관 내 캐릭터들의 프로필, 스킬 메커니즘 및 상세 능력치를 확인합니다.'),
-                      path: '/gallery/nte?menu=캐릭터',
+                      path: '/gallery/nte/characters',
                       action: () => handleSetActiveMenu('캐릭터'),
                       icon: Users,
                       stat: `${CHARACTER_DB?.length || 0}${t('명')}`,
@@ -234,7 +235,7 @@ const GalleryNTE: React.FC = () => {
                     {
                       title: t('아크 도감'),
                       description: t('캐릭터가 장착하는 아크 및 무기의 고유 스킬과 돌파 효과를 확인합니다.'),
-                      path: '/gallery/nte?menu=무기',
+                      path: '/gallery/nte/weapons',
                       action: () => handleSetActiveMenu('무기'),
                       icon: Zap,
                       stat: `${NTE_ARC_COUNT}${t('개')}`,
@@ -243,7 +244,7 @@ const GalleryNTE: React.FC = () => {
                     {
                       title: t('콘솔 카트리지'),
                       description: t('카트리지별 2세트·4세트 효과와 장착에 필요한 블록 구성을 비교합니다.'),
-                      path: '/gallery/nte?menu=콘솔',
+                      path: '/gallery/nte/consoles',
                       action: () => handleSetActiveMenu('콘솔'),
                       icon: Boxes,
                       stat: `${NTE_CARTRIDGES.length}${t('종')}`,
@@ -252,7 +253,7 @@ const GalleryNTE: React.FC = () => {
                     {
                       title: t('이동 수단 도감'),
                       description: t('자동차, 오토바이 등 이동 수단별 성능과 획득 방법을 한눈에 비교합니다.'),
-                      path: '/gallery/nte?menu=이동 수단',
+                      path: '/gallery/nte/mobility',
                       action: () => handleSetActiveMenu('이동 수단'),
                       icon: CarFront,
                       stat: `${NTE_VEHICLES.length}${t('종')}`,
@@ -261,7 +262,7 @@ const GalleryNTE: React.FC = () => {
                     {
                       title: t('캐릭터 육성 공략'),
                       description: t('캐릭터별 최적 세팅 및 운용 가이드를 확인합니다.'),
-                      path: '/gallery/nte?menu=공략',
+                      path: '/gallery/nte/character-guides',
                       action: () => handleSetActiveMenu('공략'),
                       icon: Book,
                       stat: t('실전 세팅'),

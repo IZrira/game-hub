@@ -10,6 +10,6 @@ it('uses canonical character IDs rather than Notion page UUIDs for WW search and
   for (const character of chars) expect(validIds.has(character.id)).toBe(true);
   expect(chars.find(c => c.name === '설지')?.searchUrl).toBe('/gallery/ww/character/baizhi');
   for (const character of chars.filter(c => !c.hasDetailRoute)) {
-    expect(character.searchUrl).toBe(`/gallery/ww?menu=${encodeURIComponent('캐릭터')}&search=${encodeURIComponent(character.name)}`);
+    expect(character.searchUrl).toBe(`/gallery/ww/characters?search=${encodeURIComponent(character.name)}`);
   }
 });

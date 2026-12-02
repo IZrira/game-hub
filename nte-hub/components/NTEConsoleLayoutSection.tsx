@@ -58,7 +58,7 @@ const NTEConsoleLayoutSection: React.FC<NTEConsoleLayoutSectionProps> = ({ chara
               <p>추천 배치는 보유 카트리지와 목표 세트에 따라 달라집니다. 먼저 판 유형을 확인한 뒤 카트리지 효과와 블록 모양을 비교하세요.</p>
             </div>
             <Link
-              to="/gallery/nte?menu=콘솔"
+              to="/gallery/nte/consoles"
               className="inline-flex items-center gap-2 rounded-xl border border-violet-400/25 bg-violet-400/10 px-4 py-3 text-xs font-black text-white transition hover:border-violet-400/50 hover:bg-violet-400/15"
             >
               콘솔 카트리지 확인

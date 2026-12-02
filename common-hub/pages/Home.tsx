@@ -67,13 +67,13 @@ const Home: React.FC = () => {
   // 게임 카드마다 많이 찾는 화면으로 바로 가는 링크를 둔다.
   const gameDescriptions: Record<string, { accent: string; icon: LucideIcon; links: { label: string; to: string }[] }> = {
     hsr: { accent: 'border-purple-400/30 hover:border-purple-400/70', icon: TrainFront, links: [
-      { label: '캐릭터', to: '/gallery/hsr?menu=캐릭터' }, { label: '티어표', to: '/gallery/hsr/tierlist' }, { label: '추천 파티', to: '/gallery/hsr/parties' }, { label: '공략', to: '/gallery/hsr/guides' },
+      { label: '캐릭터', to: '/gallery/hsr/characters' }, { label: '티어표', to: '/gallery/hsr/tierlist' }, { label: '추천 파티', to: '/gallery/hsr/parties' }, { label: '공략', to: '/gallery/hsr/guides' },
     ] },
     ww: { accent: 'border-emerald-400/30 hover:border-emerald-400/70', icon: Waves, links: [
-      { label: '공명자', to: '/gallery/ww?menu=캐릭터' }, { label: '티어표', to: '/gallery/ww/tierlist' }, { label: '추천 파티', to: '/gallery/ww/parties' }, { label: '공략', to: '/gallery/ww/guides' },
+      { label: '공명자', to: '/gallery/ww/characters' }, { label: '티어표', to: '/gallery/ww/tierlist' }, { label: '추천 파티', to: '/gallery/ww/parties' }, { label: '공략', to: '/gallery/ww/guides' },
     ] },
     nte: { accent: 'border-sky-400/30 hover:border-sky-400/70', icon: Building2, links: [
-      { label: '캐릭터', to: '/gallery/nte?menu=캐릭터' }, { label: '티어표', to: '/gallery/nte/tierlist' }, { label: '추천 파티', to: '/gallery/nte/parties' }, { label: '공략', to: '/gallery/nte/guides' },
+      { label: '캐릭터', to: '/gallery/nte/characters' }, { label: '티어표', to: '/gallery/nte/tierlist' }, { label: '추천 파티', to: '/gallery/nte/parties' }, { label: '공략', to: '/gallery/nte/guides' },
     ] },
     aniimo: { accent: 'border-amber-400/30 hover:border-amber-400/70', icon: PawPrint, links: [
       { label: '애니모 도감', to: '/gallery/aniimo/characters' }, { label: '원소 상성', to: '/gallery/aniimo/type-chart' }, { label: '파티 추천', to: '/gallery/aniimo/party-builder' }, { label: '성격', to: '/gallery/aniimo/personality' },

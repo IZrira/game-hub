@@ -10,6 +10,9 @@ describe('route translation selection', () => {
     expect(getRouteTranslationPacks('hsr', '/gallery/hsr', '?menu=광추')).toEqual(['hsr_lightcones']);
     expect(getRouteTranslationPacks('ww', '/gallery/ww', '?menu=무기')).toEqual(['ww_ui', 'ww_weapons']);
     expect(getRouteTranslationPacks('ww', '/gallery/ww/weapon/example')).toEqual(['ww_ui', 'ww_weapons']);
+    expect(getRouteTranslationPacks('hsr', '/gallery/hsr/lightcones')).toEqual(['hsr_lightcones']);
+    expect(getRouteTranslationPacks('ww', '/gallery/ww/weapons')).toEqual(['ww_ui', 'ww_weapons']);
+    expect(getRouteTranslationPacks('ww', '/gallery/ww/characters')).toEqual(['ww_ui']);
   });
   it('loads only the selected character and shared terms for known details', () => {
     expect(getRouteTranslationPacks('ww', '/gallery/ww/character/camellya')).toEqual(['ww_ui', 'characters/shared', 'characters/camellya']);

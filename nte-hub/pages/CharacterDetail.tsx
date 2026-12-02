@@ -45,6 +45,7 @@ import { useTranslation } from 'react-i18next';
 import { safeEncodeURIComponent, CDN_URL } from '../../common-hub/utils/assetManager';
 import StatRow from '../../common-hub/components/StatRow';
 import { adaptiveTextColor, emphasisTextColor, textOn } from '../../common-hub/utils/colorContrast';
+import { galleryMenuPath } from '../../common-hub/utils/galleryMenu';
 
 const ItemDetailModal = lazy(() => import('../../common-hub/components/ItemDetailModal'));
 const CharacterReviewBoard = lazy(() => import('../../common-hub/components/CharacterReviewBoard'));
@@ -818,7 +819,7 @@ const CharacterDetailNTE: React.FC = () => {
 
   const guideLink = (() => {
     const guide = getPublishedGuides('nte').find(article => article.characterId === char.id);
-    return guide ? `/gallery/nte/guides/${encodeURIComponent(guide.slug)}` : '/gallery/nte?menu=공략';
+    return guide ? `/gallery/nte/guides/${encodeURIComponent(guide.slug)}` : '/gallery/nte/character-guides';
   })();
   const lightText = char.attribute === '빛' || char.abilityAttribute === '빛';
 
@@ -836,7 +837,7 @@ const CharacterDetailNTE: React.FC = () => {
         breadcrumbData={[
           { name: t('홈'), url: '/' },
           { name: t('이환 (Neverness to Everness)'), url: `/gallery/${gameId}` },
-          { name: t('캐릭터'), url: `/gallery/${gameId}?menu=캐릭터` },
+          { name: t('캐릭터'), url: galleryMenuPath(gameId, '캐릭터') },
           { name: t(char.name), url: characterUrl }
         ]}
       />

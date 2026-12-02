@@ -3,6 +3,7 @@ import { useNavigate, Link, useLocation } from 'react-router';
 import { ChevronRight, ArrowLeft, Home, Pin, Star } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useHubNavSlotHost } from './HubNavSlot';
+import { galleryMenuPath } from '../utils/galleryMenu';
 
 // 게임 ID → i18n 키 매핑 (t()로 번역됨)
 const GAME_NAME_KEYS: Record<string, string> = {
@@ -79,7 +80,7 @@ export default function PageHeader({ gameId, category, categoryUrl, title }: Pag
   };
 
   // 카테고리 기본 주소 생성 (예: /gallery/hsr?menu=캐릭터)
-  const defaultCategoryUrl = gameId && category ? `/gallery/${gameId}?menu=${category}` : '/';
+  const defaultCategoryUrl = gameId && category ? galleryMenuPath(gameId, category) : '/';
 
   return (
     <div
@@ -115,7 +116,7 @@ export default function PageHeader({ gameId, category, categoryUrl, title }: Pag
           {gameId && (
             <>
               <Link
-                to={`/gallery/${gameId}?menu=홈`}
+                to={galleryMenuPath(gameId, '홈')}
                 className={`inline-flex min-h-6 shrink-0 items-center rounded px-1 transition-colors hover:text-white ${hasNav ? 'text-sm text-white' : ''}`}
               >
                 {t(GAME_NAME_KEYS[gameId] || gameId)}

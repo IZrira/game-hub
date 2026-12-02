@@ -12,6 +12,7 @@ import { loadEquipmentRecommendations } from './lib/equipment-recommendations.js
 import { submitChangedUrlsToIndexNow } from './lib/indexnow.js';
 import { loadAllNotices } from './lib/notices.js';
 import { isAzurCharacterIndexable, isAzurKiboIndexable } from '../common-hub/utils/pageSeo.js';
+import { GALLERY_MENU_PATHS } from './lib/gallery-menu-paths.js';
 
 createUnknownWebp();
 
@@ -34,6 +35,7 @@ const AZUR_CHARACTER_FILE = path.join(ROOT_DIR, 'azur-hub', 'data', 'characters.
 const AZUR_KIBO_FILE = path.join(ROOT_DIR, 'azur-hub', 'data', 'kibo.json');
 const GUIDE_ARTICLES_FILE = path.join(ROOT_DIR, 'common-hub', 'data', 'guideArticles.json');
 const EDGE_ROUTE_MANIFEST_FILE = path.join(ROOT_DIR, 'functions', 'generated-routes.ts');
+// 허브 메뉴 목록 주소(?menu= 대신 경로, 2026-12-02). 앱(common-hub/utils/galleryMenu.ts)과 같은 표를 쓴다.
 
 function getNotionData() {
   try {
@@ -256,6 +258,7 @@ function validateGeneratedUrls(urlList, wwCharacterIds) {
     /^\/notices\/[^/]+$/,
     /^\/blog\/[^/]+$/,
     /^\/gallery\/(?:hsr|ww|nte|aniimo)\/guides(?:\/[^/]+)?$/,
+    /^\/gallery\/(?:hsr|ww|nte)\/(?:characters|lightcones|relics|weapons|echoes|arcs|consoles|mobility|vehicles|character-guides|inventory)$/,
     /^\/gallery\/hsr(?:\/(?:tierlist|parties|terminology))?$/,
     /^\/gallery\/hsr\/character\/[^/]+(?:\/guide)?$/,
     /^\/gallery\/hsr\/(?:lightcone|relic|ornament)\/[^/]+$/,
@@ -409,6 +412,7 @@ async function generateSitemap() {
     addEntry(hsrEntries, `${BASE_URL}/gallery/hsr/tierlist`, null, '0.9', 'daily', [defaultBanner]);
     addEntry(hsrEntries, `${BASE_URL}/gallery/hsr/parties`, null, '0.8', 'weekly', [defaultBanner]);
     addEntry(hsrEntries, `${BASE_URL}/gallery/hsr/terminology`, null, '0.7', 'monthly', [defaultBanner]);
+    for (const slug of Object.values(GALLERY_MENU_PATHS.hsr)) addEntry(hsrEntries, `${BASE_URL}/gallery/hsr/${slug}`, null, '0.8', 'daily', [defaultBanner]);
 
     hsrIds.forEach(id => {
       const charData = parseHsrCharacter(id);
@@ -443,6 +447,7 @@ async function generateSitemap() {
 
     // 3. Wuthering Waves -> sitemap-ww.xml
     addEntry(wwEntries, `${BASE_URL}/gallery/ww/tierlist`, null, '0.9', 'daily', [defaultBanner]);
+    for (const slug of Object.values(GALLERY_MENU_PATHS.ww)) addEntry(wwEntries, `${BASE_URL}/gallery/ww/${slug}`, null, '0.8', 'daily', [defaultBanner]);
     addEntry(wwEntries, `${BASE_URL}/gallery/ww/parties`, null, '0.8', 'weekly', [defaultBanner]);
 
     const wwGuideFileLastmod = getFileLastmod(path.join(ROOT_DIR, 'ww-hub', 'data', 'guides.ts'));
@@ -495,6 +500,7 @@ async function generateSitemap() {
 
     // 4. Neverness to Everness (NTE) -> sitemap-nte.xml
     addEntry(nteEntries, `${BASE_URL}/gallery/nte/parties`, null, '0.8', 'weekly', [defaultBanner]);
+    for (const slug of Object.values(GALLERY_MENU_PATHS.nte)) addEntry(nteEntries, `${BASE_URL}/gallery/nte/${slug}`, null, '0.8', 'daily', [defaultBanner]);
 
     // 5. Aniimo -> sitemap-aniimo.xml
     addEntry(aniimoEntries, `${BASE_URL}/gallery/aniimo/characters`, null, '0.8', 'weekly', [defaultBanner]);

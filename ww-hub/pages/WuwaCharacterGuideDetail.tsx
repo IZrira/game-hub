@@ -557,7 +557,7 @@ const WuwaCharacterGuideContent: React.FC<{ data: WwGuideRuntime }> = ({ data })
         breadcrumbData={[
           { name: t('홈'), url: '/' },
           { name: t('명조 (Wuthering Waves)'), url: `/gallery/ww` },
-          { name: t('캐릭터'), url: `/gallery/ww?menu=캐릭터` },
+          { name: t('캐릭터'), url: `/gallery/ww/characters` },
           { name: t(character.name), url: `/gallery/ww/character/${characterRouteId}` },
           { name: t('세팅 가이드'), url: `/gallery/ww/character/${characterRouteId}/guide` }
         ]}

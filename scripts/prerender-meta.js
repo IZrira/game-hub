@@ -1158,7 +1158,10 @@ function getFallbackMeta(routePath) {
     lightcone: '광추', relic: '유물', ornament: '차원 장신구', echo: '에코',
     weapon: '무기', character: '캐릭터', guide: '공략', guides: '공략 모음',
     tierlist: '티어표', parties: '추천 파티', terminology: '용어집',
-    locations: '서식지 도감', 'party-builder': '파티 추천', notices: '공지사항'
+    locations: '서식지 도감', 'party-builder': '파티 추천', notices: '공지사항',
+    characters: '캐릭터 도감', lightcones: '광추 도감', relics: '유물·장신구 도감', weapons: '무기 도감',
+    echoes: '에코 도감', arcs: '아크 도감', consoles: '콘솔', mobility: '이동 수단', vehicles: '차량',
+    'character-guides': '캐릭터 공략', inventory: '인벤토리'
   };
   const typeLabel = typeLabels[type] || typeLabels[entityName] || '게임 정보';
   const title = parts.length >= 4
@@ -1167,7 +1170,8 @@ function getFallbackMeta(routePath) {
   const description = parts.length >= 4
     ? `${gameLabel} ${entityName}의 최신 상세 능력치, 핵심 효과, 획득 정보와 추천 활용법을 Rira Archive 데이터베이스에서 확인하세요.`
     : `${gameLabel} ${typeLabel}의 최신 데이터와 실전 공략, 추천 세팅 및 관련 상세 페이지를 Rira Archive에서 한눈에 확인하세요.`;
-  const content = `<article><h1>${escapeHtml(entityName)}</h1><p>${escapeHtml(description)}</p></article>`;
+  const heading = parts.length >= 4 ? entityName : `${gameLabel} ${typeLabel}`;
+  const content = `<article><h1>${escapeHtml(heading)}</h1><p>${escapeHtml(description)}</p></article>`;
   return { title, description, content };
 }
 

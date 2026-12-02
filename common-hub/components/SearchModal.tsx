@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router';
 import { Search, User, Sword, BookOpen, ChevronRight, X, Sparkles, Compass, Star, Globe, MapPin, Layers, LoaderCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Character } from '../types';
+import { galleryMenuPath } from '../utils/galleryMenu';
 
 type SearchGameId = 'hsr' | 'ww' | 'nte';
 interface SearchGameData {
@@ -607,7 +608,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
         game: activeTab !== 'all' ? activeTab : 'hsr',
         gameLabel: currentConfig.gameName,
         routePath: [currentConfig.gameName, '캐릭터 도감', exactQ],
-        url: `/gallery/${activeTab !== 'all' ? activeTab : 'hsr'}?menu=캐릭터&search=${exactQ}`
+        url: `${galleryMenuPath(activeTab !== 'all' ? activeTab : 'hsr', '캐릭터')}?search=${exactQ}`
       });
     }
 

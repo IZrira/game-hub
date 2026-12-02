@@ -16,6 +16,7 @@ import { HsrLightCone } from '../types';
 import { HsrRecommendedCharactersSection } from '../components/HsrRecommendedCharactersSection';
 import { isHsrEquipmentIndexable } from '../data/equipmentIndex';
 import { adaptiveTextColor, emphasisTextColor, textOn } from '../../common-hub/utils/colorContrast';
+import { galleryMenuPath } from '../../common-hub/utils/galleryMenu';
 
 const LEVEL_STEPS = [1, 20, 30, 40, 50, 60, 70, 80];
 
@@ -175,7 +176,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
         breadcrumbData={[
           { name: t('홈'), url: '/' },
           { name: t('붕괴: 스타레일'), url: `/gallery/${gameId}` },
-          { name: t('광추'), url: `/gallery/${gameId}?menu=광추` },
+          { name: t('광추'), url: galleryMenuPath(gameId, '광추') },
           { name: t(lc.name), url: `/gallery/${gameId}/lightcone/${encodeURIComponent(lc.name)}` }
         ]}
       />

@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import ListSummary from '../../common-hub/components/ListSummary';
 import FilterChips, { countBy } from '../../common-hub/components/FilterChips';
-import { resolveGalleryMenu } from '../../common-hub/utils/galleryMenu';
+import { galleryMenuFromSlug, galleryMenuPath } from '../../common-hub/utils/galleryMenu';
 import { useNavigate, useParams, Link, useSearchParams } from 'react-router';
 import { 
   Search, Home as HomeIcon, ChevronRight, Filter, Book, Activity as ActivityIcon, ArrowLeft,
@@ -32,9 +32,12 @@ const GalleryWW: React.FC = () => {
   const gameId = 'ww';
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+  // 메뉴는 주소 경로(/gallery/ww/lightcones 등)에서 읽는다. 홈은 /gallery/ww.
+  const { menuSlug } = useParams<{ menuSlug?: string }>();
+  const routeMenu = galleryMenuFromSlug('ww', menuSlug) ?? '홈';
   
   const [activeMenu, setActiveMenu] = useState<string>(() => {
-    return resolveGalleryMenu('ww', searchParams.get('menu'));
+    return routeMenu;
   });
 
   const [searchQuery, setSearchQuery] = useState(() => {
@@ -51,7 +54,7 @@ const GalleryWW: React.FC = () => {
   const currentLang = i18n.language || 'ko';
 
   useEffect(() => {
-    const menuParam = resolveGalleryMenu('ww', searchParams.get('menu'));
+    const menuParam = routeMenu;
     if (menuParam !== activeMenu) setActiveMenu(menuParam);
     const searchParam = searchParams.get('search');
     if (searchParam !== null && searchParam !== searchQuery) setSearchQuery(searchParam);
@@ -64,7 +67,7 @@ const GalleryWW: React.FC = () => {
     if (rarityParam !== rarityFilter) setRarityFilter(rarityParam);
     const categoryParam = searchParams.get('category') || '전체';
     if (categoryParam !== categoryFilter) setCategoryFilter(categoryParam);
-  }, [searchParams]);
+  }, [searchParams, routeMenu]);
 
   const updateFilterParams = (key: string, value: string) => {
     const newParams = new URLSearchParams(window.location.search);
@@ -76,11 +79,9 @@ const GalleryWW: React.FC = () => {
     setSearchParams(newParams);
   };
 
+  // 메뉴 이동은 허브 메뉴가 경로 주소(/gallery/<게임>/<메뉴>)로 한다. 여기서는 화면 상태만 맞춘다.
   const handleSetActiveMenu = (menu: string) => {
     setActiveMenu(menu);
-    const newParams: any = { menu };
-    if (searchQuery) newParams.search = searchQuery;
-    setSearchParams(newParams);
   };
 
   const [debouncedSearchQuery, setDebouncedSearchQuery] = useState(searchQuery);
@@ -165,7 +166,7 @@ const GalleryWW: React.FC = () => {
 
   const seoUrl = activeMenu === '홈'
     ? `/gallery/${gameId}`
-    : `/gallery/${gameId}?menu=${encodeURIComponent(activeMenu)}`;
+    : galleryMenuPath(gameId, activeMenu);
   const breadcrumbs = activeMenu === '홈'
     ? [{ name: t('홈'), url: '/' }, { name: game.title, url: `/gallery/${gameId}` }]
     : [
@@ -192,7 +193,7 @@ const GalleryWW: React.FC = () => {
           {activeMenu !== '홈' && <h1 className="sr-only">{game.title} {t(activeMenu)}</h1>}
           {activeMenu === '홈' ? (
             <div className="space-y-8 sm:space-y-10">
-              <HubIntro title={t('명조: 워더링 웨이브')} description={t('공명자·무기·에코 도감과 세팅, 교대 운용·파티 가이드를 확인하세요.')} stats={[{ label: t('캐릭터'), value: CHARACTER_DB.length }, { label: t('무기'), value: WW_WEAPON_COUNT }, { label: t('에코'), value: WW_ECHO_COUNT }, { label: t('인벤토리'), value: WW_INVENTORY_COUNT }]} searchPath="/gallery/ww?menu=캐릭터" searchLabel={t('캐릭터 이름 검색')} links={[{ label: t('공명자 도감'), to: '/gallery/ww?menu=캐릭터' }, { label: t('공명자 육성 공략'), to: '/gallery/ww?menu=공략' }, { label: t('추천 파티 조합'), to: '/gallery/ww/parties' }]} />
+              <HubIntro title={t('명조: 워더링 웨이브')} description={t('공명자·무기·에코 도감과 세팅, 교대 운용·파티 가이드를 확인하세요.')} stats={[{ label: t('캐릭터'), value: CHARACTER_DB.length }, { label: t('무기'), value: WW_WEAPON_COUNT }, { label: t('에코'), value: WW_ECHO_COUNT }, { label: t('인벤토리'), value: WW_INVENTORY_COUNT }]} searchPath="/gallery/ww/characters" searchLabel={t('캐릭터 이름 검색')} links={[{ label: t('공명자 도감'), to: '/gallery/ww/characters' }, { label: t('공명자 육성 공략'), to: '/gallery/ww/character-guides' }, { label: t('추천 파티 조합'), to: '/gallery/ww/parties' }]} />
               <section className="space-y-6">
                 <div className="flex items-center gap-3 px-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-brand-accent" />
@@ -217,7 +218,7 @@ const GalleryWW: React.FC = () => {
                     {
                       title: t('공명자 도감'),
                       description: t('속성·무기군별 공명자의 돌파 수치, 공명 스킬, 공명 체인 및 육성 재료를 확인합니다.'),
-                      path: '/gallery/ww?menu=캐릭터',
+                      path: '/gallery/ww/characters',
                       action: () => handleSetActiveMenu('캐릭터'),
                       icon: Users,
                       stat: `${CHARACTER_DB?.length || 0}${t('명')}`,
@@ -226,7 +227,7 @@ const GalleryWW: React.FC = () => {
                     {
                       title: t('무기 도감'),
                       description: t('Lv.1~90 능력치, 랭크별 스킬 효과, 돌파 재료 및 추천 공명자를 확인합니다.'),
-                      path: '/gallery/ww?menu=무기',
+                      path: '/gallery/ww/weapons',
                       action: () => handleSetActiveMenu('무기'),
                       icon: Zap,
                       stat: `${WW_WEAPON_COUNT}${t('개')}`,
@@ -235,7 +236,7 @@ const GalleryWW: React.FC = () => {
                     {
                       title: t('에코 도감'),
                       description: t('소나타 효과, 코스트별 에코 스킬 및 추천 장착 공명자를 확인합니다.'),
-                      path: '/gallery/ww?menu=에코',
+                      path: '/gallery/ww/echoes',
                       action: () => handleSetActiveMenu('에코'),
                       icon: Shield,
                       stat: `${WW_ECHO_COUNT}${t('종')}`,
@@ -244,7 +245,7 @@ const GalleryWW: React.FC = () => {
                     {
                       title: t('공명자 육성 공략'),
                       description: t('공명자별 종결 에코 세팅, 추천 무기 순위, 파티 조합 운용법을 확인합니다.'),
-                      path: '/gallery/ww?menu=공략',
+                      path: '/gallery/ww/character-guides',
                       action: () => handleSetActiveMenu('공략'),
                       icon: Book,
                       stat: t('실전 세팅'),

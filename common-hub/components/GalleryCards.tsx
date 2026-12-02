@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useParams, useSearchParams } from 'react-router';
+import { Link, useLocation, useParams } from 'react-router';
 import { Star } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { CDN_URL, safeEncodeURIComponent, handleImageFallback, withAssetVersion, resolveRoverImageInfo } from '@/common-hub/utils/assetManager';
@@ -37,7 +37,7 @@ const CardArtPlaceholder = ({ name, hidden }: { name: string; hidden: boolean })
 export const CharacterPremiumCard = ({ char, index = 0 }: { char: any, index?: number }) => {
   const { t } = useTranslation();
   const { gameId } = useParams();
-  const [searchParams] = useSearchParams();
+  const { pathname } = useLocation();
   const folderName = char.folderName || char.name || '';
   const characterSlug = gameId === 'nte' ? char.name : char.id;
   
@@ -65,7 +65,7 @@ export const CharacterPremiumCard = ({ char, index = 0 }: { char: any, index?: n
   }
 
   const thumbnail = gameId === 'ww' ? (wwCardThumbnails as Record<string, CardThumbnail>)[imgPath.split('?')[0]] : undefined;
-  const isCharacterList = searchParams.get('menu') === '캐릭터';
+  const isCharacterList = /\/gallery\/[^/]+\/characters\/?$/.test(pathname);
   const art = useCardArtLoaded();
 
   return (

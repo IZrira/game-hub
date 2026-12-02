@@ -7,6 +7,7 @@ import { Loader2 } from 'lucide-react';
 import i18n, { getGameLanguageScope, loadGameLanguageResources, SupportedLanguage } from './i18n';
 import { useTranslation } from 'react-i18next';
 import { getRouteTranslationPacks } from './utils/routeTranslations';
+import { galleryMenuFromSlug, legacyGalleryMenuRedirect } from './utils/galleryMenu';
 import InitialPrerenderFallback from './components/InitialPrerenderFallback';
 import Home, { isHomeReady } from './pages/homeRuntime';
 
@@ -86,11 +87,24 @@ const PartyDispatcher = () => {
 
 const GalleryDispatcher = () => {
   const { gameId } = useParams<{ gameId: string }>();
+  const location = useLocation();
+  // 옛 ?menu= 주소는 이름이 드러나는 경로 주소로 옮긴다(서버는 같은 규칙으로 301을 준다).
+  const legacy = legacyGalleryMenuRedirect(gameId, location.search);
+  if (legacy) return <Navigate to={legacy + location.hash} replace />;
   if (gameId === 'ww') return <GalleryWW />;
   if (gameId === 'nte') return <GalleryNTE />;
   if (gameId === 'aniimo') return <HubAniimo />;
   if (gameId === 'gf2') return <HubGF2 />;
   if (gameId === 'azur') return <HubAzur />;
+  return <GalleryHSR />;
+};
+
+/** /gallery/hsr/lightcones 같은 허브 메뉴 경로. 모르는 조각은 404다. */
+const GalleryMenuDispatcher = () => {
+  const { gameId, menuSlug } = useParams<{ gameId: string; menuSlug: string }>();
+  if (!galleryMenuFromSlug(gameId, menuSlug)) return <NotFound />;
+  if (gameId === 'ww') return <GalleryWW />;
+  if (gameId === 'nte') return <GalleryNTE />;
   return <GalleryHSR />;
 };
 
@@ -187,6 +201,7 @@ export const router = createBrowserRouter([
       { index: true, element: <Home /> }, // 최상위 경로 (/)
       { path: "search", element: <SearchPage /> },
       { path: "gallery/:gameId", element: <GalleryDispatcher /> },
+      { path: "gallery/:gameId/:menuSlug", element: <GalleryMenuDispatcher /> },
       { path: "gallery/:gameId/post/:postId", element: <Detail /> },
       { path: "gallery/:gameId/character/:charName", element: <CharacterDetailDispatcher /> },
       { path: "gallery/aniimo/location/:locationSlug", element: <LocationDetailAniimo /> },

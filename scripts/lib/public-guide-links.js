@@ -1,3 +1,4 @@
+import { rewriteLegacyMenuUrl } from './gallery-menu-paths.js';
 const NOTION_HOSTS = ['notion.so', 'notion.com', 'notion.site'];
 
 export function isNotionUrl(value) {
@@ -15,6 +16,8 @@ export function isNotionUrl(value) {
 
 export function sanitizePublicGuideText(text) {
   if (typeof text !== 'string') return text;
+  // 옛 ?menu= 링크는 경로 주소로 바꿔 보여 준다(원본 글은 그대로).
+  text = rewriteLegacyMenuUrl(text);
   const privateReferences = new Set();
   let result = text.replace(/^\s*\[([^\]]+)\]:\s*(\S+)[^\n]*$/gm, (match, id, url) => {
     if (!isNotionUrl(url.replace(/^<|>$/g, ''))) return match;

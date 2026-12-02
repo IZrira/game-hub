@@ -46,6 +46,7 @@ import { safeEncodeURIComponent } from '../../common-hub/utils/assetManager';
 import { HsrCharacter } from '../types';
 import StatRow from '../../common-hub/components/StatRow';
 import { adaptiveTextColor, emphasisTextColor, textOn } from '../../common-hub/utils/colorContrast';
+import { galleryMenuPath } from '../../common-hub/utils/galleryMenu';
 
 const ItemDetailModal = lazy(() => import('../../common-hub/components/ItemDetailModal'));
 const CharacterReviewBoard = lazy(() => import('../../common-hub/components/CharacterReviewBoard'));
@@ -769,7 +770,7 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
         breadcrumbData={[
           { name: t('홈'), url: '/' },
           { name: t('붕괴: 스타레일'), url: `/gallery/${gameId}` },
-          { name: t('캐릭터'), url: `/gallery/${gameId}?menu=캐릭터` },
+          { name: t('캐릭터'), url: galleryMenuPath(gameId, '캐릭터') },
           { name: t(char.name), url: `/gallery/${gameId}/character/${char.id}` }
         ]}
       />

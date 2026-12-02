@@ -10,7 +10,7 @@ const searchableCharacters = characterSummary.map(character => {
   return { ...character, ...record, id: character.id, name: character.name, gameId: 'ww',
     hasDetailRoute,
     searchUrl: hasDetailRoute ? `/gallery/ww/character/${encodeURIComponent(character.id)}`
-      : `/gallery/ww?menu=${encodeURIComponent('캐릭터')}&search=${encodeURIComponent(character.name)}` };
+      : `/gallery/ww/characters?search=${encodeURIComponent(character.name)}` };
 });
 
 const mergeByName = (baseItems: any[], addedItems: any[]) => {

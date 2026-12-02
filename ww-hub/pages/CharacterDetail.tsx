@@ -44,6 +44,7 @@ import characterSummary from '../data/generated/character-summary.json';
 import { CDN_URL, safeEncodeURIComponent, withAssetVersion, resolveRoverImageInfo } from '../../common-hub/utils/assetManager';
 import StatRow from '../../common-hub/components/StatRow';
 import { adaptiveTextColor, textOn } from '../../common-hub/utils/colorContrast';
+import { galleryMenuPath } from '../../common-hub/utils/galleryMenu';
 
 const ItemDetailModal = lazy(() => import('../../common-hub/components/ItemDetailModal'));
 const CharacterReviewBoard = lazy(() => import('../../common-hub/components/CharacterReviewBoard'));
@@ -848,7 +849,7 @@ const CharacterDetail: React.FC = () => {
         breadcrumbData={[
           { name: t('홈'), url: '/' },
           { name: t('명조 (Wuthering Waves)'), url: `/gallery/${gameId}` },
-          { name: t('캐릭터'), url: `/gallery/${gameId}?menu=캐릭터` },
+          { name: t('캐릭터'), url: galleryMenuPath(gameId, '캐릭터') },
           { name: t(char.name), url: `/gallery/${gameId}/character/${char.id}` }
         ]}
       />

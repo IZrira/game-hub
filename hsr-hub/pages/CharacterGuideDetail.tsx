@@ -12,6 +12,7 @@ import { CDN_URL, getHsrCharacterArtUrl, safeEncodeURIComponent } from '../../co
 import { getHsrGuideSeo } from '../../common-hub/utils/guideSeo.js';
 import { sanitizePublicHsrGuideData } from '../../common-hub/utils/publicGuideLinks';
 import { parseGuideOption, GuideBuildContent, GuideAnalysis, GuideViewTabs, GuideFooter } from '../../common-hub/components/guides/GuideContent';
+import { galleryMenuPath } from '../../common-hub/utils/galleryMenu';
 
 const BASE_IMAGE_URL = 'https://raw.githubusercontent.com/IZrira/riragameinfo/main/hsr images';
 const CHARACTER_DB = characterSummary;
@@ -373,7 +374,7 @@ const CharacterGuideContent: React.FC<{ data: HsrGuideRuntime }> = ({ data }) =>
         breadcrumbData={[
           { name: t('홈'), url: '/' },
           { name: t('붕괴: 스타레일'), url: `/gallery/${gameId}` },
-          { name: t('캐릭터'), url: `/gallery/${gameId}?menu=캐릭터` },
+          { name: t('캐릭터'), url: galleryMenuPath(gameId, '캐릭터') },
           { name: t(character.name), url: `/gallery/${gameId}/character/${character.id}` },
           { name: t('세팅 가이드'), url: `/gallery/${gameId}/character/${character.id}/guide` }
         ]}

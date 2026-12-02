@@ -494,7 +494,7 @@ const WuwaWeaponDetail = () => {
         breadcrumbData={[
           { name: t('홈'), url: '/' },
           { name: t('명조 (Wuthering Waves)'), url: '/gallery/ww' },
-          { name: t('무기'), url: '/gallery/ww?menu=무기' },
+          { name: t('무기'), url: '/gallery/ww/weapons' },
           { name: t(weapon.name), url: `/gallery/ww/weapon/${encodeURIComponent(weapon.name)}` }
         ]}
       />

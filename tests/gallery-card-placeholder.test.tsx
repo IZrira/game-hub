@@ -7,8 +7,8 @@ import { CharacterPremiumCard, LightConePremiumCard } from '../common-hub/compon
 afterEach(cleanup);
 
 const renderAt = (element: React.ReactNode) => render(
-  <MemoryRouter initialEntries={['/gallery/hsr?menu=캐릭터']}>
-    <Routes><Route path="/gallery/:gameId" element={element} /></Routes>
+  <MemoryRouter initialEntries={['/gallery/hsr/characters']}>
+    <Routes><Route path="/gallery/:gameId/:menuSlug" element={element} /></Routes>
   </MemoryRouter>,
 );
 

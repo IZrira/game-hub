@@ -1,7 +1,7 @@
 import React, { Suspense, lazy, useState, useMemo, useEffect } from 'react';
 import ListSummary from '../../common-hub/components/ListSummary';
 import FilterChips, { countBy } from '../../common-hub/components/FilterChips';
-import { resolveGalleryMenu } from '../../common-hub/utils/galleryMenu';
+import { galleryMenuFromSlug, galleryMenuPath } from '../../common-hub/utils/galleryMenu';
 import { useParams, Link, useSearchParams } from 'react-router';
 import { 
   Search, Home as HomeIcon, ChevronRight, Filter, Book, Activity as ActivityIcon, ArrowLeft,
@@ -30,9 +30,12 @@ const InventoryGallery = lazy(() => import('../../common-hub/components/Inventor
 const GalleryHSR: React.FC = () => {
   const gameId = 'hsr';
   const [searchParams, setSearchParams] = useSearchParams();
+  // 메뉴는 주소 경로(/gallery/hsr/lightcones 등)에서 읽는다. 홈은 /gallery/hsr.
+  const { menuSlug } = useParams<{ menuSlug?: string }>();
+  const routeMenu = galleryMenuFromSlug('hsr', menuSlug) ?? '홈';
   
   const [activeMenu, setActiveMenu] = useState<string>(() => {
-    return resolveGalleryMenu('hsr', searchParams.get('menu'));
+    return routeMenu;
   });
 
   const [searchQuery, setSearchQuery] = useState(() => {
@@ -56,7 +59,7 @@ const GalleryHSR: React.FC = () => {
   const currentLang = i18n.language || 'ko';
 
   useEffect(() => {
-    const menuParam = resolveGalleryMenu('hsr', searchParams.get('menu'));
+    const menuParam = routeMenu;
     if (menuParam !== activeMenu) setActiveMenu(menuParam);
     const searchParam = searchParams.get('search');
     if (searchParam !== null && searchParam !== searchQuery) setSearchQuery(searchParam);
@@ -69,7 +72,7 @@ const GalleryHSR: React.FC = () => {
     if (rarityParam !== rarityFilter) setRarityFilter(rarityParam);
     const categoryParam = searchParams.get('category') || '전체';
     if (categoryParam !== categoryFilter) setCategoryFilter(categoryParam);
-  }, [searchParams]);
+  }, [searchParams, routeMenu]);
 
   const updateFilterParams = (key: string, value: string) => {
     const newParams = new URLSearchParams(window.location.search);
@@ -81,11 +84,9 @@ const GalleryHSR: React.FC = () => {
     setSearchParams(newParams);
   };
 
+  // 메뉴 이동은 허브 메뉴가 경로 주소(/gallery/<게임>/<메뉴>)로 한다. 여기서는 화면 상태만 맞춘다.
   const handleSetActiveMenu = (menu: string) => {
     setActiveMenu(menu);
-    const newParams: any = { menu };
-    if (searchQuery) newParams.search = searchQuery;
-    setSearchParams(newParams);
   };
 
   const [debouncedSearchQuery, setDebouncedSearchQuery] = useState(searchQuery);
@@ -194,7 +195,7 @@ const GalleryHSR: React.FC = () => {
 
   const seoUrl = activeMenu === '홈'
     ? `/gallery/${gameId}`
-    : `/gallery/${gameId}?menu=${encodeURIComponent(activeMenu)}`;
+    : galleryMenuPath(gameId, activeMenu);
   const breadcrumbs = activeMenu === '홈'
     ? [{ name: '홈', url: '/' }, { name: game.title, url: `/gallery/${gameId}` }]
     : [
@@ -221,7 +222,7 @@ const GalleryHSR: React.FC = () => {
           {activeMenu !== '홈' && <h1 className="sr-only">{game.title} {activeMenu}</h1>}
           {activeMenu === '홈' ? (
             <div className="space-y-8 sm:space-y-10">
-              <HubIntro title={t('붕괴: 스타레일')} description={t('캐릭터·광추·유물 도감과 목표 스탯, 세팅·파티 가이드를 확인하세요.')} stats={[{ label: t('캐릭터'), value: CHARACTER_DB.length }, { label: t('광추'), value: HSR_GALLERY_SUMMARY.counts.lightcones }, { label: t('유물 & 장신구'), value: HSR_GALLERY_SUMMARY.counts.relics + HSR_GALLERY_SUMMARY.counts.ornaments }, { label: t('아이템'), value: HSR_GALLERY_SUMMARY.counts.items }]} searchPath="/gallery/hsr?menu=캐릭터" searchLabel={t('캐릭터 이름 검색')} links={[{ label: t('캐릭터 도감'), to: '/gallery/hsr?menu=캐릭터' }, { label: t('캐릭터 육성 공략'), to: '/gallery/hsr?menu=공략' }, { label: t('추천 파티 조합'), to: '/gallery/hsr/parties' }]} />
+              <HubIntro title={t('붕괴: 스타레일')} description={t('캐릭터·광추·유물 도감과 목표 스탯, 세팅·파티 가이드를 확인하세요.')} stats={[{ label: t('캐릭터'), value: CHARACTER_DB.length }, { label: t('광추'), value: HSR_GALLERY_SUMMARY.counts.lightcones }, { label: t('유물 & 장신구'), value: HSR_GALLERY_SUMMARY.counts.relics + HSR_GALLERY_SUMMARY.counts.ornaments }, { label: t('아이템'), value: HSR_GALLERY_SUMMARY.counts.items }]} searchPath="/gallery/hsr/characters" searchLabel={t('캐릭터 이름 검색')} links={[{ label: t('캐릭터 도감'), to: '/gallery/hsr/characters' }, { label: t('캐릭터 육성 공략'), to: '/gallery/hsr/character-guides' }, { label: t('추천 파티 조합'), to: '/gallery/hsr/parties' }]} />
               <section className="space-y-6">
                 <div className="flex items-center gap-3 px-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-brand-accent" />
@@ -248,7 +249,7 @@ const GalleryHSR: React.FC = () => {
                     {
                       title: t('캐릭터 도감'),
                       description: t('속성·운명의 길별 전체 캐릭터와 기본 능력치, 행적 및 성혼을 확인합니다.'),
-                      path: '/gallery/hsr?menu=캐릭터',
+                      path: '/gallery/hsr/characters',
                       action: () => handleSetActiveMenu('캐릭터'),
                       icon: Users,
                       stat: `${CHARACTER_DB?.length || 0}${t('명')}`,
@@ -257,7 +258,7 @@ const GalleryHSR: React.FC = () => {
                     {
                       title: t('광추 도감'),
                       description: t('운명의 길별 광추 수치, 중첩 효과 및 추천 캐릭터를 확인합니다.'),
-                      path: '/gallery/hsr?menu=광추',
+                      path: '/gallery/hsr/lightcones',
                       action: () => handleSetActiveMenu('광추'),
                       icon: Zap,
                       stat: `${HSR_GALLERY_SUMMARY.counts.lightcones}${t('개')}`,
@@ -266,7 +267,7 @@ const GalleryHSR: React.FC = () => {
                     {
                       title: t('유물 & 차원 장신구'),
                       description: t('터널 유물 및 차원 장신구의 세트 효과와 부위별 옵션을 확인합니다.'),
-                      path: '/gallery/hsr?menu=유물%20%26%20장신구',
+                      path: '/gallery/hsr/relics',
                       action: () => handleSetActiveMenu('유물 & 장신구'),
                       icon: LayoutGrid,
                       stat: `${HSR_GALLERY_SUMMARY.counts.relics + HSR_GALLERY_SUMMARY.counts.ornaments}${t('세트')}`,
@@ -275,7 +276,7 @@ const GalleryHSR: React.FC = () => {
                     {
                       title: t('캐릭터 육성 공략'),
                       description: t('실전 종결 세팅, 유물 및 광추 우선순위, 파티 조합 운용법을 탐색합니다.'),
-                      path: '/gallery/hsr?menu=공략',
+                      path: '/gallery/hsr/character-guides',
                       action: () => handleSetActiveMenu('공략'),
                       icon: BookOpen,
                       stat: t('실전 세팅'),

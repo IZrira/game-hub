@@ -62,7 +62,7 @@ export const WuwaEchoDetail = () => {
         breadcrumbData={[
           { name: t('홈'), url: '/' },
           { name: t('명조 (Wuthering Waves)'), url: '/gallery/ww' },
-          { name: t('에코'), url: '/gallery/ww?menu=에코' },
+          { name: t('에코'), url: '/gallery/ww/echoes' },
           { name: echo.name, url: `/gallery/ww/echo/${echo.name}` }
         ]}
       />

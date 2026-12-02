@@ -22,7 +22,7 @@ export default function CharacterGuideDetail() {
   const summary = getPublishedGuides('nte').find(item => item.notionPageId && (slug ? item.slug === slug : item.characterId === charName || item.title === `${charName} 세팅 공략`));
   const character = NTE_CHARACTER_DATA.find(item => item.id === summary?.characterId);
   const { article, failed, retry } = useGuideArticle('nte', summary && character ? summary.slug : '');
-  if (!summary || !character) return <div className="min-h-[70vh] p-20 text-center text-white"><SEO title="공략을 찾을 수 없음" noindex /><h1 className="text-2xl font-black">캐릭터 공략을 찾을 수 없습니다</h1><Link to="/gallery/nte?menu=공략" className="mt-6 inline-block text-white">공략 목록으로 돌아가기</Link></div>;
+  if (!summary || !character) return <div className="min-h-[70vh] p-20 text-center text-white"><SEO title="공략을 찾을 수 없음" noindex /><h1 className="text-2xl font-black">캐릭터 공략을 찾을 수 없습니다</h1><Link to="/gallery/nte/character-guides" className="mt-6 inline-block text-white">공략 목록으로 돌아가기</Link></div>;
   if (!article) return <div className="min-h-[70vh] flex flex-col items-center justify-center gap-4 p-8 text-white">
     <SEO title={summary.title} description={summary.excerpt} url={`/gallery/nte/guides/${encodeURIComponent(summary.slug)}`} type="article" />
     {failed ? <div role="alert" className="text-center"><p>공략을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p><button type="button" className="mt-4 rounded-xl bg-brand-primary px-6 py-3" onClick={retry}>다시 불러오기</button></div> : <p role="status" className="text-gray-400">공략을 불러오는 중입니다.</p>}
@@ -70,7 +70,7 @@ function CharacterGuideContent({ article, character }: { article: GuideArticle; 
 
   return <div className="min-h-screen bg-surface-sunken text-white">
     <SEO title={`이환 ${character.name} 공략 | 아크 · 콘솔 세팅 · 육성 우선순위`} description={article.excerpt} image={characterImage(character)} url={url} gameCategory="이환 (NTE)" itemType="세팅 가이드" type="article" publishedTime={article.publishedAt} modifiedTime={article.reviewedAt} breadcrumbData={[{ name: '홈', url: '/' }, { name: '이환', url: '/gallery/nte' }, { name: character.name, url: characterUrl }, { name: '세팅 가이드', url }]} />
-    <PageHeader gameId="nte" title={`${character.name} 공략`} category="공략" categoryUrl="/gallery/nte?menu=공략" />
+    <PageHeader gameId="nte" title={`${character.name} 공략`} category="공략" categoryUrl="/gallery/nte/character-guides" />
     <GuideLayout navigationKey={`${article.slug}:${selectedConsole}:${activeGuideView}`}>
       <GuideHero name={character.name} image={characterImage(character)} backTo={characterUrl} version={article.applicableVersion} updatedAt={article.reviewedAt} tags={[character.arc, `${character.attribute}속성`]} />
       <GuideViewTabs value={activeGuideView} onChange={setActiveGuideView} analysisAvailable={Boolean(analysis)} />
@@ -92,7 +92,7 @@ function CharacterGuideContent({ article, character }: { article: GuideArticle; 
       ]} />
       <GuideBuildContent primary={primary} sets={sets} options={options} subStats={guide.subStats} targets={targets} skills={skills} awakenings={awakenings} members={members} optionNote="아래 주·부옵션은 공통 기준입니다. 조건이 붙은 설명은 그대로 함께 확인하세요." notes={guide.notes} />
       </>}
-      <GuideFooter updatedAt={article.reviewedAt} action={<Link to="/gallery/nte?menu=공략" className="guide-back-link">캐릭터 공략 목록</Link>} />
+      <GuideFooter updatedAt={article.reviewedAt} action={<Link to="/gallery/nte/character-guides" className="guide-back-link">캐릭터 공략 목록</Link>} />
     </GuideLayout>
   </div>;
 }

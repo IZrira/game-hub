@@ -10,12 +10,13 @@ import thumbnails from '../ww-hub/data/generated/card-thumbnails.json';
 import gallery from '../ww-hub/data/generated/gallery.json';
 import { CDN_URL, resolveRoverImageInfo, safeEncodeURIComponent, withAssetVersion } from '../common-hub/utils/assetManager';
 import { onRequest } from '../functions/_middleware';
+import { galleryMenuPath } from '../common-hub/utils/galleryMenu';
 
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (value: string) => value }) }));
 afterEach(cleanup);
 const manifest = thumbnails as Record<string, { small: string; large: string; smallWidth: number; largeWidth: number }>;
 const renderCard = (index = 0, menu = '캐릭터', char: any = gallery.characters[0]) => render(
-  <MemoryRouter initialEntries={[`/gallery/ww?menu=${encodeURIComponent(menu)}`]}><Routes><Route path="/gallery/:gameId" element={<CharacterPremiumCard char={char} index={index} />} /></Routes></MemoryRouter>
+  <MemoryRouter initialEntries={[galleryMenuPath('ww', menu)]}><Routes><Route path="/gallery/:gameId/*" element={<CharacterPremiumCard char={char} index={index} />} /></Routes></MemoryRouter>
 );
 
 it('covers every WW character and both Rover genders using the existing canonical image resolver', () => {

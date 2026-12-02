@@ -105,7 +105,7 @@ describe('public guide link policy', () => {
     expect(sanitized).not.toMatch(/notion\.(?:so|com|site)/i);
     expect(html).not.toMatch(/notion\.(?:so|com|site)/i);
     expect(html).toContain('참고 세팅');
-    expect(decodeURI(html)).toContain('href="/gallery/ww?menu=캐릭터"');
+    expect(decodeURI(html)).toContain('href="/gallery/ww/characters"');
     expect(html).toContain('href="https://example.com/guide"');
     expect(html).toContain('src="https://raw.githubusercontent.com/IZrira/riragameinfo/main/weapon.webp"');
   });
