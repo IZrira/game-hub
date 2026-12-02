@@ -118,7 +118,7 @@ export default function NTESkillAndAwakeningSection({
                   <div className="w-10 h-10 flex items-center justify-center relative z-10">
                     <img 
                       src={`${CDN_BASE}${iconFilename}`} 
-                      className={`w-full h-full object-contain transition duration-500 ${isActive ? 'scale-125 brightness-110 drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]' : 'opacity-40 group-hover:opacity-70 group-hover:scale-110'}`}
+                      className={`glyph-icon w-full h-full object-contain transition duration-500 ${isActive ? 'scale-125 brightness-110 drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]' : 'opacity-40 group-hover:opacity-70 group-hover:scale-110'}`}
                       alt={cat.label} 
                       loading="lazy"
                       decoding="async"
@@ -152,7 +152,7 @@ export default function NTESkillAndAwakeningSection({
                         <div className="w-24 h-24 rounded-3xl border border-white/10 flex items-center justify-center p-5 relative z-10 group-hover:border-white/30 transition duration-500 group-hover:scale-110">
                            <img 
                              src={`${CDN_BASE}${filename}`} 
-                             className="w-full h-full object-contain brightness-110" 
+                             className="glyph-icon w-full h-full object-contain brightness-110"
                              alt={skill.name} 
                              loading="lazy" 
                              decoding="async" 

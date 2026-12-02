@@ -134,7 +134,7 @@ const WuwaSkillSection: React.FC<WuwaSkillSectionProps> = ({ char, theme, render
                 <div className="w-10 h-10 flex items-center justify-center relative z-10">
                   <img 
                     src={`${ICON_BASE}${safeEncodeURIComponent(cat.id === 'basic_atk' ? '기본 공격' : (cat.id === 'bonus' ? '고유 스킬1' : cat.label))}.webp`} 
-                    className={`w-full h-full object-contain transition duration-500 ${activeCategory === cat.id ? 'scale-125 brightness-110 drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]' : 'opacity-40 group-hover:opacity-70 group-hover:scale-110'}`}
+                    className={`glyph-icon w-full h-full object-contain transition duration-500 ${activeCategory === cat.id ? 'scale-125 brightness-110 drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]' : 'opacity-40 group-hover:opacity-70 group-hover:scale-110'}`}
                     alt={t(cat.label)} 
                     onError={handleSkillImageError} 
                   />
@@ -156,7 +156,7 @@ const WuwaSkillSection: React.FC<WuwaSkillSectionProps> = ({ char, theme, render
                          <div className="w-24 h-24 rounded-3xl border border-white/10 flex items-center justify-center p-5 relative z-10 group-hover:border-white/30 transition duration-500 group-hover:scale-110">
                             <img 
                               src={`${ICON_BASE}${safeEncodeURIComponent(filename.replace('.webp', ''))}.webp`} 
-                              className="w-full h-full object-contain" 
+                              className="glyph-icon w-full h-full object-contain"
                               alt={t(skill.name).replace(/\*/g, '').trim()} 
                               onError={handleSkillImageError}
                             />

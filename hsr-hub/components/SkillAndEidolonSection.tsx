@@ -185,7 +185,7 @@ export default function SkillAndEidolonSection({
                 <div className="w-10 h-10 flex items-center justify-center relative z-10">
                   {groupedSkills[cat.id][0].filename ? <img
                     src={`${CDN_BASE}${groupedSkills[cat.id][0].filename}`}
-                    className={`w-full h-full object-contain transition duration-500 ${activeCategory === cat.id ? 'scale-125 brightness-110 drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]' : 'opacity-40 group-hover:opacity-70 group-hover:scale-110'}`}
+                    className={`glyph-icon w-full h-full object-contain transition duration-500 ${activeCategory === cat.id ? 'scale-125 brightness-110 drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]' : 'opacity-40 group-hover:opacity-70 group-hover:scale-110'}`}
                     alt={cat.label}
                     loading="lazy"
                     decoding="async"
@@ -231,7 +231,7 @@ export default function SkillAndEidolonSection({
                         <div className="w-24 h-24 rounded-3xl border border-white/10 flex items-center justify-center p-5 relative z-10 group-hover:border-white/30 transition duration-500 group-hover:scale-110">
                            {filename ? <img
                              src={`${CDN_BASE}${filename}`}
-                             className="w-full h-full object-contain brightness-110"
+                             className="glyph-icon w-full h-full object-contain brightness-110"
                              alt={skill.name}
                              loading="lazy"
                              decoding="async"
@@ -308,7 +308,7 @@ export default function SkillAndEidolonSection({
                   <div className="w-10 h-10 flex items-center justify-center relative z-10">
                     <img 
                       src={`${CDN_BASE}${groupedSkills[cat.id][0].filename}`} 
-                      className={`w-full h-full object-contain transition duration-500 ${activeServantCategory === cat.id ? 'scale-125 brightness-110 drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]' : 'opacity-40 group-hover:opacity-70 group-hover:scale-110'}`}
+                      className={`glyph-icon w-full h-full object-contain transition duration-500 ${activeServantCategory === cat.id ? 'scale-125 brightness-110 drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]' : 'opacity-40 group-hover:opacity-70 group-hover:scale-110'}`}
                       alt={cat.label} 
                       loading="lazy"
                       decoding="async"
@@ -330,7 +330,7 @@ export default function SkillAndEidolonSection({
                      <div className="flex flex-col md:flex-row items-start gap-8">
                         <div className="relative shrink-0">
                           <div className="w-24 h-24 rounded-3xl border border-white/10 flex items-center justify-center p-5 relative z-10 group-hover:border-white/30 transition duration-500 group-hover:scale-110">
-                             <img src={`${CDN_BASE}${filename}`} className="w-full h-full object-contain brightness-110" alt={skill.name} loading="lazy" decoding="async" />
+                             <img src={`${CDN_BASE}${filename}`} className="glyph-icon w-full h-full object-contain brightness-110" alt={skill.name} loading="lazy" decoding="async" />
                           </div>
                         </div>
                         <div className="space-y-6 flex-1 min-w-0">
@@ -386,7 +386,7 @@ export default function SkillAndEidolonSection({
                  <div className="flex flex-col md:flex-row items-start gap-8">
                     <div className="relative shrink-0">
                       <div className="w-24 h-24 rounded-3xl border border-white/10 flex items-center justify-center p-5 relative z-10 group-hover:border-white/30 transition duration-500 group-hover:scale-110">
-                         <img src={`${CDN_BASE}${ability.icon ? `${ability.icon}.webp` : `bonus_${idx + 1}.webp`}`} className="w-full h-full object-contain brightness-110" alt={ability.name} loading="lazy" decoding="async" onError={(e) => e.currentTarget.style.opacity = '0.3'} />
+                         <img src={`${CDN_BASE}${ability.icon ? `${ability.icon}.webp` : `bonus_${idx + 1}.webp`}`} className="glyph-icon w-full h-full object-contain brightness-110" alt={ability.name} loading="lazy" decoding="async" onError={(e) => e.currentTarget.style.opacity = '0.3'} />
                       </div>
                     </div>
 

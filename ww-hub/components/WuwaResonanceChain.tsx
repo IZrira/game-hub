@@ -39,7 +39,7 @@ const WuwaResonanceChain: React.FC<WuwaResonanceChainProps> = ({ char, theme, re
                 <div className="w-16 h-16 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center p-2 group-hover:scale-110 transition-transform duration-500 relative">
                   <img 
                     src={iconUrl} 
-                    className="w-full h-full object-contain brightness-110" 
+                    className="glyph-icon w-full h-full object-contain brightness-110"
                     alt={cleanName} 
                     onError={(e) => {
                       (e.target as HTMLImageElement).src = 'https://raw.githubusercontent.com/IZrira/riragameinfo/main/ww%20images/common/skill_placeholder.webp';

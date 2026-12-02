@@ -35,7 +35,7 @@ const IconBox: React.FC<{ src: string; label: string }> = ({ src, label }) => {
   const [failed, setFailed] = useState(false);
   return <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border border-sky-400/20 bg-[light-dark(#e3ebf2,#0f1820)] md:h-20 md:w-20">
     {failed ? <span aria-hidden className="text-sm font-bold text-gray-400">{label.slice(0, 2)}</span>
-      : <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" crossOrigin="anonymous" className="h-[78%] w-[78%] object-contain" onError={() => setFailed(true)} />}
+      : <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" crossOrigin="anonymous" className="glyph-icon h-[78%] w-[78%] object-contain" onError={() => setFailed(true)} />}
   </span>;
 };
 

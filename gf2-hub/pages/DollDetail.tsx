@@ -37,7 +37,7 @@ const IconBox: React.FC<{ src: string; label: string; size?: 'md' | 'lg' }> = ({
   const box = size === 'lg' ? 'h-16 w-16 md:h-20 md:w-20' : 'h-14 w-14';
   return <span className={`grid shrink-0 place-items-center rounded-2xl border border-orange-400/20 bg-[light-dark(#efe7e0,#1a1411)] ${box}`}>
     {failed ? <span aria-hidden className="text-sm font-bold text-gray-400">{label.replace(/\s/g, '').slice(0, 2)}</span>
-      : <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" crossOrigin="anonymous" className="h-[78%] w-[78%] object-contain" onError={() => setFailed(true)} />}
+      : <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" crossOrigin="anonymous" className="glyph-icon h-[78%] w-[78%] object-contain" onError={() => setFailed(true)} />}
   </span>;
 };
 
