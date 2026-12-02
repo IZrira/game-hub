@@ -124,6 +124,12 @@ Rira Game Hub는 게임별 도감, 세팅 공략과 자체 분석을 빠르게 �
 - 카드 안에 같은 시각 무게의 카드를 다시 넣지 않는다.
 - 긴 페이지는 sticky navigation과 의미 있는 섹션 제목을 사용한다.
 
+### 주소 규칙 (2026-12-02 사용자 결정)
+
+- 주소에 `?menu=` 같은 쿼리로 화면을 고르지 않는다. 허브 메뉴는 이름이 드러나는 경로를 쓴다(예: `/gallery/hsr/lightcones`, `/gallery/nte/arcs`). 표는 `scripts/lib/gallery-menu-paths.js` 하나다.
+- 도감 항목 주소에 한글을 쓰지 않는다(복사하면 `%EA…`로 바뀐다). 공식 영어 이름이 있으면 영어, 없으면 한글 이름의 로마자를 쓴다(예: `/gallery/gf2/character/groza`, `/gallery/nte/character/ellim`). 규칙은 `scripts/lib/entity-slug.js`, 표는 빌드가 만드는 `common-hub/data/generated/entity-slugs.json`이다.
+- 앱 안 링크는 `galleryMenuPath()`·`entityPath()`로 만든다. 옛 주소는 서버가 새 주소로 301하고, 앱도 주소창을 새 주소로 바꾼다. 검색어·필터 쿼리(`?search=`, `?attr=`)는 화면 상태라 그대로 쓴다.
+
 ## 5. 카드와 표면
 
 카드는 클릭 또는 선택 가능한 독립 항목, 비교 데이터, 중요한 상태, 독립적인 이미지와 제목을 가진 콘텐츠 묶음에만 사용한다.

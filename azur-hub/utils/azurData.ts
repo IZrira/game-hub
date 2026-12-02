@@ -2,6 +2,7 @@ import { REPOSITORY_IMAGE_BASE } from '../../common-hub/utils/imageSources';
 import characterData from '../data/characters.json';
 import kiboData from '../data/kibo.json';
 import type { AzurCharacter, AzurKibo, AzurKiboDetails, AzurKiboGene } from '../types';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 export const AZUR_ACCENT = '#38bdf8';
 export const AZUR_CHARACTERS = (characterData as AzurCharacter[]).slice().sort((a, b) => a.releaseOrder - b.releaseOrder);
@@ -12,7 +13,7 @@ export const AZUR_ELEMENTS = ['불', '얼음', '나무', '바람', '땅', '번�
 /** 스킬·직업이 채워진 캐릭터만 「정리됨」으로 본다. */
 export const isFilled = (character: AzurCharacter) => Boolean(character.job && character.basicAttack);
 export const findAzurCharacter = (name: string) => AZUR_CHARACTERS.find(character => character.name === name);
-export const azurCharacterPath = (name: string) => `/gallery/azur/character/${encodeURIComponent(name)}`;
+export const azurCharacterPath = (name: string) => `${entityPath('azur', 'character', name)}`;
 
 const image = (path: string) => encodeURI(`${REPOSITORY_IMAGE_BASE}/azur images/${path}`);
 export const azurPortrait = (name: string) => image(`skills/${name}/${name}.webp`);

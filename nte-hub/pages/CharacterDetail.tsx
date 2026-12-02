@@ -46,6 +46,8 @@ import { safeEncodeURIComponent, CDN_URL } from '../../common-hub/utils/assetMan
 import StatRow from '../../common-hub/components/StatRow';
 import { adaptiveTextColor, emphasisTextColor, textOn } from '../../common-hub/utils/colorContrast';
 import { galleryMenuPath } from '../../common-hub/utils/galleryMenu';
+import { entityNameFromParam } from '../../common-hub/utils/entitySlug';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 const ItemDetailModal = lazy(() => import('../../common-hub/components/ItemDetailModal'));
 const CharacterReviewBoard = lazy(() => import('../../common-hub/components/CharacterReviewBoard'));
@@ -119,7 +121,8 @@ const Flag: React.FC<{ code: string }> = ({ code }) => (
 );
 
 const CharacterDetailNTE: React.FC = () => {
-  const { charName } = useParams<{ charName: string }>();
+  const { charName: charParam } = useParams<{ charName: string }>();
+  const charName = entityNameFromParam('nte', 'character', charParam);
   const gameId = 'nte';
   const { t } = useTranslation();
   
@@ -819,7 +822,7 @@ const CharacterDetailNTE: React.FC = () => {
 
   const guideLink = (() => {
     const guide = getPublishedGuides('nte').find(article => article.characterId === char.id);
-    return guide ? `/gallery/nte/guides/${encodeURIComponent(guide.slug)}` : '/gallery/nte/character-guides';
+    return guide ? `${entityPath('nte', 'guides', guide.slug)}` : '/gallery/nte/character-guides';
   })();
   const lightText = char.attribute === '빛' || char.abilityAttribute === '빛';
 

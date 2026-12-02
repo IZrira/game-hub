@@ -7,6 +7,7 @@ import { WW_GUIDE_DATA } from '../data/guideData';
 import { safeEncodeURIComponent } from '../../common-hub/utils/assetManager';
 import type { WuwaCharacter } from '../types';
 import { adaptiveTextColor, textOn } from '../../common-hub/utils/colorContrast';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 const CDN_URL = 'https://raw.githubusercontent.com/IZrira/riragameinfo/main';
 
@@ -146,7 +147,7 @@ export const WwEntityGraphSection: React.FC<WwEntityGraphSectionProps> = ({ char
         </div>
 
         <Link
-          to={`/gallery/ww/character/${encodeURIComponent(character.id)}/guide`}
+          to={`${entityPath('ww', 'character', character.id)}/guide`}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-primary/10 hover:bg-brand-primary/20 border border-brand-primary/30 text-xs font-black text-white hover:text-white transition shadow-sm group self-start sm:self-auto"
         >
           <BookOpen size={14} className="group-hover:scale-110 transition-transform" />
@@ -176,7 +177,7 @@ export const WwEntityGraphSection: React.FC<WwEntityGraphSectionProps> = ({ char
               {recommendedWeapons.map((weapon: any, idx: number) => (
                 <Link
                   key={idx}
-                  to={`/gallery/ww/weapon/${encodeURIComponent(weapon.name)}`}
+                  to={`${entityPath('ww', 'weapon', weapon.name)}`}
                   className="group flex items-center gap-4 p-3.5 rounded-2xl border border-white/5 bg-white/[0.02] hover:border-brand-primary/40 hover:bg-white/[0.06] transition"
                 >
                   <div className="relative h-14 w-14 shrink-0 rounded-xl bg-black/40 border border-white/10 p-1 overflow-hidden group-hover:scale-105 transition-transform">
@@ -279,7 +280,7 @@ export const WwEntityGraphSection: React.FC<WwEntityGraphSectionProps> = ({ char
                   {recommendedEchoes.map((echo: any, eIdx: number) => (
                     <Link
                       key={eIdx}
-                      to={`/gallery/ww/echo/${encodeURIComponent(echo.name)}`}
+                      to={`${entityPath('ww', 'echo', echo.name)}`}
                       className="group flex items-center gap-3.5 p-3 rounded-2xl border border-white/5 bg-white/[0.02] hover:border-brand-primary/40 hover:bg-white/[0.06] transition"
                     >
                       <div className="relative h-12 w-12 shrink-0 rounded-xl bg-black/40 border border-white/10 p-1 overflow-hidden group-hover:scale-105 transition-transform">

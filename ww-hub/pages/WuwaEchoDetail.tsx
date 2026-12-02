@@ -13,6 +13,8 @@ import { useTranslation } from 'react-i18next';
 import WwRecommendedResonatorsSection from '../components/WwRecommendedResonatorsSection';
 import { isWwEquipmentIndexable } from '../data/equipmentIndex';
 import { adaptiveTextColor } from '../../common-hub/utils/colorContrast';
+import { entityNameFromParam } from '../../common-hub/utils/entitySlug';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 const ItemDetailModal = lazy(() => import('../../common-hub/components/ItemDetailModal'));
 
@@ -23,7 +25,8 @@ const getWwItemUrl = (name: string) => {
 
 export const WuwaEchoDetail = () => {
   const { t } = useTranslation();
-  const { echoName } = useParams<{ echoName: string }>();
+  const { echoName: echoParam } = useParams<{ echoName: string }>();
+  const echoName = entityNameFromParam('ww', 'echo', echoParam);
   const navigate = useNavigate();
   const [showPhantom, setShowPhantom] = useState(false);
   const [selectedItem, setSelectedItem] = useState<string | null>(null);
@@ -57,13 +60,13 @@ export const WuwaEchoDetail = () => {
         title={wwEchoTitle(echo.name)}
         description={wwEchoDescription(echo.name)}
         image={`${ECHO_IMAGE_BASE}${encodeURIComponent(echo.name.normalize('NFC'))}.webp`}
-        url={`/gallery/ww/echo/${echo.name}`}
+        url={`${entityPath('ww', 'echo', echo.name)}`}
         indexable={isWwEquipmentIndexable('echo', echo.name)}
         breadcrumbData={[
           { name: t('홈'), url: '/' },
           { name: t('명조 (Wuthering Waves)'), url: '/gallery/ww' },
           { name: t('에코'), url: '/gallery/ww/echoes' },
-          { name: echo.name, url: `/gallery/ww/echo/${echo.name}` }
+          { name: echo.name, url: `${entityPath('ww', 'echo', echo.name)}` }
         ]}
       />
       
@@ -236,7 +239,7 @@ export const WuwaEchoDetail = () => {
                   key={itemName}
                   onClick={() => {
                     if (isEchoItem) {
-                      navigate(`/gallery/ww/echo/${itemName}`);
+                      navigate(`${entityPath('ww', 'echo', itemName)}`);
                       window.scrollTo(0, 0);
                     } else {
                       setSelectedItem(itemName);

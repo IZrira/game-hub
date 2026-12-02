@@ -13,6 +13,7 @@ import { submitChangedUrlsToIndexNow } from './lib/indexnow.js';
 import { loadAllNotices } from './lib/notices.js';
 import { isAzurCharacterIndexable, isAzurKiboIndexable } from '../common-hub/utils/pageSeo.js';
 import { GALLERY_MENU_PATHS } from './lib/gallery-menu-paths.js';
+import { createSlugRegistry } from './lib/entity-slug.js';
 
 createUnknownWebp();
 
@@ -221,6 +222,32 @@ function getWwWeapons() {
   return weapons;
 }
 
+/** names 칸("🇺🇸 Groza", "글로벌: Colphne", "영어: Abby")에서 영어 이름을 꺼낸다. */
+const englishFromNames = (names) => String(names || '').match(/(?:🇺🇸|글로벌\s*:|영어\s*:|English\s*:)\s*([^/\n]+)/)?.[1]?.trim();
+
+/** 데이터에 있는 공식 영어 이름 표. { "gf2/character": { "그로자": "Groza" } } */
+function loadEntityEnglishNames() {
+  const result = {};
+  const put = (kind, ko, en) => {
+    if (!ko || !en) return;
+    (result[kind] ||= {})[String(ko).normalize('NFC')] = String(en).trim();
+  };
+  // HSR 유물·장신구: 세트 이름 바로 다음 줄의 enName
+  for (const [file, kind] of [[HSR_RELICS_FILE, 'hsr/relic'], [HSR_ORNAMENTS_FILE, 'hsr/ornament']]) {
+    const text = fs.readFileSync(file, 'utf8');
+    for (const m of text.matchAll(/^\s{4}name:\s*"([^"]+)",\s*\n\s{4}enName:\s*"([^"]+)"/gm)) put(kind, m[1], m[2]);
+  }
+  // 애니모: 도감 번호별 영어 이름(aniimo-hub/utils/evolutionStage.ts)과 항목의 englishName
+  const aniimoNames = {};
+  const evo = fs.readFileSync(path.join(ROOT_DIR, 'aniimo-hub', 'utils', 'evolutionStage.ts'), 'utf8');
+  for (const m of evo.matchAll(/'(\d{3})':\s*'([^']+)'/g)) aniimoNames[m[1]] = m[2];
+  for (const item of loadAniimoCatalog(ROOT_DIR)) put('aniimo/character', item.name, item.englishName || (!item.regionId ? aniimoNames[item.number] : undefined));
+  // 아주르·소녀전선2: names 칸의 영어 이름
+  for (const c of JSON.parse(fs.readFileSync(AZUR_CHARACTER_FILE, 'utf8'))) put('azur/character', c.name, englishFromNames(c.names));
+  for (const d of JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'gf2-hub', 'data', 'dolls.json'), 'utf8'))) put('gf2/character', d.name, englishFromNames(d.names));
+  return result;
+}
+
 function getTopLevelStringValues(filePath, fieldName) {
   if (!fs.existsSync(filePath)) return [];
 
@@ -379,6 +406,21 @@ async function generateSitemap() {
 
     const defaultBanner = `${BASE_URL}/assets/brand/rira-fox.webp`;
 
+    // 도감 항목 주소: 영어 이름이 있으면 영어, 없으면 한글 이름의 로마자(2026-12-02 사용자 결정).
+    const entitySlugs = createSlugRegistry();
+    const legacyEntityRedirects = {};
+    const englishNames = loadEntityEnglishNames();
+    const hasHangul = (value) => /[ㄱ-힝]/.test(String(value));
+    // 공략·서식지처럼 이미 주소 조각이 있는 경우: 한글이 들어 있을 때만 로마자로 바꾼다.
+    const slugPathFor = (game, type, slug) => hasHangul(slug) ? entityPath(game, type, slug) : `/gallery/${game}/${type}/${encodeURIComponent(slug)}`;
+    const entityPath = (game, type, name, slugKind = `${game}/${type}`) => {
+      const ko = String(name).normalize('NFC');
+      const slug = entitySlugs.slugFor(slugKind, ko, englishNames[slugKind]?.[ko]);
+      const next = `/gallery/${game}/${type}/${slug}`;
+      legacyEntityRedirects[`/gallery/${game}/${type}/${ko}`] = next;
+      return next;
+    };
+
     function addEntry(targetArray, url, lastmod, priority, changefreq, images = []) {
       if (allUrlSet.has(url)) return;
       allUrlSet.add(url);
@@ -431,18 +473,18 @@ async function generateSitemap() {
     });
 
     hsrLightConeNames.forEach(name => {
-      addEquipmentEntry('lightcone', name, hsrEntries, `${BASE_URL}/gallery/hsr/lightcone/${encodeURIComponent(name)}`, null, '0.7', 'weekly');
+      addEquipmentEntry('lightcone', name, hsrEntries, `${BASE_URL}${entityPath('hsr', 'lightcone', name)}`, null, '0.7', 'weekly');
     });
 
     const relicLastmod = getFileLastmod(HSR_RELICS_FILE);
     const ornamentLastmod = getFileLastmod(HSR_ORNAMENTS_FILE);
 
     hsrRelicNames.forEach(name => {
-      addEquipmentEntry('relic', name, hsrEntries, `${BASE_URL}/gallery/hsr/relic/${encodeURIComponent(name)}`, relicLastmod, '0.7', 'weekly');
+      addEquipmentEntry('relic', name, hsrEntries, `${BASE_URL}${entityPath('hsr', 'relic', name)}`, relicLastmod, '0.7', 'weekly');
     });
 
     hsrOrnamentNames.forEach(name => {
-      addEquipmentEntry('ornament', name, hsrEntries, `${BASE_URL}/gallery/hsr/ornament/${encodeURIComponent(name)}`, ornamentLastmod, '0.7', 'weekly');
+      addEquipmentEntry('ornament', name, hsrEntries, `${BASE_URL}${entityPath('hsr', 'ornament', name)}`, ornamentLastmod, '0.7', 'weekly');
     });
 
     // 3. Wuthering Waves -> sitemap-ww.xml
@@ -470,7 +512,7 @@ async function generateSitemap() {
     const weaponsLastmod = getFileLastmod(WEAPONS_FILE);
     wwWeapons.forEach(wp => {
       const imageUrl = `${CDN_URL}/ww%20images/Weapons/${encodeAssetPath(wp.name)}.webp`;
-      addEquipmentEntry('weapon', wp.name, wwEntries, `${BASE_URL}/gallery/ww/weapon/${encodeURIComponent(wp.name)}`, weaponsLastmod, '0.8', 'daily', [imageUrl]);
+      addEquipmentEntry('weapon', wp.name, wwEntries, `${BASE_URL}${entityPath('ww', 'weapon', wp.name)}`, weaponsLastmod, '0.8', 'daily', [imageUrl]);
     });
 
     // Notion WW and NTE items
@@ -486,15 +528,15 @@ async function generateSitemap() {
 
       if (isNteCharacter) {
         const imageUrl = `${CDN_URL}/nte%20images/skills/${encodeAssetPath(item.name)}/${encodeAssetPath(item.name)}.webp`;
-        addEntry(nteEntries, `${BASE_URL}/gallery/nte/character/${encodeURIComponent(item.name)}`, null, '0.8', 'daily', [imageUrl]);
+        addEntry(nteEntries, `${BASE_URL}${entityPath('nte', 'character', item.name)}`, null, '0.8', 'daily', [imageUrl]);
       } else if (isNteArc) {
         const imageUrl = `${CDN_URL}/nte%20images/arcs/${encodeAssetPath(item.name)}.webp`;
-        addEquipmentEntry('arc', item.name, nteEntries, `${BASE_URL}/gallery/nte/weapon/${encodeURIComponent(item.name)}`, null, '0.8', 'daily', [imageUrl]);
+        addEquipmentEntry('arc', item.name, nteEntries, `${BASE_URL}${entityPath('nte', 'weapon', item.name)}`, null, '0.8', 'daily', [imageUrl]);
       } else if (isWwWeapon) {
         const imageUrl = `${CDN_URL}/ww%20images/Weapons/${encodeAssetPath(item.name)}.webp`;
-        addEquipmentEntry('weapon', item.name, wwEntries, `${BASE_URL}/gallery/ww/weapon/${encodeURIComponent(item.name)}`, null, '0.8', 'daily', [imageUrl]);
+        addEquipmentEntry('weapon', item.name, wwEntries, `${BASE_URL}${entityPath('ww', 'weapon', item.name)}`, null, '0.8', 'daily', [imageUrl]);
       } else if (isWwEcho) {
-        addEquipmentEntry('echo', item.name, wwEntries, `${BASE_URL}/gallery/ww/echo/${encodeURIComponent(item.name)}`, null, '0.7', 'weekly');
+        addEquipmentEntry('echo', item.name, wwEntries, `${BASE_URL}${entityPath('ww', 'echo', item.name)}`, null, '0.7', 'weekly');
       }
     });
 
@@ -522,14 +564,14 @@ async function generateSitemap() {
       });
       publishedGuides.forEach(article => {
         const target = guideTargets[article.gameId];
-        if (target) addEntry(target, `${BASE_URL}/gallery/${article.gameId}/guides/${encodeURIComponent(article.slug)}`, article.reviewedAt || article.publishedAt, '0.8', 'monthly', [defaultBanner]);
+        if (target) addEntry(target, `${BASE_URL}${slugPathFor(article.gameId, 'guides', article.slug)}`, article.reviewedAt || article.publishedAt, '0.8', 'monthly', [defaultBanner]);
       });
     }
 
     const aniimoFileLastmod = getFileLastmod(ANIIMO_DATA_FILE);
     const aniimoItems = loadAniimoCatalog(ROOT_DIR);
     aniimoItems.forEach(item => {
-      addEntry(aniimoEntries, `${BASE_URL}/gallery/aniimo/character/${encodeURIComponent(item.name)}`, item.checkedAt || aniimoFileLastmod, '0.8', 'weekly', item.imageUrl ? [item.imageUrl] : []);
+      addEntry(aniimoEntries, `${BASE_URL}${entityPath('aniimo', 'character', item.name)}`, item.checkedAt || aniimoFileLastmod, '0.8', 'weekly', item.imageUrl ? [item.imageUrl] : []);
     });
 
     const OFFICIAL_ANIIMO_HABITATS = [
@@ -552,12 +594,12 @@ async function generateSitemap() {
     OFFICIAL_ANIIMO_HABITATS.forEach(habitat => {
       const slug = habitat.trim().replace(/\s+/g, '-');
       const lastmod = [aniimoFileLastmod, getLocationFieldNotes(habitat)?.reviewedAt].filter(Boolean).sort().at(-1) || null;
-      addEntry(aniimoEntries, `${BASE_URL}/gallery/aniimo/location/${encodeURIComponent(slug)}`, lastmod, '0.7', 'weekly');
+      addEntry(aniimoEntries, `${BASE_URL}${slugPathFor('aniimo', 'location', slug)}`, lastmod, '0.7', 'weekly');
     });
     getWaveLocations(aniimoItems).forEach(location => {
       const entries = aniimoItems.filter(item => item.forms.some(form => form.locations.includes(location.name)));
       const lastmod = entries.map(item => item.checkedAt).filter(Boolean).sort().at(-1) || aniimoFileLastmod;
-      addEntry(aniimoEntries, `${BASE_URL}${aniimoLocationPath(location.name, location.regionId)}`, lastmod, '0.7', 'weekly');
+      addEntry(aniimoEntries, `${BASE_URL}${slugPathFor('aniimo', 'location', decodeURIComponent(aniimoLocationPath(location.name, location.regionId).split('/').pop()))}`, lastmod, '0.7', 'weekly');
     });
 
     // 6. Blog & Notices -> sitemap-blog.xml
@@ -622,9 +664,9 @@ ${entries.map(e => e.xmlNode).join('')}</urlset>
     for (const sub of ['characters', 'kibo', 'elements', 'genes']) addEntry(azurEntries, `${BASE_URL}/gallery/azur/${sub}`, sub === 'kibo' || sub === 'genes' ? azurKiboLastmod : azurCharacterLastmod, '0.8', 'weekly', [defaultBanner]);
     const azurCharacters = JSON.parse(fs.readFileSync(AZUR_CHARACTER_FILE, 'utf8')).sort((a, b) => a.releaseOrder - b.releaseOrder);
     for (const character of azurCharacters) {
-      const url = `${BASE_URL}/gallery/azur/character/${encodeURIComponent(character.name.normalize('NFC'))}`;
+      const url = `${BASE_URL}${entityPath('azur', 'character', character.name)}`;
       if (isAzurCharacterIndexable(character)) addEntry(azurEntries, url, azurCharacterLastmod, '0.8', 'weekly');
-      else appOnlyPaths.add('/gallery/azur/character/' + character.name.normalize('NFC'));
+      else appOnlyPaths.add(entityPath('azur', 'character', character.name));
     }
     const azurKibo = JSON.parse(fs.readFileSync(AZUR_KIBO_FILE, 'utf8'));
     for (const kibo of azurKibo) {
@@ -666,14 +708,14 @@ ${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}  </sitemap>
     const nteItemImagePaths = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'nte-hub', 'data', 'itemImages.json'), 'utf8'));
     const registeredNteItemNames = new Set(notionData.filter(item => item.dbSource === 'nte_items').map(item => item.name));
     for (const name of Object.keys(nteItemImagePaths)) {
-      if (registeredNteItemNames.has(name)) appOnlyPaths.add('/gallery/nte/item/' + decodeURI(encodeURIComponent(name.normalize('NFC'))));
+      if (registeredNteItemNames.has(name)) appOnlyPaths.add(entityPath('nte', 'item', name));
     }
 
     // GF2 허브는 비공개 준비 단계라 사이트맵에 넣지 않고, 열 수 있는 경로로만 등록한다(페이지는 noindex).
     const gf2Summary = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'gf2-hub', 'data', 'generated', 'summary.json'), 'utf8'));
     appOnlyPaths.add('/gallery/gf2');
     appOnlyPaths.add('/gallery/gf2/dolls');
-    for (const doll of gf2Summary) appOnlyPaths.add('/gallery/gf2/character/' + doll.name.normalize('NFC'));
+    for (const doll of gf2Summary) appOnlyPaths.add(entityPath('gf2', 'character', doll.name));
 
     const edgeRoutes = [...new Set([
       ...allUrls.map(entry => decodeURI(new URL(entry).pathname)),
@@ -683,8 +725,15 @@ ${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}  </sitemap>
       '/gallery/nte/tierlist',
     ])].sort((a, b) => a.localeCompare(b, 'ko'));
     const manifestSource = `// Generated by scripts/generate-sitemap.js. Do not edit manually.\n` +
-      `export const INDEXABLE_AND_APP_PATHS = new Set(${JSON.stringify(edgeRoutes, null, 2)});\n`;
+      `export const INDEXABLE_AND_APP_PATHS = new Set(${JSON.stringify(edgeRoutes, null, 2)});\n` +
+      `// 옛 한글 항목 주소 → 새 영어·로마자 주소(301). 키는 디코드한 경로다.\n` +
+      `export const LEGACY_ENTITY_REDIRECTS: Record<string, string> = ${JSON.stringify(Object.fromEntries(Object.entries(legacyEntityRedirects).filter(([from, to]) => from !== to).sort(([a], [b]) => a.localeCompare(b, 'ko'))), null, 2)};\n`;
     fs.writeFileSync(EDGE_ROUTE_MANIFEST_FILE, manifestSource, 'utf8');
+    // 앱이 링크를 만들고 주소를 읽을 때 쓰는 표(한글 이름 → 주소 조각).
+    fs.writeFileSync(path.join(ROOT_DIR, 'common-hub', 'data', 'generated', 'entity-slugs.json'), JSON.stringify(entitySlugs.toJSON(), null, 1) + '\n', 'utf8');
+    // 라우터(첫 화면 묶음)가 쓰는 공략 표만 따로 둔다.
+    const guideSlugTable = Object.fromEntries(Object.entries(entitySlugs.toJSON()).filter(([kind]) => kind.endsWith('/guides')));
+    fs.writeFileSync(path.join(ROOT_DIR, 'common-hub', 'data', 'generated', 'guide-slugs.json'), JSON.stringify(guideSlugTable, null, 1) + '\n', 'utf8');
     console.log(`Generated Cloudflare route manifest with ${edgeRoutes.length} valid application paths (${appOnlyPaths.size} unrecommended equipment pages kept out of the sitemap).`);
 
     // Submit only new or changed URLs, from the production Pages build only.

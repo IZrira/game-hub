@@ -13,6 +13,8 @@ import { getAniimoId, isSameAniimo } from '../utils/identity';
 import { ELEMENT_META, getElementMatchups } from '../data/elementChart';
 import { getRecommendedPersonality } from '../data/personality';
 import { AniimoEvolutionTree } from '../components/AniimoEvolutionTree';
+import { entityNameFromParam } from '../../common-hub/utils/entitySlug';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 type AniimoSummaryEntry = Pick<AniimoEntry, 'id' | 'regionId' | 'regionName' | 'number' | 'name' | 'imageUrl' | 'elements' | 'positions'> & {
   forms: Array<Pick<AniimoForm, 'key' | 'label' | 'imageUrl' | 'elements' | 'positions' | 'locations'>>;
@@ -58,7 +60,8 @@ function parseEvolutionCondition(raw: string): ParsedEvolutionCondition {
 }
 
 const CharacterDetailAniimo: React.FC = () => {
-  const { charName = '' } = useParams<{ charName: string }>();
+  const { charName: charParam = '' } = useParams<{ charName: string }>();
+  const charName = entityNameFromParam('aniimo', 'character', charParam);
   const [searchParams, setSearchParams] = useSearchParams();
   const summaryItem = entries.find(entry => entry.name === decodeURIComponent(charName));
   const [item, setItem] = useState<AniimoEntry | null>(null);
@@ -132,13 +135,13 @@ const CharacterDetailAniimo: React.FC = () => {
     : [];
 
   return <div className="min-h-[100dvh] bg-surface-sunken text-white">
-    <SEO title={`${item.name} 능력치·스킬·진화 | 애니모 도감`} description={aniimoCharacterDescription({ name: item.name, number: item.number })} url={`/gallery/aniimo/character/${encodeURIComponent(item.name)}`} gameCategory="애니모" breadcrumbData={[{ name: '홈', url: '/' }, { name: '애니모 도감', url: '/gallery/aniimo' }, { name: item.name, url: `/gallery/aniimo/character/${encodeURIComponent(item.name)}` }]} />
+    <SEO title={`${item.name} 능력치·스킬·진화 | 애니모 도감`} description={aniimoCharacterDescription({ name: item.name, number: item.number })} url={`${entityPath('aniimo', 'character', item.name)}`} gameCategory="애니모" breadcrumbData={[{ name: '홈', url: '/' }, { name: '애니모 도감', url: '/gallery/aniimo' }, { name: item.name, url: `${entityPath('aniimo', 'character', item.name)}` }]} />
     <PageHeader gameId="aniimo" category="캐릭터" categoryUrl="/gallery/aniimo" title={item.name} />
     <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-6">
       <nav className="grid grid-cols-[1fr_auto_1fr] items-center rounded-2xl border border-white/10 bg-surface-raised px-3 py-2">
-        {previous && <Link to={`/gallery/aniimo/character/${encodeURIComponent(previous.name)}`} className="flex items-center gap-2 text-xs font-bold text-gray-400 hover:text-white"><ChevronLeft size={18} /><span className="hidden sm:inline">{previous.name}</span></Link>}
+        {previous && <Link to={`${entityPath('aniimo', 'character', previous.name)}`} className="flex items-center gap-2 text-xs font-bold text-gray-400 hover:text-white"><ChevronLeft size={18} /><span className="hidden sm:inline">{previous.name}</span></Link>}
         <span className="text-lg font-black ">NO.{item.number}</span>
-        {next && <Link to={`/gallery/aniimo/character/${encodeURIComponent(next.name)}`} className="flex items-center justify-end gap-2 text-xs font-bold text-gray-400 hover:text-white"><span className="hidden sm:inline">{next.name}</span><ChevronRight size={18} /></Link>}
+        {next && <Link to={`${entityPath('aniimo', 'character', next.name)}`} className="flex items-center justify-end gap-2 text-xs font-bold text-gray-400 hover:text-white"><span className="hidden sm:inline">{next.name}</span><ChevronRight size={18} /></Link>}
       </nav>
 
       <section className="grid overflow-hidden rounded-3xl border border-white/10 bg-brand-dark lg:grid-cols-[minmax(0,430px)_1fr]">
@@ -214,7 +217,7 @@ const CharacterDetailAniimo: React.FC = () => {
                 <h3 className="text-xs font-black text-white mb-3">같은 원소 ({displayElements.join(', ')}) 애니모</h3>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
                   {sameElementAniimos.map(related => (
-                    <Link key={getAniimoId(related)} to={`/gallery/aniimo/character/${encodeURIComponent(related.name)}`} className="group rounded-2xl border border-white/5 bg-white/[0.02] p-3 text-center transition hover:border-violet-400/40 hover:bg-white/[0.05]">
+                    <Link key={getAniimoId(related)} to={`${entityPath('aniimo', 'character', related.name)}`} className="group rounded-2xl border border-white/5 bg-white/[0.02] p-3 text-center transition hover:border-violet-400/40 hover:bg-white/[0.05]">
                       <div className="aspect-square w-full rounded-xl bg-white/5 p-2 mb-2">
                         {related.imageUrl && <img src={related.imageUrl} alt={related.name} loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-contain group-hover:scale-105 transition" />}
                       </div>
@@ -230,7 +233,7 @@ const CharacterDetailAniimo: React.FC = () => {
                 <h3 className="text-xs font-black text-cyan-300 mb-3">같은 포지션 ({displayPositions.join(', ')}) 애니모</h3>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
                   {samePositionAniimos.map(related => (
-                    <Link key={getAniimoId(related)} to={`/gallery/aniimo/character/${encodeURIComponent(related.name)}`} className="group rounded-2xl border border-white/5 bg-white/[0.02] p-3 text-center transition hover:border-cyan-400/40 hover:bg-white/[0.05]">
+                    <Link key={getAniimoId(related)} to={`${entityPath('aniimo', 'character', related.name)}`} className="group rounded-2xl border border-white/5 bg-white/[0.02] p-3 text-center transition hover:border-cyan-400/40 hover:bg-white/[0.05]">
                       <div className="aspect-square w-full rounded-xl bg-white/5 p-2 mb-2">
                         {related.imageUrl && <img src={related.imageUrl} alt={related.name} loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-contain group-hover:scale-105 transition" />}
                       </div>
@@ -246,7 +249,7 @@ const CharacterDetailAniimo: React.FC = () => {
                 <h3 className="text-xs font-black text-emerald-300 mb-3">같은 서식 지역 애니모</h3>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
                   {sameLocationAniimos.map(related => (
-                    <Link key={getAniimoId(related)} to={`/gallery/aniimo/character/${encodeURIComponent(related.name)}`} className="group rounded-2xl border border-white/5 bg-white/[0.02] p-3 text-center transition hover:border-emerald-400/40 hover:bg-white/[0.05]">
+                    <Link key={getAniimoId(related)} to={`${entityPath('aniimo', 'character', related.name)}`} className="group rounded-2xl border border-white/5 bg-white/[0.02] p-3 text-center transition hover:border-emerald-400/40 hover:bg-white/[0.05]">
                       <div className="aspect-square w-full rounded-xl bg-white/5 p-2 mb-2">
                         {related.imageUrl && <img src={related.imageUrl} alt={related.name} loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-contain group-hover:scale-105 transition" />}
                       </div>

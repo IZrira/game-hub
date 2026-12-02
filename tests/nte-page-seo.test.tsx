@@ -7,6 +7,7 @@ import NTEPartyRecommendations from '../nte-hub/pages/PartyRecommendations';
 import { NTE_CHARACTER_DATA } from '../nte-hub/data/characterData';
 import { NTE_PARTY_COMBINATIONS } from '../nte-hub/data/parties';
 import { NTE_PARTY_SEO } from '../common-hub/data/ntePartySeo.js';
+import { entityPath } from '../common-hub/utils/entitySlug';
 
 const seo = vi.hoisted(() => vi.fn());
 vi.mock('../common-hub/components/SEO', () => ({ default: (props: unknown) => { seo(props); return null; } }));
@@ -30,7 +31,7 @@ afterEach(() => {
 
 describe('NTE page canonical inputs', () => {
   const character = NTE_CHARACTER_DATA.find(item => item.name === '감정사')!;
-  const expectedCharacterUrl = `/gallery/nte/character/${encodeURIComponent(character.name)}`;
+  const expectedCharacterUrl = entityPath('nte', 'character', character.name);
 
   it.each(['감정사', '아카네 린'])('uses only NTE metadata and no hidden FAQ for %s', (name) => {
     render(<MemoryRouter initialEntries={[`/gallery/nte/character/${encodeURIComponent(name)}`]}><Routes>
@@ -41,7 +42,7 @@ describe('NTE page canonical inputs', () => {
     // Character reference page; setting queries belong to the build guide (search recovery D2).
     expect(props.description).toBe(`이환(NTE) ${name}의 속성, 기본 스탯, 스킬·각성 효과와 육성 재료를 정리한 캐릭터 도감입니다. 스킬별 기능과 효과를 확인하고 다른 이환 캐릭터 도감으로도 바로 이동할 수 있습니다.`);
     expect(props.title).toBe(`${name} 스킬·각성·육성 재료 | 이환(NTE) 캐릭터 도감`);
-    expect(props.url).toBe(`/gallery/nte/character/${encodeURIComponent(name)}`);
+    expect(props.url).toBe(entityPath('nte', 'character', name));
     expect(props.faqData).toBeUndefined();
     expect(props.description).not.toMatch(/스타레일|광추|유물|운명의 길/);
   });

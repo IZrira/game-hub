@@ -4,6 +4,7 @@ import { load } from 'cheerio';
 import { describe, expect, it } from 'vitest';
 import { NTE_PARTY_COMBINATIONS } from '../nte-hub/data/parties';
 import { generateNtePartyBody, validateNteParties } from '../scripts/lib/nte-party-prerender.js';
+import { slugify } from '../scripts/lib/entity-slug.js';
 
 const snapshot = JSON.parse(fs.readFileSync(new URL('../nte-hub/data/generated/parties.json', import.meta.url), 'utf8'));
 const sitemap = fs.readFileSync(new URL('../public/sitemap-nte.xml', import.meta.url), 'utf8');
@@ -61,7 +62,7 @@ describe('NTE party initial HTML', () => {
     expect(links).toHaveLength(memberCount + substituteCount + parties.length); // members, substitutes and each party's main character.
     links.forEach(link => {
       const href = $(link).attr('href')!;
-      expect(href).toBe(`/gallery/nte/character/${encodeURIComponent($(link).text())}`);
+      expect(href).toBe(`/gallery/nte/character/${slugify($(link).text())}`);
       expect(routes.has(href)).toBe(true);
       expect(new URL(href, 'https://riragamehub.com').origin).toBe('https://riragamehub.com');
       expect(href).not.toContain('nte-');

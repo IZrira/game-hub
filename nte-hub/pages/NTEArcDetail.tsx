@@ -13,6 +13,8 @@ import ItemDetailModal from '../../common-hub/components/ItemDetailModal';
 import MarkdownRenderer from '../../common-hub/components/MarkdownRenderer';
 import { renderRichText, formatDescriptionByRank, cleanSkillParagraphs } from '../../ww-hub/data/formatter';
 import { adaptiveTextColor, textOn } from '../../common-hub/utils/colorContrast';
+import { entityNameFromParam } from '../../common-hub/utils/entitySlug';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 const LEVEL_STEPS = [1, 20, 30, 40, 50, 60, 70, 80];
 
@@ -20,7 +22,7 @@ const NTEArcDetail: React.FC = () => {
   const { t } = useTranslation();
   const params = useParams();
   const routeParam = params.lcName || params.weaponName || params.arcName || params.name || params.id || Object.values(params).pop() || '';
-  const targetName = String(routeParam).normalize('NFC');
+  const targetName = entityNameFromParam('nte', 'weapon', String(routeParam));
   
   const [rankIdx, setRankIdx] = useState<number>(0);
   const [levelIdx, setLevelIdx] = useState<number>(7); // 기본 80Lv (최대)
@@ -94,7 +96,7 @@ const NTEArcDetail: React.FC = () => {
         title={nteArcTitle(t(arc.name))}
         description={nteArcDescription(arc.name)}
         image={getIllustrationUrl()}
-        url={`/gallery/nte/weapon/${encodeURIComponent(arc.name)}`}
+        url={`${entityPath('nte', 'weapon', arc.name)}`}
         indexable={isNteArcIndexable(arc.name)}
       />
 
@@ -144,7 +146,7 @@ const NTEArcDetail: React.FC = () => {
                     const charName = arc.dedicatedChar.match(/\[(.*?)\]/)?.[1] || arc.dedicatedChar.replace(/\*\*/g, '').trim();
                     return (
                       <Link 
-                        to={`/gallery/nte/character/${encodeURIComponent(charName)}`}
+                        to={`${entityPath('nte', 'character', charName)}`}
                         className="px-3 py-1 rounded-xl text-xs font-black uppercase bg-brand-primary/20 text-white hover:text-white border border-brand-primary/40 flex items-center gap-1 transition hover:scale-105"
                       >
                         <User size={12} /> {charName} {t('전용')}
@@ -339,7 +341,7 @@ const NTEArcDetail: React.FC = () => {
             <ul className="space-y-3">
               {getNteArcRecommendations(arc.name).map(rec => (
                 <li key={rec.charId} className="bg-white/[0.02] p-5 rounded-3xl border border-white/5">
-                  <Link to={`/gallery/nte/character/${encodeURIComponent(rec.charName)}`} className="font-black text-white hover:underline">
+                  <Link to={`${entityPath('nte', 'character', rec.charName)}`} className="font-black text-white hover:underline">
                     {t(rec.charName)}
                   </Link>
                   {rec.rank && <span className="ml-2 text-sm font-bold" style={{ color: adaptiveTextColor(theme.primary) }}>{rec.rank}{t("순위")}</span>}

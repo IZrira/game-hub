@@ -1,4 +1,4 @@
-import { INDEXABLE_AND_APP_PATHS } from './generated-routes';
+import { INDEXABLE_AND_APP_PATHS, LEGACY_ENTITY_REDIRECTS } from './generated-routes';
 import { withSecurityHeaders } from './security-headers';
 import { latestDataPathFor } from './data-fallback';
 import { GALLERY_MENU_PATHS } from '../scripts/lib/gallery-menu-paths.js';
@@ -252,6 +252,17 @@ const handleRequest = async (context: PagesFunctionContext): Promise<Response> =
     const rest = params.toString();
     const destination = new URL(`/gallery/${menuGame}${slug ? `/${slug}` : ''}${rest ? `?${rest}` : ''}${url.hash}`, url.origin);
     return Response.redirect(destination.toString(), 301);
+  }
+  // 옛 한글 항목 주소(/gallery/nte/character/엘림)를 영어·로마자 주소(/gallery/nte/character/ellim)로 옮긴다(2026-12-02).
+  // decodeURI는 +·& 같은 예약 문자를 남기므로 이름 조각은 decodeURIComponent로 한 번 더 푼다.
+  let entityKey = normalizedPath;
+  try { entityKey = decodeURIComponent(url.pathname).replace(/\/+$/, ''); } catch { /* 깨진 주소는 decodeURI 결과를 쓴다 */ }
+  entityKey = entityKey.normalize('NFC');
+  const entityRedirect = LEGACY_ENTITY_REDIRECTS[entityKey] ||
+    LEGACY_ENTITY_REDIRECTS[entityKey.replace(/\/guide$/, '')];
+  if (entityRedirect) {
+    const suffix = entityKey.endsWith('/guide') && !LEGACY_ENTITY_REDIRECTS[entityKey] ? '/guide' : '';
+    return Response.redirect(new URL(entityRedirect + suffix + url.search + url.hash, url.origin).toString(), 301);
   }
   // 1. Single-hop legacy 301 redirects (handles both decoded & percent-encoded, with or without trailing slash)
   if (LEGACY_ANIIMO_REDIRECTS[normalizedPath]) {

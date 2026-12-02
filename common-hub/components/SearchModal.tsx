@@ -6,6 +6,7 @@ import { Search, User, Sword, BookOpen, ChevronRight, X, Sparkles, Compass, Star
 import { useTranslation } from 'react-i18next';
 import { Character } from '../types';
 import { galleryMenuPath } from '../utils/galleryMenu';
+import { entityPath } from '../utils/entitySlug';
 
 type SearchGameId = 'hsr' | 'ww' | 'nte';
 interface SearchGameData {
@@ -349,7 +350,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
             gameLabel: cfg.gameName,
             routePath: [cfg.gameName, '도감', c.attribute, cfg.getCharacterPath(c)].filter(Boolean),
             description: c.summary || c.tagline,
-            url: `/gallery/hsr/character/${encodeURIComponent(c.id)}`
+            url: `${entityPath('hsr', 'character', c.id)}`
           });
         });
 
@@ -382,7 +383,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
               game: 'hsr',
               gameLabel: cfg.gameName,
               routePath: [cfg.gameName, '공략 모음', charName],
-              url: `/gallery/hsr/character/${character.id}/guide`
+              url: `${entityPath('hsr', 'character', character.id)}/guide`
             });
           }
         });
@@ -401,7 +402,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
             gameLabel: cfg.gameName,
             routePath: [cfg.gameName, '도감', c.attribute, cfg.getCharacterPath(c)].filter(Boolean),
             description: c.summary || c.tagline,
-            url: (c as any).searchUrl || `/gallery/ww/character/${encodeURIComponent(c.id)}`
+            url: (c as any).searchUrl || `${entityPath('ww', 'character', c.id)}`
           });
         });
 
@@ -434,7 +435,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
               game: 'ww',
               gameLabel: cfg.gameName,
               routePath: [cfg.gameName, '공략 모음', charName],
-              url: `/gallery/ww/character/${character.id}/guide`
+              url: `${entityPath('ww', 'character', character.id)}/guide`
             });
           }
         });
@@ -453,7 +454,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
             gameLabel: cfg.gameName,
             routePath: [cfg.gameName, '도감', c.attribute, cfg.getCharacterPath(c)].filter(Boolean),
             description: c.summary || c.tagline,
-            url: `/gallery/nte/character/${encodeURIComponent(c.name)}`
+            url: `${entityPath('nte', 'character', c.name)}`
           });
         });
 
@@ -494,7 +495,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
           gameLabel: cfg.gameName,
           routePath: [cfg.gameName, item.elements?.join(', ') || '무속성', item.positions?.join(', ') || '기본'].filter(Boolean),
           description: item.description ? (item.description.slice(0, 70) + (item.description.length > 70 ? '...' : '')) : undefined,
-          url: `/gallery/aniimo/character/${encodeURIComponent(item.name)}`
+          url: `${entityPath('aniimo', 'character', item.name)}`
         });
       });
 
@@ -550,7 +551,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
             game: 'azur',
             gameLabel: cfg.gameName,
             routePath: [cfg.gameName, '캐릭터 도감', [c.job, (c.elements || []).join('·')].filter(Boolean).join(' · ')].filter(Boolean),
-            url: `/gallery/azur/character/${encodeURIComponent(c.name)}`
+            url: `${entityPath('azur', 'character', c.name)}`
           });
         });
       (azurData?.kibo || [])

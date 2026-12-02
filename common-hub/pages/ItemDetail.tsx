@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, Star, Info, MapPin } from 'lucide-react';
 import { getItemMeta, getAutoRarity, getItemUrl, REVERSE_ITEM_MAP, getCleanItemName } from '../data/items';
+import { entityNameFromParam } from '../utils/entitySlug';
 
 const getRarityTheme = (r: number) => {
   switch (r) {
@@ -16,7 +17,8 @@ const getRarityTheme = (r: number) => {
 
 export default function ItemDetail() {
   const { t, i18n } = useTranslation();
-  const { gameId, itemName } = useParams<{ gameId: string; itemName: string }>();
+  const { gameId, itemName: itemParam } = useParams<{ gameId: string; itemName: string }>();
+  const itemName = entityNameFromParam(gameId || '', 'item', itemParam);
   const navigate = useNavigate();
 
   // Scroll to top on mount

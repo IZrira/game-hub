@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { getAniimoLocationPath, getAniimoLocationGroups } from '../aniimo-hub/utils/location';
 import { aniimoLocationPath, getWaveLocations } from '../scripts/lib/aniimo-locations.js';
 import type { AniimoEntry } from '../aniimo-hub/types';
+import { entityPath, modernEntityPath } from '../common-hub/utils/entitySlug';
 
 describe('Aniimo region location identity', () => {
   const entries = [
@@ -10,9 +11,10 @@ describe('Aniimo region location identity', () => {
   ] as AniimoEntry[];
 
   it('preserves legacy aliases while namespacing the new official place name', () => {
-    expect(getAniimoLocationPath('초승달 만')).toBe(`/gallery/aniimo/location/${encodeURIComponent('고래첨벙-해안')}`);
-    expect(getAniimoLocationPath('초승달 만', '300301')).toBe(`/gallery/aniimo/location/${encodeURIComponent('wave-archipelago--초승달-만')}`);
-    expect(aniimoLocationPath('초승달 만', '300301')).toBe(getAniimoLocationPath('초승달 만', '300301'));
+    expect(getAniimoLocationPath('초승달 만')).toBe('/gallery/aniimo/location/goraecheombeong-haean');
+    expect(getAniimoLocationPath('초승달 만', '300301')).toBe(entityPath('aniimo', 'location', 'wave-archipelago--초승달-만'));
+    // 초기 HTML 쪽 주소(한글)도 같은 표로 새 주소가 된다.
+    expect(modernEntityPath(aniimoLocationPath('초승달 만', '300301'))).toBe(getAniimoLocationPath('초승달 만', '300301'));
   });
 
   it('counts species once per region even when multiple forms appear in the same place', () => {

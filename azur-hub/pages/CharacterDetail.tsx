@@ -12,6 +12,8 @@ import NotFound from '../../common-hub/pages/NotFound';
 import { AzurTag, AZUR_DATA_NOTE } from '../components/AzurNavigation';
 import { AzurTermProvider, AzurText, parseAzurTerms } from '../components/AzurTermText';
 import { AZUR_ACCENT, azurElementIcon, azurJobIcon, azurPortrait, azurRarityIcon, azurSkillImage, findAzurCharacter, parsePositions, parseSkillBlocks, splitLines } from '../utils/azurData';
+import { entityNameFromParam } from '../../common-hub/utils/entitySlug';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 const CharacterReviewBoard = lazy(() => import('../../common-hub/components/CharacterReviewBoard'));
 const FeedbackReportModal = lazy(() => import('../../common-hub/components/FeedbackReportModal'));
@@ -41,7 +43,7 @@ const IconBox: React.FC<{ src: string; label: string }> = ({ src, label }) => {
 
 const CharacterDetailAzur: React.FC = () => {
   const { charName = '' } = useParams<{ charName: string }>();
-  const character = findAzurCharacter(decodeURIComponent(charName));
+  const character = findAzurCharacter(entityNameFromParam('azur', 'character', charName));
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const [notice, setNotice] = useState('');
   const cardRef = useRef<HTMLElement>(null);
@@ -133,7 +135,7 @@ const CharacterDetailAzur: React.FC = () => {
   } : {};
 
   return <AzurTermProvider terms={terms}><div className="min-h-[100dvh] bg-surface-sunken pb-24 text-white">
-    <SEO title={azurCharacterTitle(character.name)} description={azurCharacterDescription(character)} url={`/gallery/azur/character/${character.name}`} indexable={isAzurCharacterIndexable(character)} />
+    <SEO title={azurCharacterTitle(character.name)} description={azurCharacterDescription(character)} url={`${entityPath('azur', 'character', character.name)}`} indexable={isAzurCharacterIndexable(character)} />
     <PageHeader gameId="azur" category="캐릭터 도감" categoryUrl="/gallery/azur/characters" title={character.name} />
 
     <div className="mx-auto max-w-[1600px] px-4 md:px-8">

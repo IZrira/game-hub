@@ -6,6 +6,7 @@ import LocationFieldNotes from '../aniimo-hub/components/LocationFieldNotes';
 import { getLocationFieldNotes, getLocationNotePath, renderLocationFieldNotes } from '../aniimo-hub/data/locationFieldNotes.js';
 import { INDEXABLE_AND_APP_PATHS } from '../functions/generated-routes';
 import catalog from '../aniimo-hub/data/aniimo.json';
+import { modernEntityPath } from '../common-hub/utils/entitySlug';
 
 const fragment = (html: string) => {
   const root = document.createElement('div');
@@ -29,7 +30,8 @@ describe('verified Aniimo habitat field notes', () => {
         expect(creature, link.name).toBeTruthy();
         expect(creature!.forms.some(form => form.key === link.formKey), `${link.name}/${link.formKey}`).toBe(true);
         const path = getLocationNotePath(link);
-        expect(INDEXABLE_AND_APP_PATHS.has(decodeURIComponent(path.split('?')[0])), path).toBe(true);
+        // 본문 링크가 옛 한글 주소여도 앱과 초기 HTML이 새 주소로 바꾼다. 그 새 주소가 열리는지 본다.
+        expect(INDEXABLE_AND_APP_PATHS.has(modernEntityPath(path.split('?')[0]) ?? decodeURIComponent(path.split('?')[0])), path).toBe(true);
         expect(new URL(path, 'https://riragamehub.com').searchParams.get('form')).toBe(link.formKey === 'basic-form' ? null : link.formKey);
       }
     }

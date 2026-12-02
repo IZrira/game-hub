@@ -4,6 +4,7 @@ import { Star } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { CDN_URL, safeEncodeURIComponent, handleImageFallback, withAssetVersion, resolveRoverImageInfo } from '@/common-hub/utils/assetManager';
 import wwCardThumbnails from '../../ww-hub/data/generated/card-thumbnails.json';
+import { entityPath } from '../utils/entitySlug';
 
 const getCleanItemName = (name: string) => name?.replace(/[\s_\-]*[\(\[]?[1-5]성[\)\]]?$/, '').trim() || '';
 
@@ -69,7 +70,7 @@ export const CharacterPremiumCard = ({ char, index = 0 }: { char: any, index?: n
   const art = useCardArtLoaded();
 
   return (
-    <Link to={`/gallery/${gameId}/character/${encodeURIComponent(characterSlug || '')}`} className="group relative aspect-[3/4] rounded-xl overflow-hidden bg-surface-sunken border border-white/5 hover:border-brand-primary/50 transition duration-500">
+    <Link to={`${entityPath(gameId, 'character', characterSlug || '')}`} className="group relative aspect-[3/4] rounded-xl overflow-hidden bg-surface-sunken border border-white/5 hover:border-brand-primary/50 transition duration-500">
       <CardArtPlaceholder name={t(char.name || '')} hidden={art.loaded} />
       <img
         ref={art.ref}
@@ -141,10 +142,10 @@ export const LightConePremiumCard = ({ lc }: { lc: any }) => {
 
   const art = useCardArtLoaded();
   const targetUrl = gameId === 'ww' 
-    ? `/gallery/ww/weapon/${encodeURIComponent(lc.name || '')}` 
+    ? `${entityPath('ww', 'weapon', lc.name || '')}`
     : (gameId === 'nte' 
-      ? `/gallery/nte/weapon/${encodeURIComponent(lc.name || '')}` 
-      : `/gallery/hsr/lightcone/${encodeURIComponent(lc.name || '')}`);
+      ? `${entityPath('nte', 'weapon', lc.name || '')}`
+      : `${entityPath('hsr', 'lightcone', lc.name || '')}`);
 
   return (
     <Link to={targetUrl} className="group relative aspect-[3/4] rounded-xl overflow-hidden bg-surface-sunken border border-white/5 hover:border-brand-primary/50 transition">
@@ -199,7 +200,7 @@ export const RelicPremiumCard = ({ relic, onClick }: { relic: any, onClick?: () 
   );
 
   const className = "group relative flex items-center gap-4 bg-white/5 border border-white/10 rounded-2xl p-4 hover:bg-white/10 transition w-full text-left";
-  const targetUrl = `/gallery/${gameId}/relic/${encodeURIComponent(targetName)}`;
+  const targetUrl = `${entityPath(gameId, 'relic', targetName)}`;
 
   if (onClick) {
     return (
@@ -248,7 +249,7 @@ export const ItemPremiumCard = ({ item }: { item: any }) => {
 
   return (
     <Link 
-      to={`/gallery/${gameId}/item/${encodeURIComponent(itemName)}`}
+      to={`${entityPath(gameId, 'item', itemName)}`}
       className={`group relative aspect-[1/1.2] rounded-xl overflow-hidden border ${styles.border} bg-brand-dark transition duration-300 hover:bg-surface-raised hover:border-white/20 active:scale-95 flex flex-col`}
     >
       {/* Subtle Rarity Glow (Top) */}
@@ -333,7 +334,7 @@ export const GuidePremiumCard = ({ char, guide }: { char: any, guide: any }) => 
   if (char.id === 'baizhi') objectPos = 'center 30%'; // 설지의 얼굴을 더 위로 끌어올림
 
   return (
-    <Link to={guide.url || `/gallery/${gameId}/character/${char.id}/guide`} className="group relative aspect-video rounded-xl overflow-hidden bg-surface-sunken border border-white/5 hover:border-brand-primary/50 transition">
+    <Link to={guide.url || `${entityPath(gameId, 'character', char.id)}/guide`} className="group relative aspect-video rounded-xl overflow-hidden bg-surface-sunken border border-white/5 hover:border-brand-primary/50 transition">
       <img 
         src={imgPath} 
         alt={t(char.name)} 
@@ -372,7 +373,7 @@ export const OrnamentPremiumCard = ({ ornament, onClick }: { ornament: any, onCl
   );
 
   const className = "group relative flex items-center gap-4 bg-white/5 border border-white/10 rounded-2xl p-4 hover:bg-white/10 transition w-full text-left";
-  const targetUrl = `/gallery/${gameId}/ornament/${encodeURIComponent(ornamentName)}`;
+  const targetUrl = `${entityPath(gameId, 'ornament', ornamentName)}`;
 
   if (onClick) {
     return (

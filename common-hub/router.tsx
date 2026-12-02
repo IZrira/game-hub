@@ -1,5 +1,5 @@
 import React, { Suspense, useEffect, useState } from 'react';
-import { createBrowserRouter, Navigate, Outlet, ScrollRestoration, useLocation, useParams } from 'react-router';
+import { createBrowserRouter, Navigate, Outlet, ScrollRestoration, useLocation, useNavigate, useParams } from 'react-router';
 import { getPublishedGuide, getPublishedGuides } from './data/guideSummaries';
 import Layout from './components/Layout';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -10,6 +10,7 @@ import { getRouteTranslationPacks } from './utils/routeTranslations';
 import { galleryMenuFromSlug, legacyGalleryMenuRedirect } from './utils/galleryMenu';
 import InitialPrerenderFallback from './components/InitialPrerenderFallback';
 import Home, { isHomeReady } from './pages/homeRuntime';
+import { guidePathSlug, guideSlugFromParam } from './utils/guideSlug';
 
 // 1. 페이지 지연 로딩 (Lazy Loading)
 const GalleryHSR = React.lazy(() => import('../hsr-hub/pages/Gallery'));
@@ -124,13 +125,14 @@ const CharacterGuideDispatcher = () => {
   if (gameId === 'ww') return <CharacterGuideDetailWW />;
   if (gameId === 'nte') {
     const guide = getPublishedGuides('nte').find(article => article.characterId === charName);
-    return <Navigate to={guide ? `/gallery/nte/guides/${encodeURIComponent(guide.slug)}` : '/gallery/nte/guides'} replace />;
+    return <Navigate to={guide ? `/gallery/nte/guides/${guidePathSlug('nte', guide.slug)}` : '/gallery/nte/guides'} replace />;
   }
   return <CharacterGuideDetailHSR />;
 };
 
 const GuideArticleDispatcher = () => {
-  const { gameId = '', slug = '' } = useParams<{ gameId: string; slug: string }>();
+  const { gameId = '', slug: slugParam = '' } = useParams<{ gameId: string; slug: string }>();
+  const slug = guideSlugFromParam(gameId, slugParam);
   if (gameId === 'nte' && getPublishedGuide(gameId, slug)?.notionPageId) return <CharacterGuideDetailNTE key={slug} />;
   return <GuideArticle />;
 };
@@ -169,6 +171,27 @@ const RouteLanguageGate: React.FC<{ children: React.ReactNode }> = ({ children }
   return readyKey === resourceKey ? <>{children}</> : <PageFallback />;
 };
 
+/**
+ * 앱 안 링크가 옛 한글 항목 주소(/gallery/nte/character/엘림)를 가리켜도 주소창은 새 주소(…/ellim)로 바꾼다.
+ * 서버는 같은 표로 301을 준다. 표는 한글 주소일 때만 따로 받아 첫 화면 용량을 늘리지 않는다.
+ */
+const LegacyEntityAddress = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  useEffect(() => {
+    let decoded = location.pathname;
+    try { decoded = decodeURIComponent(location.pathname); } catch { return; }
+    if (!decoded.startsWith('/gallery/') || !/[ㄱ-힝]/.test(decoded)) return;
+    let active = true;
+    void import('./utils/entitySlug').then(({ modernEntityPath }) => {
+      const next = modernEntityPath(location.pathname);
+      if (active && next) navigate(next + location.search + location.hash, { replace: true });
+    });
+    return () => { active = false; };
+  }, [location.pathname, location.search, location.hash, navigate]);
+  return null;
+};
+
 // 2. 공통 레이아웃 래퍼 컴포넌트
 const RootLayout = () => {
   return (
@@ -180,6 +203,7 @@ const RootLayout = () => {
           return location.pathname;
         }} 
       />
+      <LegacyEntityAddress />
       <Layout>
         <RouteLanguageGate>
           <Suspense fallback={<PageFallback />}>

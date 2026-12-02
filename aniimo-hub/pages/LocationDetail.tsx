@@ -11,6 +11,8 @@ import type { AniimoEntry, AniimoForm } from '../types';
 import { getAniimoLocationPath, toAniimoLocationSlug, getAniimoLocationGroups } from '../utils/location';
 import { normalizeHabitat } from '../data/habitats';
 import { regionSummaryParagraphs, summarizeRegion } from '../utils/regionSummary.js';
+import { entityPath } from '../../common-hub/utils/entitySlug';
+import { entityNameFromParam } from '../../common-hub/utils/entitySlug';
 
 const entries = aniimoData as unknown as AniimoEntry[];
 const habitats = getAniimoLocationGroups(entries);
@@ -21,7 +23,7 @@ const LocationDetailAniimo: React.FC = () => {
   const { locationSlug = '' } = useParams<{ locationSlug: string }>();
   const [activeFilter, setActiveFilter] = useState<FormFilter>('all');
 
-  const decodedSlug = decodeURIComponent(locationSlug);
+  const decodedSlug = entityNameFromParam('aniimo', 'location', locationSlug);
   const isWaveSlug = decodedSlug.startsWith('wave-archipelago--');
   const normalizedCandidate = isWaveSlug ? decodedSlug : normalizeHabitat(decodedSlug.replace(/-/g, ' '));
   const location = habitats.find(h => isWaveSlug
@@ -214,7 +216,7 @@ const LocationDetailAniimo: React.FC = () => {
           <section aria-label={`${habitat} 서식 애니모`} className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {filteredAppearances.map(({ entry, forms }) => {
               const primaryForm = forms[0];
-              const detailPath = `/gallery/aniimo/character/${encodeURIComponent(entry.name)}${primaryForm.key !== 'basic-form' ? `?form=${encodeURIComponent(primaryForm.key)}` : ''}`;
+              const detailPath = `${entityPath('aniimo', 'character', entry.name)}${primaryForm.key !== 'basic-form' ? `?form=${encodeURIComponent(primaryForm.key)}` : ''}`;
               const hasExclusive = forms.some(f => isFormExclusive(f));
 
               return (
@@ -258,7 +260,7 @@ const LocationDetailAniimo: React.FC = () => {
                         return (
                           <Link
                             key={form.key}
-                            to={`/gallery/aniimo/character/${encodeURIComponent(entry.name)}${form.key !== 'basic-form' ? `?form=${encodeURIComponent(form.key)}` : ''}`}
+                            to={`${entityPath('aniimo', 'character', entry.name)}${form.key !== 'basic-form' ? `?form=${encodeURIComponent(form.key)}` : ''}`}
                             className={`inline-flex min-h-6 items-center rounded-md px-2 py-1 text-[11px] font-bold transition-colors ${
                               exclusive
                                 ? 'bg-amber-400/20 text-amber-300 border border-amber-400/30 hover:bg-amber-400/30'

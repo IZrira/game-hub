@@ -6,6 +6,7 @@ import { WW_ECHO_DATA } from '../data/echoData';
 import { SONATA_SETS, WuwaEcho, SonataType } from '../types';
 import { ItemPremiumCard, RelicPremiumCard } from '../../common-hub/components/GalleryCards';
 import { CDN_URL, safeEncodeURIComponent, handleImageFallback } from '../../common-hub/utils/assetManager';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 // 에코 도감 및 모달 내 공통 경로 설정
 const getSonataIconUrl = (setName: string) => {
@@ -120,7 +121,7 @@ const WuwaEchoGallery: React.FC = () => {
           <EchoPremiumCard 
             key={echo.id} 
             echo={echo} 
-            to={`/gallery/ww/echo/${encodeURIComponent(echo.name)}`}
+            to={`${entityPath('ww', 'echo', echo.name)}`}
           />
         ))}
       </div>

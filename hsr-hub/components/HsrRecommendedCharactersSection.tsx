@@ -9,6 +9,7 @@ import type { CharacterGuide } from '../data/guides';
 import CHARACTER_DB from '../data/generated/character-summary.json';
 import { getHsrCharacterArtUrl, handleImageFallback } from '../../common-hub/utils/assetManager';
 import { adaptiveTextColor, textOn } from '../../common-hub/utils/colorContrast';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 const HSR_CHARACTER_GUIDES = publicGuides as CharacterGuide[];
 
@@ -125,7 +126,7 @@ export const HsrRecommendedCharactersSection: React.FC<HsrRecommendedCharactersS
           return (
             <Link
               key={char.charId}
-              to={`/gallery/hsr/character/${encodeURIComponent(char.charId)}`}
+              to={`${entityPath('hsr', 'character', char.charId)}`}
               className="group flex items-center gap-3.5 p-3.5 rounded-2xl border border-white/5 bg-white/[0.02] hover:border-brand-primary/40 hover:bg-white/[0.06] transition"
             >
               <div className="relative h-14 w-14 shrink-0 rounded-xl bg-black/40 border border-white/10 p-1 overflow-hidden group-hover:scale-105 transition-transform">

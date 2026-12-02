@@ -1,5 +1,6 @@
 import { normalizeHabitat, OFFICIAL_ANIIMO_HABITATS, OFFICIAL_HABITAT_TARGETS } from '../data/habitats';
 import type { AniimoEntry } from '../types';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 /**
  * Wave Archipelago places use their own namespace. A first-region entry can also be found in a Wave
@@ -14,8 +15,9 @@ export const toAniimoLocationSlug = (location: string, regionId?: string) =>
     ? `wave-archipelago--${location.trim().replace(/\s+/g, '-')}`
     : normalizeHabitat(location.trim()).replace(/\s+/g, '-');
 
+// 주소는 한글 대신 로마자(예: 붓꽃 바다 → butkkot-bada, 2026-12-02). 표에 없는 곳은 예전 조각을 쓴다.
 export const getAniimoLocationPath = (location: string, regionId?: string) =>
-  `/gallery/aniimo/location/${encodeURIComponent(toAniimoLocationSlug(location, regionId))}`;
+  entityPath('aniimo', 'location', toAniimoLocationSlug(location, regionId));
 
 export const getAniimoLocationGroups = (entries: AniimoEntry[]) => [
   ...OFFICIAL_ANIIMO_HABITATS.map(name => ({ name, regionId: undefined as string | undefined, regionName: '', count: OFFICIAL_HABITAT_TARGETS[name] })),

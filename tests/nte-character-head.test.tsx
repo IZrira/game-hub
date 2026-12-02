@@ -5,6 +5,7 @@ import { Link, MemoryRouter, useLocation } from 'react-router';
 import { afterEach, expect, it, vi } from 'vitest';
 import { getNteCharacterSeo } from '../common-hub/utils/nteCharacterSeo.js';
 import { NTE_CHARACTER_DATA } from '../nte-hub/data/characterData';
+import { entityNameFromParam, entityPath } from '../common-hub/utils/entitySlug';
 
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ i18n: { language: 'ko' } }) }));
 afterEach(() => cleanup());
@@ -19,7 +20,7 @@ it('keeps NTE metadata identical through static-head handoff and SPA character n
   const second = getNteCharacterSeo('아카네 린');
   function MetadataRoute() {
     const location = useLocation();
-    const name = decodeURIComponent(location.pathname.split('/').at(-1)!);
+    const name = entityNameFromParam('nte', 'character', location.pathname.split('/').at(-1)!);
     return <><SEO {...getNteCharacterSeo(name)} gameCategory="이환 (Neverness to Everness)" />
       <Link to={`${second.url}?lng=en`}>다음 캐릭터</Link></>;
   }
@@ -46,5 +47,5 @@ it.each(NTE_CHARACTER_DATA.map(character => character.name))('keeps the shared m
   const metadata = getNteCharacterSeo(name);
   expect(metadata.description).toContain(`이환(NTE) ${name}`);
   expect(metadata.description).not.toMatch(/스타레일|광추|유물|운명의 길|undefined|---/);
-  expect(metadata.url).toBe(`/gallery/nte/character/${encodeURIComponent(name)}`);
+  expect(metadata.url).toBe(entityPath('nte', 'character', name));
 });

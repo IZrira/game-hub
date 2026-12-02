@@ -17,6 +17,7 @@ import { normalizeWwGuideName as normalizeName } from '../../scripts/lib/ww-guid
 import { withAssetVersion, resolveRoverImageInfo } from '../../common-hub/utils/assetManager';
 import { SONATA_SETS } from '../types';
 import { SONATA_EFFECTS } from '../data/sonataEffects';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 const BASE_IMAGE_URL = 'https://raw.githubusercontent.com/IZrira/riragameinfo/main/ww images';
 
@@ -470,7 +471,7 @@ const WuwaCharacterGuideContent: React.FC<{ data: WwGuideRuntime }> = ({ data })
       alternatives: matching.map((name: string) => ({ name: t(name), image: `${BASE_IMAGE_URL}/common/sonata/${encodeURIComponent(name.normalize('NFC'))}.webp` })),
     };
   };
-  const primaryEquipment = [{ id: '추천 무기', title: '추천 무기', items: parsedWeapons.map((item: any) => ({ name: t(item.cleanName), rank: item.rank, note: item.note ? t(item.note) : undefined, image: getWeaponImage(item.cleanName), to: `/gallery/ww/weapon/${encodeURIComponent(item.cleanName)}` })) }];
+  const primaryEquipment = [{ id: '추천 무기', title: '추천 무기', items: parsedWeapons.map((item: any) => ({ name: t(item.cleanName), rank: item.rank, note: item.note ? t(item.note) : undefined, image: getWeaponImage(item.cleanName), to: `${entityPath('ww', 'weapon', item.cleanName)}` })) }];
   const setEquipment: GuideEquipmentGroup[] = parsedEchoSetsData.isCombo
     ? [{ title: '화음 세트 조합', note: [parsedEchoSetsData.comboBadge, parsedEchoSetsData.comboNote].filter(Boolean).join('\n'), items: parsedEchoSetsData.comboParts.map(sonataEquipment) }]
     : [
@@ -510,13 +511,13 @@ const WuwaCharacterGuideContent: React.FC<{ data: WwGuideRuntime }> = ({ data })
     if (!entry && (name === '루크' || name.includes('헤르센'))) { entry = CHARACTER_DB.find((candidate: any) => candidate.id === 'luuk' || candidate.folderName?.includes('헤르센') || candidate.name?.includes('헤르센')); if (entry) name = '루크 · 헤르센'; }
     if (!entry && name.includes('현령')) { entry = CHARACTER_DB.find((candidate: any) => candidate.id === 'yangyang_magistrate' || candidate.folderName?.includes('현령') || candidate.name?.includes('현령')); if (entry) name = '양양 · 현령'; }
     const routeId = characterSummary.find(candidate => candidate.id === entry?.id || normalizeName(candidate.name) === normalizeName(entry?.name || name) || normalizeName(candidate.folderName) === normalizeName(entry?.folderName || name))?.id;
-    return { name: t(name), image: entry ? getCharacterImage(entry.folderName, entry.isRover) : undefined, to: routeId ? `/gallery/ww/character/${encodeURIComponent(routeId)}` : undefined, details: [entry?.roles?.[0]?.label, note].filter(Boolean).map((value: string) => t(value)) };
+    return { name: t(name), image: entry ? getCharacterImage(entry.folderName, entry.isRover) : undefined, to: routeId ? `${entityPath('ww', 'character', routeId)}` : undefined, details: [entry?.roles?.[0]?.label, note].filter(Boolean).map((value: string) => t(value)) };
   });
 
   // Analysis view: base targets, item reasons, optional named teams and skill icons.
   const analysisTargets = targetValues.length ? { columns: targetValues.map((item: any) => t(item.label)), rows: [{ label: t('기본'), values: targetValues.map((item: any) => item.value) }] } : undefined;
   const analysisGear = analysis?.gear?.map((item: any) => {
-    if (item.kind === 'weapon') return { ...item, image: getWeaponImage(item.name), to: `/gallery/ww/weapon/${encodeURIComponent(item.name)}` };
+    if (item.kind === 'weapon') return { ...item, image: getWeaponImage(item.name), to: `${entityPath('ww', 'weapon', item.name)}` };
     if (item.kind === 'sonata') return { ...item, image: `${BASE_IMAGE_URL}/common/sonata/${encodeURIComponent(item.name.normalize('NFC'))}.webp` };
     return { ...item, image: getEchoImage(item.name) };
   });
@@ -524,7 +525,7 @@ const WuwaCharacterGuideContent: React.FC<{ data: WwGuideRuntime }> = ({ data })
     || (() => {
       const entry = CHARACTER_DB.find((candidate: any) => normalizeName(t(candidate.name)) === normalizeName(t(name)) || normalizeName(candidate.folderName) === normalizeName(name));
       const routeId = characterSummary.find(candidate => candidate.id === entry?.id)?.id;
-      return { name: t(name), image: entry ? getCharacterImage(entry.folderName, entry.isRover) : undefined, to: routeId ? `/gallery/ww/character/${encodeURIComponent(routeId)}` : undefined };
+      return { name: t(name), image: entry ? getCharacterImage(entry.folderName, entry.isRover) : undefined, to: routeId ? `${entityPath('ww', 'character', routeId)}` : undefined };
     })();
   const analysisTeams = analysis?.teams?.map((team: { label: string; slots: string[][] }) => ({ label: team.label, slots: team.slots.map(slot => slot.map(memberByName)) }));
   const guideSeo = getWwGuideSeo({ name: t(character.name), hasParties: !guide.isUniversalSynergy && members.length > 0, hasAnalysis: Boolean(analysis) });
@@ -550,7 +551,7 @@ const WuwaCharacterGuideContent: React.FC<{ data: WwGuideRuntime }> = ({ data })
         title={guideSeo.title}
         description={guideSeo.description}
         image={heroImageUrl}
-        url={`/gallery/ww/character/${charName}/guide`}
+        url={`${entityPath('ww', 'character', charName)}/guide`}
         gameCategory={t('명조 (Wuthering Waves)')}
         itemType={t('세팅 가이드')}
         faqData={faqData}
@@ -558,8 +559,8 @@ const WuwaCharacterGuideContent: React.FC<{ data: WwGuideRuntime }> = ({ data })
           { name: t('홈'), url: '/' },
           { name: t('명조 (Wuthering Waves)'), url: `/gallery/ww` },
           { name: t('캐릭터'), url: `/gallery/ww/characters` },
-          { name: t(character.name), url: `/gallery/ww/character/${characterRouteId}` },
-          { name: t('세팅 가이드'), url: `/gallery/ww/character/${characterRouteId}/guide` }
+          { name: t(character.name), url: `${entityPath('ww', 'character', characterRouteId)}` },
+          { name: t('세팅 가이드'), url: `${entityPath('ww', 'character', characterRouteId)}/guide` }
         ]}
       />
       
@@ -567,7 +568,7 @@ const WuwaCharacterGuideContent: React.FC<{ data: WwGuideRuntime }> = ({ data })
 
       <PageHeader gameId="ww" title={`${t(character.name)} 공략`} category="공략" />
       <GuideLayout navigationKey={`${characterRouteId}:${activeGuideView}:${selectedVariantIndex}`}>
-        <GuideHero name={t(character.name)} image={heroImageUrl} backTo={`/gallery/ww/character/${characterRouteId}`} version={guide.patchVersion} tags={[character.weaponType, character.attribute].filter(Boolean).map((tag: string) => t(tag))} />
+        <GuideHero name={t(character.name)} image={heroImageUrl} backTo={`${entityPath('ww', 'character', characterRouteId)}`} version={guide.patchVersion} tags={[character.weaponType, character.attribute].filter(Boolean).map((tag: string) => t(tag))} />
         <GuideViewTabs value={analysis ? activeGuideView : 'setup'} onChange={setActiveGuideView} analysisAvailable={Boolean(analysis)} />
         {(!analysis || activeGuideView === 'setup') && <>
           {guide.variants && guide.variants.length > 1 && <GuideVariantSelector label={t('세팅 선택')} options={guide.variants.map((variant: any, index: number) => ({ label: t(formatVariantTabName(variant.name)), value: String(index) }))} value={String(selectedVariantIndex)} onChange={value => setSelectedVariantIndex(Number(value))} description={t('선택한 세팅에 맞춰 에코 세트·메인 에코·주옵션을 함께 표시합니다. 추천 무기·목표 수치·부옵션은 공통입니다.')} />}

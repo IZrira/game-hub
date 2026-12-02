@@ -8,6 +8,8 @@ import SEO from '../../common-hub/components/SEO';
 import { hsrRelicDescription, hsrRelicTitle } from '../../common-hub/utils/pageSeo.js';
 import { useTranslation } from 'react-i18next';
 import { matchesSlug } from '../../common-hub/utils/urlUtils';
+import { entityNameFromParam } from '../../common-hub/utils/entitySlug';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 const handlePlainCopy = (e: React.ClipboardEvent) => {
   const selection = window.getSelection()?.toString();
@@ -18,7 +20,8 @@ const handlePlainCopy = (e: React.ClipboardEvent) => {
 };
 
 const RelicDetail: React.FC = () => {
-  const { gameId, relicName } = useParams<{ gameId: string; relicName: string }>();
+  const { gameId, relicName: relicParam } = useParams<{ gameId: string; relicName: string }>();
+  const relicName = entityNameFromParam(gameId || 'hsr', 'relic', relicParam);
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const [isCopied, setIsCopied] = useState(false);
@@ -91,7 +94,7 @@ const RelicDetail: React.FC = () => {
       <SEO 
         title={hsrRelicTitle(relic.name)}
         description={seoDescription}
-        url={`/gallery/${gameId}/relic/${encodeURIComponent(relic.name)}`}
+        url={`${entityPath(gameId, 'relic', relic.name)}`}
         image={getMainImageUrl()}
         gameCategory={relic.gameId === 'ww' ? '명조 (Wuthering Waves)' : '붕괴: 스타레일'}
         itemType={relic.gameId === 'ww' ? '에코' : '유물'}

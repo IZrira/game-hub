@@ -15,6 +15,8 @@ import { Gf2TermProvider, Gf2Text } from '../components/Gf2RichText';
 import { findGf2Doll, gf2CommonKeyImage, gf2ElementIcon, gf2JobIcon, gf2Portrait, gf2SkillImage, gf2SkinFallbackImage, gf2SkinPartImage, gf2SkinParts, gf2StatIcon, loadGf2Doll, parseCore, parseHelix, parseMind, parseSkillText, parseStats, parseTerms, splitLines, GF2_AMMO, GF2_ELEMENTS } from '../utils/gf2Data';
 import type { Gf2SkillPart } from '../utils/gf2Data';
 import type { Gf2Doll } from '../types';
+import { entityNameFromParam } from '../../common-hub/utils/entitySlug';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 const CharacterReviewBoard = lazy(() => import('../../common-hub/components/CharacterReviewBoard'));
 const FeedbackReportModal = lazy(() => import('../../common-hub/components/FeedbackReportModal'));
@@ -88,7 +90,7 @@ const groupParts = (parts: Gf2SkillPart[]) => {
 
 const DollDetailGF2: React.FC = () => {
   const { charName = '' } = useParams<{ charName: string }>();
-  const name = decodeURIComponent(charName);
+  const name = entityNameFromParam('gf2', 'character', charName);
   const summary = findGf2Doll(name);
   const [doll, setDoll] = useState<Gf2Doll | null>(null);
   const [failed, setFailed] = useState(false);
@@ -302,7 +304,7 @@ const DollDetailGF2: React.FC = () => {
   } : {};
 
   return <div className="min-h-[100dvh] bg-surface-sunken pb-24 text-white">
-    <SEO title={`${summary.name} - 소녀전선2 인형 정보`} url={`/gallery/gf2/character/${summary.name}`} noindex />
+    <SEO title={`${summary.name} - 소녀전선2 인형 정보`} url={`${entityPath('gf2', 'character', summary.name)}`} noindex />
     <PageHeader gameId="gf2" category="인형 도감" categoryUrl="/gallery/gf2/dolls" title={summary.name} />
 
     <Gf2TermProvider terms={parsed?.terms || []}>

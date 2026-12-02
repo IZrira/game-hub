@@ -16,6 +16,7 @@ import PageHeader from '../../common-hub/components/PageHeader';
 import { useTranslation } from 'react-i18next';
 import { getTierColor } from '../../common-hub/utils/tierColors';
 import { adaptiveTextColor } from '../../common-hub/utils/colorContrast';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 const ROLE_ICONS: Record<string, React.ReactNode> = {
   '메인 딜러': <Sword size={14} className="text-rose-500 light:text-rose-700" />,
@@ -37,7 +38,7 @@ const CharacterCard = memo(({ char, gameId }: { char: NTETierCharacter, gameId: 
 
   return (
     <Link
-      to={`/gallery/${gameId}/character/${encodeURIComponent(char.name)}`}
+      to={`${entityPath(gameId, 'character', char.name)}`}
       className="group relative aspect-[3/4] rounded-xl overflow-hidden bg-surface-sunken border border-white/5 hover:border-brand-primary/50 transition shadow-lg"
     >
       {!isLoaded && (

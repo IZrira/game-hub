@@ -2,6 +2,7 @@ import { REPOSITORY_IMAGE_BASE } from '../../common-hub/utils/imageSources';
 import summaryData from '../data/generated/summary.json';
 import GF2_SKIN_PARTS from '../data/generated/skin-parts.json';
 import type { Gf2Doll, Gf2DollSummary } from '../types';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 /** 출시 순서(오래된 것 → 최신) */
 export const GF2_DOLLS = (summaryData as Gf2DollSummary[]).slice().sort((a, b) => a.releaseOrder - b.releaseOrder);
@@ -9,7 +10,7 @@ export const GF2_JOBS = ['불워크', '센티널', '뱅가드', '서포트'] as 
 export const GF2_ELEMENTS = ['물리', '산성', '연소', '탁류', '전도', '공진', '빙결'] as const;
 export const GF2_AMMO = ['경량탄', '표준탄', '중량탄', '산탄', '근접'] as const;
 
-export const gf2DollPath = (name: string) => `/gallery/gf2/character/${encodeURIComponent(name)}`;
+export const gf2DollPath = (name: string) => `${entityPath('gf2', 'character', name)}`;
 export const findGf2Doll = (name: string) => GF2_DOLLS.find(doll => doll.name === name);
 
 const image = (path: string) => encodeURI(`${REPOSITORY_IMAGE_BASE}/gf2 images/${path}`);

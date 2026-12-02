@@ -23,6 +23,7 @@ import { CDN_URL } from '@/common-hub/utils/assetManager';
 import { GlowStatsDistribution, NeonDivider } from '../../common-hub/components/NeonComponents';
 import ReviewedGuideHighlights from '../../common-hub/components/ReviewedGuideHighlights';
 import { WW_ECHO_COUNT, WW_GALLERY_CHARACTERS, WW_INVENTORY_COUNT, WW_WEAPON_COUNT } from '../data/galleryData';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 // import removed
 
 const WuwaInventoryGallery = React.lazy(() => import('../components/WuwaInventoryGallery'));
@@ -353,7 +354,7 @@ const GalleryWW: React.FC = () => {
                   <WuwaWeaponCard 
                     key={lc.id} 
                     weapon={lc} 
-                    to={`/gallery/ww/weapon/${encodeURIComponent(lc.name)}`}
+                    to={`${entityPath('ww', 'weapon', lc.name)}`}
                   />
                 ))}
               </div>}

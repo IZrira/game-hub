@@ -7,6 +7,7 @@ import type { HsrGuideRuntime } from '../utils/guideRuntime';
 import { safeEncodeURIComponent } from '../../common-hub/utils/assetManager';
 import type { HsrCharacter } from '../types';
 import { adaptiveTextColor, textOn } from '../../common-hub/utils/colorContrast';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 const CDN_URL = 'https://raw.githubusercontent.com/IZrira/riragameinfo/main';
 
@@ -111,7 +112,7 @@ export const HsrEntityGraphSection: React.FC<HsrEntityGraphSectionProps> = ({ ch
         </div>
 
         <Link
-          to={`/gallery/hsr/character/${encodeURIComponent(character.id)}/guide`}
+          to={`${entityPath('hsr', 'character', character.id)}/guide`}
           className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-white/5 border border-white/10 text-xs font-black hover:border-brand-primary/40 hover:bg-white/10 transition group/btn"
           style={{ color: adaptiveTextColor(theme.primary) }}
         >
@@ -135,7 +136,7 @@ export const HsrEntityGraphSection: React.FC<HsrEntityGraphSectionProps> = ({ ch
             {recommendedLightCones.slice(0, 4).map(lc => (
               <Link
                 key={lc.name}
-                to={`/gallery/hsr/lightcone/${encodeURIComponent(lc.name)}`}
+                to={`${entityPath('hsr', 'lightcone', lc.name)}`}
                 className="group relative flex flex-col p-4 rounded-2xl border border-white/5 bg-white/[0.02] hover:border-brand-primary/40 hover:bg-white/[0.05] transition"
               >
                 <div className="flex items-start gap-3">
@@ -193,7 +194,7 @@ export const HsrEntityGraphSection: React.FC<HsrEntityGraphSectionProps> = ({ ch
               {recommendedRelics.slice(0, 3).map(relic => (
                 <Link
                   key={relic.name}
-                  to={`/gallery/hsr/relic/${encodeURIComponent(relic.name)}`}
+                  to={`${entityPath('hsr', 'relic', relic.name)}`}
                   className="group flex items-center gap-4 p-3.5 rounded-2xl border border-white/5 bg-white/[0.02] hover:border-brand-primary/40 hover:bg-white/[0.05] transition"
                 >
                   <div className="h-12 w-12 shrink-0 rounded-xl bg-black/40 border border-white/10 p-1 group-hover:scale-105 transition-transform">
@@ -235,7 +236,7 @@ export const HsrEntityGraphSection: React.FC<HsrEntityGraphSectionProps> = ({ ch
               {recommendedOrnaments.slice(0, 3).map(orn => (
                 <Link
                   key={orn.name}
-                  to={`/gallery/hsr/ornament/${encodeURIComponent(orn.name)}`}
+                  to={`${entityPath('hsr', 'ornament', orn.name)}`}
                   className="group flex items-center gap-4 p-3.5 rounded-2xl border border-white/5 bg-white/[0.02] hover:border-brand-primary/40 hover:bg-white/[0.05] transition"
                 >
                   <div className="h-12 w-12 shrink-0 rounded-xl bg-black/40 border border-white/10 p-1 group-hover:scale-105 transition-transform">
@@ -269,7 +270,7 @@ export const HsrEntityGraphSection: React.FC<HsrEntityGraphSectionProps> = ({ ch
       {/* Mobile CTA */}
       <div className="sm:hidden">
         <Link
-          to={`/gallery/hsr/character/${encodeURIComponent(character.id)}/guide`}
+          to={`${entityPath('hsr', 'character', character.id)}/guide`}
           className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl bg-white/5 border border-white/10 text-xs font-black text-white hover:bg-white/10 transition"
           style={{ color: adaptiveTextColor(theme.primary) }}
         >

@@ -26,6 +26,7 @@ import { getGameData } from '../data/dataManager';
 import { safeEncodeURIComponent } from '../utils/assetManager';
 import { stripMarkdown } from '../utils/markdown';
 import { GrowthPlannerWidget } from './GrowthPlannerWidget';
+import { entityPath } from '../utils/entitySlug';
 
 interface GameDashboardProps {
   game: Game;
@@ -104,7 +105,7 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
               type: '무기',
               rarity: w.rarity,
               image: `${CDN_URL}/ww%20images/Weapons/${safeEncodeURIComponent(w.name || '')}.webp`,
-              link: `/gallery/ww/weapon/${encodeURIComponent(w.name)}`
+              link: `${entityPath('ww', 'weapon', w.name)}`
             }))
       : LIGHTCONE_DB.filter(lc => lc.gameId === game.id).slice(0, 3).map((lc: any) => {
           const targetName = lc.fileName || lc.folderName || lc.name;

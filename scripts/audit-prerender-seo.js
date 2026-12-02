@@ -9,6 +9,14 @@ import { getWwWeaponSeo } from '../common-hub/utils/wwWeaponSeo.js';
 import { getNteCharacterSeo } from '../common-hub/utils/nteCharacterSeo.js';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// 도감 항목 주소는 영어·로마자(2026-12-02). 점검 목록의 한글 주소를 같은 표로 바꿔 본다.
+const ENTITY_SLUGS = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'common-hub', 'data', 'generated', 'entity-slugs.json'), 'utf8'));
+const modernPath = (routePath) => {
+  const match = routePath.normalize('NFC').match(/^\/gallery\/([^/]+)\/([^/]+)\/([^/]+)(\/guide)?$/);
+  const slug = match && ENTITY_SLUGS[`${match[1]}/${match[2]}`]?.[match[3]];
+  return slug ? `/gallery/${match[1]}/${match[2]}/${slug}${match[4] || ''}` : routePath;
+};
+const koreanName = (kind, slug) => Object.entries(ENTITY_SLUGS[kind] || {}).find(([, value]) => value === slug)?.[0] ?? slug;
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const SITEMAP_FILES = [
@@ -118,7 +126,7 @@ const searchConsolePriorityRoutes = [
   '/gallery/aniimo/type-chart',
   '/gallery/hsr/character/misha',
   '/gallery/hsr/character/trailblazer_destruction',
-];
+].map(modernPath);
 
 const problems = [];
 const priorityWeaponNames = ['전우의 의리', '태초의 권갑'];
@@ -163,14 +171,14 @@ for (const routePath of routes) {
   const { title, description, canonical, problems: headProblems } = inspectPrerenderHead(html);
   problems.push(...headProblems.map(problem => `${routePath}: ${problem}`));
   if (/^\/gallery\/nte\/character\/[^/]+$/.test(routePath)) {
-    const expected = getNteCharacterSeo(segments[3]);
+    const expected = getNteCharacterSeo(koreanName('nte/character', segments[3]));
     if (title !== `${expected.title} | RIRA ARCHIVE` || description !== expected.description) {
       problems.push(`${routePath}: NTE character metadata differs from runtime metadata`);
     }
     if (canonical !== `https://riragamehub.com${expected.url}`) problems.push(`${routePath}: NTE character canonical differs from runtime metadata`);
     if (html.includes('"FAQPage"')) problems.push(`${routePath}: NTE character has an unsupported hidden FAQ schema`);
   }
-  const priorityWeapon = priorityWeapons.find(weapon => routePath === `/gallery/ww/weapon/${weapon.name}`);
+  const priorityWeapon = priorityWeapons.find(weapon => routePath === modernPath(`/gallery/ww/weapon/${weapon.name}`));
   if (priorityWeapon) {
     const expected = getWwWeaponSeo(priorityWeapon);
     if (title !== `${expected.title} | RIRA ARCHIVE` || description !== expected.description) problems.push(`${routePath}: weapon metadata differs from runtime data`);

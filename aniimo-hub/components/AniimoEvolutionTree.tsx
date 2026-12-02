@@ -4,6 +4,7 @@ import { ChevronRight, GitBranch } from 'lucide-react';
 import type { AniimoEntry, AniimoEvolutionNode, AniimoForm } from '../types';
 import aniimoSummary from '../data/aniimo-summary.json';
 import { findAniimoEvolutionEntry } from '../utils/identity';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 type AniimoTreeEntry = Pick<AniimoEntry, 'id' | 'regionId' | 'number' | 'name' | 'elements' | 'positions'> & {
   forms: Array<Pick<AniimoForm, 'key' | 'label' | 'elements' | 'positions'>>;
@@ -64,14 +65,14 @@ export const AniimoEvolutionTree: React.FC<AniimoEvolutionTreeProps> = ({
               <ul>
                 {items.map(({ node, entry }) => (
                   <li key={`${node.id || node.number}-${node.formKey}-${node.imageUrl}`}>
-                    <a href={node.name ? `/gallery/aniimo/character/${encodeURIComponent(node.name)}${node.formKey && node.formKey !== 'basic-form' ? `?form=${encodeURIComponent(node.formKey)}` : ''}` : undefined}>
+                    <a href={node.name ? `${entityPath('aniimo', 'character', node.name)}${node.formKey && node.formKey !== 'basic-form' ? `?form=${encodeURIComponent(node.formKey)}` : ''}` : undefined}>
                       {node.number ? `NO.${node.number}` : '공식 정보 미제공'} {node.name || '미확인'} ({entry?.elements?.join('/') || ''})
                     </a>
                     {entry?.forms && entry.forms.length > 1 && (
                       <ul>
                         {entry.forms.map(f => (
                           <li key={f.key}>
-                            <a href={`/gallery/aniimo/character/${encodeURIComponent(node.name || '')}?form=${encodeURIComponent(f.key)}`}>
+                            <a href={`${entityPath('aniimo', 'character', node.name || '')}?form=${encodeURIComponent(f.key)}`}>
                               {f.label}
                             </a>
                           </li>
@@ -182,7 +183,7 @@ export const AniimoEvolutionTree: React.FC<AniimoEvolutionTreeProps> = ({
                                 return (
                                   <Link
                                     key={form.key}
-                                    to={`/gallery/aniimo/character/${encodeURIComponent(node.name || '')}${
+                                    to={`${entityPath('aniimo', 'character', node.name || '')}${
                                       form.key !== 'basic-form' ? `?form=${encodeURIComponent(form.key)}` : ''
                                     }`}
                                     className={`px-1.5 py-0.5 rounded text-[11px] font-black transition ${
@@ -296,7 +297,7 @@ export const AniimoEvolutionTree: React.FC<AniimoEvolutionTreeProps> = ({
                               return (
                                 <Link
                                   key={form.key}
-                                  to={`/gallery/aniimo/character/${encodeURIComponent(node.name || '')}${
+                                  to={`${entityPath('aniimo', 'character', node.name || '')}${
                                     form.key !== 'basic-form' ? `?form=${encodeURIComponent(form.key)}` : ''
                                   }`}
                                   className={`px-2 py-0.5 rounded text-[11px] font-black ${
@@ -326,7 +327,7 @@ export const AniimoEvolutionTree: React.FC<AniimoEvolutionTreeProps> = ({
 
 const EvolutionNodeLink = ({ node, className, children }: { node: AniimoEvolutionNode; className?: string; children: React.ReactNode }) =>
   node.name
-    ? <Link className={className} to={`/gallery/aniimo/character/${encodeURIComponent(node.name)}${node.formKey && node.formKey !== 'basic-form' ? `?form=${encodeURIComponent(node.formKey)}` : ''}`}>{children}</Link>
+    ? <Link className={className} to={`${entityPath('aniimo', 'character', node.name)}${node.formKey && node.formKey !== 'basic-form' ? `?form=${encodeURIComponent(node.formKey)}` : ''}`}>{children}</Link>
     : <div className={className}>{children}</div>;
 
 export default AniimoEvolutionTree;

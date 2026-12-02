@@ -8,6 +8,8 @@ import { hsrOrnamentDescription, hsrOrnamentTitle } from '../../common-hub/utils
 import { useTranslation } from 'react-i18next';
 import { matchesSlug } from '../../common-hub/utils/urlUtils';
 import { HsrRecommendedCharactersSection } from '../components/HsrRecommendedCharactersSection';
+import { entityNameFromParam } from '../../common-hub/utils/entitySlug';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 const handlePlainCopy = (e: React.ClipboardEvent) => {
   const selection = window.getSelection()?.toString();
@@ -18,7 +20,8 @@ const handlePlainCopy = (e: React.ClipboardEvent) => {
 };
 
 const OrnamentDetail: React.FC = () => {
-  const { gameId, ornamentName } = useParams<{ gameId: string; ornamentName: string }>();
+  const { gameId, ornamentName: ornamentParam } = useParams<{ gameId: string; ornamentName: string }>();
+  const ornamentName = entityNameFromParam(gameId || 'hsr', 'ornament', ornamentParam);
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const [isCopied, setIsCopied] = useState(false);
@@ -88,7 +91,7 @@ const OrnamentDetail: React.FC = () => {
       <SEO 
         title={hsrOrnamentTitle(ornament.name)}
         description={seoDescription}
-        url={`/gallery/${gameId}/ornament/${encodeURIComponent(ornament.name)}`}
+        url={`${entityPath(gameId, 'ornament', ornament.name)}`}
         image={getMainImageUrl()}
         gameCategory={ornament.gameId === 'ww' ? '명조 (Wuthering Waves)' : '붕괴: 스타레일'}
         itemType={ornament.gameId === 'ww' ? '에코' : '차원 장신구'}

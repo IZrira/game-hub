@@ -12,6 +12,7 @@ import aniimoData from '../data/aniimo-summary.json';
 import type { AniimoEntry } from '../types';
 
 import { OFFICIAL_ANIIMO_HABITATS } from '../data/habitats';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 const entries = aniimoData as unknown as AniimoEntry[];
 const locationCount = getAniimoLocationGroups(entries).length;
@@ -42,7 +43,7 @@ const HubAniimo: React.FC = () => <div className="min-h-[100dvh] bg-surface-sunk
           <Link to="/gallery/aniimo/characters" className="inline-flex min-h-11 items-center text-sm text-white hover:text-white">전체 도감 <ArrowRight size={14} /></Link>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {entries.slice(0, 4).map((entry, index) => <Link key={entry.number} to={`/gallery/aniimo/character/${encodeURIComponent(entry.name)}`} className="min-w-0 rounded-2xl border border-white/10 p-3 transition-colors hover:bg-white/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-300">
+          {entries.slice(0, 4).map((entry, index) => <Link key={entry.number} to={`${entityPath('aniimo', 'character', entry.name)}`} className="min-w-0 rounded-2xl border border-white/10 p-3 transition-colors hover:bg-white/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-300">
             <LazyImage src={entry.imageUrl || '/assets/unknown.webp'} alt={entry.name} loading={index < 2 ? 'eager' : 'lazy'} containerClassName="aspect-square" className="h-full w-full object-contain" referrerPolicy="no-referrer" />
             <p className="mt-2 text-xs text-gray-400">NO.{entry.number}</p>
             <h3 className="mt-1 font-bold">{entry.name}</h3>
@@ -56,7 +57,7 @@ const HubAniimo: React.FC = () => <div className="min-h-[100dvh] bg-surface-sunk
           <h2 className="text-xl font-bold">진화와 형태 살펴보기</h2>
           <p className="text-sm leading-6 text-gray-400">종마다 다른 진화 조건과 지역 형태를 확인하세요. 진화 계보는 각 애니모 상세에서 볼 수 있습니다.</p>
           <div className="flex flex-wrap gap-2">
-            {entries.slice(0, 2).map(entry => <Link key={entry.number} to={`/gallery/aniimo/character/${encodeURIComponent(entry.name)}`} className="inline-flex min-h-11 items-center rounded-xl border border-white/10 px-3 text-sm hover:bg-white/5">{entry.name} 상세 <ArrowRight size={14} /></Link>)}
+            {entries.slice(0, 2).map(entry => <Link key={entry.number} to={`${entityPath('aniimo', 'character', entry.name)}`} className="inline-flex min-h-11 items-center rounded-xl border border-white/10 px-3 text-sm hover:bg-white/5">{entry.name} 상세 <ArrowRight size={14} /></Link>)}
           </div>
           <Link to="/gallery/aniimo/guides/evolution-and-forms-guide" className="inline-flex min-h-11 items-center gap-2 text-sm text-white hover:text-white">진화·형태 선택 가이드 <ArrowRight size={14} /></Link>
         </section>

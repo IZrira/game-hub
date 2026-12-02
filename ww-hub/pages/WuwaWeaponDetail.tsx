@@ -17,6 +17,8 @@ import MarkdownRenderer from '../../common-hub/components/MarkdownRenderer';
 import { getCharacterArtPath } from '../../common-hub/utils/imageHelper';
 import StatRow from '../../common-hub/components/StatRow';
 import { adaptiveTextColor, textOn } from '../../common-hub/utils/colorContrast';
+import { entityNameFromParam } from '../../common-hub/utils/entitySlug';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 const ItemDetailModal = lazy(() => import('../../common-hub/components/ItemDetailModal'));
 
@@ -359,7 +361,7 @@ const WuwaWeaponDetail = () => {
   const { t } = useTranslation();
   const params = useParams();
   const routeParam = params.lcName || params.weaponName || params.name || params.id || Object.values(params).pop() || '';
-  const targetName = String(routeParam).normalize('NFC');
+  const targetName = entityNameFromParam('ww', 'weapon', String(routeParam));
   const [rankIdx, setRankIdx] = useState<number>(0);
   const [levelIdx, setLevelIdx] = useState<number>(7);
   const [isStoryOpen, setIsStoryOpen] = useState(false);
@@ -488,14 +490,14 @@ const WuwaWeaponDetail = () => {
         title={weaponSeo.title}
         description={weaponSeo.description}
         image={getIllustrationUrl()}
-        url={`/gallery/ww/weapon/${encodeURIComponent(weapon.name)}`}
+        url={`${entityPath('ww', 'weapon', weapon.name)}`}
         modifiedTime={lastUpdatedDate}
         indexable={isWwEquipmentIndexable('weapon', weapon.name)}
         breadcrumbData={[
           { name: t('홈'), url: '/' },
           { name: t('명조 (Wuthering Waves)'), url: '/gallery/ww' },
           { name: t('무기'), url: '/gallery/ww/weapons' },
-          { name: t(weapon.name), url: `/gallery/ww/weapon/${encodeURIComponent(weapon.name)}` }
+          { name: t(weapon.name), url: `${entityPath('ww', 'weapon', weapon.name)}` }
         ]}
       />
 
@@ -708,13 +710,13 @@ const WuwaWeaponDetail = () => {
                         )}
                         <div className="flex gap-2 mt-2">
                           <Link 
-                            to={`/gallery/ww/character/${encodeURIComponent(char.id)}/guide`}
+                            to={`${entityPath('ww', 'character', char.id)}/guide`}
                             className="text-xs font-bold px-2 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white transition-colors border border-white/10"
                           >
                             {t('세팅 공략')} →
                           </Link>
                           <Link 
-                            to={`/gallery/ww/character/${encodeURIComponent(char.id)}`}
+                            to={`${entityPath('ww', 'character', char.id)}`}
                             className="text-xs font-bold px-2 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-400 hover:text-white transition-colors"
                           >
                             {t('정보')}

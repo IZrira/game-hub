@@ -1,3 +1,4 @@
+import { slugify } from './entity-slug.js';
 // NTE party data comes from the admin DB snapshot (nte-hub/data/generated/parties.json).
 // Refuse a missing or malformed list so the build never ships a thin, empty party page.
 export function validateNteParties(parties) {
@@ -27,7 +28,7 @@ export function generateNtePartyBody(parties, characterRoutes = new Set()) {
     const label = escapeHtml(name);
     // Names are labels, never URLs. Missing/unpublished characters stay text.
     if (typeof name !== 'string' || !name.trim() || /[\u0000-\u001f\u007f/\\?#]/.test(name) || name === '.' || name === '..') return label;
-    const route = `/gallery/nte/character/${encodeURIComponent(name)}`;
+    const route = `/gallery/nte/character/${slugify(name)}`;
     return characterRoutes.has(route) ? `<a href="${escapeHtml(route)}">${label}</a>` : label;
   };
   const list = (label, values) => Array.isArray(values) && values.length

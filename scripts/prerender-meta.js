@@ -918,7 +918,35 @@ function injectMetaAndContent(html, title, description, imageUrl, urlPath, inner
   return injected;
 }
 
+// 도감 항목의 한글 주소를 영어·로마자 주소로(2026-12-02 사용자 결정). 표는 scripts/generate-sitemap.js가 만든다.
+const ENTITY_SLUGS = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'common-hub', 'data', 'generated', 'entity-slugs.json'), 'utf8'));
+function modernEntityPath(routePath) {
+  const [pathOnly, query = ''] = String(routePath).split(/(?=[?#])/);
+  let decoded = pathOnly;
+  try { decoded = decodeURIComponent(pathOnly); } catch { return routePath; }
+  const match = decoded.normalize('NFC').match(/^\/gallery\/([^/]+)\/([^/]+)\/([^/]+)(\/guide)?$/);
+  const slug = match && ENTITY_SLUGS[`${match[1]}/${match[2]}`]?.[match[3]];
+  return slug ? `/gallery/${match[1]}/${match[2]}/${slug}${match[4] || ''}${query}` : routePath;
+}
+/** 새 주소(영어·로마자)를 한글 이름 주소로(제목·라벨용). */
+const ENTITY_SLUG_REVERSE = Object.fromEntries(Object.entries(ENTITY_SLUGS).map(([kind, names]) => [kind, Object.fromEntries(Object.entries(names).map(([ko, slug]) => [slug, ko]))]));
+function koreanEntityPath(route) {
+  const match = String(route).match(/^\/gallery\/([^/]+)\/([^/]+)\/([^/?#]+)(.*)$/);
+  const ko = match && ENTITY_SLUG_REVERSE[`${match[1]}/${match[2]}`]?.[match[3]];
+  return ko ? `/gallery/${match[1]}/${match[2]}/${encodeURIComponent(ko)}${match[4]}` : route;
+}
+/** 본문 링크(href)의 옛 한글 항목 주소를 새 주소로 바꾼다. */
+function modernizeEntityLinks(html) {
+  return html.replace(/href="(\/gallery\/[^"]+)"/g, (whole, href) => {
+    const next = modernEntityPath(href.replace(/&amp;/g, '&'));
+    return next === href ? whole : `href="${escapeHtml(next)}"`;
+  });
+}
+
 function createPrerenderedPage(routePath, title, description, imageUrl, baseHtml, innerContent = '', jsonLdSchema = null, { noindex = false } = {}) {
+  routePath = modernEntityPath(routePath);
+  if (innerContent) innerContent = modernizeEntityLinks(innerContent);
+  if (jsonLdSchema) jsonLdSchema = JSON.parse(JSON.stringify(jsonLdSchema).replace(/https:\/\/riragamehub\.com(\/gallery\/[^"?#]+)/g, (whole, p) => `${BASE_URL}${modernEntityPath(p)}`));
   // Static hosts resolve percent-encoded URLs to decoded filesystem names.
   // decodeURI preserves reserved characters such as %2F and %3A while decoding
   // Korean names and spaces, which also keeps the path safe on Windows builds.
@@ -1190,6 +1218,7 @@ const hsrText = value => typeof value === 'string' ? value.replace(/\{F#([^{}]*)
 const wwGuideAnalysis = fs.existsSync(WW_GUIDE_ANALYSIS_FILE) ? sanitizePublicGuideData(JSON.parse(fs.readFileSync(WW_GUIDE_ANALYSIS_FILE, 'utf8'))) : {};
 
 function getRouteDisplayLabel(route) {
+  route = koreanEntityPath(route);
   const decoded = decodeURI(route);
   const segments = decoded.split('/').filter(Boolean);
 
@@ -3301,7 +3330,7 @@ function runPrerender() {
       meta.description = PAGE_DESCRIPTIONS.aniimoPartyBuilder;
       meta.content = `<article><p><a href="/gallery/aniimo">애니모 허브</a></p><h1>애니모 파티 추천</h1><p>${escapeHtml(meta.description)}</p>${partySummaryHtml}${partyListHtml || '<h2>추천 조합 확인</h2><p>관리자가 검토한 4인 추천 조합을 분류별로 확인하고, 각 애니모의 형태별 능력과 스킬 상세 페이지로 이동할 수 있습니다.</p>'}<h2>파티를 확인하는 순서</h2><ol><li>메인 딜러를 먼저 정하고 주력 원소와 공격 방식을 확인합니다.</li><li>무력화 담당으로 공격 기회를 만들고 치유 담당으로 전투를 안정화합니다.</li><li>에너지 재생이나 지원 역할을 추가해 주력 스킬의 사용 주기를 보완합니다.</li><li>상대 원소에 저항받는 조합이면 같은 역할의 다른 원소 애니모를 비교합니다.</li></ol><p>같은 이름의 애니모도 형태에 따라 원소·포지션·특성·스킬이 달라질 수 있으므로 카드에 표시된 형태까지 일치하는지 확인하세요. 대체 멤버를 선택할 때는 종합 능력치만 비교하지 말고 원소 상성, 스킬 발동 조건과 파티에서 맡을 역할을 함께 확인합니다.</p><h2>교체할 때 유지할 기준</h2><p>메인 딜러를 바꾸면 파티의 주력 원소와 지원 효과도 함께 다시 확인해야 합니다. 치유와 에너지 재생을 동시에 제외하면 장기전 안정성이 낮아질 수 있고, 무력화 담당이 빠지면 강한 스킬을 넣을 공격 구간이 줄어들 수 있습니다.</p><p><a href="/gallery/aniimo/characters">애니모 도감에서 형태 확인</a> · <a href="/gallery/aniimo/type-chart">원소 상성표 확인</a> · <a href="/gallery/aniimo/personality">성격 선택 기준 확인</a></p></article>`;
     } else if (/^\/gallery\/aniimo\/location\//.test(routePath)) {
-      const locationSlug = decodeURIComponent(routePath.split('/').at(-1));
+      const locationSlug = decodeURIComponent(koreanEntityPath(routePath).split('/').at(-1));
       const rawLocation = locationSlug.replace(/-/g, ' ').trim();
       const aniimoEntries = loadAniimoCatalog(ROOT_DIR);
       const waveLocation = getWaveLocations(aniimoEntries).find(candidate => waveLocationSlug(candidate.name) === locationSlug);
@@ -3332,7 +3361,7 @@ function runPrerender() {
       const regionSummaryHtml = regionParagraphs.length ? `<h2>지역 한눈에 보기</h2>${regionParagraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('')}<p><a href="/gallery/aniimo/type-chart">원소 상성표 전체 보기</a></p>` : '';
       meta.content = `<article><h1>${escapeHtml(location)} 공식 서식지</h1><p>${escapeHtml(meta.description)}</p>${regionSummaryHtml}${renderLocationFieldNotes(location, regionId)}<ul>${appearanceLinks}</ul><h2>다른 공식 서식지</h2><ul>${otherLocations}</ul><p><a href="/gallery/aniimo/locations">애니모 서식지 도감으로 돌아가기</a></p></article>`;
     } else if (/^\/gallery\/aniimo\/character\//.test(routePath)) {
-      const name = decodeURIComponent(routePath.split('/').at(-1));
+      const name = decodeURIComponent(koreanEntityPath(routePath).split('/').at(-1));
       const aniimoEntries = loadAniimoCatalog(ROOT_DIR);
       const item = aniimoEntries.find(candidate => candidate.name === name);
       if (item) {
@@ -3343,7 +3372,7 @@ function runPrerender() {
           + generateAdjacentRouteNavigation(routePath, aniimoCharacterRoutes, '다른 애니모 도감');
       }
     } else if (routePath.startsWith('/gallery/azur')) {
-      const azurMeta = getAzurPrerender(routePath, ROOT_DIR);
+      const azurMeta = getAzurPrerender(koreanEntityPath(routePath), ROOT_DIR);
       if (!azurMeta) throw new Error(`No Azur data to prerender for ${routePath}`);
       Object.assign(meta, azurMeta);
     } else if (/^\/gallery\/hsr\/(lightcone|relic|ornament)\//.test(routePath)) {

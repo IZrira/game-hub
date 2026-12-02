@@ -8,6 +8,7 @@ import {
 import { isHsrEquipmentIndexable } from '../hsr-hub/data/equipmentIndex';
 import { isWwEquipmentIndexable } from '../ww-hub/data/equipmentIndex';
 import { getNteArcRecommendations, isNteArcIndexable } from '../nte-hub/data/arcRecommendations';
+import { modernEntityPath } from '../common-hub/utils/entitySlug';
 
 const sitemapPaths = (file: string) =>
   [...fs.readFileSync(file, 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(match => decodeURIComponent(new URL(match[1]).pathname));
@@ -41,9 +42,11 @@ it('applies the same indexing rule in the pages as in the sitemap and edge route
   ];
   expect(cases.map(c => c.indexable)).toEqual([false, false, true, false, false, true]);
   for (const c of cases) {
-    expect(sitemapPaths(c.sitemap).includes(c.path)).toBe(c.indexable);
+    // 주소는 영어·로마자 주소로 바뀌었다(옛 한글 주소는 301).
+    const modern = modernEntityPath(c.path) ?? c.path;
+    expect(sitemapPaths(c.sitemap).includes(modern)).toBe(c.indexable);
     // Every equipment page stays reachable at the edge, indexed or not.
-    expect(edgeRoutes).toContain(JSON.stringify(c.path));
+    expect(edgeRoutes).toContain(JSON.stringify(modern));
   }
 });
 

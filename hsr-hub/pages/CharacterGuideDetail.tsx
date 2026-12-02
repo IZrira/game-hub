@@ -13,6 +13,7 @@ import { getHsrGuideSeo } from '../../common-hub/utils/guideSeo.js';
 import { sanitizePublicHsrGuideData } from '../../common-hub/utils/publicGuideLinks';
 import { parseGuideOption, GuideBuildContent, GuideAnalysis, GuideViewTabs, GuideFooter } from '../../common-hub/components/guides/GuideContent';
 import { galleryMenuPath } from '../../common-hub/utils/galleryMenu';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 const BASE_IMAGE_URL = 'https://raw.githubusercontent.com/IZrira/riragameinfo/main/hsr images';
 const CHARACTER_DB = characterSummary;
@@ -309,27 +310,27 @@ const CharacterGuideContent: React.FC<{ data: HsrGuideRuntime }> = ({ data }) =>
   const primaryEquipment = [{ id: '추천 광추', title: '추천 광추', items: parsedLightCones.map(item => {
     const entry = LIGHTCONE_DB.find(candidate => candidate.name === item.cleanName);
     const image = entry ? encodeURI(`${BASE_IMAGE_URL}/광추/${entry.path.normalize('NFC')}/${(entry.fileName || entry.folderName).normalize('NFC')}.webp`) : '';
-    return { name: t(item.cleanName), rank: item.rank, note: item.note ? t(item.note) : undefined, image, to: `/gallery/${gameId}/lightcone/${encodeURIComponent(item.cleanName)}` };
+    return { name: t(item.cleanName), rank: item.rank, note: item.note ? t(item.note) : undefined, image, to: `${entityPath(gameId, 'lightcone', item.cleanName)}` };
   }) }];
   const setEquipment = [
     { title: '터널 유물', items: parsedRelics.map(item => {
       const baseName = item.cleanName.replace(/\s*[24]세트/g, '').replace(/쫒/g, '쫓').trim();
       const entry = RELIC_DB.find(candidate => candidate.name === item.cleanName || candidate.name === baseName || normalizeName(candidate.name) === normalizeName(baseName));
-      return { name: t(item.cleanName), rank: item.rank, note: item.note ? t(item.note) : undefined, image: getMainImageUrl(entry) || '', group: !entry && /2세트\s*\+/.test(item.cleanName), to: entry ? `/gallery/${gameId}/relic/${encodeURIComponent(entry.name)}` : undefined };
+      return { name: t(item.cleanName), rank: item.rank, note: item.note ? t(item.note) : undefined, image: getMainImageUrl(entry) || '', group: !entry && /2세트\s*\+/.test(item.cleanName), to: entry ? `${entityPath(gameId, 'relic', entry.name)}` : undefined };
     }) },
     { title: '차원 장신구', items: parsedOrnaments.map(item => {
       const baseName = item.cleanName.replace(/\s*[24]세트/g, '').trim();
       const entry = ORNAMENT_DB.find(candidate => candidate.name === item.cleanName || candidate.name === baseName || normalizeName(candidate.name) === normalizeName(baseName));
       const alternatives = item.alternatives?.map(name => {
         const alternative = ORNAMENT_DB.find(candidate => candidate.name === name);
-        return { name: t(name), image: getMainImageUrl(alternative) || '', to: alternative ? `/gallery/${gameId}/ornament/${encodeURIComponent(alternative.name)}` : undefined };
+        return { name: t(name), image: getMainImageUrl(alternative) || '', to: alternative ? `${entityPath(gameId, 'ornament', alternative.name)}` : undefined };
       });
-      return { name: t(item.cleanName), rank: item.rank, note: item.note ? t(item.note) : undefined, image: getMainImageUrl(entry) || '', group: Boolean(alternatives?.length), alternatives, to: alternatives?.length ? undefined : `/gallery/${gameId}/ornament/${encodeURIComponent(entry?.name || baseName)}` };
+      return { name: t(item.cleanName), rank: item.rank, note: item.note ? t(item.note) : undefined, image: getMainImageUrl(entry) || '', group: Boolean(alternatives?.length), alternatives, to: alternatives?.length ? undefined : `${entityPath(gameId, 'ornament', entry?.name || baseName)}` };
     }) },
   ];
   const memberOf = (member: { name: string; role?: string; description?: string }) => {
     const entry = CHARACTER_DB.find(candidate => normalizeName(t(candidate.name)) === normalizeName(t(member.name)) || normalizeName(candidate.folderName) === normalizeName(t(member.name)));
-    return { name: t(member.name), image: entry ? getHsrCharacterArtUrl(entry.folderName, entry.isTrailblazer) : undefined, to: entry ? `/gallery/${gameId}/character/${entry.id}` : undefined, details: [member.role, member.description].filter(Boolean) as string[] };
+    return { name: t(member.name), image: entry ? getHsrCharacterArtUrl(entry.folderName, entry.isTrailblazer) : undefined, to: entry ? `${entityPath(gameId, 'character', entry.id)}` : undefined, details: [member.role, member.description].filter(Boolean) as string[] };
   };
   const members = synergyCharacters.map(memberOf);
 
@@ -349,7 +350,7 @@ const CharacterGuideContent: React.FC<{ data: HsrGuideRuntime }> = ({ data }) =>
   const analysisGear = publishedAnalysis?.gear?.map(item => {
     if (item.kind === 'lightcone') {
       const entry = LIGHTCONE_DB.find(candidate => candidate.name === item.name);
-      return { ...item, image: entry ? encodeURI(`${BASE_IMAGE_URL}/광추/${entry.path.normalize('NFC')}/${(entry.fileName || entry.folderName).normalize('NFC')}.webp`) : undefined, to: `/gallery/${gameId}/lightcone/${encodeURIComponent(item.name)}` };
+      return { ...item, image: entry ? encodeURI(`${BASE_IMAGE_URL}/광추/${entry.path.normalize('NFC')}/${(entry.fileName || entry.folderName).normalize('NFC')}.webp`) : undefined, to: `${entityPath(gameId, 'lightcone', item.name)}` };
     }
     const entry = (item.kind === 'relic' ? RELIC_DB : ORNAMENT_DB).find(candidate => candidate.name === item.name);
     return { ...item, image: getMainImageUrl(entry) || undefined, to: entry ? `/gallery/${gameId}/${item.kind}/${encodeURIComponent(entry.name)}` : undefined };
@@ -366,7 +367,7 @@ const CharacterGuideContent: React.FC<{ data: HsrGuideRuntime }> = ({ data }) =>
         title={guideSeo.title}
         description={guideSeo.description}
         image={heroImageUrl} 
-        url={`/gallery/${gameId}/character/${character.id}/guide`}
+        url={`${entityPath(gameId, 'character', character.id)}/guide`}
         gameCategory={t('붕괴: 스타레일')}
         itemType={t('세팅 가이드')}
         modifiedTime={lastUpdatedDate}
@@ -375,14 +376,14 @@ const CharacterGuideContent: React.FC<{ data: HsrGuideRuntime }> = ({ data }) =>
           { name: t('홈'), url: '/' },
           { name: t('붕괴: 스타레일'), url: `/gallery/${gameId}` },
           { name: t('캐릭터'), url: galleryMenuPath(gameId, '캐릭터') },
-          { name: t(character.name), url: `/gallery/${gameId}/character/${character.id}` },
-          { name: t('세팅 가이드'), url: `/gallery/${gameId}/character/${character.id}/guide` }
+          { name: t(character.name), url: `${entityPath(gameId, 'character', character.id)}` },
+          { name: t('세팅 가이드'), url: `${entityPath(gameId, 'character', character.id)}/guide` }
         ]}
       />
 
       <PageHeader gameId={gameId} category={t('공략')} title={`${t(character.name)} 공략`} />
       <GuideLayout navigationKey={`${character.id}-${activeGuideView}-${selectedVariantIndex}`}>
-        <GuideHero name={t(character.name)} image={heroImageUrl} backTo={`/gallery/${gameId}/character/${character.id}`} version={guide.patchVersion} updatedAt={lastUpdatedDate} tags={[t(character.path), t(character.attribute)]} />
+        <GuideHero name={t(character.name)} image={heroImageUrl} backTo={`${entityPath(gameId, 'character', character.id)}`} version={guide.patchVersion} updatedAt={lastUpdatedDate} tags={[t(character.path), t(character.attribute)]} />
         <GuideViewTabs value={publishedAnalysis ? activeGuideView : 'setup'} onChange={setActiveGuideView} analysisAvailable={Boolean(publishedAnalysis)} />
         {(!publishedAnalysis || activeGuideView === 'setup') && <>
           {guide.variants && guide.variants.length > 1 && <GuideVariantSelector label={t('세팅 선택')} options={guide.variants.map((variant, index) => ({ label: t(variant.name), value: String(index) }))} value={String(selectedVariantIndex)} onChange={value => setSelectedVariantIndex(Number(value))} description={t('선택한 세팅의 광추, 유물, 옵션과 목표 수치가 함께 표시됩니다.')} />}

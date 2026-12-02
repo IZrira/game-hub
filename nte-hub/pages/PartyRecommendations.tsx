@@ -10,6 +10,7 @@ import { NTE_PARTY_SEO } from '../../common-hub/data/ntePartySeo.js';
 import { getNteCharacterIconUrl } from '../../common-hub/utils/imageHelper';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '../../common-hub/lib/supabase';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 const BASE_IMAGE_URL = 'https://raw.githubusercontent.com/IZrira/riragameinfo/main/nte images';
 const NTE_ACCENT = '#00D287';
@@ -40,7 +41,7 @@ const NTEPartyRecommendations: React.FC = () => {
   }, []);
 
   const cards = useMemo<PartyCardData[]>(() => {
-    const href = (name: string) => `/gallery/${gameId}/character/${encodeURIComponent(name)}`;
+    const href = (name: string) => `${entityPath(gameId, 'character', name)}`;
     return parties.map(party => ({
       id: party.id,
       name: party.name,

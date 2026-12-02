@@ -5,6 +5,7 @@ import { NTE_ARC_DATA } from '../data/arcData';
 import { getRecommendedParties } from '../../common-hub/utils/synergyManager';
 import { CDN_URL, safeEncodeURIComponent } from '../../common-hub/utils/assetManager';
 import { adaptiveTextColor, textOn } from '../../common-hub/utils/colorContrast';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 interface NteEntityGraphSectionProps {
   character: any;
@@ -81,7 +82,7 @@ export const NteEntityGraphSection: React.FC<NteEntityGraphSectionProps> = ({ ch
                 return (
                   <Link
                     key={idx}
-                    to={`/gallery/nte/weapon/${encodeURIComponent(arc.name)}`}
+                    to={`${entityPath('nte', 'weapon', arc.name)}`}
                     className="group flex items-center gap-4 p-3.5 rounded-2xl border border-white/5 bg-white/[0.02] hover:border-brand-primary/40 hover:bg-white/[0.06] transition"
                   >
                     <div className="relative h-14 w-14 shrink-0 rounded-xl bg-black/40 border border-white/10 p-1 overflow-hidden group-hover:scale-105 transition-transform">
@@ -150,7 +151,7 @@ export const NteEntityGraphSection: React.FC<NteEntityGraphSectionProps> = ({ ch
               {recommendedParties[0]?.members?.map((member, mIdx) => (
                 <Link
                   key={mIdx}
-                  to={`/gallery/nte/character/${encodeURIComponent(member.name)}`}
+                  to={`${entityPath('nte', 'character', member.name)}`}
                   className="group flex items-center gap-3 p-3 rounded-2xl border border-white/5 bg-white/[0.02] hover:border-brand-primary/40 hover:bg-white/[0.06] transition"
                 >
                   <div className="min-w-0 flex-1">

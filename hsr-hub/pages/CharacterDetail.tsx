@@ -47,6 +47,7 @@ import { HsrCharacter } from '../types';
 import StatRow from '../../common-hub/components/StatRow';
 import { adaptiveTextColor, emphasisTextColor, textOn } from '../../common-hub/utils/colorContrast';
 import { galleryMenuPath } from '../../common-hub/utils/galleryMenu';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 const ItemDetailModal = lazy(() => import('../../common-hub/components/ItemDetailModal'));
 const CharacterReviewBoard = lazy(() => import('../../common-hub/components/CharacterReviewBoard'));
@@ -762,7 +763,7 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
         title={characterSeo.title}
         description={characterSeo.description}
         image={getIllustrationUrl()}
-        url={`/gallery/${gameId}/character/${char.id}`}
+        url={`${entityPath(gameId, 'character', char.id)}`}
         gameCategory={t('붕괴: 스타레일')}
         itemType={t(char.path)}
         modifiedTime={lastUpdatedDate}
@@ -771,7 +772,7 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
           { name: t('홈'), url: '/' },
           { name: t('붕괴: 스타레일'), url: `/gallery/${gameId}` },
           { name: t('캐릭터'), url: galleryMenuPath(gameId, '캐릭터') },
-          { name: t(char.name), url: `/gallery/${gameId}/character/${char.id}` }
+          { name: t(char.name), url: `${entityPath(gameId, 'character', char.id)}` }
         ]}
       />
       {/* Item Modal */}
@@ -842,7 +843,7 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
                 { label: t('운명의 길'), value: t(char.path) },
                 { label: t('전투 속성'), value: t(char.attribute), accent: true },
               ]}
-              guide={(guideManifest as Record<string, string>)[char.id] ? { to: `/gallery/${gameId}/character/${char.id}/guide`, label: t('세팅 공략') } : undefined}
+              guide={(guideManifest as Record<string, string>)[char.id] ? { to: `${entityPath(gameId, 'character', char.id)}/guide`, label: t('세팅 공략') } : undefined}
               controls={(rawChar?.hasASBuff || char.isTrailblazer) ? <>
                 {rawChar?.hasASBuff && (
                   <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10 shadow-inner">

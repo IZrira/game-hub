@@ -22,6 +22,7 @@ import { getNTEVehicleImageUrl, getNTEVehicleGroups, normalizeNTEVehicleCategory
 import VehiclePerformance from '../components/VehiclePerformance';
 import { NTE_ARC_COUNT, NTE_GALLERY_CHARACTERS, NTE_INVENTORY_COUNT } from '../data/galleryData';
 import { getPublishedGuides } from '../../common-hub/data/guideSummaries';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 const InventoryGallery = React.lazy(() => import('../../common-hub/components/InventoryGallery'));
 
@@ -612,7 +613,7 @@ const GalleryNTE: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                 {filteredCharacters.map((char: any) => {
                   const guide = getPublishedGuides('nte').find(article => article.characterId === char.id);
-                  return guide ? <GuidePremiumCard key={char.id} char={char} guide={{ patchVersion: guide.applicableVersion, url: `/gallery/nte/guides/${encodeURIComponent(guide.slug)}` }} /> : null;
+                  return guide ? <GuidePremiumCard key={char.id} char={char} guide={{ patchVersion: guide.applicableVersion, url: `${entityPath('nte', 'guides', guide.slug)}` }} /> : null;
                 })}
               </div>
             </div>

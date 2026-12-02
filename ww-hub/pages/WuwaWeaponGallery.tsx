@@ -7,6 +7,7 @@ import WuwaWeaponCard from './WuwaWeaponCard';
 import SEO from '../../common-hub/components/SEO';
 import PageHeader from '../../common-hub/components/PageHeader';
 import { useTranslation } from 'react-i18next';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 const WuwaWeaponGallery = () => {
   const { t } = useTranslation();
@@ -88,7 +89,7 @@ const WuwaWeaponGallery = () => {
       <main className="max-w-[1440px] mx-auto px-6 md:px-12 py-12">
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
         {filteredWeapons.map(weapon => (
-          <WuwaWeaponCard key={weapon.id} weapon={weapon} to={`/gallery/ww/weapon/${encodeURIComponent(weapon.name)}`} />
+          <WuwaWeaponCard key={weapon.id} weapon={weapon} to={`${entityPath('ww', 'weapon', weapon.name)}`} />
         ))}
       </div>
       </main>

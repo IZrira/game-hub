@@ -4,6 +4,7 @@ import { Users, ChevronRight, BookOpen } from 'lucide-react';
 import { WW_RECOMMENDATION_CHARACTERS, WW_RECOMMENDATION_GUIDES } from '../data/recommendationData';
 import { getCharacterArtPath } from '../../common-hub/utils/imageHelper';
 import { adaptiveTextColor, textOn } from '../../common-hub/utils/colorContrast';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 interface WwRecommendedResonatorsSectionProps {
   itemType: 'weapon' | 'echo';
@@ -127,7 +128,7 @@ export const WwRecommendedResonatorsSection: React.FC<WwRecommendedResonatorsSec
               className="group flex flex-col justify-between p-3.5 rounded-2xl border border-white/5 bg-white/[0.02] hover:border-brand-primary/40 hover:bg-white/[0.06] transition"
             >
               <Link
-                to={`/gallery/ww/character/${encodeURIComponent(char.charId)}`}
+                to={`${entityPath('ww', 'character', char.charId)}`}
                 className="flex items-center gap-3.5"
               >
                 <div className="relative h-14 w-14 shrink-0 rounded-xl bg-black/40 border border-white/10 p-1 overflow-hidden group-hover:scale-105 transition-transform">
@@ -176,14 +177,14 @@ export const WwRecommendedResonatorsSection: React.FC<WwRecommendedResonatorsSec
 
               <div className="flex items-center justify-between pt-3 mt-2 border-t border-white/5">
                 <Link
-                  to={`/gallery/ww/character/${encodeURIComponent(char.charId)}/guide`}
+                  to={`${entityPath('ww', 'character', char.charId)}/guide`}
                   className="flex items-center gap-1 text-xs font-bold text-gray-400 hover:text-white transition-colors"
                 >
                   <BookOpen size={12} />
                   <span>세팅 공략</span>
                 </Link>
                 <Link
-                  to={`/gallery/ww/character/${encodeURIComponent(char.charId)}`}
+                  to={`${entityPath('ww', 'character', char.charId)}`}
                   className="flex items-center gap-0.5 text-xs font-bold text-gray-400 group-hover:text-white transition-colors"
                 >
                   <span>상세 정보</span>

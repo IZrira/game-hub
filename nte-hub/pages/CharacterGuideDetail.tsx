@@ -13,18 +13,21 @@ import { NTE_CARTRIDGES, getNTECartridgeImageUrl } from '../data/cartridges';
 import { parseNteCharacterGuide } from '../data/parseCharacterGuide';
 import { getNteGuideArcImageUrl } from '../data/guideAssets';
 import arcs from '../data/generated/arcs.json';
+import { entityPath } from '../../common-hub/utils/entitySlug';
+import { guideSlugFromParam } from '../../common-hub/utils/guideSlug';
 
 const characterImage = (character: any) => `${CDN_URL}/nte%20images/skills/${safeEncodeURIComponent(character.folderName || character.name)}/${safeEncodeURIComponent(`${character.fileName || character.name}${character.isTrailblazer ? '_f' : ''}`)}.webp`;
 const conditional = (label: string) => /해금|각성|세팅|사용|경우/.test(label);
 
 export default function CharacterGuideDetail() {
-  const { slug, charName } = useParams<{ slug: string; charName: string }>();
+  const { slug: slugParam, charName } = useParams<{ slug: string; charName: string }>();
+  const slug = slugParam ? guideSlugFromParam('nte', slugParam) : slugParam;
   const summary = getPublishedGuides('nte').find(item => item.notionPageId && (slug ? item.slug === slug : item.characterId === charName || item.title === `${charName} 세팅 공략`));
   const character = NTE_CHARACTER_DATA.find(item => item.id === summary?.characterId);
   const { article, failed, retry } = useGuideArticle('nte', summary && character ? summary.slug : '');
   if (!summary || !character) return <div className="min-h-[70vh] p-20 text-center text-white"><SEO title="공략을 찾을 수 없음" noindex /><h1 className="text-2xl font-black">캐릭터 공략을 찾을 수 없습니다</h1><Link to="/gallery/nte/character-guides" className="mt-6 inline-block text-white">공략 목록으로 돌아가기</Link></div>;
   if (!article) return <div className="min-h-[70vh] flex flex-col items-center justify-center gap-4 p-8 text-white">
-    <SEO title={summary.title} description={summary.excerpt} url={`/gallery/nte/guides/${encodeURIComponent(summary.slug)}`} type="article" />
+    <SEO title={summary.title} description={summary.excerpt} url={`${entityPath('nte', 'guides', summary.slug)}`} type="article" />
     {failed ? <div role="alert" className="text-center"><p>공략을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p><button type="button" className="mt-4 rounded-xl bg-brand-primary px-6 py-3" onClick={retry}>다시 불러오기</button></div> : <p role="status" className="text-gray-400">공략을 불러오는 중입니다.</p>}
   </div>;
   return <CharacterGuideContent key={article.slug} article={article} character={character} />;
@@ -38,11 +41,11 @@ function CharacterGuideContent({ article, character }: { article: GuideArticle; 
   const guide = parseNteCharacterGuide(article.content);
   const currentConsole = guide.consoles[selectedConsole] || guide.consoles[0];
   const cartridge = NTE_CARTRIDGES.find(item => item.name === currentConsole?.name);
-  const characterUrl = `/gallery/nte/character/${encodeURIComponent(character.name)}`;
-  const url = `/gallery/nte/guides/${encodeURIComponent(article.slug)}`;
+  const characterUrl = `${entityPath('nte', 'character', character.name)}`;
+  const url = `${entityPath('nte', 'guides', article.slug)}`;
   const primary = [{ id: '추천 아크', title: '추천 아크', items: guide.arcs.map(arc => {
     const registered = arcs.find(item => item.name.replace(/[「」]/g, '') === arc.name);
-    return { name: arc.name, rank: arc.rank, note: arc.note, image: getNteGuideArcImageUrl(arc.name), to: registered ? `/gallery/nte/weapon/${encodeURIComponent(registered.name)}` : undefined };
+    return { name: arc.name, rank: arc.rank, note: arc.note, image: getNteGuideArcImageUrl(arc.name), to: registered ? `${entityPath('nte', 'weapon', registered.name)}` : undefined };
   }) }];
   const sets = [{ title: '콘솔 세트', items: currentConsole ? [{ name: currentConsole.name, note: currentConsole.note, image: cartridge ? getNTECartridgeImageUrl(cartridge.imageFileName, 5) : undefined, effects: cartridge ? [{ label: '2세트 효과', value: cartridge.twoPieceEffect }, { label: '4세트 효과', value: cartridge.fourPieceEffect }] : [] }] : [] }];
   const options = guide.mainStats.map((value, index) => ({ label: `추천 옵션 ${index + 1}`, values: parseGuideOption(value, true) }));
@@ -56,7 +59,7 @@ function CharacterGuideContent({ article, character }: { article: GuideArticle; 
     : undefined;
   const memberOf = (name: string) => {
     const member = NTE_CHARACTER_DATA.find(item => item.name === name);
-    return { name, image: member ? characterImage(member) : undefined, to: member ? `/gallery/nte/character/${encodeURIComponent(member.name)}` : undefined, details: member ? [member.attribute, member.arc] : [] };
+    return { name, image: member ? characterImage(member) : undefined, to: member ? `${entityPath('nte', 'character', member.name)}` : undefined, details: member ? [member.attribute, member.arc] : [] };
   };
   const members = [...new Set(guide.party)].map(memberOf);
   const gearOf = (item: { kind: string; name: string; note?: string; reason: string }) => {
@@ -65,7 +68,7 @@ function CharacterGuideContent({ article, character }: { article: GuideArticle; 
       return { ...item, image: set ? getNTECartridgeImageUrl(set.imageFileName, 5) : undefined };
     }
     const registered = arcs.find(arc => arc.name.replace(/[「」]/g, '') === item.name);
-    return { ...item, image: getNteGuideArcImageUrl(item.name), to: registered ? `/gallery/nte/weapon/${encodeURIComponent(registered.name)}` : undefined };
+    return { ...item, image: getNteGuideArcImageUrl(item.name), to: registered ? `${entityPath('nte', 'weapon', registered.name)}` : undefined };
   };
 
   return <div className="min-h-screen bg-surface-sunken text-white">

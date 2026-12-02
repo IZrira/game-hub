@@ -17,6 +17,8 @@ import { HsrRecommendedCharactersSection } from '../components/HsrRecommendedCha
 import { isHsrEquipmentIndexable } from '../data/equipmentIndex';
 import { adaptiveTextColor, emphasisTextColor, textOn } from '../../common-hub/utils/colorContrast';
 import { galleryMenuPath } from '../../common-hub/utils/galleryMenu';
+import { entityNameFromParam } from '../../common-hub/utils/entitySlug';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 const LEVEL_STEPS = [1, 20, 30, 40, 50, 60, 70, 80];
 
@@ -47,7 +49,9 @@ interface LightconeRuntime { lightcone: HsrLightCone }
 // Loads only the selected light cone's hashed JSON instead of bundling every
 // light cone and character (see scripts/generate-hsr-lightcone-runtime.js).
 const LightConeDetail: React.FC = () => {
-  const { lcName } = useParams<{ lcName: string }>();
+  const { lcName: lcParam } = useParams<{ lcName: string }>();
+  // 주소는 영어·로마자 조각(옛 한글 주소도 받는다). 화면은 한글 이름으로 찾는다.
+  const lcName = entityNameFromParam('hsr', 'lightcone', lcParam);
   const { t } = useTranslation();
   const url = lcName ? (lightconeManifest as Record<string, string>)[lcName] : undefined;
   const validate = React.useCallback((value: LightconeRuntime) => value?.lightcone?.name === lcName, [lcName]);
@@ -168,7 +172,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
         description={seoDescription}
         name={lc.name}
         image={getIllustrationUrl()}
-        url={`/gallery/${gameId}/lightcone/${encodeURIComponent(lc.name)}`}
+        url={`${entityPath(gameId, 'lightcone', lc.name)}`}
         gameCategory={t('붕괴: 스타레일')}
         itemType={t(lc.path)}
         modifiedTime={lastUpdatedDate}
@@ -177,7 +181,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
           { name: t('홈'), url: '/' },
           { name: t('붕괴: 스타레일'), url: `/gallery/${gameId}` },
           { name: t('광추'), url: galleryMenuPath(gameId, '광추') },
-          { name: t(lc.name), url: `/gallery/${gameId}/lightcone/${encodeURIComponent(lc.name)}` }
+          { name: t(lc.name), url: `${entityPath(gameId, 'lightcone', lc.name)}` }
         ]}
       />
       {/* Page Header */}

@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { INDEXABLE_AND_APP_PATHS } from '../functions/generated-routes';
 import { onRequest } from '../functions/_middleware';
 import NteEntityGraphSection from '../nte-hub/components/NteEntityGraphSection';
+import { entityPath } from '../common-hub/utils/entitySlug';
 
 vi.mock('../nte-hub/data/arcData', () => ({ NTE_ARC_DATA: [{
   id: 'internal-arc-id', name: '연결음이 흐르는 동안', dedicatedChar: '잔홍', rarityGrade: 'S',
@@ -27,9 +28,9 @@ describe('NTE entity graph public links', () => {
     container.innerHTML = html;
     const links = [...container.querySelectorAll('a')].map(a => decodeURIComponent(a.getAttribute('href')!));
     expect(links).toHaveLength(5);
-    expect(links).toContain('/gallery/nte/weapon/연결음이 흐르는 동안');
+    expect(links).toContain(entityPath('nte', 'weapon', '연결음이 흐르는 동안'));
     for (const name of ['잔홍', '사키리', '일로이', '나나리']) {
-      expect(links).toContain(`/gallery/nte/character/${name}`);
+      expect(links).toContain(entityPath('nte', 'character', name));
     }
     for (const path of links) expect(INDEXABLE_AND_APP_PATHS.has(path), path).toBe(true);
   });
@@ -55,7 +56,7 @@ describe('legacy NTE party character ids', () => {
   });
   it('serves a public name without an alias redirect', async () => {
     const next = vi.fn(async () => new Response('app'));
-    const response = await onRequest({ request: new Request('https://riragamehub.com/gallery/nte/character/' + encodeURIComponent('잔홍')), next });
+    const response = await onRequest({ request: new Request('https://riragamehub.com' + entityPath('nte', 'character', '잔홍')), next });
     expect(response.status).toBe(200);
     expect(next).toHaveBeenCalledOnce();
   });

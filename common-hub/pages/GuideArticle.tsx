@@ -10,11 +10,13 @@ import { getPublishedGuide, getPublishedGuides } from '../data/guideSummaries';
 import { useGuideArticle } from '../hooks/useGuideArticle';
 import { formatGuideBasis } from '../utils/guideVerification.js';
 import { AniimoMobileNav } from '../../aniimo-hub/components/AniimoNavigation';
+import { guideSlugFromParam } from '../utils/guideSlug';
 
 const GAME_LABELS: Record<string, string> = { hsr: '붕괴: 스타레일', ww: '명조', nte: '이환', aniimo: '애니모' };
 
 const GuideArticlePage: React.FC = () => {
-  const { gameId = '', slug = '' } = useParams<{ gameId: string; slug: string }>();
+  const { gameId = '', slug: slugParam = '' } = useParams<{ gameId: string; slug: string }>();
+  const slug = guideSlugFromParam(gameId, slugParam);
   const summary = getPublishedGuide(gameId, slug);
   const { article, loading, failed, retry } = useGuideArticle(gameId, slug);
   const gameLabel = GAME_LABELS[gameId] || gameId;

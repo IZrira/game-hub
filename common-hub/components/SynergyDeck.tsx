@@ -18,13 +18,14 @@ import { getWwCharacterPath } from '../../ww-hub/utils/characterRoute';
 const characterPath = (gameId: 'hsr' | 'ww' | 'nte', folderName: string) =>
   gameId === 'hsr' ? getHsrCharacterPath(folderName)
     : gameId === 'ww' ? getWwCharacterPath(folderName)
-      : `/gallery/nte/character/${encodeURIComponent(folderName)}`;
+      : `${entityPath('nte', 'character', folderName)}`;
 
 function MaybeLink({ to, children, ...rest }: { to?: string; children: React.ReactNode; className?: string }) {
   return to ? <Link to={to} {...rest}>{children}</Link> : <div {...rest}>{children}</div>;
 }
 import { ChevronDown, ChevronUp, Users, Sparkles, CheckCircle2, AlertCircle, Share2, Camera, Link as LinkIcon, Check } from 'lucide-react';
 import { adaptiveTextColor } from '../utils/colorContrast';
+import { entityPath } from '../utils/entitySlug';
 
 export interface SynergyDeckProps {
   characterName: string;

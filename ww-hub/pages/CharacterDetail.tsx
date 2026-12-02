@@ -45,6 +45,7 @@ import { CDN_URL, safeEncodeURIComponent, withAssetVersion, resolveRoverImageInf
 import StatRow from '../../common-hub/components/StatRow';
 import { adaptiveTextColor, textOn } from '../../common-hub/utils/colorContrast';
 import { galleryMenuPath } from '../../common-hub/utils/galleryMenu';
+import { entityPath } from '../../common-hub/utils/entitySlug';
 
 const ItemDetailModal = lazy(() => import('../../common-hub/components/ItemDetailModal'));
 const CharacterReviewBoard = lazy(() => import('../../common-hub/components/CharacterReviewBoard'));
@@ -642,7 +643,7 @@ const CharacterDetail: React.FC = () => {
           title={summarySeo.title}
           description={summarySeo.description}
           image={summaryImage}
-          url={`/gallery/${gameId}/character/${summaryChar.id}`}
+          url={`${entityPath(gameId, 'character', summaryChar.id)}`}
           gameCategory={t('명조 (Wuthering Waves)')}
           itemType={summaryWeapon}
         />
@@ -841,7 +842,7 @@ const CharacterDetail: React.FC = () => {
         title={getWwCharacterSeo({ name: t(char.name), attribute: t(char.attribute), weaponType: t(char.weaponType) }).title}
         description={getWwCharacterSeo({ name: t(char.name), attribute: t(char.attribute), weaponType: t(char.weaponType) }).description}
         image={getIllustrationUrl()}
-        url={`/gallery/${gameId}/character/${char.id}`}
+        url={`${entityPath(gameId, 'character', char.id)}`}
         gameCategory={t('명조 (Wuthering Waves)')}
         itemType={t((char as any).weaponType)}
         modifiedTime={lastUpdatedDate}
@@ -850,7 +851,7 @@ const CharacterDetail: React.FC = () => {
           { name: t('홈'), url: '/' },
           { name: t('명조 (Wuthering Waves)'), url: `/gallery/${gameId}` },
           { name: t('캐릭터'), url: galleryMenuPath(gameId, '캐릭터') },
-          { name: t(char.name), url: `/gallery/${gameId}/character/${char.id}` }
+          { name: t(char.name), url: `${entityPath(gameId, 'character', char.id)}` }
         ]}
       />
       {/* Tooltip / Popover */}
@@ -926,7 +927,7 @@ const CharacterDetail: React.FC = () => {
                   </>,
                 },
               ]}
-              guide={{ to: `/gallery/${gameId}/character/${char.id}/guide`, label: t('세팅 공략') }}
+              guide={{ to: `${entityPath(gameId, 'character', char.id)}/guide`, label: t('세팅 공략') }}
               actions={<>
                 <button onClick={handleShare} className="p-2 rounded-xl bg-white/5 border border-white/10 text-gray-400 hover:text-white transition-colors" title={t('공유하기')} aria-label={t('공유하기')}><Share2 size={14} /></button>
                 <button onClick={handleDownloadImage} className="p-2 rounded-xl bg-white/5 border border-white/10 text-gray-400 hover:text-white transition-colors" title={t('이미지 저장')} aria-label={t('이미지 저장')}><Download size={14} /></button>
