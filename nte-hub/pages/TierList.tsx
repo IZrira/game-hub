@@ -66,10 +66,10 @@ const CharacterCard = memo(({ char, gameId }: { char: NTETierCharacter, gameId: 
           {char.name}
         </span>
         <div className="flex items-center gap-1 mt-0.5">
-          <span className="text-[11px] font-bold text-gray-400 bg-white/10 px-1.5 py-0.2 rounded">
+          <span className="shrink-0 text-[11px] font-bold text-gray-200 bg-white/10 px-1.5 py-0.5 rounded">
             {char.attribute}
           </span>
-          <span className="text-[11px] font-medium text-gray-500">
+          <span className="truncate text-xs font-medium text-gray-300">
             {char.role}
           </span>
         </div>
