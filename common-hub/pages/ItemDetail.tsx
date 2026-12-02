@@ -70,7 +70,7 @@ export default function ItemDetail() {
           <div className="p-2 rounded-full bg-white/5 group-hover:bg-white/10 border border-white/5 transition">
             <ChevronLeft size={16} />
           </div>
-          <span className="text-xs font-bold uppercase tracking-widest">{t("BACK TO GALLERY")}</span>
+          <span className="text-xs font-bold uppercase ">{t("BACK TO GALLERY")}</span>
         </button>
 
         <div className={`relative bg-[#0a0a0a] rounded-3xl border ${theme.border} ${theme.accent} overflow-hidden flex flex-col lg:flex-row`}>
@@ -94,7 +94,7 @@ export default function ItemDetail() {
           <div className="w-full lg:w-7/12 p-8 lg:p-16 flex flex-col space-y-10 bg-black/40 backdrop-blur-md">
             <div className="space-y-6">
               <div className="flex items-center gap-3">
-                <span className={`px-4 py-1.5 rounded-full bg-white/5 border ${theme.border} text-[11px] font-black uppercase tracking-widest ${theme.color}`}>
+                <span className={`px-4 py-1.5 rounded-full bg-white/5 border ${theme.border} text-[11px] font-black uppercase  ${theme.color}`}>
                   {t(itemType)}
                 </span>
                 <div className="flex gap-1">
@@ -110,7 +110,7 @@ export default function ItemDetail() {
               <div className="space-y-4">
                 <div className="flex items-center gap-2 border-b border-white/10 pb-2">
                   <Info size={16} className="text-brand-accent" />
-                  <span className="text-xs font-black text-gray-400 uppercase tracking-[0.2em]">{t("Archive Entry")}</span>
+                  <span className="text-xs font-black text-gray-400 uppercase ">{t("Archive Entry")}</span>
                 </div>
                 <div className="bg-white/[0.02] p-6 rounded-3xl border border-white/5 hover:bg-white/[0.04] transition-colors">
                   <p className="text-gray-300 text-base md:text-lg leading-relaxed font-medium whitespace-pre-wrap">
@@ -122,7 +122,7 @@ export default function ItemDetail() {
               <div className="space-y-4">
                 <div className="flex items-center gap-2 border-b border-white/10 pb-2">
                   <MapPin size={16} className="text-brand-primary-text" />
-                  <span className="text-xs font-black text-gray-400 uppercase tracking-[0.2em]">{t("Location Data")}</span>
+                  <span className="text-xs font-black text-gray-400 uppercase ">{t("Location Data")}</span>
                 </div>
                 <div className="flex flex-wrap gap-3">
                   {sources.map((source: string, idx: number) => (

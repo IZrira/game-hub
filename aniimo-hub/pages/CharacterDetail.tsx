@@ -137,14 +137,14 @@ const CharacterDetailAniimo: React.FC = () => {
     <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-6">
       <nav className="grid grid-cols-[1fr_auto_1fr] items-center rounded-2xl border border-white/10 bg-[#17171d] px-3 py-2">
         {previous && <Link to={`/gallery/aniimo/character/${encodeURIComponent(previous.name)}`} className="flex items-center gap-2 text-xs font-bold text-gray-400 hover:text-white"><ChevronLeft size={18} /><span className="hidden sm:inline">{previous.name}</span></Link>}
-        <span className="text-lg font-black tracking-wider">NO.{item.number}</span>
+        <span className="text-lg font-black ">NO.{item.number}</span>
         {next && <Link to={`/gallery/aniimo/character/${encodeURIComponent(next.name)}`} className="flex items-center justify-end gap-2 text-xs font-bold text-gray-400 hover:text-white"><span className="hidden sm:inline">{next.name}</span><ChevronRight size={18} /></Link>}
       </nav>
 
       <section className="grid overflow-hidden rounded-3xl border border-white/10 bg-[#121212] lg:grid-cols-[minmax(0,430px)_1fr]">
-        <div className="relative min-h-[360px] bg-gradient-to-br from-violet-500/20 via-cyan-400/5 to-transparent p-8"><span className="absolute left-5 top-5 text-xs font-black italic tracking-[0.25em] text-white/30">NO.{item.number}</span>{displayImage && <img src={displayImage} alt={`${item.name} ${activeForm?.label || ''} 이미지`} referrerPolicy="no-referrer" className="h-full max-h-[460px] w-full object-contain" />}</div>
+        <div className="relative min-h-[360px] bg-gradient-to-br from-violet-500/20 via-cyan-400/5 to-transparent p-8"><span className="absolute left-5 top-5 text-xs font-black italic text-white/30">NO.{item.number}</span>{displayImage && <img src={displayImage} alt={`${item.name} ${activeForm?.label || ''} 이미지`} referrerPolicy="no-referrer" className="h-full max-h-[460px] w-full object-contain" />}</div>
         <div className="p-7 sm:p-10">
-          <div className="flex flex-wrap items-center gap-3"><div className="mr-1"><h1 className="text-4xl sm:text-5xl font-black tracking-tighter">{item.name}</h1><p className="mt-1 text-sm font-bold text-gray-500">{englishName}</p><p className="mt-2 text-xs font-black tracking-[0.16em] text-violet-300">{item.regionName && `${item.regionName} · `}{evolutionStage}</p></div>{displayElements.map(value => <Link key={value} to={`/gallery/aniimo/characters?element=${encodeURIComponent(value)}`}><Badge value={value} accent /></Link>)}{displayPositions.map(value => <Link key={value} to={`/gallery/aniimo/characters?position=${encodeURIComponent(value)}`}><Badge value={value} /></Link>)}</div>
+          <div className="flex flex-wrap items-center gap-3"><div className="mr-1"><h1 className="text-4xl sm:text-5xl font-black tracking-tighter">{item.name}</h1><p className="mt-1 text-sm font-bold text-gray-500">{englishName}</p><p className="mt-2 text-xs font-black text-violet-300">{item.regionName && `${item.regionName} · `}{evolutionStage}</p></div>{displayElements.map(value => <Link key={value} to={`/gallery/aniimo/characters?element=${encodeURIComponent(value)}`}><Badge value={value} accent /></Link>)}{displayPositions.map(value => <Link key={value} to={`/gallery/aniimo/characters?position=${encodeURIComponent(value)}`}><Badge value={value} /></Link>)}</div>
           {item.forms?.length > 1 && <div className="mt-6 flex flex-wrap gap-2"><span className="w-full text-[11px] font-bold text-gray-400 mb-1">형태 변환 (능력치·원소 변경):</span>{item.forms.map(form => <button key={form.key} onClick={() => { setFormKey(form.key); setSearchParams(form.key === item.forms[0]?.key ? {} : { form: form.key }, { replace: true }); }} className={`rounded-xl px-4 py-2 text-xs font-black transition ${activeForm?.key === form.key ? 'bg-violet-400 text-black shadow-lg shadow-violet-500/20' : 'bg-white/5 text-gray-400 hover:text-white'}`}>{form.label}</button>)}</div>}
           <div className="mt-7"><h2 className="text-sm font-black text-violet-300">소개</h2><p className="mt-2 text-sm leading-7 text-gray-300">{displayDescription}</p></div>
           <div className="mt-8 space-y-3">{Object.entries(displayStats).map(([key, value]) => { const statKey = key as keyof AniimoStats; const numeric = value ?? 0; return <div key={key} className="grid grid-cols-[90px_1fr_36px] items-center gap-3 text-xs"><span className="font-bold text-gray-400">{STAT_LABELS[statKey]}</span><div className="h-2 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400" style={{ width: `${Math.min(100, numeric / STAT_MAX[statKey] * 100)}%` }} /></div><span className="text-right font-black">{value ?? '-'}</span></div>; })}</div>
@@ -153,7 +153,7 @@ const CharacterDetailAniimo: React.FC = () => {
 
       {elementMatchups.length > 0 && <Section title="원소 상성" icon={<Swords size={18} />}><p className="mb-5 text-xs leading-5 text-gray-500">현재 형태의 원소가 공격할 때 유리한 상대와, 방어할 때 받는 약점을 원소별로 표시합니다. 복합 원소는 배율을 합산하지 않습니다.</p><div className="grid gap-4 lg:grid-cols-2">{elementMatchups.map(matchup => <article key={matchup.element} className="rounded-2xl border border-white/10 bg-white/[0.025] p-5"><h3 className="flex items-center gap-2 font-black"><span className="text-lg">{ELEMENT_META[matchup.element].icon}</span>{matchup.element} 원소</h3><MatchupRow label="공격 우위" values={matchup.strongAgainst} tone="strong" /><MatchupRow label="받는 약점" values={matchup.weakTo} tone="weak" /><MatchupRow label="원소 내성" values={matchup.resists} tone="resist" /></article>)}</div><Link to="/gallery/aniimo/type-chart" className="mt-5 inline-flex items-center gap-2 text-xs font-black text-violet-300 hover:text-white">전체 원소 상성표 보기 <ChevronRight size={14} /></Link></Section>}
 
-      {recommendedPersonality && <Section title="추천 성격" icon={<Brain size={18} />}><div className="grid gap-5 lg:grid-cols-[220px_1fr]"><div className="rounded-2xl border border-violet-400/20 bg-violet-400/[0.07] p-5"><p className="text-xs font-black tracking-widest text-violet-300">{activeForm?.label} · {recommendedPersonality.position}</p><strong className="mt-2 block text-4xl font-black tracking-[0.18em]">{recommendedPersonality.code}</strong><p className="mt-3 text-xs leading-5 text-gray-400">현재 형태의 포지션과 스킬·특성을 기준으로 계산한 범용 추천입니다.</p></div><div><div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{recommendedPersonality.traits.map(trait => <article key={`${trait.axis}-${trait.code}`} className="rounded-xl border border-white/10 bg-white/[0.025] p-3"><span className="text-lg font-black text-violet-300">{trait.code}</span><strong className="ml-2 text-sm">{trait.name}</strong><p className="mt-2 text-[11px] leading-5 text-gray-400">{trait.combat}</p></article>)}</div><ul className="mt-4 space-y-2">{recommendedPersonality.reason.map(reason => <li key={reason} className="flex gap-2 text-xs leading-5 text-gray-400"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-violet-300" />{reason}</li>)}</ul></div></div><p className="mt-5 text-[11px] leading-5 text-gray-500">T/F는 상대가 주로 사용하는 물리·마법 피해에 따라 바꾸는 것이 좋습니다.</p><Link to="/gallery/aniimo/personality" className="mt-3 inline-flex items-center gap-2 text-xs font-black text-violet-300 hover:text-white">성격 조합 원리 자세히 보기 <ChevronRight size={14} /></Link></Section>}
+      {recommendedPersonality && <Section title="추천 성격" icon={<Brain size={18} />}><div className="grid gap-5 lg:grid-cols-[220px_1fr]"><div className="rounded-2xl border border-violet-400/20 bg-violet-400/[0.07] p-5"><p className="text-xs font-black text-violet-300">{activeForm?.label} · {recommendedPersonality.position}</p><strong className="mt-2 block text-4xl font-black ">{recommendedPersonality.code}</strong><p className="mt-3 text-xs leading-5 text-gray-400">현재 형태의 포지션과 스킬·특성을 기준으로 계산한 범용 추천입니다.</p></div><div><div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{recommendedPersonality.traits.map(trait => <article key={`${trait.axis}-${trait.code}`} className="rounded-xl border border-white/10 bg-white/[0.025] p-3"><span className="text-lg font-black text-violet-300">{trait.code}</span><strong className="ml-2 text-sm">{trait.name}</strong><p className="mt-2 text-[11px] leading-5 text-gray-400">{trait.combat}</p></article>)}</div><ul className="mt-4 space-y-2">{recommendedPersonality.reason.map(reason => <li key={reason} className="flex gap-2 text-xs leading-5 text-gray-400"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-violet-300" />{reason}</li>)}</ul></div></div><p className="mt-5 text-[11px] leading-5 text-gray-500">T/F는 상대가 주로 사용하는 물리·마법 피해에 따라 바꾸는 것이 좋습니다.</p><Link to="/gallery/aniimo/personality" className="mt-3 inline-flex items-center gap-2 text-xs font-black text-violet-300 hover:text-white">성격 조합 원리 자세히 보기 <ChevronRight size={14} /></Link></Section>}
 
       {(item.evolution?.length || 0) > 0 && <Section title="진화 계보 및 조건">
         <p className="mb-4 text-xs text-gray-400">단계별 진화(유년기 → 성장기 → 성숙기) 흐름입니다. 지역에 따른 형태 변환과 구별되며, 조건 충족 시 진화가 해제됩니다.</p>
@@ -168,7 +168,7 @@ const CharacterDetailAniimo: React.FC = () => {
             </div>
             {parsed.unlocks.length > 0 && (
               <div className="space-y-1">
-                <span className="text-xs font-black text-violet-400 tracking-wider">[진화 해제]</span>
+                <span className="text-xs font-black text-violet-400 ">[진화 해제]</span>
                 <ul className="space-y-1 pl-2">
                   {parsed.unlocks.map((u, i) => <li key={i} className="text-xs text-gray-300 flex items-center gap-1.5"><span className="w-1 h-1 rounded-full bg-violet-400 shrink-0" />{u}</li>)}
                 </ul>
@@ -176,7 +176,7 @@ const CharacterDetailAniimo: React.FC = () => {
             )}
             {parsed.criteria.length > 0 && (
               <div className="space-y-1">
-                <span className="text-xs font-black text-cyan-400 tracking-wider">[진화 기준]</span>
+                <span className="text-xs font-black text-cyan-400 ">[진화 기준]</span>
                 <ul className="space-y-1 pl-2">
                   {parsed.criteria.map((c, i) => <li key={i} className="text-xs text-gray-300 flex items-center gap-1.5"><span className="w-1 h-1 rounded-full bg-cyan-400 shrink-0" />{c}</li>)}
                 </ul>
@@ -184,7 +184,7 @@ const CharacterDetailAniimo: React.FC = () => {
             )}
             {parsed.costs.length > 0 && (
               <div className="space-y-1">
-                <span className="text-xs font-black text-amber-400 tracking-wider">[소모]</span>
+                <span className="text-xs font-black text-amber-400 ">[소모]</span>
                 <ul className="space-y-1 pl-2">
                   {parsed.costs.map((cost, i) => <li key={i} className="text-xs text-amber-300 flex items-center gap-1.5"><span className="w-1 h-1 rounded-full bg-amber-400 shrink-0" />{cost}</li>)}
                 </ul>
@@ -211,7 +211,7 @@ const CharacterDetailAniimo: React.FC = () => {
           <div className="space-y-6">
             {sameElementAniimos.length > 0 && (
               <div>
-                <h3 className="text-xs font-black uppercase tracking-wider text-violet-300 mb-3">같은 원소 ({displayElements.join(', ')}) 애니모</h3>
+                <h3 className="text-xs font-black text-violet-300 mb-3">같은 원소 ({displayElements.join(', ')}) 애니모</h3>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
                   {sameElementAniimos.map(related => (
                     <Link key={getAniimoId(related)} to={`/gallery/aniimo/character/${encodeURIComponent(related.name)}`} className="group rounded-2xl border border-white/5 bg-white/[0.02] p-3 text-center transition hover:border-violet-400/40 hover:bg-white/[0.05]">
@@ -227,7 +227,7 @@ const CharacterDetailAniimo: React.FC = () => {
             )}
             {samePositionAniimos.length > 0 && (
               <div>
-                <h3 className="text-xs font-black uppercase tracking-wider text-cyan-300 mb-3">같은 포지션 ({displayPositions.join(', ')}) 애니모</h3>
+                <h3 className="text-xs font-black text-cyan-300 mb-3">같은 포지션 ({displayPositions.join(', ')}) 애니모</h3>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
                   {samePositionAniimos.map(related => (
                     <Link key={getAniimoId(related)} to={`/gallery/aniimo/character/${encodeURIComponent(related.name)}`} className="group rounded-2xl border border-white/5 bg-white/[0.02] p-3 text-center transition hover:border-cyan-400/40 hover:bg-white/[0.05]">
@@ -243,7 +243,7 @@ const CharacterDetailAniimo: React.FC = () => {
             )}
             {sameLocationAniimos.length > 0 && (
               <div>
-                <h3 className="text-xs font-black uppercase tracking-wider text-emerald-300 mb-3">같은 서식 지역 애니모</h3>
+                <h3 className="text-xs font-black text-emerald-300 mb-3">같은 서식 지역 애니모</h3>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
                   {sameLocationAniimos.map(related => (
                     <Link key={getAniimoId(related)} to={`/gallery/aniimo/character/${encodeURIComponent(related.name)}`} className="group rounded-2xl border border-white/5 bg-white/[0.02] p-3 text-center transition hover:border-emerald-400/40 hover:bg-white/[0.05]">

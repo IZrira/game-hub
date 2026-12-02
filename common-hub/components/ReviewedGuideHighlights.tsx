@@ -22,7 +22,7 @@ const ReviewedGuideHighlights: React.FC<ReviewedGuideHighlightsProps> = ({
     <section className="space-y-6" aria-labelledby={`${gameId}-reviewed-guides`}>
       <div className="flex items-end justify-between gap-4 px-2">
         <div>
-          {variant === 'cards' && <div className={`flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] ${accentClassName}`}>
+          {variant === 'cards' && <div className={`flex items-center gap-2 text-xs font-black uppercase  ${accentClassName}`}>
             <BookOpen size={14} />
             Rira Reviewed
           </div>}

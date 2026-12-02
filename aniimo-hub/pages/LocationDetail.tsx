@@ -243,7 +243,7 @@ const LocationDetailAniimo: React.FC = () => {
                   </Link>
                   <div className="space-y-3 p-3">
                     <div>
-                      <p className="text-[11px] font-black tracking-widest text-gray-500">NO.{entry.number}</p>
+                      <p className="text-[11px] font-black text-gray-500">NO.{entry.number}</p>
                       <h2 className="font-black text-sm">{entry.name}</h2>
                       {entry.detailLocations && entry.detailLocations.length > 0 && (
                         <p className="mt-1 text-[11px] text-cyan-400 font-bold">

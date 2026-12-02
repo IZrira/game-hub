@@ -163,7 +163,7 @@ export const WwEntityGraphSection: React.FC<WwEntityGraphSectionProps> = ({ char
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <div className="flex items-center gap-2.5">
                 <Award size={18} style={{ color: readableTextColor(theme.primary) }} />
-                <h4 className="text-sm font-black uppercase tracking-widest text-white">
+                <h4 className="text-sm font-black uppercase text-white">
                   추천 무기 순위
                 </h4>
               </div>
@@ -233,7 +233,7 @@ export const WwEntityGraphSection: React.FC<WwEntityGraphSectionProps> = ({ char
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <div className="flex items-center gap-2.5">
                 <Shield size={18} style={{ color: theme.secondary }} />
-                <h4 className="text-sm font-black uppercase tracking-widest text-white">
+                <h4 className="text-sm font-black uppercase text-white">
                   추천 주 에코 & 소나타 세트
                 </h4>
               </div>
@@ -245,7 +245,7 @@ export const WwEntityGraphSection: React.FC<WwEntityGraphSectionProps> = ({ char
             {/* Sonata Sets Pills */}
             {recommendedSonataSets.length > 0 && (
               <div className="space-y-2">
-                <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider block">
+                <span className="text-[11px] font-bold text-gray-400 uppercase block">
                   추천 소나타 효과
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -272,7 +272,7 @@ export const WwEntityGraphSection: React.FC<WwEntityGraphSectionProps> = ({ char
             {/* Main Echoes List */}
             {recommendedEchoes.length > 0 && (
               <div className="space-y-2 pt-2">
-                <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider block">
+                <span className="text-[11px] font-bold text-gray-400 uppercase block">
                   추천 주 에코
                 </span>
                 <div className="space-y-2.5">

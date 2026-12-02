@@ -37,7 +37,7 @@ const WuwaEchoGallery: React.FC = () => {
         {/* 상단 헤더 */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-8 border-b border-white/5 pb-8">
           <div className="space-y-2 w-full">
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tighter uppercase text-brand-accent">에코 도감</h2>
+            <h2 className="text-3xl sm:text-4xl font-black tracking-tighter text-brand-accent">에코 도감</h2>
             <p className="text-gray-400 font-bold text-sm flex items-center gap-2">
               <ActivityIcon size={14} /> 분석된 에코 개체: {ECHO_DATA.length}
             </p>

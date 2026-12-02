@@ -113,7 +113,7 @@ const CharacterCard = memo(({ char, gameId, getIconUrl }: { char: TierCharacter,
           const parent = e.currentTarget.parentElement;
           if (parent) {
             parent.classList.add('bg-white/5', 'flex', 'items-center', 'justify-center');
-            parent.innerHTML = '<span class="text-[11px] text-gray-400 font-black uppercase">이미지 없음</span>';
+            parent.innerHTML = '<span class="text-[11px] text-gray-400 font-black ">이미지 없음</span>';
           }
         }}
       />

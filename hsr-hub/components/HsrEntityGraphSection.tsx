@@ -126,7 +126,7 @@ export const HsrEntityGraphSection: React.FC<HsrEntityGraphSectionProps> = ({ ch
         <div className="glass-card p-6 sm:p-8 rounded-3xl border border-white/5 bg-black/20 space-y-5">
           <div className="flex items-center gap-3">
             <Award size={18} style={{ color: readableTextColor(theme.primary) }} />
-            <h3 className="text-sm font-black uppercase tracking-widest text-gray-300">
+            <h3 className="text-sm font-black uppercase text-gray-300">
               추천 광추 순위
             </h3>
           </div>
@@ -185,7 +185,7 @@ export const HsrEntityGraphSection: React.FC<HsrEntityGraphSectionProps> = ({ ch
           <div className="glass-card p-6 sm:p-8 rounded-3xl border border-white/5 bg-black/20 space-y-4">
             <div className="flex items-center gap-3">
               <Shield size={18} style={{ color: readableTextColor(theme.primary) }} />
-              <h3 className="text-sm font-black uppercase tracking-widest text-gray-300">
+              <h3 className="text-sm font-black uppercase text-gray-300">
                 추천 터널 유물
               </h3>
             </div>
@@ -227,7 +227,7 @@ export const HsrEntityGraphSection: React.FC<HsrEntityGraphSectionProps> = ({ ch
           <div className="glass-card p-6 sm:p-8 rounded-3xl border border-white/5 bg-black/20 space-y-4">
             <div className="flex items-center gap-3">
               <Sparkles size={18} style={{ color: readableTextColor(theme.primary) }} />
-              <h3 className="text-sm font-black uppercase tracking-widest text-gray-300">
+              <h3 className="text-sm font-black uppercase text-gray-300">
                 추천 차원 장신구
               </h3>
             </div>

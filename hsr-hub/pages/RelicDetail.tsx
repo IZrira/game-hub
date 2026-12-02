@@ -115,7 +115,7 @@ const RelicDetail: React.FC = () => {
               </div>
               <div className="space-y-4 text-center md:text-left">
                 <div className="flex flex-wrap justify-center md:justify-start gap-3">
-                  <span className="px-4 py-1.5 bg-brand-primary/20 text-brand-accent text-xs font-black rounded-full uppercase tracking-widest border border-brand-primary/30">
+                  <span className="px-4 py-1.5 bg-brand-primary/20 text-brand-accent text-xs font-black rounded-full uppercase border border-brand-primary/30">
                   {t(relic.type)}
                   </span>
                   <div className="flex gap-1 items-center bg-white/5 px-3 py-1 rounded-full border border-white/10">
@@ -146,7 +146,7 @@ const RelicDetail: React.FC = () => {
             <div className="grid grid-cols-1 gap-12">
               {/* 세부 파츠 */}
               <div className="space-y-6">
-                <h4 className="text-xs font-black text-gray-400 uppercase tracking-[0.3em] flex items-center gap-2">
+                <h4 className="text-xs font-black text-gray-400 uppercase flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-brand-accent" /> {t('세부 파츠')}
                 </h4>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -174,23 +174,23 @@ const RelicDetail: React.FC = () => {
 
               {/* 세트 효과 */}
               <div className="space-y-6">
-                <h4 className="text-xs font-black text-gray-400 uppercase tracking-[0.3em] flex items-center gap-2">
+                <h4 className="text-xs font-black text-gray-400 uppercase flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-brand-primary" /> {t('세트 효과')}
                 </h4>
                 <div className="grid grid-cols-1 gap-4">
                   <div className="bg-white/5 rounded-3xl p-8 border border-white/5 space-y-3">
-                  <div className="text-[11px] font-black text-brand-accent uppercase tracking-widest">{t('2세트 효과')}</div>
+                  <div className="text-[11px] font-black text-brand-accent ">{t('2세트 효과')}</div>
               <p className="text-gray-300 text-lg font-medium leading-relaxed italic">"{t(`2piece_${relic.name}`, { defaultValue: effect2 })}"</p>
                   </div>
               {effect4 && (
                     <div className="bg-white/5 rounded-3xl p-8 border border-white/5 space-y-3">
-                    <div className="text-[11px] font-black text-brand-accent uppercase tracking-widest">{t('4세트 효과')}</div>
+                    <div className="text-[11px] font-black text-brand-accent ">{t('4세트 효과')}</div>
                 <p className="text-gray-300 text-lg font-medium leading-relaxed italic">"{t(`4piece_${relic.name}`, { defaultValue: effect4 })}"</p>
                     </div>
                   )}
               {effect5 && (
                     <div className="bg-white/5 rounded-3xl p-8 border border-white/5 space-y-3">
-                    <div className="text-[11px] font-black text-brand-accent uppercase tracking-widest">{t('5세트 효과')}</div>
+                    <div className="text-[11px] font-black text-brand-accent ">{t('5세트 효과')}</div>
                 <p className="text-gray-300 text-lg font-medium leading-relaxed italic">"{t(`5piece_${relic.name}`, { defaultValue: effect5 })}"</p>
                     </div>
                   )}

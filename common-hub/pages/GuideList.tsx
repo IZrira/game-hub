@@ -56,7 +56,7 @@ const GuideList: React.FC = () => {
           <p className="mt-3 max-w-4xl text-sm leading-7 text-gray-400">{landing.intro}</p>
           <div className="mt-6 grid gap-3 lg:grid-cols-3">
             {landing.criteria.map((criterion, index) => <div key={criterion} className="rounded-2xl border border-white/5 bg-white/[0.025] p-5">
-              <span className="text-xs font-black uppercase tracking-[0.2em] text-violet-300">Check {index + 1}</span>
+              <span className="text-xs font-black uppercase text-violet-300">Check {index + 1}</span>
               <p className="mt-3 text-sm leading-6 text-gray-300">{criterion}</p>
             </div>)}
           </div>

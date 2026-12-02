@@ -112,7 +112,7 @@ const OrnamentDetail: React.FC = () => {
               </div>
               <div className="space-y-4 text-center md:text-left">
                 <div className="flex flex-wrap justify-center md:justify-start gap-3">
-                  <span className="px-4 py-1.5 bg-brand-accent/20 text-brand-primary-text text-xs font-black rounded-full uppercase tracking-widest border border-brand-accent/30">
+                  <span className="px-4 py-1.5 bg-brand-accent/20 text-brand-primary-text text-xs font-black rounded-full uppercase border border-brand-accent/30">
                   {t(ornament.type)}
                   </span>
                   <div className="flex gap-1 items-center bg-white/5 px-3 py-1 rounded-full border border-white/10">
@@ -143,7 +143,7 @@ const OrnamentDetail: React.FC = () => {
             <div className="grid grid-cols-1 gap-12">
               {/* 세부 파츠 */}
               <div className="space-y-6">
-                <h4 className="text-xs font-black text-gray-400 uppercase tracking-[0.3em] flex items-center gap-2">
+                <h4 className="text-xs font-black text-gray-400 uppercase flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-brand-accent" /> {t('세부 파츠')}
                 </h4>
                 <div className="grid grid-cols-2 gap-6">
@@ -172,11 +172,11 @@ const OrnamentDetail: React.FC = () => {
 
               {/* 세트 효과 */}
               <div className="space-y-6">
-                <h4 className="text-xs font-black text-gray-400 uppercase tracking-[0.3em] flex items-center gap-2">
+                <h4 className="text-xs font-black text-gray-400 uppercase flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-brand-primary" /> {t('세트 효과')}
                 </h4>
                 <div className="bg-white/5 rounded-3xl p-8 border border-white/5 space-y-3">
-              <div className="text-[11px] font-black text-brand-accent uppercase tracking-widest">{t('2세트 효과')}</div>
+              <div className="text-[11px] font-black text-brand-accent ">{t('2세트 효과')}</div>
               {effect2 && (
               <p className="text-gray-300 text-lg font-medium leading-relaxed italic">"{effect2}"</p>
               )}

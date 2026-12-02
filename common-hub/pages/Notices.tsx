@@ -102,7 +102,7 @@ const Notices: React.FC = () => {
             {notices.length === 0 && (
               <div className="py-32 text-center space-y-4 bg-[#121212] rounded-3xl border border-dashed border-white/10">
                 <Bell size={48} className="mx-auto text-gray-400 opacity-20" />
-                <p className="text-gray-400 font-black uppercase tracking-widest">등록된 공지사항이 없습니다</p>
+                <p className="text-gray-400 font-black ">등록된 공지사항이 없습니다</p>
               </div>
             )}
           </div>

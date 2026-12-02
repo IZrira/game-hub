@@ -86,7 +86,7 @@ const Terminology: React.FC = () => {
           ))}
           {filteredTerms.length === 0 && (
             <div className="col-span-full py-32 text-center bg-white/[0.02] rounded-3xl border border-dashed border-white/5">
-              <p className="text-gray-400 font-black uppercase tracking-[0.3em] text-sm italic">일치하는 용어를 찾을 수 없습니다.</p>
+              <p className="text-gray-400 font-black text-sm italic">일치하는 용어를 찾을 수 없습니다.</p>
             </div>
           )}
         </div>
@@ -95,7 +95,7 @@ const Terminology: React.FC = () => {
       </main>
 
       <footer className="py-20 text-center border-t border-white/5">
-        <p className="text-gray-400 text-xs font-black uppercase tracking-[0.5em] italic">
+        <p className="text-gray-400 text-xs font-black uppercase italic">
           &copy; RIRA GAME ARCHIVE - TERMINOLOGY SYSTEM V2.0
         </p>
       </footer>

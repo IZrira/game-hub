@@ -10,6 +10,8 @@ vi.mock('../common-hub/components/PageHeader', () => ({ default: () => null }));
 vi.mock('../aniimo-hub/components/AniimoNavigation', () => ({ AniimoSidebar: () => null, AniimoMobileNav: () => null }));
 afterEach(cleanup);
 
+const FILTER_GROUPS = ['원소', '포지션', '성장 단계', '추천 성격'];
+
 describe('Aniimo empty search recovery', () => {
   it('uses the hub search query without dropping comparison controls', () => {
     render(<MemoryRouter initialEntries={['/gallery/aniimo/characters?search=탄멍멍']}><Gallery /></MemoryRouter>);
@@ -36,7 +38,8 @@ describe('Aniimo empty search recovery', () => {
     const input = screen.getByRole('textbox', { name: '이름 또는 도감 번호 검색' });
     const regions = screen.getByRole('heading', { name: '지역별 애니모' });
     expect(input.compareDocumentPosition(regions) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getAllByRole('combobox')).toHaveLength(4);
+    // 필터는 펼친 칩 줄이다(드롭다운 대체).
+    for (const name of FILTER_GROUPS) expect(screen.getByRole('group', { name })).toBeTruthy();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('애니모 도감·능력치 비교');
   });
 
@@ -45,8 +48,8 @@ describe('Aniimo empty search recovery', () => {
     const gallery = screen.getByRole('region', { name: '애니모 전체 도감' });
     const originalCount = within(gallery).getAllByRole('article').length;
     fireEvent.click(within(gallery).getAllByRole('button', { name: '비교하기' })[0]);
-    const selects = screen.getAllByRole('combobox') as HTMLSelectElement[];
-    for (const select of selects) fireEvent.change(select, { target: { value: select.options[1].value } });
+    const groups = FILTER_GROUPS.map(name => screen.getByRole('group', { name }));
+    for (const group of groups) fireEvent.click(within(group).getAllByRole('button')[1]);
     const locationButtons = within(screen.getByRole('region', { name: '출현 지역 선택' })).getAllByRole('button');
     fireEvent.click(locationButtons[1]);
     const input = screen.getByPlaceholderText('이름 또는 도감 번호 검색');
@@ -54,7 +57,7 @@ describe('Aniimo empty search recovery', () => {
     expect(screen.getByText('조건에 맞는 애니모가 없습니다.')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: '검색 조건 초기화' }));
     expect((input as HTMLInputElement).value).toBe('');
-    for (const select of selects) expect(select.value).toBe('전체');
+    for (const group of groups) expect(within(group).getAllByRole('button')[0].getAttribute('aria-pressed')).toBe('true');
     expect(locationButtons[0].getAttribute('aria-pressed')).toBe('true');
     expect(within(gallery).getAllByRole('article')).toHaveLength(originalCount);
     expect(screen.getByRole('heading', { name: '능력치 실시간 비교' })).toBeTruthy();

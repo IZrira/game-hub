@@ -55,7 +55,7 @@ const WuwaResonanceChain: React.FC<WuwaResonanceChainProps> = ({ char, theme, re
                   </h3>
                   <div className="flex items-center gap-2">
                     <div className="w-1 h-1 rounded-full bg-white/30" />
-                    <span className="text-xs font-black text-gray-400 uppercase tracking-widest">{t('공명 체인 노드')}</span>
+                    <span className="text-xs font-black text-gray-400 ">{t('공명 체인 노드')}</span>
                   </div>
                 </div>
               </div>

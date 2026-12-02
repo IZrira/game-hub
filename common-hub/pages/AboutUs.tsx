@@ -66,10 +66,10 @@ const AboutUs: React.FC = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 pt-8 border-t border-white/10">
-            <a href="mailto:rira.game.hub@gmail.com" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-black font-black uppercase tracking-widest text-sm rounded-xl hover:bg-brand-accent hover:text-white transition-colors">
+            <a href="mailto:rira.game.hub@gmail.com" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-black font-black uppercase text-sm rounded-xl hover:bg-brand-accent hover:text-white transition-colors">
               <Globe size={18} /> {t('Contact Team')}
             </a>
-            <a href="/" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/5 text-white border border-white/10 font-black uppercase tracking-widest text-sm rounded-xl hover:bg-white/10 transition-colors">
+            <a href="/" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/5 text-white border border-white/10 font-black uppercase text-sm rounded-xl hover:bg-white/10 transition-colors">
               {t('Explore Database')} <ArrowRight size={18} />
             </a>
           </div>

@@ -372,7 +372,7 @@ const TierList: React.FC = () => {
               ))}
               {filteredTierList.length === 0 && (
                 <div className="py-20 text-center bg-white/[0.02] rounded-3xl sm:rounded-3xl border border-white/5">
-                  <p className="text-gray-400 font-black uppercase tracking-widest text-xs opacity-50">데이터가 없습니다.</p>
+                  <p className="text-gray-400 font-black text-xs opacity-50">데이터가 없습니다.</p>
                 </div>
               )}
             </motion.div>

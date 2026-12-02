@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import SharedFilterChips from '../../common-hub/components/FilterChips';
 import { Search } from 'lucide-react';
 import { Link } from 'react-router';
 import SEO from '../../common-hub/components/SEO';
@@ -16,11 +17,9 @@ const FAMILIES = [
 ] as const;
 const ELEMENTS = ['불', '물', '얼음', '번개', '바람', '땅', '나무', '빛', '어둠'] as const;
 
+// 공용 칩 필터를 쓴다. 이 화면은 빈 값('')을 "전체"로 쓴다.
 const Chips: React.FC<{ label: string; options: readonly string[]; value: string; onChange: (value: string) => void; render?: (option: string) => React.ReactNode }> = ({ label, options, value, onChange, render }) => (
-  <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={label}>
-    <span className="mr-1 text-sm font-bold text-gray-400">{label}</span>
-    {['', ...options].map(option => <button key={option || 'all'} type="button" aria-pressed={value === option} onClick={() => onChange(option)} className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300 ${value === option ? 'border-sky-400 bg-sky-400 text-black' : 'border-white/10 text-gray-300 hover:text-white'}`}>{option ? (render ? render(option) : option) : '전체'}</button>)}
-  </div>
+  <SharedFilterChips label={label} options={[...options]} value={value || '전체'} onChange={next => onChange(next === '전체' ? '' : next)} renderOption={render} />
 );
 
 const KiboLinks: React.FC<{ label: string; ids?: string[]; tone: string }> = ({ label, ids, tone }) => {

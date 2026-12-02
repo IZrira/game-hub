@@ -66,7 +66,7 @@ export const NteEntityGraphSection: React.FC<NteEntityGraphSectionProps> = ({ ch
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <div className="flex items-center gap-2.5">
                 <Award size={18} style={{ color: readableTextColor(theme.primary) }} />
-                <h4 className="text-sm font-black uppercase tracking-widest text-white">
+                <h4 className="text-sm font-black uppercase text-white">
                   전용 / 추천 아크
                 </h4>
               </div>
@@ -137,7 +137,7 @@ export const NteEntityGraphSection: React.FC<NteEntityGraphSectionProps> = ({ ch
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <div className="flex items-center gap-2.5">
                 <Users size={18} style={{ color: readableTextColor(theme.primary) }} />
-                <h4 className="text-sm font-black uppercase tracking-widest text-white">
+                <h4 className="text-sm font-black uppercase text-white">
                   추천 포메이션 ({recommendedParties[0]?.name || '핵심 파티'})
                 </h4>
               </div>

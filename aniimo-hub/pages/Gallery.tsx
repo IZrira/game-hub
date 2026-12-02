@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import FilterChips, { countBy } from '../../common-hub/components/FilterChips';
 import { Link, useSearchParams } from 'react-router';
 import { BarChart3, Check, ExternalLink, Search, Swords, X } from 'lucide-react';
 import SEO from '../../common-hub/components/SEO';
@@ -87,17 +88,16 @@ const GalleryAniimo: React.FC = () => {
           </div>
         </section>
 
-        <section className="rounded-3xl border border-white/10 bg-[#121212] p-5 sm:p-7 space-y-5">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="도감 지역 선택">
-            <button type="button" aria-pressed={region === ALL} onClick={() => setRegion(ALL)} className={`rounded-xl border px-3 py-2 text-xs font-bold ${region === ALL ? 'border-violet-300 bg-violet-400 text-black' : 'border-white/10 bg-white/5 text-gray-300'}`}>전체 도감</button>
-            {[...new Map(entries.filter(item => item.regionId && item.regionName).map(item => [item.regionId!, item.regionName!])).entries()].map(([id, name]) => <button key={id} type="button" aria-pressed={region === id} onClick={() => { setRegion(id); setLocation(ALL); }} className={`rounded-xl border px-3 py-2 text-xs font-bold ${region === id ? 'border-violet-300 bg-violet-400 text-black' : 'border-white/10 bg-white/5 text-gray-300'}`}>{name}</button>)}
-          </div>
-          <div className="flex flex-col lg:flex-row gap-4">
-            <label className="relative flex-1"><Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" size={17} /><input aria-label="이름 또는 도감 번호 검색" value={query} onChange={event => setQuery(event.target.value)} placeholder="이름 또는 도감 번호 검색" className="w-full h-12 rounded-xl border border-white/10 bg-black/30 pl-11 pr-4 text-sm outline-none focus:border-violet-400/60" /></label>
-            <Filter value={element} setValue={setElement} options={elements} label="원소" />
-            <Filter value={position} setValue={setPosition} options={positions} label="포지션" />
+        <section className="space-y-4 border-b border-white/5 pb-5">
+          <FilterChips label="지역" value={region} onChange={value => { setRegion(value); setLocation(ALL); }} allLabel="전체 도감"
+            options={[...new Map(entries.filter(item => item.regionId && item.regionName).map(item => [item.regionId!, item.regionName!])).keys()]}
+            formatOption={id => entries.find(item => item.regionId === id)?.regionName || id} />
+          <div className="space-y-3">
+            <label className="relative block max-w-md"><Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" size={17} /><input aria-label="이름 또는 도감 번호 검색" value={query} onChange={event => setQuery(event.target.value)} placeholder="이름 또는 도감 번호 검색" className="w-full h-12 rounded-xl border border-white/10 bg-black/30 pl-11 pr-4 text-sm outline-none focus:border-violet-400/60" /></label>
+            <div className="space-y-2"><Filter value={element} setValue={setElement} options={elements} label="원소" counts={countBy(entries.flatMap(item => [...new Set(item.elements)]), value => value)} total={entries.length} />
+            <Filter value={position} setValue={setPosition} options={positions} label="포지션" counts={countBy(entries.flatMap(item => [...new Set(item.positions)]), value => value)} total={entries.length} />
             <Filter value={stage} setValue={setStage} options={[ALL, ...EVOLUTION_STAGES, '특수 개체']} label="성장 단계" />
-            <Filter value={personality} setValue={setPersonality} options={personalities} label="추천 성격" />
+            <Filter value={personality} setValue={setPersonality} options={personalities} label="추천 성격" /></div>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400">
             <span>{filtered.length}종 표시</span>
@@ -108,7 +108,7 @@ const GalleryAniimo: React.FC = () => {
           </div>
         </section>
 
-        <section aria-label="출현 지역 선택" className="rounded-3xl border border-white/10 bg-[#121212] p-5 sm:p-7"><div className="flex items-center gap-2"><span className="text-violet-300">/</span><h2 className="font-black">지역별 애니모</h2></div><p className="mt-2 text-xs text-gray-500">페이지를 이동하지 않고 출현 지역에 맞는 애니모와 형태를 바로 확인하세요.</p><div className="mt-5 flex flex-wrap gap-2">{locations.map(value => <button key={value} type="button" aria-pressed={location === value} onClick={() => setLocation(value)} className={`rounded-xl border px-3 py-2 text-xs font-bold transition ${location === value ? 'border-violet-300 bg-violet-400 text-black' : 'border-white/10 bg-white/5 text-gray-300 hover:border-violet-400/40 hover:text-violet-300'}`}>{value}</button>)}</div></section>
+        <section aria-label="출현 지역 선택" className="space-y-2 border-b border-white/5 pb-5"><h2 className="font-black">지역별 애니모</h2><p className="text-sm text-gray-400">출현 지역을 고르면 그 지역에서 만나는 애니모와 형태만 보입니다.</p><FilterChips label="출현 지역" value={location} onChange={setLocation} options={locations.filter(value => value !== ALL)} /></section>
 
         {compared.length > 0 && <section className="overflow-hidden rounded-3xl border border-violet-400/20 bg-violet-400/[0.04]">
           <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
@@ -143,7 +143,7 @@ const GalleryAniimo: React.FC = () => {
             <tbody>
               <tr className="border-t border-white/5"><th className="p-4 text-left font-bold text-gray-400">원소</th>{compared.map(({ id, form }) => <td key={id} className="p-4 text-center font-bold text-violet-300">{form.elements.join(' · ') || '-'}</td>)}</tr>
               <tr className="border-t border-white/5"><th className="p-4 text-left font-bold text-gray-400">포지션</th>{compared.map(({ id, form }) => <td key={id} className="p-4 text-center font-bold text-gray-300">{form.positions.join(' · ') || '-'}</td>)}</tr>
-              <tr className="border-t border-white/5"><th className="p-4 text-left font-bold text-gray-400">추천 성격</th>{compared.map(({ id, form }) => <td key={id} className="p-4 text-center font-black tracking-widest text-violet-300">{getRecommendedPersonality(form).code}</td>)}</tr>
+              <tr className="border-t border-white/5"><th className="p-4 text-left font-bold text-gray-400">추천 성격</th>{compared.map(({ id, form }) => <td key={id} className="p-4 text-center font-black text-violet-300">{getRecommendedPersonality(form).code}</td>)}</tr>
               <tr className="border-t border-white/5"><th className="p-4 text-left font-bold text-gray-400">공격 우위</th>{compared.map(({ id, form }) => <td key={id} className="p-4 text-center text-xs font-bold text-emerald-300">{formatMatchupElements(form.elements, 'strongAgainst')}</td>)}</tr>
               <tr className="border-t border-white/5"><th className="p-4 text-left font-bold text-gray-400">받는 약점</th>{compared.map(({ id, form }) => <td key={id} className="p-4 text-center text-xs font-bold text-rose-300">{formatMatchupElements(form.elements, 'weakTo')}</td>)}</tr>
               {STAT_ROWS.map(row => {
@@ -178,7 +178,7 @@ const GalleryAniimo: React.FC = () => {
         <section aria-label="애니모 전체 도감" className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 gap-3 sm:gap-4">
           {filtered.map(item => { const displayForm = (location === ALL ? item.forms.find(form => form.key === 'basic-form') : item.forms.find(form => form.locations.includes(location))) || item.forms[0]; const detailQuery = displayForm && displayForm.key !== 'basic-form' ? `?form=${encodeURIComponent(displayForm.key)}` : ''; const displayImage = displayForm?.imageUrl || item.imageUrl; const displayElements = displayForm?.elements.length ? displayForm.elements : item.elements; const displayPositions = displayForm?.positions.length ? displayForm.positions : item.positions; const isSelected = selected.some(value => value.id === getAniimoId(item) && value.formKey === displayForm.key); const compareFull = selected.length >= 3 && !isSelected; return <article key={getAniimoId(item)} className="group overflow-hidden rounded-2xl border border-white/10 bg-[#121212] hover:border-violet-400/40 transition-colors">
             <Link to={`/gallery/aniimo/character/${encodeURIComponent(item.name)}${detailQuery}`} className="block aspect-square bg-gradient-to-br from-white/[0.06] to-violet-500/[0.06] p-3">{displayImage && <img src={displayImage} alt={`${item.name}${displayForm ? ` ${displayForm.label}` : ''} 이미지`} loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105" />}</Link>
-            <div className="p-3 space-y-3"><div><p className="text-[11px] font-black tracking-widest text-gray-500">{item.regionName && `${item.regionName} · `}NO.{item.number} · {getAniimoEvolutionStage(item, displayForm)}</p><h2 className="truncate font-black">{item.name}</h2><p className="truncate text-xs font-bold text-gray-600">{getAniimoEnglishName(item)}</p>{location !== ALL && <p className="mt-1 text-xs font-bold text-violet-300">{displayForm.label}</p>}</div><div className="flex min-h-10 flex-wrap content-start gap-1">{displayElements.map(value => <Badge key={value} value={value} accent />)}{displayPositions.map(value => <Badge key={value} value={value} />)}<Badge value={`추천 ${getRecommendedPersonality(displayForm).code}`} accent /></div><button disabled={compareFull} onClick={() => toggleCompare({ id: getAniimoId(item), formKey: displayForm.key })} className={`flex h-9 w-full items-center justify-center gap-1.5 rounded-xl text-[11px] font-black transition-colors ${isSelected ? 'bg-violet-400 text-black' : compareFull ? 'cursor-not-allowed bg-white/5 text-gray-600' : 'bg-white/5 text-gray-300 hover:bg-white/10'}`}>{isSelected ? <Check size={13} /> : <BarChart3 size={13} />} {isSelected ? '비교 선택됨' : '비교하기'}</button></div>
+            <div className="p-3 space-y-3"><div><p className="text-[11px] font-black text-gray-500">{item.regionName && `${item.regionName} · `}NO.{item.number} · {getAniimoEvolutionStage(item, displayForm)}</p><h2 className="truncate font-black">{item.name}</h2><p className="truncate text-xs font-bold text-gray-600">{getAniimoEnglishName(item)}</p>{location !== ALL && <p className="mt-1 text-xs font-bold text-violet-300">{displayForm.label}</p>}</div><div className="flex min-h-10 flex-wrap content-start gap-1">{displayElements.map(value => <Badge key={value} value={value} accent />)}{displayPositions.map(value => <Badge key={value} value={value} />)}<Badge value={`추천 ${getRecommendedPersonality(displayForm).code}`} accent /></div><button disabled={compareFull} onClick={() => toggleCompare({ id: getAniimoId(item), formKey: displayForm.key })} className={`flex h-9 w-full items-center justify-center gap-1.5 rounded-xl text-[11px] font-black transition-colors ${isSelected ? 'bg-violet-400 text-black' : compareFull ? 'cursor-not-allowed bg-white/5 text-gray-600' : 'bg-white/5 text-gray-300 hover:bg-white/10'}`}>{isSelected ? <Check size={13} /> : <BarChart3 size={13} />} {isSelected ? '비교 선택됨' : '비교하기'}</button></div>
           </article>; })}
         </section>
 
@@ -190,7 +190,8 @@ const GalleryAniimo: React.FC = () => {
   );
 };
 
-const Filter = ({ value, setValue, options, label }: { value: string; setValue: (value: string) => void; options: string[]; label: string }) => <label className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/30 px-4"><span className="text-xs font-black text-gray-500">{label}</span><select value={value} onChange={event => setValue(event.target.value)} className="h-12 min-w-28 bg-transparent text-sm font-bold outline-none">{options.map(option => <option key={option} value={option} className="bg-[#121212]">{option}</option>)}</select></label>;
+// 공용 칩 필터를 쓴다. 옵션 맨 앞의 ALL(전체)은 공용 칩이 첫 칩으로 그린다.
+const Filter = ({ value, setValue, options, label, counts, total }: { value: string; setValue: (value: string) => void; options: string[]; label: string; counts?: Record<string, number>; total?: number }) => <FilterChips label={label} value={value} onChange={setValue} options={options.filter(option => option !== ALL)} counts={counts} total={total} />;
 const Badge = ({ value, accent = false }: { value: string; accent?: boolean }) => <span className={`rounded-md px-2 py-1 text-[11px] font-black ${accent ? 'bg-violet-400/15 text-violet-300' : 'bg-white/5 text-gray-400'}`}>{value}</span>;
 const formatMatchupElements = (elements: string[], key: 'strongAgainst' | 'weakTo') => {
   const values = [...new Set(getElementMatchups(elements).flatMap(matchup => matchup[key]))];

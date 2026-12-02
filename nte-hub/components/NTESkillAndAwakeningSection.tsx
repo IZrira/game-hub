@@ -124,7 +124,7 @@ export default function NTESkillAndAwakeningSection({
                       onError={handleNteSkillImageError} 
                     />
                   </div>
-                  <span className={`text-[11px] font-black uppercase tracking-widest transition-colors ${isActive ? 'text-white' : 'text-gray-500 group-hover:text-gray-300'}`}>
+                  <span className={`text-[11px] font-black uppercase  transition-colors ${isActive ? 'text-white' : 'text-gray-500 group-hover:text-gray-300'}`}>
                     {t(cat.label)}
                   </span>
                 </button>
@@ -164,7 +164,7 @@ export default function NTESkillAndAwakeningSection({
                             <div className="space-y-2">
                                <h3 className="text-3xl font-black text-white leading-none tracking-tight">{skill.name}</h3>
                                <div className="flex flex-wrap items-center gap-2 pt-1">
-                                  <span className="text-xs font-black text-gray-500 uppercase tracking-widest bg-white/5 px-2.5 py-1 rounded-lg border border-white/5">{t(skill.tag || skill.type || '')}</span>
+                                  <span className="text-xs font-black text-gray-500 uppercase bg-white/5 px-2.5 py-1 rounded-lg border border-white/5">{t(skill.tag || skill.type || '')}</span>
                                </div>
                             </div>
                          </div>
@@ -239,7 +239,7 @@ export default function NTESkillAndAwakeningSection({
                              <h3 className="text-2xl font-black text-white leading-none tracking-tight">{skill.name}</h3>
                           </div>
                           <div className="flex items-center gap-2">
-                             <span className="text-xs font-black text-brand-primary-text uppercase tracking-widest bg-brand-primary/10 px-3 py-1.5 rounded-lg border border-brand-primary/20">{t('공명')} {idx + 1}</span>
+                             <span className="text-xs font-black text-brand-primary-text bg-brand-primary/10 px-3 py-1.5 rounded-lg border border-brand-primary/20">{t('공명')} {idx + 1}</span>
                           </div>
                        </div>
                        <div className="text-base md:text-lg text-gray-300 leading-relaxed break-keep font-medium whitespace-pre-wrap">

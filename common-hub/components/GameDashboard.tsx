@@ -187,7 +187,7 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
 
         {/* Quick Access Grid (Shortcuts) */}
         <div>
-          <h2 className="text-xs font-black text-gray-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+          <h2 className="text-xs font-black text-gray-400 uppercase mb-4 flex items-center gap-2">
             <LayoutGrid size={14} /> {t('Quick Access')}
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
@@ -271,7 +271,7 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
                 <h2 className="text-lg font-black text-white flex items-center gap-2">
                   <Sparkles size={18} className="text-brand-primary-text" /> {t('최신 업데이트 목록')}
                 </h2>
-                <div className="text-xs font-bold text-gray-400 uppercase tracking-widest bg-white/5 px-2 py-1 rounded border border-white/5">
+                <div className="text-xs font-bold text-gray-400 uppercase bg-white/5 px-2 py-1 rounded border border-white/5">
                   {t('New Content')}
                 </div>
               </div>
@@ -319,7 +319,7 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
             {/* Notice / Updates */}
             <div className="bg-[#121212] rounded-3xl border border-white/5 p-6 shadow-xl">
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-sm font-black text-brand-accent uppercase tracking-widest flex items-center gap-2">
+                <h2 className="text-sm font-black text-brand-accent uppercase flex items-center gap-2">
                   <Bell size={16} /> {t('Notice')}
                 </h2>
                 <div className="w-2 h-2 rounded-full bg-brand-accent animate-pulse" />
@@ -352,7 +352,7 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
                 
                 {notices.length === 0 && (
                   <div className="py-8 text-center">
-                    <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">{t('No Recent Notices')}</p>
+                    <p className="text-xs font-bold text-gray-400 uppercase ">{t('No Recent Notices')}</p>
                   </div>
                 )}
               </div>

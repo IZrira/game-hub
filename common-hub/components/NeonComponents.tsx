@@ -40,7 +40,7 @@ export const GlowStatsDistribution: React.FC<GlowStatsProps> = ({ data, type, ti
     <div className="space-y-6">
       <div className="flex items-center gap-3">
         <div className="w-1 h-4 bg-brand-primary neon-cyan shadow-[0_0_10px_#00f2ff]" />
-        <h3 className="text-[11px] font-black text-gray-400 uppercase tracking-[0.2em]">{t(title)}</h3>
+        <h3 className="text-[11px] font-black text-gray-400 uppercase ">{t(title)}</h3>
       </div>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">

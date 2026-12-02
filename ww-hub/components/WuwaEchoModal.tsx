@@ -81,10 +81,10 @@ export const WuwaEchoModal = ({ echo, isOpen, onClose, onShowItemDetail, onSelec
               </div>
               <div className="text-center md:text-left space-y-4 flex-1">
                 <div className="flex flex-wrap justify-center md:justify-start gap-2">
-                  <span className="px-3 py-1 bg-brand-accent/20 text-brand-primary-text text-xs font-black rounded-full uppercase tracking-widest border border-brand-accent/30">
+                  <span className="px-3 py-1 bg-brand-accent/20 text-brand-primary-text text-xs font-black rounded-full uppercase border border-brand-accent/30">
                     COST {echo.cost}
                   </span>
-                  <span className="px-3 py-1 bg-white/5 text-gray-400 text-xs font-black rounded-full uppercase tracking-widest border border-white/10">
+                  <span className="px-3 py-1 bg-white/5 text-gray-400 text-xs font-black rounded-full uppercase border border-white/10">
                     {(echo as any).enemyInfo?.grade}
                   </span>
                   <div className="flex gap-0.5 items-center bg-white/5 px-2 py-0.5 rounded-full border border-white/10">
@@ -111,14 +111,14 @@ export const WuwaEchoModal = ({ echo, isOpen, onClose, onShowItemDetail, onSelec
             <div className="flex gap-8 border-b border-white/5 shrink-0 px-2">
               <button 
                 onClick={() => setActiveTab('ability')} 
-                className={`pb-4 text-xs font-black tracking-widest transition relative ${activeTab === 'ability' ? 'text-brand-accent' : 'text-gray-400 hover:text-gray-300'}`}
+                className={`pb-4 text-xs font-black  transition relative ${activeTab === 'ability' ? 'text-brand-accent' : 'text-gray-400 hover:text-gray-300'}`}
               >
                 ECHO ABILITY
                 {activeTab === 'ability' && <div className="absolute bottom-0 left-0 w-full h-0.5 bg-brand-accent animate-in fade-in slide-in-from-left-2" />}
               </button>
               <button 
                 onClick={() => setActiveTab('enemy')} 
-                className={`pb-4 text-xs font-black tracking-widest transition relative ${activeTab === 'enemy' ? 'text-brand-accent' : 'text-gray-400 hover:text-gray-300'}`}
+                className={`pb-4 text-xs font-black  transition relative ${activeTab === 'enemy' ? 'text-brand-accent' : 'text-gray-400 hover:text-gray-300'}`}
               >
                 ENEMY INTEL
                 {activeTab === 'enemy' && <div className="absolute bottom-0 left-0 w-full h-0.5 bg-brand-accent animate-in fade-in slide-in-from-left-2" />}
@@ -147,7 +147,7 @@ export const WuwaEchoModal = ({ echo, isOpen, onClose, onShowItemDetail, onSelec
   
                 {/* 어빌리티 원문 설명 */}
                 <section className="space-y-4">
-                  <h4 className="text-xs font-black text-gray-400 uppercase tracking-[0.3em] flex items-center gap-2">
+                  <h4 className="text-xs font-black text-gray-400 uppercase flex items-center gap-2">
                     <Zap size={14} className="text-brand-accent"/> Ability Description
                   </h4>
                   <div className="bg-white/5 p-6 md:p-8 rounded-3xl border border-white/5 shadow-inner">
@@ -159,7 +159,7 @@ export const WuwaEchoModal = ({ echo, isOpen, onClose, onShowItemDetail, onSelec
 
                 {/* 소나타 세트 효과 상세 (툴팁 대신 하단 배치) */}
                 <section className="space-y-6 pt-4 border-t border-white/5">
-                  <h4 className="text-xs font-black text-gray-400 uppercase tracking-[0.3em] flex items-center gap-2">
+                  <h4 className="text-xs font-black text-gray-400 uppercase flex items-center gap-2">
                     <Shield size={14} className="text-brand-accent"/> Sonata Synergy Effects
                   </h4>
                   <div className="space-y-4">

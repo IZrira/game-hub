@@ -739,7 +739,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
               {favorites.length > 0 && (
                 <section>
                   <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-xs font-black text-yellow-500 uppercase tracking-[0.3em] flex items-center gap-2">
+                    <h3 className="text-xs font-black text-yellow-500 uppercase flex items-center gap-2">
                       <Star size={14} className="fill-yellow-500" /> {t('My Favorites')}
                     </h3>
                     <button
@@ -768,7 +768,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
               {recentSearches.length > 0 && (
                 <section>
                   <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-xs font-black text-gray-400 uppercase tracking-[0.3em]">{t('Recent Searches')}</h3>
+                    <h3 className="text-xs font-black text-gray-400 uppercase ">{t('Recent Searches')}</h3>
                     <button
                       onClick={() => { setRecentSearches([]); localStorage.removeItem('recent_searches'); }}
                       className="text-xs font-bold text-gray-400 hover:text-white transition-colors"
@@ -793,7 +793,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
 
               {/* 인기 검색어 */}
               <section>
-                <h3 className="text-xs font-black text-brand-primary-text uppercase tracking-[0.3em] mb-3 flex items-center gap-2">
+                <h3 className="text-xs font-black text-brand-primary-text uppercase mb-3 flex items-center gap-2">
                   <Sparkles size={14} /> {activeTab === 'all' ? t('Trending Keywords') : `${currentTabConfig?.gameName} 인기 키워드`}
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -830,14 +830,14 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
                   onClick={() => handleNavigate('/gallery/aniimo/characters')}
                   className="p-4 bg-white/5 rounded-2xl border border-white/5 hover:border-brand-primary transition cursor-pointer group"
                 >
-                  <p className="text-xs font-black text-amber-400 mb-1 uppercase tracking-widest">ANIIMO</p>
+                  <p className="text-xs font-black text-amber-400 mb-1 uppercase ">ANIIMO</p>
                   <p className="text-xs font-bold text-gray-300 group-hover:text-white transition-colors">아니모 전체 도감 둘러보기</p>
                 </button>
                 <button
                   onClick={() => handleNavigate('/gallery/hsr')}
                   className="p-4 bg-white/5 rounded-2xl border border-white/5 hover:border-brand-primary transition cursor-pointer group"
                 >
-                  <p className="text-xs font-black text-purple-400 mb-1 uppercase tracking-widest">HONKAI: STAR RAIL</p>
+                  <p className="text-xs font-black text-purple-400 mb-1 uppercase ">HONKAI: STAR RAIL</p>
                   <p className="text-xs font-bold text-gray-300 group-hover:text-white transition-colors">스타레일 아카이브 바로가기</p>
                 </button>
               </div>
@@ -861,7 +861,7 @@ const ResultSection = ({ title, icon, items, onNavigate, query }: any) => {
   if (!items || items.length === 0) return null;
   return (
     <div className="space-y-3">
-      <h3 className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-gray-400 px-1">
+      <h3 className="flex items-center gap-2 text-xs font-black uppercase text-gray-400 px-1">
         {icon} {title} <span className="text-brand-primary-text">({items.length})</span>
       </h3>
       <div className="grid grid-cols-1 gap-2.5">
@@ -908,7 +908,7 @@ const SearchResultItem = ({
           </span>
         </div>
         {/* 데이터 타입 뱃지 */}
-        <span className="text-xs font-bold text-gray-400 uppercase tracking-widest bg-white/5 px-2 py-0.5 rounded-md border border-white/5 shrink-0 group-hover:border-brand-primary/30 transition-colors">
+        <span className="text-xs font-bold text-gray-400 uppercase bg-white/5 px-2 py-0.5 rounded-md border border-white/5 shrink-0 group-hover:border-brand-primary/30 transition-colors">
           {item.type}
         </span>
       </div>

@@ -1002,12 +1002,12 @@ const CharacterDetailNTE: React.FC = () => {
             <div className="mt-4 flex flex-col sm:flex-row justify-between items-center gap-4">
               <button
                 onClick={() => setIsFeedbackModalOpen(true)}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-gray-400 hover:text-white hover:bg-white/10 hover:border-brand-primary/50 transition uppercase tracking-widest"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-gray-400 hover:text-white hover:bg-white/10 hover:border-brand-primary/50 transition uppercase "
               >
                 <MessageSquareWarning size={14} />
                 {t('데이터 오류 제보')}
               </button>
-              <p className="text-[11px] font-bold text-gray-400 tracking-wider uppercase">
+              <p className="text-[11px] font-bold text-gray-400 uppercase">
                 {t('최종 업데이트')} : {lastUpdatedDate} (v{char.releaseVersion || '1.0'})
               </p>
             </div>
@@ -1063,7 +1063,7 @@ const MetadataCard: React.FC<{
 
 const StatCard: React.FC<{ label: string; value: string | number }> = ({ label, value }) => (
   <div className="space-y-4 group">
-    <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest group-hover:text-gray-400 transition-colors">{label}</div>
+    <div className="text-[11px] font-black text-gray-400 uppercase group-hover:text-gray-400 transition-colors">{label}</div>
     <div className="text-3xl font-black tabular-nums text-white group-hover:text-brand-accent transition">{value}</div>
   </div>
 );

@@ -108,7 +108,7 @@ export const WwRecommendedResonatorsSection: React.FC<WwRecommendedResonatorsSec
       <div className="flex items-center justify-between border-b border-white/5 pb-3">
         <div className="flex items-center gap-3">
           <Users size={18} style={{ color: readableTextColor(theme.primary) }} />
-          <h3 className="text-base font-black uppercase tracking-widest text-white">
+          <h3 className="text-base font-black uppercase text-white">
             추천 착용 공명자 ({resonators.length})
           </h3>
         </div>

@@ -658,7 +658,7 @@ const CharacterDetail: React.FC = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-transparent" />
               <div className="absolute bottom-8 left-8 right-8 space-y-2">
-                <div className="text-xs font-black uppercase tracking-widest text-gray-300">{summaryWeapon} | {summaryAttribute}</div>
+                <div className="text-xs font-black uppercase text-gray-300">{summaryWeapon} | {summaryAttribute}</div>
                 <h1 className="text-3xl md:text-5xl font-black text-white tracking-tighter leading-tight drop-shadow-lg">{summaryName}</h1>
                 {summaryChar.rarity ? (
                   <div className="flex gap-1" role="img" aria-label={`${summaryChar.rarity}${t('성')}`}>
@@ -1020,7 +1020,7 @@ const CharacterDetail: React.FC = () => {
           </div>
           {char && (
             <div className="mt-4 flex justify-end">
-              <p className="text-[11px] font-bold text-gray-400 tracking-wider uppercase">
+              <p className="text-[11px] font-bold text-gray-400 uppercase">
                 {t('최종 업데이트')} : {lastUpdatedDate} (v{char.releaseVersion || '1.0'})
               </p>
             </div>
@@ -1063,7 +1063,7 @@ const MetadataCard: React.FC<{
 
 const StatCard: React.FC<{ label: string; value: string | number }> = ({ label, value }) => (
   <div className="space-y-4 group">
-    <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest group-hover:text-gray-400 transition-colors">{label}</div>
+    <div className="text-[11px] font-black text-gray-400 uppercase group-hover:text-gray-400 transition-colors">{label}</div>
     <div className="text-3xl font-black tabular-nums text-white group-hover:text-brand-accent transition">{value}</div>
   </div>
 );

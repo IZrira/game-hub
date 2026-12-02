@@ -81,7 +81,7 @@ describe('region-local Aniimo numbers', () => {
     const comparison = screen.getByRole('table');
     expect(within(comparison).getByText(legacy.name)).toBeTruthy();
     expect(within(comparison).getByText('쉘코랄')).toBeTruthy();
-    fireEvent.click(within(screen.getByRole('group', { name: '도감 지역 선택' })).getByRole('button', { name: '웨이브 군도' }));
+    fireEvent.click(within(screen.getByRole('group', { name: '지역' })).getByRole('button', { name: '웨이브 군도' }));
     const filtered = within(screen.getByRole('region', { name: '애니모 전체 도감' })).getAllByRole('article');
     expect(filtered).toHaveLength(1);
     expect(within(filtered[0]).getByRole('heading', { name: '쉘코랄' })).toBeTruthy();

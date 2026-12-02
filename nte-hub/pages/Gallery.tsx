@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import ListSummary from '../../common-hub/components/ListSummary';
 import FilterChips, { countBy } from '../../common-hub/components/FilterChips';
 import { resolveGalleryMenu } from '../../common-hub/utils/galleryMenu';
 import { useNavigate, useSearchParams, Link } from 'react-router';
@@ -62,7 +63,7 @@ const GalleryNTE: React.FC = () => {
   }, [searchParams]);
 
   const updateFilterParams = (key: string, value: string) => {
-    const newParams = new URLSearchParams(searchParams);
+    const newParams = new URLSearchParams(window.location.search);
     if (value === '전체') newParams.delete(key);
     else newParams.set(key, value);
     setSearchParams(newParams);
@@ -300,7 +301,7 @@ const GalleryNTE: React.FC = () => {
                           <span className={`${cat.color}`}>
                             <Icon size={18} />
                           </span>
-                          <span className="text-xs font-black uppercase tracking-widest text-gray-400">{cat.stat}</span>
+                          <span className="text-xs font-black uppercase text-gray-400">{cat.stat}</span>
                         </div>
                         <h3 className="mt-2 text-base font-black text-white group-hover:text-sky-400 transition-colors">{cat.title}</h3>
                         <p className="mt-2 text-xs leading-5 text-gray-400">{cat.description}</p>
@@ -318,6 +319,7 @@ const GalleryNTE: React.FC = () => {
             <div className="space-y-6">
               <div className="space-y-4 border-b border-white/5 pb-5">
                 <h2 className="text-2xl font-black">{t("캐릭터 도감")}</h2>
+                <ListSummary shown={filteredCharacters.length} total={facetCharacters.length} unit="명" onReset={() => { setSearchQuery(''); setSearchParams({ menu: activeMenu }); }} />
                 <div className="space-y-3">
                   <div className="relative w-full max-w-md">
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" size={16} />
@@ -337,6 +339,7 @@ const GalleryNTE: React.FC = () => {
             <div className="space-y-6">
               <div className="space-y-4 border-b border-white/5 pb-5">
                 <h2 className="text-2xl font-black">{t("아크 도감")}</h2>
+                <ListSummary shown={filteredLightCones.length} total={facetArcs.length} unit="개" onReset={() => { setSearchQuery(''); setSearchParams({ menu: activeMenu }); }} />
                 <div className="space-y-3">
                   <div className="relative w-full max-w-md">
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" size={16} />
@@ -382,7 +385,7 @@ const GalleryNTE: React.FC = () => {
               <section className={`${DESIGN_CONCEPT.EFFECTS.GLASS} p-5 sm:p-8 md:p-10 relative z-20`} style={{ borderRadius: DESIGN_CONCEPT.ROUNDING.MODAL }}>
                 <div className="flex flex-col gap-2 mb-6">
                   <span className="text-xs font-black text-violet-400">콘솔 도감</span>
-                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tighter uppercase">콘솔 카트리지</h2>
+                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tighter ">콘솔 카트리지</h2>
                   <p className="max-w-2xl text-sm leading-6 text-gray-400">카트리지 이름, 세트 효과와 콘솔 배치에 필요한 블록 구성을 한 화면에서 비교할 수 있습니다.</p>
                 </div>
                 <div className="flex flex-col xl:flex-row gap-4 items-start xl:items-center">
@@ -480,7 +483,7 @@ const GalleryNTE: React.FC = () => {
               <section className={`${DESIGN_CONCEPT.EFFECTS.GLASS} p-5 sm:p-8 md:p-10 relative z-20`} style={{ borderRadius: DESIGN_CONCEPT.ROUNDING.MODAL }}>
                 <div className="flex flex-col gap-2 mb-6">
                   <span className="text-xs font-black text-emerald-400">이동 수단 도감</span>
-                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tighter uppercase">이동 수단 도감</h2>
+                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tighter ">이동 수단 도감</h2>
                   <p className="max-w-2xl text-sm leading-6 text-gray-400">종류별 설명과 최고 속도, 가속, 내구도, 획득 방법을 비교할 수 있습니다.</p>
                 </div>
                 <div className="flex flex-col xl:flex-row gap-4 items-start xl:items-center">
@@ -544,7 +547,7 @@ const GalleryNTE: React.FC = () => {
                         ) : (
                           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-gray-500">
                             <CarFront size={36} strokeWidth={1.5} />
-                            <span className="text-xs font-black tracking-wider">이미지 준비 중</span>
+                            <span className="text-xs font-black ">이미지 준비 중</span>
                           </div>
                         )}
                       </div>
@@ -564,17 +567,17 @@ const GalleryNTE: React.FC = () => {
                     <dl className="grid grid-cols-3 border-y border-white/5 bg-black/20">
                       <div className="flex flex-col items-center gap-1 border-r border-white/5 px-2 py-4 text-center">
                         <Gauge size={16} className="text-sky-400" />
-                        <dt className="text-[11px] font-black uppercase tracking-wider text-gray-500">최고 속도</dt>
+                        <dt className="text-[11px] font-black text-gray-500">최고 속도</dt>
                         <dd className="text-sm font-black text-white">{vehicle.topSpeed === null ? '미공개' : `${vehicle.topSpeed} km/h`}</dd>
                       </div>
                       <div className="flex flex-col items-center gap-1 border-r border-white/5 px-2 py-4 text-center">
                         <Timer size={16} className="text-amber-400" />
-                        <dt className="text-[11px] font-black uppercase tracking-wider text-gray-500">가속</dt>
+                        <dt className="text-[11px] font-black text-gray-500">가속</dt>
                         <dd className="text-sm font-black text-white">{vehicle.acceleration ?? '미공개'}</dd>
                       </div>
                       <div className="flex flex-col items-center gap-1 px-2 py-4 text-center">
                         <Wrench size={16} className="text-violet-400" />
-                        <dt className="text-[11px] font-black uppercase tracking-wider text-gray-500">내구도</dt>
+                        <dt className="text-[11px] font-black text-gray-500">내구도</dt>
                         <dd className="text-sm font-black text-white">{vehicle.durability?.toLocaleString('ko-KR') ?? '미공개'}</dd>
                       </div>
                     </dl>
@@ -584,7 +587,7 @@ const GalleryNTE: React.FC = () => {
                     <div className="flex items-start gap-3 p-5 sm:px-6">
                       <MapPin size={16} className="mt-0.5 shrink-0 text-emerald-400" />
                       <div>
-                        <p className="text-[11px] font-black uppercase tracking-wider text-gray-500">획득 방법</p>
+                        <p className="text-[11px] font-black text-gray-500">획득 방법</p>
                         <p className="mt-1 text-base leading-7 text-gray-200">{vehicle.acquisition}</p>
                       </div>
                     </div>
@@ -622,7 +625,7 @@ const GalleryNTE: React.FC = () => {
           ) : (
             <div className="py-20 text-center space-y-4 bg-white/[0.02] rounded-3xl border border-white/5">
               <Book className="mx-auto text-gray-400 opacity-20" size={48} />
-              <p className="text-gray-500 font-bold italic uppercase tracking-widest">{t('준비 중인 페이지입니다.')}</p>
+              <p className="text-gray-500 font-bold italic ">{t('준비 중인 페이지입니다.')}</p>
             </div>
           )}
         </main>

@@ -122,7 +122,7 @@ export const AniimoEvolutionTree: React.FC<AniimoEvolutionTreeProps> = ({
                         }`}
                       >
                         {isCurrentChar && (
-                          <div className="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-violet-500 text-[11px] font-black text-black tracking-wider uppercase">
+                          <div className="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-violet-500 text-[11px] font-black text-black uppercase">
                             현재 선택
                           </div>
                         )}
@@ -148,7 +148,7 @@ export const AniimoEvolutionTree: React.FC<AniimoEvolutionTreeProps> = ({
                             )}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <span className="text-[11px] font-bold text-gray-500 tracking-wider">
+                            <span className="text-[11px] font-bold text-gray-500 ">
                               {node.number ? `NO.${node.number}` : '공식 정보 미제공'}
                             </span>
                             <h4 className={`text-sm font-black truncate transition-colors ${

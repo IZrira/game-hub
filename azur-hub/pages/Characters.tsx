@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import SharedFilterChips from '../../common-hub/components/FilterChips';
 import { Link, useSearchParams } from 'react-router';
 import { Search } from 'lucide-react';
 import SEO from '../../common-hub/components/SEO';
@@ -7,17 +8,14 @@ import PageHeader from '../../common-hub/components/PageHeader';
 import { AzurShell } from '../components/AzurNavigation';
 import { AZUR_CHARACTERS, AZUR_ELEMENTS, AZUR_JOBS, azurCharacterPath, azurElementIcon, azurJobIcon, azurPortrait, isFilled } from '../utils/azurData';
 
-const FilterRow: React.FC<{ label: string; param: string; values: readonly string[]; icon?: (value: string) => string; current: string; onPick: (param: string, value: string) => void }> = ({ label, param, values, icon, current, onPick }) => <div className="grid gap-2 border-b border-white/5 py-3 sm:grid-cols-[72px_minmax(0,1fr)] sm:items-center">
-  <span className="text-sm font-bold text-gray-400">{label}</span>
-  <div className="flex flex-wrap gap-2" role="group" aria-label={`${label} 필터`}>
-    {['', ...values].map(value => {
-      const active = current === value;
-      return <button key={value || 'all'} type="button" aria-pressed={active} onClick={() => onPick(param, value)} className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 ${active ? 'border-sky-400 bg-sky-400 text-black' : 'border-white/10 text-gray-300 hover:border-white/25 hover:text-white'}`}>
-        {value && icon && <img src={icon(value)} alt="" width={20} height={20} referrerPolicy="no-referrer" />}{value || '전체'}
-      </button>;
-    })}
-  </div>
-</div>;
+// 공용 칩 필터를 쓴다. 이 화면은 빈 값('')을 "전체"로 쓴다.
+const FilterRow: React.FC<{ label: string; param: string; values: readonly string[]; icon?: (value: string) => string; current: string; onPick: (param: string, value: string) => void }> = ({ label, param, values, icon, current, onPick }) => <SharedFilterChips
+  label={label}
+  options={[...values]}
+  value={current || '전체'}
+  onChange={next => onPick(param, next === '전체' ? '' : next)}
+  renderOption={icon ? value => <><img src={icon(value)} alt="" width={18} height={18} referrerPolicy="no-referrer" />{value}</> : undefined}
+/>;
 
 /** 일러스트가 아직 없는 캐릭터는 이름 첫 글자를 보여 준다. */
 const Portrait: React.FC<{ name: string; eager: boolean }> = ({ name, eager }) => {

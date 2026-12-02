@@ -50,7 +50,7 @@ const BlogList: React.FC = () => {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute top-4 left-4 z-20">
-                    <span className="px-3 py-1 bg-black/60 backdrop-blur-md rounded-full text-xs font-black text-brand-primary-text uppercase tracking-widest border border-white/10">
+                    <span className="px-3 py-1 bg-black/60 backdrop-blur-md rounded-full text-xs font-black text-brand-primary-text uppercase border border-white/10">
                       {post.category}
                     </span>
                   </div>
@@ -67,7 +67,7 @@ const BlogList: React.FC = () => {
                 </p>
                 
                 <div className="flex items-center justify-between pt-6 border-t border-white/5 mt-auto">
-                  <div className="flex items-center gap-4 text-[11px] font-bold text-gray-400 uppercase tracking-widest">
+                  <div className="flex items-center gap-4 text-[11px] font-bold text-gray-400 uppercase ">
                     <span className="flex items-center gap-1.5"><Clock size={14} /> {post.date}</span>
                     <span className="flex items-center gap-1.5"><User size={14} /> {post.author}</span>
                   </div>

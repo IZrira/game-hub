@@ -199,7 +199,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
             {/* Integrated Info Overlay (Bottom-Left) */}
             <div className="absolute bottom-8 left-8 right-8 space-y-4">
               <div className="space-y-1">
-                <div className="flex items-center gap-2 text-brand-primary-text font-black uppercase text-xs tracking-widest opacity-80" style={{ color: readableTextColor(theme.primary) }}>
+                <div className="flex items-center gap-2 text-brand-primary-text font-black uppercase text-xs opacity-80" style={{ color: readableTextColor(theme.primary) }}>
                   {t('운명의 길')} : {t(lc.path || '')}
                 </div>
                 <h1 className="text-3xl md:text-5xl font-black text-white tracking-tighter leading-tight drop-shadow-lg">
@@ -214,7 +214,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
                   ))}
                 </div>
                 {lc.releaseVersion && (
-                  <div className="text-gray-400 font-bold tracking-widest text-[11px] uppercase italic opacity-40 px-2 py-1 border border-white/10 rounded-lg">
+                  <div className="text-gray-400 font-bold text-[11px] uppercase italic opacity-40 px-2 py-1 border border-white/10 rounded-lg">
                     Ver {lc.releaseVersion}
                   </div>
                 )}
@@ -235,7 +235,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
                   <div className="flex justify-between items-end">
                     <div className="flex items-center gap-2">
                       <span className="text-xl font-black italic opacity-20" style={{ color: readableTextColor(theme.primary) }}>01</span>
-                      <h2 className="text-[11px] font-black uppercase tracking-widest text-gray-400">{t('레벨')}</h2>
+                      <h2 className="text-[11px] font-black text-gray-400">{t('레벨')}</h2>
                     </div>
                   </div>
                   <div className="relative pt-6">
@@ -257,7 +257,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
                       className="range-slider w-full"
                       style={{ color: readableTextColor(theme.primary) }}
                     />
-                    <div className="flex justify-between text-[11px] font-black uppercase tracking-widest text-gray-400 px-0.5 mt-1.5">
+                    <div className="flex justify-between text-[11px] font-black uppercase text-gray-400 px-0.5 mt-1.5">
                       <span>1</span>
                       <span>80</span>
                     </div>
@@ -269,7 +269,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
                   <div className="flex justify-between items-end">
                     <div className="flex items-center gap-2">
                       <span className="text-xl font-black italic opacity-20" style={{ color: readableTextColor(theme.primary) }}>02</span>
-                      <h2 className="text-[11px] font-black uppercase tracking-widest text-gray-400">{t('중첩')}</h2>
+                      <h2 className="text-[11px] font-black text-gray-400">{t('중첩')}</h2>
                     </div>
                   </div>
                   <div className="relative pt-6">
@@ -289,7 +289,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
                       className="range-slider w-full"
                       style={{ color: readableTextColor(theme.primary) }}
                     />
-                    <div className="flex justify-between text-[11px] font-black uppercase tracking-widest text-gray-400 px-0.5 mt-1.5">
+                    <div className="flex justify-between text-[11px] font-black uppercase text-gray-400 px-0.5 mt-1.5">
                       <span>1</span>
                       <span>5</span>
                     </div>
@@ -300,15 +300,15 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
               {/* Stats Row */}
               <div className="grid grid-cols-3 gap-4 bg-white/5 p-6 rounded-2xl border border-white/5">
                 <div className="space-y-0.5">
-                  <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest">{t('기초 HP')}</div>
+                  <div className="text-[11px] font-black text-gray-400 ">{t('기초 HP')}</div>
                   <div className="text-xl font-black tabular-nums tracking-tighter italic">{currentStats.hp}</div>
                 </div>
                 <div className="space-y-0.5 border-x border-white/5 px-4">
-                  <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest">{t('기초 공격력')}</div>
+                  <div className="text-[11px] font-black text-gray-400 ">{t('기초 공격력')}</div>
                   <div className="text-xl font-black tabular-nums tracking-tighter italic">{currentStats.atk}</div>
                 </div>
                 <div className="space-y-0.5">
-                  <div className="text-[11px] font-black text-gray-400 uppercase tracking-widest">{t('기초 방어력')}</div>
+                  <div className="text-[11px] font-black text-gray-400 ">{t('기초 방어력')}</div>
                   <div className="text-xl font-black tabular-nums tracking-tighter italic">{currentStats.def}</div>
                 </div>
               </div>
@@ -335,7 +335,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
                   <span className="text-3xl font-black italic opacity-10" style={{ color: readableTextColor(theme.primary) }}>04</span>
                   <div className="flex items-center gap-2">
                     <Package size={16} style={{ color: readableTextColor(theme.primary) }} />
-                    <h3 className="text-lg font-black uppercase tracking-widest text-gray-400">
+                    <h3 className="text-lg font-black uppercase text-gray-400">
                       Lv. {LEVEL_STEPS[levelIdx]} {t('필요 재료')}
                     </h3>
                   </div>
@@ -374,7 +374,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
             >
               <div className="flex items-center gap-6">
                 <span className="text-4xl font-black italic opacity-10" style={{ color: readableTextColor(theme.primary) }}>05</span>
-                <h2 className="text-xl font-black uppercase tracking-widest text-gray-400 group-hover/story:text-white transition-colors">{t('스토리')}</h2>
+                <h2 className="text-xl font-black text-gray-400 group-hover/story:text-white transition-colors">{t('스토리')}</h2>
               </div>
               <div className={`p-3 rounded-full bg-white/5 border border-white/10 transition-transform duration-500 ${isStoryOpen ? 'rotate-180 bg-brand-primary/20 border-brand-primary/20' : ''}`} style={isStoryOpen ? { color: readableTextColor(theme.primary) } : {}}>
                 {isStoryOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
@@ -409,7 +409,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
           </div>
           {lc && (
             <div className="mt-4 flex justify-end">
-              <p className="text-[11px] font-bold text-gray-400 tracking-wider uppercase">
+              <p className="text-[11px] font-bold text-gray-400 uppercase">
                 {t('최종 업데이트')} : {lastUpdatedDate} (v{lc.releaseVersion || '1.0'})
               </p>
             </div>

@@ -108,7 +108,7 @@ export const HsrRecommendedCharactersSection: React.FC<HsrRecommendedCharactersS
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Users size={18} style={{ color: readableTextColor(theme.primary) }} />
-          <h3 className="text-base font-black uppercase tracking-widest text-white">
+          <h3 className="text-base font-black uppercase text-white">
             추천 착용 캐릭터 ({characters.length})
           </h3>
         </div>

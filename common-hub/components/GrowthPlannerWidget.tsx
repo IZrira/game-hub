@@ -165,7 +165,7 @@ export const GrowthPlannerWidget: React.FC<GrowthPlannerWidgetProps> = ({ game, 
 
         <button
           onClick={() => setIsAdding(!isAdding)}
-          className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-primary hover:bg-brand-primary/80 text-white text-xs font-black uppercase tracking-wider transition active:scale-95 shadow-lg shadow-brand-primary/20"
+          className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-primary hover:bg-brand-primary/80 text-white text-xs font-black uppercase transition active:scale-95 shadow-lg shadow-brand-primary/20"
         >
           <Plus size={16} />
           <span>{isAdding ? t('접기') : t('목표 캐릭터 추가')}</span>

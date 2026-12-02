@@ -109,7 +109,7 @@ export const CharacterPremiumCard = ({ char, index = 0 }: { char: any, index?: n
         <div className="flex justify-between items-end">
           <div>
             <p className="text-white font-bold text-sm leading-none mb-1 drop-shadow-md">{t(char.name || '')}</p>
-            <p className="text-xs text-gray-400 uppercase tracking-wider">{t(char.attribute || '')}</p>
+            <p className="text-xs text-gray-400 uppercase ">{t(char.attribute || '')}</p>
           </div>
           {gameId === 'nte' ? (
             <span className={`text-xs font-black px-1.5 py-0.5 rounded ${char.rarity === 5 ? 'bg-yellow-500/20 text-yellow-500' : char.rarity === 4 ? 'bg-purple-500/20 text-purple-400' : 'bg-blue-500/20 text-blue-400'}`}>
@@ -345,7 +345,7 @@ export const GuidePremiumCard = ({ char, guide }: { char: any, guide: any }) => 
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
       <div className="absolute bottom-0 left-0 p-4 w-full">
         <p className="text-white font-black text-lg leading-none mb-1 group-hover:text-brand-accent transition-colors">{t(char.name)} {t('공략')}</p>
-        <p className="text-xs text-gray-400 uppercase tracking-widest">{guide.patchVersion || 'Latest'} {t('업데이트됨')}</p>
+        <p className="text-xs text-gray-400 ">{guide.patchVersion || 'Latest'} {t('업데이트됨')}</p>
       </div>
     </Link>
   );

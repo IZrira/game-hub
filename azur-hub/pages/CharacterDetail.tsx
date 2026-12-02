@@ -138,7 +138,7 @@ const CharacterDetailAzur: React.FC = () => {
       <CharacterDetailLayout accent={AZUR_ACCENT} art={art} heading={heading} profile={profileContent} sections={sections} heroRef={cardRef}>
         {ready && <div className="mt-6 space-y-6">
           <div className="flex flex-col items-center gap-4 sm:flex-row">
-            <button type="button" onClick={() => setIsFeedbackOpen(true)} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-widest text-gray-400 transition hover:border-sky-400/50 hover:bg-white/10 hover:text-white">
+            <button type="button" onClick={() => setIsFeedbackOpen(true)} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold uppercase text-gray-400 transition hover:border-sky-400/50 hover:bg-white/10 hover:text-white">
               <MessageSquareWarning size={14} />데이터 오류 제보
             </button>
           </div>

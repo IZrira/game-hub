@@ -68,7 +68,7 @@ const Detail: React.FC = () => {
       <div className="bg-brand-dark/30 py-10 m-0">
         <div className="max-w-4xl mx-auto px-4">
           <div className="flex gap-2 mb-6">
-             <span className="bg-brand-primary/20 text-brand-accent px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider">
+             <span className="bg-brand-primary/20 text-brand-accent px-3 py-1 rounded-full text-xs font-black uppercase ">
                {post.category}
              </span>
              {post.keywords.map(kw => (
@@ -87,7 +87,7 @@ const Detail: React.FC = () => {
               </div>
               <div className="flex flex-col">
                 <span className="text-brand-light font-bold text-xs uppercase tracking-tight">{post.author}</span>
-                <span className="text-xs text-gray-400 font-bold uppercase tracking-widest">{post.date}</span>
+                <span className="text-xs text-gray-400 font-bold uppercase ">{post.date}</span>
               </div>
             </div>
           </div>
@@ -110,25 +110,25 @@ const Detail: React.FC = () => {
 
           <div className="mt-12 p-8 rounded-2xl bg-white/5 border border-white/10">
             <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-black text-gray-400 uppercase tracking-widest">{t('공략 데이터 복사')}</span>
+              <span className="text-xs font-black text-gray-400 ">{t('공략 데이터 복사')}</span>
               <button 
                 onClick={() => handleCopy('SUNDAYGIFT2024')} 
                 className="flex items-center gap-2 text-brand-accent hover:text-white transition-colors"
               >
                 {copied ? <Check size={18} className="text-green-500" /> : <Copy size={18} />}
-                <span className="text-xs font-black uppercase tracking-widest">{copied ? t('복사됨!') : t('코드 복사')}</span>
+                <span className="text-xs font-black ">{copied ? t('복사됨!') : t('코드 복사')}</span>
               </button>
             </div>
-            <code className="block bg-brand-dark p-4 rounded-xl text-brand-light font-mono text-center text-xl tracking-widest border border-brand-primary/30 shadow-inner">
+            <code className="block bg-brand-dark p-4 rounded-xl text-brand-light font-mono text-center text-xl border border-brand-primary/30 shadow-inner">
               SUNDAYGIFT2024
             </code>
           </div>
 
           <div className="mt-16 flex items-center justify-center gap-4 border-t border-white/5 pt-8">
-            <button className="flex items-center gap-2 px-8 py-2.5 rounded-full bg-white/5 hover:bg-white/10 text-xs font-black uppercase tracking-widest text-white transition hover:scale-105 active:scale-95">
+            <button className="flex items-center gap-2 px-8 py-2.5 rounded-full bg-white/5 hover:bg-white/10 text-xs font-black uppercase text-white transition hover:scale-105 active:scale-95">
               <Bookmark size={16} /> {t('저장하기')}
             </button>
-            <button className="flex items-center gap-2 px-8 py-2.5 rounded-full bg-brand-primary/20 hover:bg-brand-primary/30 text-xs font-black uppercase tracking-widest text-brand-accent transition hover:scale-105 active:scale-95">
+            <button className="flex items-center gap-2 px-8 py-2.5 rounded-full bg-brand-primary/20 hover:bg-brand-primary/30 text-xs font-black uppercase text-brand-accent transition hover:scale-105 active:scale-95">
               <Share2 size={16} /> {t('공유하기')}
             </button>
           </div>

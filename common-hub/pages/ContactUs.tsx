@@ -36,7 +36,7 @@ const ContactUs: React.FC = () => {
                 <Mail size={48} className="text-gray-300" />
               </div>
               <div className="text-center md:text-left">
-                <h3 className="text-sm font-black uppercase tracking-widest text-brand-primary-text mb-2">공식 이메일</h3>
+                <h3 className="text-sm font-black text-brand-primary-text mb-2">공식 이메일</h3>
                 <a href="mailto:rira.game.hub@gmail.com" className="text-2xl md:text-3xl font-bold hover:text-brand-accent transition-colors">
                   rira.game.hub@gmail.com
                 </a>

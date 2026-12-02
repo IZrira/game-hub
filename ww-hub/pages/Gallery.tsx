@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import ListSummary from '../../common-hub/components/ListSummary';
 import FilterChips, { countBy } from '../../common-hub/components/FilterChips';
 import { resolveGalleryMenu } from '../../common-hub/utils/galleryMenu';
 import { useNavigate, useParams, Link, useSearchParams } from 'react-router';
@@ -66,7 +67,7 @@ const GalleryWW: React.FC = () => {
   }, [searchParams]);
 
   const updateFilterParams = (key: string, value: string) => {
-    const newParams = new URLSearchParams(searchParams);
+    const newParams = new URLSearchParams(window.location.search);
     if (value === '전체') {
       newParams.delete(key);
     } else {
@@ -89,13 +90,13 @@ const GalleryWW: React.FC = () => {
     const timer = setTimeout(() => {
       setDebouncedSearchQuery(searchQuery);
       
-      const newParams = new URLSearchParams(searchParams);
-      if (searchQuery) {
-        newParams.set('search', searchQuery);
-      } else {
-        newParams.delete('search');
-      }
-      setSearchParams(newParams, { replace: true });
+      // 실행 순간의 실제 주소를 기준으로 검색어만 바꾼다. 라우터가 넘기는 값은 늦을 수 있어 그사이 지운 필터를 되살린다.
+      setSearchParams(() => {
+        const newParams = new URLSearchParams(window.location.search);
+        if (searchQuery) newParams.set('search', searchQuery);
+        else newParams.delete('search');
+        return newParams;
+      }, { replace: true });
     }, 300);
 
     return () => clearTimeout(timer);
@@ -283,7 +284,7 @@ const GalleryWW: React.FC = () => {
                           <span className={`${cat.color}`}>
                             <Icon size={18} />
                           </span>
-                          <span className="text-xs font-black uppercase tracking-widest text-gray-400">{cat.stat}</span>
+                          <span className="text-xs font-black uppercase text-gray-400">{cat.stat}</span>
                         </div>
                         <h3 className="mt-2 text-base font-black text-white group-hover:text-emerald-400 transition-colors">{cat.title}</h3>
                         <p className="mt-2 text-xs leading-5 text-gray-400">{cat.description}</p>
@@ -310,6 +311,7 @@ const GalleryWW: React.FC = () => {
             <div className="space-y-6">
               <div className="space-y-4 border-b border-white/5 pb-5">
                 <h2 className="text-2xl font-black">{t("캐릭터 도감")}</h2>
+                <ListSummary shown={filteredCharacters.length} total={facetCharacters.length} unit="명" onReset={() => { setSearchQuery(''); setSearchParams({ menu: activeMenu }); }} />
                 <div className="space-y-3">
                   <div className="relative w-full max-w-md">
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" size={16} />
@@ -331,6 +333,7 @@ const GalleryWW: React.FC = () => {
             <div className="space-y-6">
               <div className="space-y-4 border-b border-white/5 pb-5">
                 <h2 className="text-2xl font-black">{t("무기 도감")}</h2>
+                <ListSummary shown={filteredLightCones.length} total={facetWeapons.length} unit="개" onReset={() => { setSearchQuery(''); setSearchParams({ menu: activeMenu }); }} />
                 <div className="space-y-3">
                   <div className="relative w-full max-w-md">
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
@@ -433,7 +436,7 @@ const GalleryWW: React.FC = () => {
                     return (
                       <div className="col-span-full py-20 text-center space-y-4 bg-white/[0.02] rounded-3xl border border-white/5">
                         <Book className="mx-auto text-gray-400 opacity-20" size={48} />
-                        <p className="text-gray-500 font-bold italic uppercase tracking-widest">{t('준비 중인 공략입니다.')}</p>
+                        <p className="text-gray-500 font-bold italic ">{t('준비 중인 공략입니다.')}</p>
                       </div>
                     );
                   }

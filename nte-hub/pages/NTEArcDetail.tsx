@@ -45,7 +45,7 @@ const NTEArcDetail: React.FC = () => {
   if (!arc) {
     return (
       <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
-        <div className="p-20 text-center text-white font-black uppercase italic opacity-20 tracking-widest text-2xl">
+        <div className="p-20 text-center text-white font-black uppercase italic opacity-20 text-2xl">
           Arc not found. ({targetName})
         </div>
       </div>
@@ -127,7 +127,7 @@ const NTEArcDetail: React.FC = () => {
             {/* 통합 정보 오버레이 */}
             <div className="absolute bottom-8 left-8 right-8 space-y-4">
               <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-black uppercase text-[11px] tracking-widest" style={{ color: readableTextColor(theme.primary) }}>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-black uppercase text-[11px] " style={{ color: readableTextColor(theme.primary) }}>
                   <span>{t('종류')} : {t(arc.type || '결합')}</span>
                 </div>
                 <h1 className="text-3xl md:text-5xl font-black text-white tracking-tighter leading-tight drop-shadow-lg flex items-center gap-4">
@@ -137,7 +137,7 @@ const NTEArcDetail: React.FC = () => {
               
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-xl text-xs font-black uppercase tracking-wider border" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>
+                  <span className="px-3 py-1 rounded-xl text-xs font-black uppercase border" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>
                     {theme.label} {t('등급')}
                   </span>
                   {arc.dedicatedChar && (() => {
@@ -145,7 +145,7 @@ const NTEArcDetail: React.FC = () => {
                     return (
                       <Link 
                         to={`/gallery/nte/character/${encodeURIComponent(charName)}`}
-                        className="px-3 py-1 rounded-xl text-xs font-black uppercase tracking-wider bg-brand-primary/20 text-brand-accent hover:text-white border border-brand-primary/40 flex items-center gap-1 transition hover:scale-105"
+                        className="px-3 py-1 rounded-xl text-xs font-black uppercase bg-brand-primary/20 text-brand-accent hover:text-white border border-brand-primary/40 flex items-center gap-1 transition hover:scale-105"
                       >
                         <User size={12} /> {charName} {t('전용')}
                       </Link>
@@ -168,8 +168,8 @@ const NTEArcDetail: React.FC = () => {
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 rounded-2xl border-2 flex items-center justify-center font-black text-lg shadow-xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>01</div>
                       <div>
-                        <span className="text-xs font-black uppercase tracking-widest text-gray-500">{t('성장 스탯')}</span>
-                        <h2 className="text-2xl font-black uppercase tracking-widest text-white">{t('기초 능력치')}</h2>
+                        <span className="text-xs font-black text-gray-500">{t('성장 스탯')}</span>
+                        <h2 className="text-2xl font-black text-white">{t('기초 능력치')}</h2>
                       </div>
                     </div>
                   </div>
@@ -192,7 +192,7 @@ const NTEArcDetail: React.FC = () => {
                     className="range-slider w-full"
                     style={{ color: readableTextColor(theme.primary) }}
                   />
-                  <div className="flex justify-between text-xs font-black uppercase tracking-widest text-gray-400 px-0.5 mt-2">
+                  <div className="flex justify-between text-xs font-black uppercase text-gray-400 px-0.5 mt-2">
                     {LEVEL_STEPS.map((lv, i) => (
                       <span key={i} className={i === levelIdx ? 'text-white font-bold' : ''}>Lv.{lv}</span>
                     ))}
@@ -205,7 +205,7 @@ const NTEArcDetail: React.FC = () => {
                 <div className="flex items-center justify-between p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition">
                   <div className="flex items-center gap-3">
                     <div className="w-2 h-6 rounded-full" style={{ backgroundColor: theme.primary, color: textOn(theme.primary) }} />
-                    <span className="text-xs font-black text-gray-400 uppercase tracking-widest">{t('기초 공격력')}</span>
+                    <span className="text-xs font-black text-gray-400 ">{t('기초 공격력')}</span>
                   </div>
                   <div className="text-2xl font-black tabular-nums text-white">{levelStat.atk}</div>
                 </div>
@@ -213,7 +213,7 @@ const NTEArcDetail: React.FC = () => {
                 <div className="flex items-center justify-between p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition">
                   <div className="flex items-center gap-3">
                     <div className="w-2 h-6 rounded-full" style={{ backgroundColor: theme.primary, color: textOn(theme.primary) }} />
-                    <span className="text-xs font-black text-gray-400 uppercase tracking-widest">{t(levelStat.subStatName || '방어력')}</span>
+                    <span className="text-xs font-black text-gray-400 ">{t(levelStat.subStatName || '방어력')}</span>
                   </div>
                   <div className="text-2xl font-black tabular-nums text-brand-accent">{levelStat.subStatValue}</div>
                 </div>
@@ -225,15 +225,15 @@ const NTEArcDetail: React.FC = () => {
               <div className="flex items-center gap-6">
                 <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>02</div>
                 <div className="flex flex-col">
-                  <span className="text-xs font-black uppercase tracking-widest text-gray-500 mb-1">{t('아크 스킬')}</span>
-                  <h2 className="text-2xl font-black tracking-tighter uppercase text-white leading-none">{t((arc.skill?.name || '아크 스킬').replace(/\*\*/g, '').trim())}</h2>
+                  <span className="text-xs font-black text-gray-500 mb-1">{t('아크 스킬')}</span>
+                  <h2 className="text-2xl font-black tracking-tighter text-white leading-none">{t((arc.skill?.name || '아크 스킬').replace(/\*\*/g, '').trim())}</h2>
                 </div>
               </div>
 
               {/* 중첩 단계 (R1 ~ R5) 슬라이더 */}
               <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 relative pt-8">
                 <div className="flex justify-between items-end mb-2">
-                  <h3 className="text-xs font-black uppercase tracking-widest text-gray-400">{t('중첩 단계 (Superimposition)')}</h3>
+                  <h3 className="text-xs font-black text-gray-400">{t('중첩 단계 (Superimposition)')}</h3>
                 </div>
                 {/* Floating Rank Label */}
                 <div 
@@ -251,7 +251,7 @@ const NTEArcDetail: React.FC = () => {
                   className="range-slider w-full"
                   style={{ color: readableTextColor(theme.primary) }}
                 />
-                <div className="flex justify-between text-xs font-black uppercase tracking-widest text-gray-400 px-0.5 mt-2">
+                <div className="flex justify-between text-xs font-black uppercase text-gray-400 px-0.5 mt-2">
                   <span>R1 (기본)</span>
                   <span>R2</span>
                   <span>R3</span>
@@ -281,7 +281,7 @@ const NTEArcDetail: React.FC = () => {
           <div className="flex items-center justify-between w-full group">
             <div className="flex items-center gap-6">
               <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>03</div>
-              <h2 className="text-2xl font-black text-white tracking-tighter uppercase leading-none py-1">{t("돌파 재료 (Breakthrough Materials)")}</h2>
+              <h2 className="text-2xl font-black text-white tracking-tighter leading-none py-1">{t("돌파 재료 (Breakthrough Materials)")}</h2>
             </div>
           </div>
 
@@ -289,7 +289,7 @@ const NTEArcDetail: React.FC = () => {
              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-6">
                <div className="flex items-center gap-4">
                  <Package size={22} className="text-gray-400" />
-                 <span className="text-xl font-black uppercase tracking-tighter italic">{t("1 ~ 80Lv 최종 돌파 필요 재료")}</span>
+                 <span className="text-xl font-black tracking-tighter italic">{t("1 ~ 80Lv 최종 돌파 필요 재료")}</span>
                </div>
                <button 
                  onClick={handleCopyMaterials} 
@@ -319,7 +319,7 @@ const NTEArcDetail: React.FC = () => {
           <div className="glass-card p-8 rounded-3xl border border-white/5 space-y-4">
             <div className="flex items-center gap-4 border-b border-white/5 pb-4">
               <Sparkles size={22} style={{ color: readableTextColor(theme.primary) }} className="opacity-80" />
-              <span className="text-xl font-black uppercase tracking-tighter italic">{t("전용 효과")}</span>
+              <span className="text-xl font-black tracking-tighter italic">{t("전용 효과")}</span>
             </div>
             <div className="bg-white/[0.02] p-6 rounded-3xl border border-white/5 text-white font-bold text-base md:text-lg leading-relaxed">
               <span className="text-white">
@@ -334,7 +334,7 @@ const NTEArcDetail: React.FC = () => {
           <div className="glass-card p-8 rounded-3xl border border-white/5 space-y-4">
             <div className="flex items-center gap-4 border-b border-white/5 pb-4">
               <User size={22} style={{ color: readableTextColor(theme.primary) }} className="opacity-80" />
-              <h2 className="text-xl font-black uppercase tracking-tighter">{t("추천 캐릭터")}</h2>
+              <h2 className="text-xl font-black tracking-tighter">{t("추천 캐릭터")}</h2>
             </div>
             <ul className="space-y-3">
               {getNteArcRecommendations(arc.name).map(rec => (
@@ -355,7 +355,7 @@ const NTEArcDetail: React.FC = () => {
           <div className="space-y-6">
             <div className="flex items-center gap-6">
               <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>04</div>
-              <h2 className="text-2xl font-black text-white tracking-tighter uppercase leading-none py-1">{t("아크 스토리 (Arc Lore)")}</h2>
+              <h2 className="text-2xl font-black text-white tracking-tighter leading-none py-1">{t("아크 스토리 (Arc Lore)")}</h2>
             </div>
             <div className="glass-card p-8 rounded-3xl border border-white/5">
               <div className="text-gray-300 text-base md:text-lg leading-relaxed italic bg-black/20 p-8 rounded-3xl border border-white/5 shadow-inner">

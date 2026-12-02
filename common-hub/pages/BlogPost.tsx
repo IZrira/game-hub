@@ -54,7 +54,7 @@ const BlogPost: React.FC = () => {
 
           
           <div className="flex flex-wrap items-center gap-3 mb-6">
-            <span className="px-3 py-1.5 bg-brand-primary text-black font-black text-xs uppercase tracking-widest rounded-md shadow-[0_0_15px_rgba(var(--brand-primary-rgb),0.5)]">
+            <span className="px-3 py-1.5 bg-brand-primary text-black font-black text-xs uppercase rounded-md shadow-[0_0_15px_rgba(var(--brand-primary-rgb),0.5)]">
               {post.category}
             </span>
           </div>
@@ -63,7 +63,7 @@ const BlogPost: React.FC = () => {
             {post.title}
           </h1>
           
-          <div className="flex flex-wrap items-center gap-6 text-[11px] font-bold text-gray-400 uppercase tracking-widest">
+          <div className="flex flex-wrap items-center gap-6 text-[11px] font-bold text-gray-400 uppercase ">
             <span className="flex items-center gap-2"><Calendar size={14} className="text-brand-primary-text" /> {post.date}</span>
             <span className="flex items-center gap-2"><User size={14} className="text-brand-accent" /> {post.author}</span>
           </div>

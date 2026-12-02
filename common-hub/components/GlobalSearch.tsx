@@ -12,7 +12,7 @@ const SearchLoadingFallback = () => {
   <div ref={dialogRef} tabIndex={-1} className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="통합 검색 불러오는 중">
     <div className="flex flex-col items-center gap-4">
       <div className="h-9 w-9 animate-spin rounded-full border-2 border-white/15 border-t-brand-primary" />
-      <span className="text-xs font-black uppercase tracking-[0.28em] text-gray-400">검색 데이터 불러오는 중</span>
+      <span className="text-xs font-black text-gray-400">검색 데이터 불러오는 중</span>
     </div>
   </div>
   );

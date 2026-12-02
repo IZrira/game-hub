@@ -49,7 +49,7 @@ const FeedbackReportModal: React.FC<FeedbackReportModalProps> = ({ isOpen, onClo
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-white/[0.02]">
           <div className="flex items-center gap-2 text-brand-primary-text">
             <MessageSquareWarning size={18} />
-            <h2 className="font-black uppercase tracking-widest text-sm text-white">{t('Data Error Report')}</h2>
+            <h2 className="font-black uppercase text-sm text-white">{t('Data Error Report')}</h2>
           </div>
           <button onClick={onClose} className="text-gray-400 hover:text-white transition-colors">
             <X size={20} />
@@ -79,7 +79,7 @@ const FeedbackReportModal: React.FC<FeedbackReportModalProps> = ({ isOpen, onClo
 
             <div className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-[11px] font-black text-gray-400 uppercase tracking-widest pl-1">{t('Details')}</label>
+                <label className="text-[11px] font-black text-gray-400 uppercase pl-1">{t('Details')}</label>
                 <textarea 
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
@@ -90,7 +90,7 @@ const FeedbackReportModal: React.FC<FeedbackReportModalProps> = ({ isOpen, onClo
               </div>
               
               <div className="space-y-1.5">
-                <label className="text-[11px] font-black text-gray-400 uppercase tracking-widest pl-1">{t('Email (Optional)')}</label>
+                <label className="text-[11px] font-black text-gray-400 uppercase pl-1">{t('Email (Optional)')}</label>
                 <input 
                   type="email"
                   value={email}
@@ -105,14 +105,14 @@ const FeedbackReportModal: React.FC<FeedbackReportModalProps> = ({ isOpen, onClo
               <button 
                 type="button" 
                 onClick={onClose}
-                className="flex-1 h-12 rounded-xl border border-white/10 text-xs font-bold text-gray-400 hover:text-white hover:bg-white/5 transition-colors uppercase tracking-widest"
+                className="flex-1 h-12 rounded-xl border border-white/10 text-xs font-bold text-gray-400 hover:text-white hover:bg-white/5 transition-colors uppercase "
               >
                 {t('Cancel')}
               </button>
               <button 
                 type="submit" 
                 disabled={isSubmitting || !content.trim()}
-                className="flex-[2] h-12 rounded-xl bg-brand-primary text-black font-black text-xs uppercase tracking-widest hover:bg-brand-accent transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-[2] h-12 rounded-xl bg-brand-primary text-black font-black text-xs uppercase hover:bg-brand-accent transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
                   <div className="w-4 h-4 border-2 border-black/20 border-t-black rounded-full animate-spin" />

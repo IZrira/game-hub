@@ -462,7 +462,7 @@ const WuwaWeaponDetail = () => {
 
   if (!weapon) return (
     <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
-      <div className="p-20 text-center text-white font-black uppercase italic opacity-20 tracking-widest text-2xl">
+      <div className="p-20 text-center text-white font-black uppercase italic opacity-20 text-2xl">
         Weapon not found. ({targetName})
       </div>
     </div>
@@ -529,7 +529,7 @@ const WuwaWeaponDetail = () => {
             {/* Integrated Info Overlay (Bottom-Left) */}
             <div className="absolute bottom-8 left-8 right-8 space-y-4">
               <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-brand-primary-text font-black uppercase text-xs tracking-widest opacity-80" style={{ color: readableTextColor(theme.primary) }}>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-brand-primary-text font-black uppercase text-xs opacity-80" style={{ color: readableTextColor(theme.primary) }}>
                   <span>{t('무기 종류')} : {t(weapon.type || '')}</span>
                   {weapon.obtain && (
                     <>
@@ -565,7 +565,7 @@ const WuwaWeaponDetail = () => {
                   <div className="flex justify-between items-end">
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 rounded-2xl border-2 flex items-center justify-center font-black text-lg shadow-xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>01</div>
-                      <h2 className="text-2xl font-black uppercase tracking-widest text-gray-400">{t('기본 스텟')}</h2>
+                      <h2 className="text-2xl font-black text-gray-400">{t('기본 스텟')}</h2>
                     </div>
                   </div>
                   {/* Floating Level Label */}
@@ -587,7 +587,7 @@ const WuwaWeaponDetail = () => {
                     className="range-slider w-full"
                     style={{ color: readableTextColor(theme.primary) }}
                   />
-                  <div className="flex justify-between text-[11px] font-black uppercase tracking-widest text-gray-400 px-0.5 mt-1.5">
+                  <div className="flex justify-between text-[11px] font-black uppercase text-gray-400 px-0.5 mt-1.5">
                     <span>1</span>
                     <span>{levelOptions.levels[maxLevelIdx]}</span>
                   </div>
@@ -606,7 +606,7 @@ const WuwaWeaponDetail = () => {
               <div className="flex items-center gap-6 mb-6">
                 <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>02</div>
                 <div className="flex flex-col">
-                  <span className="text-xs font-black uppercase tracking-widest text-gray-500 mb-1">{t('무기 스킬')}</span>
+                  <span className="text-xs font-black text-gray-500 mb-1">{t('무기 스킬')}</span>
                   <h2 className="text-xl font-black tracking-tighter uppercase text-white/90 leading-none">{t(weapon.skill?.name || '').replace(/\*\*/g, '').trim()}</h2>
                 </div>
               </div>
@@ -615,7 +615,7 @@ const WuwaWeaponDetail = () => {
               <div className="mb-6 p-6 rounded-2xl bg-white/[0.02] border border-white/5 relative group/rslider pt-8">
                 <div className="flex justify-between items-end mb-2">
                   <div className="flex items-center gap-2">
-                    <h3 className="text-xs font-black uppercase tracking-widest text-gray-400">{t('중첩 단계')}</h3>
+                    <h3 className="text-xs font-black text-gray-400">{t('중첩 단계')}</h3>
                   </div>
                 </div>
                 {/* Floating Rank Label */}
@@ -634,7 +634,7 @@ const WuwaWeaponDetail = () => {
                   className="range-slider w-full"
                   style={{ color: readableTextColor(theme.primary) }}
                 />
-                <div className="flex justify-between text-[11px] font-black uppercase tracking-widest text-gray-400 px-0.5 mt-1.5">
+                <div className="flex justify-between text-[11px] font-black uppercase text-gray-400 px-0.5 mt-1.5">
                   <span>1</span>
                   <span>5</span>
                 </div>
@@ -662,7 +662,7 @@ const WuwaWeaponDetail = () => {
             <div className="glass-card p-6 md:p-10 rounded-3xl border border-white/5 space-y-6">
               <div className="flex items-center gap-4 border-b border-white/5 pb-4">
                 <Users size={22} style={{ color: readableTextColor(theme.primary) }} className="opacity-80" />
-                <span className="text-xl font-black uppercase tracking-tighter italic">{t("추천 공명자")}</span>
+                <span className="text-xl font-black tracking-tighter italic">{t("추천 공명자")}</span>
                 <span className="text-xs text-gray-400 font-bold">({recommendedResonators.length}{t("명")})</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -736,7 +736,7 @@ const WuwaWeaponDetail = () => {
              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-6">
                <div className="flex items-center gap-4">
                  <Package size={22} className="text-gray-500" />
-                 <span className="text-xl font-black uppercase tracking-tighter italic">{t("돌파 재료")}</span>
+                 <span className="text-xl font-black tracking-tighter italic">{t("돌파 재료")}</span>
                </div>
                <button 
                  onClick={handleCopyMaterials} 
@@ -765,7 +765,7 @@ const WuwaWeaponDetail = () => {
           <div className="glass-card p-10 rounded-3xl border border-white/5 space-y-6">
             <div className="flex items-center gap-4 border-b border-white/5 pb-4">
               <Compass size={22} style={{ color: readableTextColor(theme.primary) }} className="opacity-80" />
-              <span className="text-xl font-black uppercase tracking-tighter italic">{t("획득 방법")}</span>
+              <span className="text-xl font-black tracking-tighter italic">{t("획득 방법")}</span>
             </div>
             <div className="flex items-center gap-4 bg-white/[0.02] p-6 rounded-3xl border border-white/5">
               <div className="text-gray-300 text-lg font-black italic">
@@ -796,7 +796,7 @@ const WuwaWeaponDetail = () => {
       
       {weapon && (
         <div className="max-w-[1600px] mx-auto px-4 md:px-8 mt-6 mb-12 flex justify-end">
-          <p className="text-[11px] font-bold text-gray-400 tracking-wider uppercase">
+          <p className="text-[11px] font-bold text-gray-400 uppercase">
             {t('최종 업데이트')} : {lastUpdatedDate} (v{weapon.releaseVersion || '1.0'})
           </p>
         </div>

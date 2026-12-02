@@ -108,7 +108,7 @@ const InventoryGallery: React.FC<InventoryGalleryProps> = ({ gameId = 'hsr', cus
     return (
       <div className="w-full py-32 text-center">
         <div className="inline-block w-12 h-12 border-[3px] border-brand-accent border-t-transparent rounded-full animate-spin mb-6"></div>
-        <p className="text-gray-400 font-black uppercase tracking-[0.3em] text-xs italic">Synchronizing Item DB...</p>
+        <p className="text-gray-400 font-black uppercase text-xs italic">Synchronizing Item DB...</p>
       </div>
     );
   }
@@ -143,7 +143,7 @@ const InventoryGallery: React.FC<InventoryGalleryProps> = ({ gameId = 'hsr', cus
                 <button
                   key={cat}
                   onClick={() => setActiveTab(cat)}
-                  className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition border ${
+                  className={`px-4 py-2 rounded-lg text-xs font-bold uppercase  transition border ${
                     isActive 
                       ? "bg-white text-black border-white" 
                       : "text-gray-400 border-white/5 hover:border-white/10 hover:text-gray-400"
@@ -169,14 +169,14 @@ const InventoryGallery: React.FC<InventoryGalleryProps> = ({ gameId = 'hsr', cus
         </div>
       ) : (
         <div className="py-32 text-center">
-          <p className="text-gray-400 font-bold uppercase tracking-[0.4em] text-xs italic">
+          <p className="text-gray-400 font-bold uppercase text-xs italic">
             {t('Registry empty.')}
           </p>
         </div>
       )}
 
       <div className="p-10 text-center">
-        <p className="text-gray-400 text-xs font-black uppercase tracking-[0.2em] italic">* GitHub Asset Registry Synchronization Active.</p>
+        <p className="text-gray-400 text-xs font-black uppercase italic">* GitHub Asset Registry Synchronization Active.</p>
       </div>
     </div>
   );

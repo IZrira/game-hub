@@ -311,10 +311,10 @@ const DollDetailGF2: React.FC = () => {
             {!parsed && !failed && <p className="text-base text-gray-400" aria-live="polite">스킬과 육성 정보를 불러오는 중입니다.</p>}
             {parsed && <>
               <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-                <button type="button" onClick={() => setIsFeedbackOpen(true)} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-widest text-gray-400 transition hover:border-orange-400/50 hover:bg-white/10 hover:text-white">
+                <button type="button" onClick={() => setIsFeedbackOpen(true)} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold uppercase text-gray-400 transition hover:border-orange-400/50 hover:bg-white/10 hover:text-white">
                   <MessageSquareWarning size={14} />데이터 오류 제보
                 </button>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400">출시 순서 {summary.releaseOrder}번째</p>
+                <p className="text-[11px] font-bold text-gray-400">출시 순서 {summary.releaseOrder}번째</p>
               </div>
 
               <Suspense fallback={<div className="min-h-60" />}>
