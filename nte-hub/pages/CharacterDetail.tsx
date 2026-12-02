@@ -44,7 +44,7 @@ import { NTE_CHARACTER_DATA } from '../data/characterData';
 import { useTranslation } from 'react-i18next';
 import { safeEncodeURIComponent, CDN_URL } from '../../common-hub/utils/assetManager';
 import StatRow from '../../common-hub/components/StatRow';
-import { adaptiveTextColor, textOn } from '../../common-hub/utils/colorContrast';
+import { adaptiveTextColor, emphasisTextColor, textOn } from '../../common-hub/utils/colorContrast';
 
 const ItemDetailModal = lazy(() => import('../../common-hub/components/ItemDetailModal'));
 const CharacterReviewBoard = lazy(() => import('../../common-hub/components/CharacterReviewBoard'));
@@ -806,7 +806,7 @@ const CharacterDetailNTE: React.FC = () => {
           <dl className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-brand-dark">
             {termEntries.map(([term, desc]) => (
               <div key={term} className="grid gap-1 px-5 py-4 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-5 sm:px-6">
-                <dt className="text-base font-bold" style={{ color: 'var(--color-white)' }}>{term.replace(/[「」]/g, '')}</dt>
+                <dt className="text-base font-bold" style={{ color: emphasisTextColor(theme.primary) }}>{term.replace(/[「」]/g, '')}</dt>
                 <dd className="whitespace-pre-line text-base leading-relaxed text-gray-200">{desc.replace(/\*\*|==/g, '')}</dd>
               </div>
             ))}
@@ -1052,7 +1052,7 @@ const MetadataCard: React.FC<{
 }> = ({ label, value, icon, theme }) => (
   <div className="rounded-2xl border border-white/10 bg-brand-dark p-6 transition-colors hover:bg-surface-raised">
     <div className="flex items-center gap-3 mb-4">
-      <div className="rounded-xl border border-white/10 bg-white/5 p-2 text-gray-400" style={{ color: 'var(--color-white)' }}>
+      <div className="rounded-xl border border-white/10 bg-white/5 p-2 text-gray-400" style={{ color: emphasisTextColor(theme.primary) }}>
         {icon}
       </div>
       <span className="text-xs font-bold text-gray-400">{label}</span>

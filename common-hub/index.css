@@ -396,7 +396,7 @@
   img[src*="azur"][src*="/common/attribute/"],
   img[src*="_Skill_"][src*="_Icon"]
 ) {
+  /* 크기·여백은 건드리지 않는다(이미지 변형 금지). 투명한 부분 뒤에만 어두운 바탕이 보인다. */
   background-color: #2a2a32;
-  border-radius: 0.375rem;
-  padding: 8%;
+  border-radius: 0.25rem;
 }

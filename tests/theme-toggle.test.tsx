@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import ThemeToggle from '../common-hub/components/ThemeToggle';
 import { resolveTheme, THEME_STORAGE_KEY } from '../common-hub/hooks/useTheme';
-import { adaptiveTextColor, contrastRatio, readableOnLight } from '../common-hub/utils/colorContrast';
+import { adaptiveTextColor, contrastRatio, emphasisTextColor, isPurpleHue, readableOnLight } from '../common-hub/utils/colorContrast';
 
 const setSystemLight = (light: boolean) => {
   vi.stubGlobal('matchMedia', (query: string) => ({
@@ -59,5 +59,16 @@ describe('text colors for both themes', () => {
   it('gives a light-dark() pair and leaves non-hex values alone', () => {
     expect(adaptiveTextColor('#FF6B6B')).toMatch(/^light-dark\(#[0-9a-f]{6}, #[0-9a-f]{6}\)$/i);
     expect(adaptiveTextColor('var(--x)')).toBe('var(--x)');
+  });
+});
+
+describe('hub highlight colors', () => {
+  it('keeps each hub color but turns purple highlights into the body text color', () => {
+    expect(isPurpleHue('#7E30E1')).toBe(true);
+    expect(isPurpleHue('#b892ff')).toBe(true);
+    expect(isPurpleHue('#EAB308')).toBe(false);
+    expect(isPurpleHue('#00D287')).toBe(false);
+    expect(emphasisTextColor('#7E30E1')).toBe('var(--color-white)');
+    expect(emphasisTextColor('#EAB308')).toMatch(/^light-dark\(/);
   });
 });

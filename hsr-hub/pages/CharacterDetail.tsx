@@ -45,7 +45,7 @@ import { useTranslation } from 'react-i18next';
 import { safeEncodeURIComponent } from '../../common-hub/utils/assetManager';
 import { HsrCharacter } from '../types';
 import StatRow from '../../common-hub/components/StatRow';
-import { adaptiveTextColor, textOn } from '../../common-hub/utils/colorContrast';
+import { adaptiveTextColor, emphasisTextColor, textOn } from '../../common-hub/utils/colorContrast';
 
 const ItemDetailModal = lazy(() => import('../../common-hub/components/ItemDetailModal'));
 const CharacterReviewBoard = lazy(() => import('../../common-hub/components/CharacterReviewBoard'));
@@ -406,7 +406,7 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
         
         if (tooltipText) {
           return (
-            <span key={i} className="font-black inline-flex border-b border-dashed cursor-help active:scale-95 transition-transform" style={{ color: 'var(--color-white)', borderColor: `${theme.primary}80` }}
+            <span key={i} className="font-black inline-flex border-b border-dashed cursor-help active:scale-95 transition-transform" style={{ color: emphasisTextColor(theme.primary), borderColor: `${theme.primary}80` }}
               onClick={(e) => {
                 e.stopPropagation();
                 const r = e.currentTarget.getBoundingClientRect();
@@ -425,13 +425,13 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
         
         const innerParts = innerText.split(innerRegex);
         return (
-          <span key={i} className="font-black" style={{ color: 'var(--color-white)' }}>
+          <span key={i} className="font-black" style={{ color: emphasisTextColor(theme.primary) }}>
             {innerParts.map((innerPart, j) => {
               const subClean = innerPart.replace(/^[「『\[<]+|[」』\]>]+$/g, '').trim();
               const subTooltip = specialTerms[innerPart] || specialTerms[subClean] || specialTerms[`「${subClean}」`];
               if (subTooltip) {
                 return (
-                  <span key={j} className="inline-flex border-b border-dashed cursor-help font-black active:scale-95 transition-transform" style={{ color: 'var(--color-white)', borderColor: `${theme.primary}80` }}
+                  <span key={j} className="inline-flex border-b border-dashed cursor-help font-black active:scale-95 transition-transform" style={{ color: emphasisTextColor(theme.primary), borderColor: `${theme.primary}80` }}
                     onClick={(e) => {
                       e.stopPropagation();
                       const r = e.currentTarget.getBoundingClientRect();
@@ -461,7 +461,7 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
       const directTooltip = specialTerms[part] || specialTerms[directClean] || specialTerms[`「${directClean}」`];
       if (directTooltip) {
         return (
-          <span key={i} className="inline-flex border-b border-dashed cursor-help font-bold px-0.5 active:scale-95 transition-transform" style={{ color: 'var(--color-white)', borderColor: `${theme.primary}80` }}
+          <span key={i} className="inline-flex border-b border-dashed cursor-help font-bold px-0.5 active:scale-95 transition-transform" style={{ color: emphasisTextColor(theme.primary), borderColor: `${theme.primary}80` }}
             onClick={(e) => {
               e.stopPropagation();
               const r = e.currentTarget.getBoundingClientRect();
@@ -745,7 +745,7 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
           <dl className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-brand-dark">
             {termEntries.map(([term, desc]) => (
               <div key={term} className="grid gap-1 px-5 py-4 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-5 sm:px-6">
-                <dt className="text-base font-bold" style={{ color: 'var(--color-white)' }}>{term.replace(/[「」]/g, '')}</dt>
+                <dt className="text-base font-bold" style={{ color: emphasisTextColor(theme.primary) }}>{term.replace(/[「」]/g, '')}</dt>
                 <dd className="whitespace-pre-line text-base leading-relaxed text-gray-200">{desc.replace(/\*\*|==/g, '')}</dd>
               </div>
             ))}
@@ -796,7 +796,7 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-center justify-between gap-3 mb-2 pb-2 border-b border-white/10">
-            <span className="font-black text-white text-sm flex items-center gap-1.5" style={{ color: 'var(--color-white)' }}>
+            <span className="font-black text-white text-sm flex items-center gap-1.5" style={{ color: emphasisTextColor(theme.primary) }}>
               <span>✦</span> {tooltip.title || t('용어 설명')}
             </span>
             <button
@@ -940,7 +940,7 @@ const MetadataCard: React.FC<{
 }> = ({ label, value, icon, theme }) => (
   <div className="min-w-0 rounded-2xl border border-white/10 bg-brand-dark p-6 transition-colors hover:bg-surface-raised">
     <div className="mb-4 flex items-center gap-3">
-      <div className="rounded-xl border border-white/10 bg-white/5 p-2 text-gray-400" style={{ color: 'var(--color-white)' }}>
+      <div className="rounded-xl border border-white/10 bg-white/5 p-2 text-gray-400" style={{ color: emphasisTextColor(theme.primary) }}>
         {icon}
       </div>
       <span className="text-xs font-bold text-gray-400">{label}</span>

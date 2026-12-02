@@ -96,3 +96,27 @@ export function adaptiveTextColor(color: string): string {
   if (!parseHex(color)) return color;
   return `light-dark(${readableOnLight(color)}, ${readableTextColor(color)})`;
 }
+
+/** hex 색이 보라 계열(색상 250°~330°, 채도 있음)인지. 보라 글자 금지 규칙(2026-12-02)에 쓴다. */
+export function isPurpleHue(color: string): boolean {
+  const rgb = parseHex(color);
+  if (!rgb) return false;
+  const [r, g, b] = rgb;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  if (max - min < 40) return false;
+  let hue: number;
+  if (max === r) hue = ((g - b) / (max - min)) * 60;
+  else if (max === g) hue = (2 + (b - r) / (max - min)) * 60;
+  else hue = (4 + (r - g) / (max - min)) * 60;
+  if (hue < 0) hue += 360;
+  return hue >= 250 && hue <= 330;
+}
+
+/**
+ * 허브별 강조 글자색(캐릭터 테마색·게임 강조색). 각 허브 색 규칙은 그대로 쓰되,
+ * 보라 계열만 본문 글자색으로 바꾼다(2026-12-02 사용자 결정: 보라 강조만 없앤다).
+ */
+export function emphasisTextColor(color: string): string {
+  return isPurpleHue(color) ? 'var(--color-white)' : adaptiveTextColor(color);
+}
