@@ -15,6 +15,7 @@
 - `PageHeader` — `common-hub/components/PageHeader.tsx`: 현재 게임, 카테고리와 제목. 허브 메뉴가 있는 화면에서는 메뉴가 이 줄 안으로 들어오고(`HubNavSlot`), 경로는 게임 이름까지만 보인다. 넓은 화면은 한 줄, 좁은 화면은 메뉴가 둘째 줄이다. 기본은 고정하지 않고 고정 버튼(핀)으로 켠다(2026-12-02).
 - `DetailStickyNav` — `common-hub/components/DetailStickyNav.tsx`: 긴 상세 페이지의 섹션 이동
 - `GallerySidebar` — `common-hub/components/GallerySidebar.tsx`: 게임 허브 내부 도감·공략 이동. 모든 화면 크기에서 가로 메뉴 한 줄이며, `PageHeader`가 있으면 그 줄 안에 그린다(2026-12-02, 왼쪽 세로 메뉴 폐지). 애니모·아주르·소녀전선2는 같은 모양의 허브별 가로 메뉴(`AniimoMobileNav`, `AzurMobileNav`, `Gf2MobileNav`)를 쓴다.
+- `SkillTabs` — `common-hub/components/SkillTabs.tsx`: 긴 스킬·성혼·각성·공명 체인 목록을 탭으로 하나씩 보여 준다. 화살표·Home·End로 옮기고, "모두 펼치기"로 전체를 본다. 숨긴 칸도 문서에 남긴다. HSR 추가 능력·성혼, 명조 공명 체인, 이환 각성·공명, GF2·아주르 스킬, 아주르 키보 스킬이 쓴다(2026-12-02).
 - `ListSummary` — `common-hub/components/ListSummary.tsx`: 목록 제목 아래 한 줄 안내. 전체 개수와 필터 결과 개수(화면 읽기에 알림), 칩 쓰는 법, 도움말 링크(예: HSR 용어 사전)를 보여 준다. 결과가 0개면 "검색 조건 초기화" 버튼을 낸다(2026-12-02).
 - `GameSwitcher` — `common-hub/components/GameSwitcher.tsx`: 헤더 로고 옆 게임 전환(넓은 화면). 현재 게임을 보여 주고 다섯 허브로 바로 간다. 좁은 화면은 메뉴 서랍 맨 위에 같은 목록이 있다. `currentGameId(pathname)`로 현재 게임을 읽는다(2026-12-02).
 - `CharacterDetailLayout` — `common-hub/components/characterDetail/CharacterDetailLayout.tsx`: 다섯 허브 공용 캐릭터 상세 뼈대. 1280px 이상에서는 능력치·육성을 전체 폭으로 두고, 그 아래 스킬·장비·파티 옆에 일러스트·용어 열(스크롤을 따라옴)을 붙인다. 좁은 화면은 번호 순서대로 한 줄이다(2026-12-02).

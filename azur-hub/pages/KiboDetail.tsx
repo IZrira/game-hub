@@ -1,3 +1,4 @@
+import SkillTabs from '../../common-hub/components/SkillTabs';
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -31,17 +32,27 @@ const Section: React.FC<{ id: string; title: string; note?: string; children: Re
   </section>
 );
 
-const SkillList: React.FC<{ skills: AzurKiboSkill[]; level: number }> = ({ skills, level }) => (
-  <ul className="grid gap-3 lg:grid-cols-2">{skills.map((skill, index) => <li key={`${skill.kind}-${skill.name}-${index}`} className="flex gap-3 rounded-2xl border border-white/10 bg-[#121212] p-4">
-    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full" style={{ backgroundColor: skill.color }}>
-      <img src={azurKiboImage('skill', skill.icon)} alt="" width={30} height={30} loading="lazy" referrerPolicy="no-referrer" className="h-[30px] w-[30px] object-contain" onError={event => { event.currentTarget.style.display = 'none'; }} />
-    </span>
-    <div className="min-w-0">
-      <p className="text-xs font-bold text-sky-300">{skill.kind}</p>
-      <h3 className="text-base font-black">{skill.name}</h3>
-      <p className="mt-1 text-base leading-relaxed text-gray-200">{fillKiboSkill(skill.text, skill.levels?.[Math.min(level, skill.levels.length) - 1])}</p>
-    </div>
-  </li>)}</ul>
+const SkillIcon: React.FC<{ skill: AzurKiboSkill; size: number }> = ({ skill, size }) => (
+  <span className="grid shrink-0 place-items-center rounded-full" style={{ backgroundColor: skill.color, width: size, height: size }}>
+    <img src={azurKiboImage('skill', skill.icon)} alt="" width={Math.round(size * 0.68)} height={Math.round(size * 0.68)} loading="lazy" referrerPolicy="no-referrer" className="object-contain" onError={event => { event.currentTarget.style.display = 'none'; }} />
+  </span>
+);
+
+/** 스킬을 탭으로 하나씩 보여 준다(모두 펼치기 가능). */
+const SkillList: React.FC<{ label: string; skills: AzurKiboSkill[]; level: number }> = ({ label, skills, level }) => (
+  <SkillTabs label={label} items={skills.map((skill, index) => ({
+    key: `${skill.kind}-${skill.name}-${index}`,
+    label: skill.name,
+    icon: <SkillIcon skill={skill} size={22} />,
+    content: <div className="flex gap-3 rounded-2xl border border-white/10 bg-[#121212] p-4">
+      <SkillIcon skill={skill} size={44} />
+      <div className="min-w-0">
+        <p className="text-xs font-bold text-sky-300">{skill.kind}</p>
+        <h3 className="text-base font-black">{skill.name}</h3>
+        <p className="mt-1 text-base leading-relaxed text-gray-200">{fillKiboSkill(skill.text, skill.levels?.[Math.min(level, skill.levels.length) - 1])}</p>
+      </div>
+    </div>,
+  }))} />
 );
 
 const PlaceList: React.FC<{ places: AzurKiboPlace[]; showTime?: boolean }> = ({ places, showTime }) => (
@@ -150,11 +161,11 @@ const KiboDetailAzur: React.FC = () => {
               <span className="text-xs font-bold tabular-nums text-gray-400">{MAX_LEVEL}</span>
             </div>
           </div>
-          <SkillList skills={detail.fieldSkills} level={level} />
+          <SkillList label="필드 전투 스킬" skills={detail.fieldSkills} level={level} />
         </Section>
 
         <Section id="kibo-duel-skills" title="스킬" note="키보 대전">
-          <SkillList skills={detail.duelSkills} level={1} />
+          <SkillList label="키보 대전 스킬" skills={detail.duelSkills} level={1} />
         </Section>
 
         {geneGroups.length > 0 && genes && <Section id="kibo-genes" title="인자">

@@ -1,3 +1,4 @@
+import SkillTabs from '../../common-hub/components/SkillTabs';
 import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import * as htmlToImage from 'html-to-image';
@@ -205,9 +206,10 @@ const DollDetailGF2: React.FC = () => {
   const sections = parsed ? {
     ...(parsed.stats.length ? { stats: { note: '기본 능력치', content: <LevelStats accent={ACCENT} levels={[]} index={0} onIndexChange={() => {}} rows={parsed.stats.map(stat => ({ label: stat.label, value: stat.value, icon: <HideOnError src={gf2StatIcon(stat.label)} alt="" className="h-5 w-5" /> }))} /> } } : {}),
     skills: { content: <>
-      <div className="space-y-4">{parsed.skills.map(({ key, label, image, parts }) => {
+      {/* 스킬을 탭으로 하나씩 본다(모두 펼치기 가능). */}
+      <SkillTabs label="스킬" items={parsed.skills.map(({ key, label, image, parts }) => {
         const [main, ...rest] = parts;
-        return <Card key={key} className="p-5 md:p-8">
+        return { key, label, content: <Card className="p-5 md:p-8">
           <article className="flex flex-col gap-5 md:flex-row md:gap-8">
             <IconBox src={gf2SkillImage(summary, image)} label={label} size="lg" />
             <div className="min-w-0 flex-1">
@@ -223,8 +225,8 @@ const DollDetailGF2: React.FC = () => {
               </div>)}</div>}
             </div>
           </article>
-        </Card>;
-      })}</div>
+        </Card> };
+      })} />
 
       <DetailSubHeading title="마인드 보강" note="중추 Ⅰ~Ⅵ" />
       <ol className="grid gap-4 md:grid-cols-2">{parsed.mind.map(block => <li key={block.title}><Card className="h-full p-5 sm:p-6">

@@ -1,3 +1,4 @@
+import SkillTabs from '../../common-hub/components/SkillTabs';
 import React, { useState, useMemo, useRef, useLayoutEffect, useId } from 'react';
 import DetailSubHeading from '../../common-hub/components/characterDetail/DetailSubHeading';
 import { SkillDetail } from '../../common-hub/types';
@@ -377,9 +378,10 @@ export default function SkillAndEidolonSection({
       <section className="space-y-10">
         <DetailSubHeading title={t('추가 능력 & 속성 보너스', { keySeparator: false, nsSeparator: false })} />
         
-        <div className="flex flex-col gap-6">
-          {(char.additionalAbilities || char.bonusAbilities || []).map((ability, idx) => (
-            <div key={idx} className="group glass-card rounded-3xl border border-white/5 p-1 bg-gradient-to-br from-white/[0.05] to-transparent relative overflow-hidden transition duration-500 hover:border-white/20">
+        <SkillTabs
+          label={t('추가 능력', { keySeparator: false, nsSeparator: false })}
+          items={(char.additionalAbilities || char.bonusAbilities || []).map((ability, idx) => ({ key: String(idx), label: t(ability.name, { keySeparator: false, nsSeparator: false }), content: (
+            <div className="group glass-card rounded-3xl border border-white/5 p-1 bg-gradient-to-br from-white/[0.05] to-transparent relative overflow-hidden transition duration-500 hover:border-white/20">
                <div className="bg-[#0c0c0c]/80 rounded-3xl p-8 md:p-10 relative z-10">
                  <div className="flex flex-col md:flex-row items-start gap-8">
                     <div className="relative shrink-0">
@@ -397,8 +399,8 @@ export default function SkillAndEidolonSection({
                  </div>
                </div>
             </div>
-          ))}
-        </div>
+          ) }))}
+        />
 
         <div className="pt-10 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 gap-4">
           {(char.attributeBonuses || char.statBonuses || []).map((stat, i) => (
@@ -416,15 +418,17 @@ export default function SkillAndEidolonSection({
       {/* 성혼 */}
       <section className="space-y-10">
         <DetailSubHeading title={t('성혼', { keySeparator: false, nsSeparator: false })} />
-        <div className="grid grid-cols-1 gap-8">
-          {char.eidolons?.map((eidolon: any, idx) => {
-            const iconKey = char.isTrailblazer 
+        {/* 성혼 6개를 한 번에 펼치면 화면이 길어지므로 탭으로 하나씩 본다(모두 펼치기 가능). */}
+        <SkillTabs
+          label={t('성혼', { keySeparator: false, nsSeparator: false })}
+          items={(char.eidolons || []).map((eidolon: any, idx: number) => {
+            const iconKey = char.isTrailblazer
               ? ((gender === 'f' ? eidolon.icon_f : eidolon.icon_m) || eidolon.icon)
               : eidolon.icon;
             const filename = iconKey ? `${iconKey}.webp` : `eidolon_${idx + 1}.webp`;
-            
-            return (
-              <div key={idx} className="group flex flex-col md:flex-row glass-card rounded-3xl border border-white/5 hover:bg-white/[0.04] shadow-xl overflow-hidden transition duration-300">
+
+            return { key: String(idx), label: `${idx + 1}성혼`, content: (
+              <div className="group flex flex-col md:flex-row glass-card rounded-3xl border border-white/5 hover:bg-white/[0.04] shadow-xl overflow-hidden transition duration-300">
                 <div className="py-6 px-3 sm:px-6 md:w-[360px] shrink-0 flex flex-col items-center justify-center gap-4 relative overflow-hidden border-b md:border-b-0 md:border-r border-white/5 bg-black/20">
                   <span className="absolute top-0 right-0 text-[100px] font-black text-white/[0.02] leading-none -mr-4 -mt-4 select-none">{String(idx + 1).padStart(2, '0')}</span>
                   
@@ -448,9 +452,9 @@ export default function SkillAndEidolonSection({
                   </div>
                 </div>
               </div>
-            );
+            ) };
           })}
-        </div>
+        />
       </section>
 
       {/* EX 성혼: 일부 캐릭터만 보유 */}

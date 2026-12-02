@@ -1,4 +1,5 @@
 import React from 'react';
+import SkillTabs from '../../common-hub/components/SkillTabs';
 import DetailSubHeading from '../../common-hub/components/characterDetail/DetailSubHeading';
 import { useTranslation } from 'react-i18next';
 import { CDN_URL, safeEncodeURIComponent } from '../../common-hub/utils/assetManager';
@@ -20,16 +21,15 @@ const WuwaResonanceChain: React.FC<WuwaResonanceChainProps> = ({ char, theme, re
     <section className="space-y-8">
       <DetailSubHeading title={t('공명 체인')} />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {char.eidolons.map((eidolon: any, index: number) => {
+      {/* 공명 체인 6개를 탭으로 하나씩 본다(모두 펼치기 가능). */}
+      <SkillTabs label={t('공명 체인')} items={char.eidolons.map((eidolon: any, index: number) => {
           const iconUrl = `${CDN_URL}/ww%20images/skills/${safeEncodeURIComponent(char.folderName)}/공명%20체인${index + 1}.webp`;
           const rawName = t(eidolon.name);
           const cleanName = rawName.replace(/\*/g, '').trim();
           const displayRank = eidolon.rank ? (String(eidolon.rank).startsWith('R') ? eidolon.rank : `R${eidolon.rank}`) : `R${index + 1}`;
           
-          return (
-            <div 
-              key={index} 
+          return { key: String(index), label: `${displayRank} ${cleanName}`, content: (
+            <div
               className="glass-card group flex flex-col gap-5 p-8 rounded-3xl border border-white/10 bg-black/40 hover:bg-white/[0.02] transition duration-500 shadow-xl overflow-hidden relative"
             >
               {/* Background Accent */}
@@ -64,9 +64,8 @@ const WuwaResonanceChain: React.FC<WuwaResonanceChainProps> = ({ char, theme, re
                 {renderContent(t(eidolon.description))}
               </div>
             </div>
-          );
-        })}
-      </div>
+          ) };
+        })} />
     </section>
   );
 };

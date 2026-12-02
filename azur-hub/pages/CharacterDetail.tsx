@@ -1,3 +1,4 @@
+import SkillTabs from '../../common-hub/components/SkillTabs';
 import React, { Suspense, lazy, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import * as htmlToImage from 'html-to-image';
@@ -112,10 +113,11 @@ const CharacterDetailAzur: React.FC = () => {
   /> : null;
 
   const sections = ready ? {
-    skills: { content: <div className="space-y-4">{SKILLS.map(({ key, label, image }) => {
+    // 스킬을 탭으로 하나씩 본다(모두 펼치기 가능).
+    skills: { content: <SkillTabs label="스킬" items={SKILLS.flatMap(({ key, label, image }) => {
       const blocks = parseSkillBlocks(character[key]);
-      if (!blocks.length) return null;
-      return <div key={key} className="rounded-2xl border border-white/10 bg-[#121212] p-5 md:p-8">
+      if (!blocks.length) return [];
+      return [{ key, label, content: <div className="rounded-2xl border border-white/10 bg-[#121212] p-5 md:p-8">
         <article className="flex flex-col gap-5 md:flex-row md:gap-8">
           <IconBox src={azurSkillImage(character.name, image)} label={label} />
           <div className="min-w-0 flex-1 space-y-5">{blocks.map((block, index) => <div key={index}>
@@ -124,8 +126,8 @@ const CharacterDetailAzur: React.FC = () => {
             <div className="mt-3 max-w-[80ch] space-y-2 text-base leading-relaxed text-gray-200 md:text-lg">{block.lines.map((line, lineIndex) => <p key={lineIndex}><AzurText text={line} /></p>)}</div>
           </div>)}</div>
         </article>
-      </div>;
-    })}</div> },
+      </div> }];
+    })} /> },
     gallery: { content: <ul className="grid gap-4 md:grid-cols-2">{gallery.map(file => <li key={file} className="empty:hidden"><HideOnError src={azurSkillImage(character.name, file)} alt={`${character.name} ${file}`} className="w-full rounded-2xl border border-white/10 bg-[#121212]" /></li>)}</ul> },
     ...(terms.length ? { terms: { content: <dl className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-[#121212]">{terms.map(term => <div key={term.term} className="grid gap-1 px-5 py-4 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-5 sm:px-6"><dt className="text-base font-bold text-sky-200">{term.term}</dt><dd className="text-base leading-relaxed text-gray-200"><AzurText text={term.description} terms={false} /></dd></div>)}</dl> } } : {}),
   } : {};

@@ -13,6 +13,8 @@ describe('user-supplied Aeon Aha character', () => {
   it('renders each E2 character effect only while its own toggle is open', () => {
     const renderContent = vi.fn((text: string) => [text]);
     render(<SkillAndEidolonSection char={aha} gender="f" setGender={vi.fn()} theme={{ primary: '#a855f7', secondary: '#c084fc', shadow: '#000' }} renderContent={renderContent} setTooltip={vi.fn()} />);
+    // 성혼은 탭으로 하나씩 보이므로 2성혼 탭을 연다.
+    fireEvent.click(screen.getByRole('tab', { name: '2성혼' }));
     const effect = aha.eidolons![1].description.split('\n\n')[1].replace(/^• [^:]+:\s*/, '');
     expect(renderContent.mock.calls.some(([text]) => text.includes(effect))).toBe(false);
     const toggle = screen.getByRole('button', { name: '에바네시아' });
@@ -28,6 +30,8 @@ describe('user-supplied Aeon Aha character', () => {
   it('preserves all eight original character effects when expanded', () => {
     const renderContent = vi.fn((text: string) => [text]);
     render(<SkillAndEidolonSection char={aha} gender="f" setGender={vi.fn()} theme={{ primary: '#a855f7', secondary: '#c084fc', shadow: '#000' }} renderContent={renderContent} setTooltip={vi.fn()} />);
+    // 성혼은 탭으로 하나씩 보이므로 2성혼 탭을 연다.
+    fireEvent.click(screen.getByRole('tab', { name: '2성혼' }));
     const effects = [...aha.eidolons![1].description.matchAll(/(?:^|\n)• (.+?):\s*([\s\S]*?)(?=\n• |$)/g)];
     expect(effects).toHaveLength(8);
     for (const [, name, body] of effects) {

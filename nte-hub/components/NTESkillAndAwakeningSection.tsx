@@ -1,3 +1,4 @@
+import SkillTabs from '../../common-hub/components/SkillTabs';
 import React, { useState, useMemo } from 'react';
 import { SkillDetail } from '../../common-hub/types';
 import { ShieldAlert, PlusCircle, MinusCircle, Sparkles, Zap } from 'lucide-react';
@@ -194,11 +195,11 @@ export default function NTESkillAndAwakeningSection({
             <h3 className="text-2xl font-black text-white/90 tracking-tight">{t("각성")}</h3>
           </div>
             
-            <div className="grid gap-4">
-              {char.eidolons.map((awakening: any, idx: number) => {
+            {/* 각성을 탭으로 하나씩 본다(모두 펼치기 가능). */}
+            <SkillTabs label={t("각성")} items={char.eidolons.map((awakening: any, idx: number) => {
                 const desc = awakening.description;
-                return (
-                  <div key={idx} className="group flex gap-4 p-5 rounded-2xl bg-gradient-to-br from-white/[0.03] to-transparent border border-white/5 hover:border-white/10 hover:bg-white/[0.05] transition duration-300">
+                return { key: String(idx), label: awakening.rank ? `${awakening.rank} ${awakening.name}` : awakening.name, content: (
+                  <div className="group flex gap-4 p-5 rounded-2xl bg-gradient-to-br from-white/[0.03] to-transparent border border-white/5 hover:border-white/10 hover:bg-white/[0.05] transition duration-300">
                     <div className="flex-shrink-0">
                       <div className="w-14 h-14 rounded-xl flex items-center justify-center border border-white/20 relative overflow-hidden"
                            style={{ background: `linear-gradient(135deg, ${theme.primary}20, transparent)`, borderColor: `${theme.primary}50` }}>
@@ -213,9 +214,8 @@ export default function NTESkillAndAwakeningSection({
                       </div>
                     </div>
                   </div>
-                );
-              })}
-            </div>
+                ) };
+              })} />
           </section>
         )}
 
@@ -229,9 +229,8 @@ export default function NTESkillAndAwakeningSection({
               <h3 className="text-2xl font-black text-white/90 tracking-tight">{t("공명")}</h3>
             </div>
             
-            <div className="grid gap-4">
-              {groupedSkills['공명'].map(({ skill }, idx) => (
-                <div key={idx} className="group glass-card rounded-3xl border border-white/5 p-1 bg-gradient-to-br from-white/[0.02] to-transparent shadow-xl relative overflow-hidden transition duration-300 hover:border-white/10 hover:bg-white/[0.04]">
+            <SkillTabs label={t("공명")} items={groupedSkills['공명'].map(({ skill }, idx) => ({ key: String(idx), label: skill.name, content: (
+                <div className="group glass-card rounded-3xl border border-white/5 p-1 bg-gradient-to-br from-white/[0.02] to-transparent shadow-xl relative overflow-hidden transition duration-300 hover:border-white/10 hover:bg-white/[0.04]">
                    <div className="bg-[#0c0c0c]/60 rounded-3xl p-6 md:p-8 relative z-10 overflow-hidden">
                      <div className="space-y-5">
                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-5">
@@ -248,8 +247,7 @@ export default function NTESkillAndAwakeningSection({
                      </div>
                    </div>
                 </div>
-              ))}
-            </div>
+              ) }))} />
           </section>
         )}
     </div>
