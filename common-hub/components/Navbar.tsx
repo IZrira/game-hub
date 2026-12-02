@@ -60,8 +60,8 @@ const Navbar: React.FC = () => {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition duration-500 border-b ${
         isScrolled
-          ? 'bg-brand-dark/80 backdrop-blur-xl border-white/10 py-3 shadow-2xl shadow-black/50'
-          : 'bg-transparent border-transparent py-6'
+          ? 'bg-brand-dark/80 backdrop-blur-xl border-white/10 py-2 shadow-2xl shadow-black/50'
+          : 'bg-transparent border-transparent py-3'
       }`}
       style={{ backfaceVisibility: 'hidden', transform: 'translateZ(0)' }}
     >
