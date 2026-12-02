@@ -18,9 +18,9 @@ const renderAt = (name: string) => render(
 const navLabels = () => screen.queryAllByRole('button').map((b) => b.textContent ?? '').filter((t) => /^\d+ /.test(t));
 
 describe('Azur character detail on the shared layout', () => {
-  it('numbers profile, skills, gallery and terms in order', () => {
+  it('numbers profile, stats, skills, gallery and terms in order', () => {
     renderAt('아비');
-    expect(navLabels()).toEqual(['1 프로필', '2 스킬', '3 일러스트', '4 용어']);
+    expect(navLabels()).toEqual(['1 프로필', '2 능력치', '3 스킬', '4 일러스트', '5 용어']);
     expect(document.getElementById('positions')).toBeNull();
     const profile = document.getElementById('profile')!;
     const positions = parsePositions(findAzurCharacter('아비')!.positions);

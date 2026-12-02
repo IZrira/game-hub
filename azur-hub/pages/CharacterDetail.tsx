@@ -11,6 +11,8 @@ import { DetailHeading, DetailProfile, splitLabeledList } from '../../common-hub
 import NotFound from '../../common-hub/pages/NotFound';
 import { AzurTag, AZUR_DATA_NOTE } from '../components/AzurNavigation';
 import { AzurTermProvider, AzurText, parseAzurTerms } from '../components/AzurTermText';
+import { AzurSkillLevelText, azurLevelData, formatAzurStat } from '../components/AzurSkillLevels';
+import LevelStats from '../../common-hub/components/characterDetail/LevelStats';
 import { AZUR_ACCENT, azurElementIcon, azurJobIcon, azurPortrait, azurRarityIcon, azurSkillImage, findAzurCharacter, parsePositions, parseSkillBlocks, splitLines } from '../utils/azurData';
 import { entityNameFromParam } from '../../common-hub/utils/entitySlug';
 import { entityPath } from '../../common-hub/utils/entitySlug';
@@ -46,9 +48,11 @@ const CharacterDetailAzur: React.FC = () => {
   const character = findAzurCharacter(entityNameFromParam('azur', 'character', charName));
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const [notice, setNotice] = useState('');
+  const [statIndex, setStatIndex] = useState(9);
   const cardRef = useRef<HTMLElement>(null);
 
   if (!character) return <NotFound />;
+  const levels = azurLevelData(character.name);
   // 스킬이 하나라도 있으면 상세를 연다. 직업·원소가 비어 있으면 그 칸만 「미입력」으로 둔다.
   const ready = Boolean(character.basicAttack || character.skill || character.ultimate || character.switchSkill || character.passive);
   const flash = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(''), 2500); };
@@ -115,18 +119,26 @@ const CharacterDetailAzur: React.FC = () => {
   /> : null;
 
   const sections = ready ? {
-    // 스킬을 탭으로 하나씩 본다(모두 펼치기 가능).
+    // 기본 능력치: 레벨 1·20·30·…·100 단계로 본다(2026-12-02 사용자 요청).
+    ...(levels?.stats.length ? { stats: { content: <LevelStats
+      accent={AZUR_ACCENT}
+      levels={levels.statLevels}
+      index={statIndex}
+      onIndexChange={setStatIndex}
+      rows={levels.stats.map(stat => ({ label: stat.name, value: formatAzurStat(stat.values[Math.min(statIndex, stat.values.length - 1)], stat.ratio) }))}
+    /> } } : {}),
+    // 스킬을 탭으로 하나씩 본다(모두 펼치기 가능). 레벨 자료가 있는 스킬은 레벨 1~12를 조절한다.
     skills: { content: <SkillTabs label="스킬" items={SKILLS.flatMap(({ key, label, image }) => {
       const blocks = parseSkillBlocks(character[key]);
       if (!blocks.length) return [];
       return [{ key, label, content: <div className="rounded-2xl border border-white/10 bg-brand-dark p-5 md:p-8">
         <article className="flex flex-col gap-5 md:flex-row md:gap-8">
           <IconBox src={azurSkillImage(character.name, image)} label={label} />
-          <div className="min-w-0 flex-1 space-y-5">{blocks.map((block, index) => <div key={index}>
+          {levels?.skills[key] ? <div className="min-w-0 flex-1"><AzurSkillLevelText data={levels.skills[key]} label={label} /></div> : <div className="min-w-0 flex-1 space-y-5">{blocks.map((block, index) => <div key={index}>
             {index === 0 && <p className="text-sm font-bold text-sky-300">{label}</p>}
             <h3 className={`${index === 0 ? 'text-3xl' : 'text-xl'} mt-1 font-black leading-tight text-white`}>{block.title}</h3>
             <div className="mt-3 max-w-[80ch] space-y-2 text-base leading-relaxed text-gray-200 md:text-lg">{block.lines.map((line, lineIndex) => <p key={lineIndex}><AzurText text={line} /></p>)}</div>
-          </div>)}</div>
+          </div>)}</div>}
         </article>
       </div> }];
     })} /> },
