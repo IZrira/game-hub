@@ -18,7 +18,7 @@
 - `SkillTabs` — `common-hub/components/SkillTabs.tsx`: 긴 스킬·성혼·각성·공명 체인 목록을 탭으로 하나씩 보여 준다. 화살표·Home·End로 옮기고, "모두 펼치기"로 전체를 본다. 숨긴 칸도 문서에 남긴다. HSR 추가 능력·성혼, 명조 공명 체인, 이환 각성·공명, GF2·아주르 스킬, 아주르 키보 스킬이 쓴다(2026-12-02).
 - `ListSummary` — `common-hub/components/ListSummary.tsx`: 목록 제목 아래 한 줄 안내. 전체 개수와 필터 결과 개수(화면 읽기에 알림), 칩 쓰는 법, 도움말 링크(예: HSR 용어 사전)를 보여 준다. 결과가 0개면 "검색 조건 초기화" 버튼을 낸다(2026-12-02).
 - `GameSwitcher` — `common-hub/components/GameSwitcher.tsx`: 헤더 로고 옆 게임 전환(넓은 화면). 현재 게임을 보여 주고 다섯 허브로 바로 간다. 좁은 화면은 메뉴 서랍 맨 위에 같은 목록이 있다. `currentGameId(pathname)`로 현재 게임을 읽는다(2026-12-02).
-- `CharacterDetailLayout` — `common-hub/components/characterDetail/CharacterDetailLayout.tsx`: 다섯 허브 공용 캐릭터 상세 뼈대. 1280px 이상에서는 능력치·육성을 전체 폭으로 두고, 그 아래 스킬·장비·파티 옆에 일러스트·용어 열(스크롤을 따라옴)을 붙인다. 좁은 화면은 번호 순서대로 한 줄이다(2026-12-02).
+- `CharacterDetailLayout` — `common-hub/components/characterDetail/CharacterDetailLayout.tsx`: 다섯 허브 공용 캐릭터 상세 뼈대. 1280px 이상에서는 능력치·육성을 전체 폭으로 두고, 그 아래 스킬·장비·파티 옆에 일러스트 열(스크롤을 따라옴)을 붙인다. 용어는 두 단 아래 본문 전체 폭에 둔다(사용자 결정). 좁은 화면은 번호 순서대로 한 줄이다(2026-12-02).
 - `FilterChips` — `common-hub/components/FilterChips.tsx`: 목록 화면 공용 필터. 선택지를 모두 펼친 칩 한 줄("전체"가 첫 칩)이며 `counts`·`total`로 개수를 붙인다. `countBy(items, getValue)`로 개수를 센다. 드롭다운 필터를 새로 만들지 않는다(2026-12-02). 아이콘이 필요하면 `renderOption`을 쓴다. HSR·명조·이환·애니모·아주르 목록이 모두 이 칩을 쓴다.
 - `HubIntro` — `common-hub/components/HubIntro.tsx`: 허브의 게임명·설명·실제 집계 수치·검색·바로가기. `title`, `description`, `stats: { label, value }[]`, `searchPath`, `searchLabel`, `links: { label, to }[]`를 받는다. 검색 경로는 내부 기존 도감으로 지정하며 `search` query를 전달한다. 게임별 콘텐츠 순서는 DESIGN.md를 따른다.
 - `ReviewedGuideHighlights` — `common-hub/components/ReviewedGuideHighlights.tsx`: 공개된 가이드 요약만 사용한다. `gameId`, `accentClassName?`, `variant?: 'cards' | 'list'`; 허브 홈은 목록형을 사용한다.

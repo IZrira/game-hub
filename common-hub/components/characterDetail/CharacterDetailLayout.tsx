@@ -3,8 +3,10 @@ import DetailStickyNav from '../DetailStickyNav';
 import { type DetailSlotId, numberSlots, resolveDetailAnchor } from './slots';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 
-/** 넓은 화면에서 스킬 옆 오른쪽 열로 보내는 칸(맨 끝 번호라 읽는 순서가 그대로다). 좁은 폭에서도 깨지지 않는 칸만 둔다. 좁은 화면은 번호 순서대로 쌓는다. */
-const SIDE_SLOTS: ReadonlySet<DetailSlotId> = new Set(['gallery', 'terms']);
+/** 넓은 화면에서 스킬 옆 오른쪽 열로 보내는 칸. 좁은 폭에서도 깨지지 않는 칸만 둔다. 좁은 화면은 번호 순서대로 쌓는다. */
+const SIDE_SLOTS: ReadonlySet<DetailSlotId> = new Set(['gallery']);
+/** 두 단 아래 본문 전체 폭으로 두는 칸(2026-12-02 사용자 결정: 용어는 아래 본문에 둔다). */
+const TAIL_SLOTS: ReadonlySet<DetailSlotId> = new Set(['terms']);
 const TWO_COLUMN_QUERY = '(min-width: 1280px)';
 
 type BodySlotId = Exclude<DetailSlotId, 'profile'>;
@@ -67,8 +69,9 @@ export const CharacterDetailLayout: React.FC<CharacterDetailLayoutProps> = ({
   const profileNum = slots.find((s) => s.id === 'profile')?.num;
   const twoColumns = useMediaQuery(TWO_COLUMN_QUERY);
   const bodySlots = slots.filter((s) => s.id !== 'profile');
-  const mainSlots = bodySlots.filter((s) => !SIDE_SLOTS.has(s.id));
+  const mainSlots = bodySlots.filter((s) => !SIDE_SLOTS.has(s.id) && !TAIL_SLOTS.has(s.id));
   const sideSlots = bodySlots.filter((s) => SIDE_SLOTS.has(s.id));
+  const tailSlots = bodySlots.filter((s) => TAIL_SLOTS.has(s.id));
   // 스킬 앞의 칸(능력치·육성)은 열을 나누지 않고 전체 폭으로 둔다.
   const skillsIndex = mainSlots.findIndex((s) => s.id === 'skills');
   const fullSlots = skillsIndex > 0 ? mainSlots.slice(0, skillsIndex) : [];
@@ -146,8 +149,8 @@ export const CharacterDetailLayout: React.FC<CharacterDetailLayoutProps> = ({
       </section>
 
       {twoColumns && sideSlots.length > 0 && columnSlots.length > 0 ? (
-        // 넓은 화면: 능력치·육성은 전체 폭, 그 아래 스킬·장비·파티 옆에 일러스트·용어 열을 붙인다.
-        // 오른쪽 열은 스크롤해도 따라와 스킬을 읽는 동안 용어를 볼 수 있다.
+        // 넓은 화면: 능력치·육성은 전체 폭, 그 아래 스킬·장비·파티 옆에 일러스트 열을 붙이고,
+        // 용어는 두 단 아래 본문 전체 폭에 둔다. 오른쪽 열은 스크롤해도 따라온다.
         <>
           {fullSlots.map(renderSlot)}
           <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,24rem)] gap-x-10">
@@ -162,6 +165,7 @@ export const CharacterDetailLayout: React.FC<CharacterDetailLayoutProps> = ({
               {sideSlots.map(renderSlot)}
             </div>
           </div>
+          {tailSlots.map(renderSlot)}
         </>
       ) : (
         bodySlots.map(renderSlot)

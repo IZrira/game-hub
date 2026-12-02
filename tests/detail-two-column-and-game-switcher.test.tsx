@@ -37,12 +37,15 @@ const renderDetail = () => render(
 const sectionOrder = (root: HTMLElement) => [...root.querySelectorAll('section[id]')].map(section => section.id);
 
 describe('character detail two columns', () => {
-  it('puts illustrations and terms beside the skills on wide screens, keeping number order', () => {
+  it('puts illustrations beside the skills and terms below them on wide screens, keeping number order', () => {
     setWide(true);
     const { container } = renderDetail();
     const side = container.querySelector('[data-detail-side]') as HTMLElement;
     expect(side).not.toBeNull();
-    expect(sectionOrder(side)).toEqual(['gallery', 'terms']);
+    expect(sectionOrder(side)).toEqual(['gallery']);
+    // 용어는 두 단 아래 본문 전체 폭에 둔다.
+    const terms = container.querySelector('#terms') as HTMLElement;
+    expect(side.parentElement?.contains(terms)).toBe(false);
     // 읽는 순서(DOM)가 번호 순서와 같다.
     expect(sectionOrder(container)).toEqual(['profile', 'stats', 'growth', 'skills', 'gear', 'gallery', 'terms']);
     expect(side.parentElement?.firstElementChild?.querySelector('#skills')).not.toBeNull();
