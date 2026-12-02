@@ -247,7 +247,7 @@ const GalleryNTE: React.FC = () => {
                       action: () => handleSetActiveMenu('콘솔'),
                       icon: Boxes,
                       stat: `${NTE_CARTRIDGES.length}${t('종')}`,
-                      color: 'text-violet-400'
+                      color: 'text-white'
                     },
                     {
                       title: t('이동 수단 도감'),
@@ -384,7 +384,7 @@ const GalleryNTE: React.FC = () => {
             <div className="space-y-8">
               <section className={`${DESIGN_CONCEPT.EFFECTS.GLASS} p-5 sm:p-8 md:p-10 relative z-20`} style={{ borderRadius: DESIGN_CONCEPT.ROUNDING.MODAL }}>
                 <div className="flex flex-col gap-2 mb-6">
-                  <span className="text-xs font-black text-violet-400">콘솔 도감</span>
+                  <span className="text-xs font-black text-white">콘솔 도감</span>
                   <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tighter ">콘솔 카트리지</h2>
                   <p className="max-w-2xl text-sm leading-6 text-gray-400">카트리지 이름, 세트 효과와 콘솔 배치에 필요한 블록 구성을 한 화면에서 비교할 수 있습니다.</p>
                 </div>
@@ -426,11 +426,11 @@ const GalleryNTE: React.FC = () => {
                           <span className="absolute bottom-1 right-1 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-black text-amber-300">5성</span>
                         </div>
                         <div className="min-w-0">
-                          <span className="text-[11px] font-black text-violet-400">카트리지</span>
+                          <span className="text-[11px] font-black text-white">카트리지</span>
                           <h2 className="mt-1 text-xl font-black text-white">{cartridge.name}</h2>
                         </div>
                       </div>
-                      <span className="rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-1 text-xs font-black text-violet-300">{cartridge.effectType}</span>
+                      <span className="rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-1 text-xs font-black text-white">{cartridge.effectType}</span>
                     </div>
                     <dl className="mt-5 space-y-5">
                       <div className="grid gap-2 sm:grid-cols-[88px_1fr]">
@@ -462,7 +462,7 @@ const GalleryNTE: React.FC = () => {
                                   loading="lazy"
                                 />
                               </div>
-                              <figcaption className={`mt-1 text-center text-xs font-black ${rarity === 5 ? 'text-amber-300' : rarity === 4 ? 'text-violet-300' : 'text-blue-300'}`}>{rarity}성</figcaption>
+                              <figcaption className={`mt-1 text-center text-xs font-black ${rarity === 5 ? 'text-amber-300' : rarity === 4 ? 'text-white' : 'text-blue-300'}`}>{rarity}성</figcaption>
                             </figure>
                           ))}
                         </dd>
@@ -576,7 +576,7 @@ const GalleryNTE: React.FC = () => {
                         <dd className="text-sm font-black text-white">{vehicle.acceleration ?? '미공개'}</dd>
                       </div>
                       <div className="flex flex-col items-center gap-1 px-2 py-4 text-center">
-                        <Wrench size={16} className="text-violet-400" />
+                        <Wrench size={16} className="text-white" />
                         <dt className="text-[11px] font-black text-gray-500">내구도</dt>
                         <dd className="text-sm font-black text-white">{vehicle.durability?.toLocaleString('ko-KR') ?? '미공개'}</dd>
                       </div>

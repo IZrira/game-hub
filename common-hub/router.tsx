@@ -124,7 +124,7 @@ const GuideArticleDispatcher = () => {
 // 로딩 화면 폴백. 처음 연 페이지는 서버가 보낸 본문을 그대로 보여 주어 빈 로딩 화면이 되지 않게 한다.
 const PageFallback = () => <InitialPrerenderFallback>
   <div className="min-h-[70vh] flex flex-col items-center justify-center space-y-4">
-    <Loader2 size={40} className="text-brand-primary-text animate-spin" />
+    <Loader2 size={40} className="text-white animate-spin" />
     <span className="text-sm font-bold text-gray-400">불러오는 중입니다</span>
   </div>
 </InitialPrerenderFallback>;

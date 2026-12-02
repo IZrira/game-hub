@@ -105,7 +105,7 @@ const Home: React.FC = () => {
           onClick={() => window.dispatchEvent(new CustomEvent('open-global-search'))}
           className="mt-5 flex w-full max-w-2xl items-center gap-4 rounded-2xl border border-white/10 bg-brand-dark px-5 py-3.5 text-left transition hover:border-brand-primary/50 hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-primary/15 text-brand-primary-text"><Search size={20} aria-hidden="true" /></span>
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-primary/15 text-white"><Search size={20} aria-hidden="true" /></span>
           <span className="min-w-0 flex-1">
             <strong className="block text-sm text-white">{t('전체 게임에서 검색')}</strong>
             <span className="mt-0.5 block truncate text-xs text-gray-400">{t('캐릭터·장비·공략 이름을 입력하세요')}</span>
@@ -120,8 +120,8 @@ const Home: React.FC = () => {
             return <li key={game.id} className={`flex flex-col rounded-2xl border bg-brand-dark p-4 transition-colors ${meta.accent}`}>
               <Link to={`/gallery/${game.id}`} className="group flex items-start justify-between gap-2 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent">
                 <span className="min-w-0">
-                  <span className="flex items-center gap-2 text-base font-black text-white break-keep group-hover:text-brand-accent">
-                    <meta.icon size={16} strokeWidth={2} className="shrink-0 text-brand-accent" aria-hidden="true" />
+                  <span className="flex items-center gap-2 text-base font-black text-white break-keep group-hover:text-white">
+                    <meta.icon size={16} strokeWidth={2} className="shrink-0 text-white" aria-hidden="true" />
                     {game.title}
                   </span>
                   <span className="mt-1 block text-xs font-medium text-gray-400">{t('캐릭터')} {gameStats[game.id]?.characters ?? 0} · {t('가이드')} {gameStats[game.id]?.guides ?? 0}</span>
@@ -143,13 +143,13 @@ const Home: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-white/5 pb-5">
             <div className="flex flex-wrap items-center gap-3 sm:gap-6">
               <div className="flex items-center gap-2.5">
-                <FileText size={20} className="text-brand-accent shrink-0" />
+                <FileText size={20} className="text-white shrink-0" />
                 <h2 className="text-base sm:text-lg font-black text-white">{t('최근 업데이트')}</h2>
               </div>
               <div className="flex items-center gap-1.5 bg-brand-dark p-1 rounded-xl border border-white/5">
                 <button
                   onClick={() => setDailyHubTab('patch_notes')}
-                  className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs font-black transition ${dailyHubTab === 'patch_notes' ? 'bg-brand-primary/20 text-brand-primary-text' : 'text-gray-400 hover:text-white'}`}
+                  className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs font-black transition ${dailyHubTab === 'patch_notes' ? 'bg-brand-primary/20 text-white' : 'text-gray-400 hover:text-white'}`}
                 >
                   {t('패치 노트')}
                 </button>
@@ -162,7 +162,7 @@ const Home: React.FC = () => {
               </div>
             </div>
 
-            <Link to="/notices" className="inline-flex min-h-6 items-center gap-1.5 text-xs font-black text-gray-400 hover:text-brand-primary-text transition-colors self-end sm:self-center">
+            <Link to="/notices" className="inline-flex min-h-6 items-center gap-1.5 text-xs font-black text-gray-400 hover:text-white transition-colors self-end sm:self-center">
               {t('+ 더보기')} <ChevronRight size={14} />
             </Link>
           </div>
@@ -195,7 +195,7 @@ const Home: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12">
           <div className="space-y-4 sm:space-y-6">
             <div className="w-12 h-12 rounded-2xl bg-brand-primary/10 flex items-center justify-center border border-brand-primary/20">
-              <Users size={20} className="text-brand-primary-text" />
+              <Users size={20} className="text-white" />
             </div>
             <h3 className="text-lg sm:text-xl font-black">{t('누가 운영하나요?')}</h3>
             <p className="text-base leading-7 text-gray-300">
@@ -204,7 +204,7 @@ const Home: React.FC = () => {
           </div>
           <div className="space-y-4 sm:space-y-6">
             <div className="w-12 h-12 rounded-2xl bg-brand-accent/10 flex items-center justify-center border border-brand-accent/20">
-              <Database size={20} className="text-brand-accent" />
+              <Database size={20} className="text-white" />
             </div>
             <h3 className="text-lg sm:text-xl font-black">{t('어떻게 검토하나요?')}</h3>
             <p className="text-base leading-7 text-gray-300">

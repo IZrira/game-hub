@@ -55,7 +55,7 @@ export default function ItemDetailModal({ itemNameEn, isOpen, onClose, item, gam
   const getRarityTheme = (r: number) => {
     switch (r) {
       case 5: return { color: 'text-yellow-500 light:text-yellow-700', glow: 'bg-yellow-500/20', border: 'border-yellow-500/40', accent: 'shadow-[0_0_40px_rgba(234,179,8,0.3)]' };
-      case 4: return { color: 'text-purple-500 light:text-purple-700', glow: 'bg-purple-500/20', border: 'border-purple-500/40', accent: 'shadow-[0_0_40px_rgba(168,85,247,0.3)]' };
+      case 4: return { color: 'text-white light:text-white', glow: 'bg-purple-500/20', border: 'border-purple-500/40', accent: 'shadow-[0_0_40px_rgba(168,85,247,0.3)]' };
       case 3: return { color: 'text-blue-500 light:text-blue-700', glow: 'bg-blue-500/20', border: 'border-blue-500/40', accent: 'shadow-[0_0_40px_rgba(59,130,246,0.3)]' };
       case 2: return { color: 'text-green-500 light:text-green-700', glow: 'bg-green-500/20', border: 'border-green-500/40', accent: 'shadow-[0_0_40px_rgba(34,197,94,0.3)]' };
       default: return { color: 'text-gray-400', glow: 'bg-gray-500/20', border: 'border-gray-500/40', accent: '' };
@@ -138,7 +138,7 @@ export default function ItemDetailModal({ itemNameEn, isOpen, onClose, item, gam
           <div className="space-y-6 flex-1 overflow-y-auto custom-scrollbar pr-2">
             <div className="space-y-3">
               <div className="flex items-center gap-2">
-                <Info size={14} className="text-brand-accent" />
+                <Info size={14} className="text-white" />
                 <span className="text-xs font-black text-gray-400 uppercase ">{t("Archive Entry")}</span>
               </div>
               <div className="bg-white/5 p-5 rounded-3xl border border-white/5">
@@ -150,7 +150,7 @@ export default function ItemDetailModal({ itemNameEn, isOpen, onClose, item, gam
 
             <div className="space-y-3">
               <div className="flex items-center gap-2">
-                <MapPin size={14} className="text-brand-primary-text" />
+                <MapPin size={14} className="text-white" />
                 <span className="text-xs font-black text-gray-400 uppercase ">{t("Location Data")}</span>
               </div>
               <div className="flex flex-wrap gap-2">

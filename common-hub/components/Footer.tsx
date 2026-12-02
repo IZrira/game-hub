@@ -27,7 +27,7 @@ const Footer: React.FC = () => {
           <div className="space-y-6">
             <div className="space-y-2">
               <h2 className="text-2xl font-black italic tracking-tighter text-white">RIRA GAME HUB</h2>
-              <p className="text-xs font-black text-brand-primary-text">
+              <p className="text-xs font-black text-white">
                 {t('게임 통합 데이터베이스')}
               </p>
             </div>
@@ -42,7 +42,7 @@ const Footer: React.FC = () => {
             <ul className="space-y-3 text-xs font-bold text-gray-400">
               {navLinks.map((link) => (
                 <li key={link.name}>
-                  <Link to={link.path} className="hover:text-brand-accent transition-colors">
+                  <Link to={link.path} className="hover:text-white transition-colors">
                     {link.name}
                   </Link>
                 </li>
@@ -54,11 +54,11 @@ const Footer: React.FC = () => {
           <div className="space-y-6">
             <h3 className="text-xs font-black text-white">{t('지원 게임')}</h3>
             <ul className="space-y-3 text-xs font-bold text-gray-400">
-              <li><Link to="/gallery/hsr" className="hover:text-brand-primary-text transition-colors">Honkai: Star Rail</Link></li>
-              <li><Link to="/gallery/ww" className="hover:text-brand-primary-text transition-colors">Wuthering Waves</Link></li>
-              <li><Link to="/gallery/nte" className="hover:text-brand-primary-text transition-colors">Neverness to Everness</Link></li>
-              <li><Link to="/gallery/aniimo" className="hover:text-brand-primary-text transition-colors">Aniimo</Link></li>
-              <li><Link to="/gallery/azur" className="hover:text-brand-primary-text transition-colors">Azur Promilia</Link></li>
+              <li><Link to="/gallery/hsr" className="hover:text-white transition-colors">Honkai: Star Rail</Link></li>
+              <li><Link to="/gallery/ww" className="hover:text-white transition-colors">Wuthering Waves</Link></li>
+              <li><Link to="/gallery/nte" className="hover:text-white transition-colors">Neverness to Everness</Link></li>
+              <li><Link to="/gallery/aniimo" className="hover:text-white transition-colors">Aniimo</Link></li>
+              <li><Link to="/gallery/azur" className="hover:text-white transition-colors">Azur Promilia</Link></li>
             </ul>
           </div>
 

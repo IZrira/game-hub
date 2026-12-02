@@ -82,7 +82,7 @@ const DeferredSection: React.FC<{ children: React.ReactNode; minHeight?: number 
 
 const DeferredFallback = () => (
   <div className="flex min-h-48 items-center justify-center rounded-2xl border border-white/5 bg-white/[0.02]">
-    <RefreshCw size={20} className="animate-spin text-brand-primary-text" />
+    <RefreshCw size={20} className="animate-spin text-white" />
   </div>
 );
 
@@ -679,7 +679,7 @@ const CharacterDetail: React.FC = () => {
                 {summaryChar.releaseVersion ? <div><dt className="text-xs font-bold text-gray-400">{t('출시 버전')}</dt><dd className="mt-1 text-lg font-black">v{summaryChar.releaseVersion}</dd></div> : null}
               </dl>
               <div role="status" className="flex items-center gap-3 border-t border-white/5 pt-5 text-sm font-bold text-gray-300">
-                <RefreshCw size={18} className={loadFailed ? 'text-rose-300' : 'animate-spin text-brand-primary-text'} aria-hidden="true" />
+                <RefreshCw size={18} className={loadFailed ? 'text-rose-300' : 'animate-spin text-white'} aria-hidden="true" />
                 <span>{loadFailed ? t('상세 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.') : t('캐릭터 상세 데이터를 불러오는 중입니다.')}</span>
                 {loadFailed && <button type="button" onClick={() => window.location.reload()} className="ml-auto rounded-xl bg-white/5 px-4 py-2 text-xs font-black text-gray-300 hover:bg-white/10">{t('다시 시도')}</button>}
               </div>
@@ -1007,11 +1007,11 @@ const CharacterDetail: React.FC = () => {
           <div className="flex flex-col items-center justify-between gap-6 rounded-2xl border border-white/5 bg-white/[0.02] px-6 py-8 md:flex-row">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-brand-primary/10 flex items-center justify-center border border-brand-primary/20">
-                <Users size={20} className="text-brand-primary-text" />
+                <Users size={20} className="text-white" />
               </div>
               <div className="space-y-1">
                 <h4 className="text-sm font-black text-white">{t('데이터 출처')}</h4>
-                <p className="text-[11px] text-gray-500 font-medium">{t('작성·검수')}: <span className="text-brand-accent font-black">RIRA ARCHIVE</span></p>
+                <p className="text-[11px] text-gray-500 font-medium">{t('작성·검수')}: <span className="text-white font-black">RIRA ARCHIVE</span></p>
               </div>
             </div>
             <div className="text-xs text-gray-400 max-w-md text-center md:text-right font-medium leading-relaxed">
@@ -1064,7 +1064,7 @@ const MetadataCard: React.FC<{
 const StatCard: React.FC<{ label: string; value: string | number }> = ({ label, value }) => (
   <div className="space-y-4 group">
     <div className="text-[11px] font-black text-gray-400 uppercase group-hover:text-gray-400 transition-colors">{label}</div>
-    <div className="text-3xl font-black tabular-nums text-white group-hover:text-brand-accent transition">{value}</div>
+    <div className="text-3xl font-black tabular-nums text-white group-hover:text-white transition">{value}</div>
   </div>
 );
 

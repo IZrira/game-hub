@@ -68,7 +68,7 @@ const Detail: React.FC = () => {
       <div className="bg-brand-dark/30 py-10 m-0">
         <div className="max-w-4xl mx-auto px-4">
           <div className="flex gap-2 mb-6">
-             <span className="bg-brand-primary/20 text-brand-accent px-3 py-1 rounded-full text-xs font-black uppercase ">
+             <span className="bg-brand-primary/20 text-white px-3 py-1 rounded-full text-xs font-black uppercase ">
                {post.category}
              </span>
              {post.keywords.map(kw => (
@@ -101,7 +101,7 @@ const Detail: React.FC = () => {
             ref={contentRef}
             className="prose prose-invert prose-brand max-w-none 
               prose-h1:text-3xl prose-h1:font-black prose-h1:mb-8 prose-h1:mt-12 prose-h1:border-b prose-h1:border-white/10 prose-h1:pb-4
-              prose-h2:text-2xl prose-h2:font-bold prose-h2:mb-6 prose-h2:mt-10 prose-h2:text-brand-accent
+              prose-h2:text-2xl prose-h2:font-bold prose-h2:mb-6 prose-h2:mt-10 prose-h2:text-white
               prose-p:text-gray-300 prose-p:text-lg prose-p:leading-[1.8] prose-p:mb-6
               prose-strong:text-brand-light prose-strong:font-bold prose-strong:bg-brand-primary/20 prose-strong:px-1 prose-strong:rounded
               prose-img:rounded-2xl prose-img:cursor-pointer hover:prose-img:opacity-90 transition-opacity"
@@ -113,7 +113,7 @@ const Detail: React.FC = () => {
               <span className="text-xs font-black text-gray-400 ">{t('공략 데이터 복사')}</span>
               <button 
                 onClick={() => handleCopy('SUNDAYGIFT2024')} 
-                className="flex items-center gap-2 text-brand-accent hover:text-white transition-colors"
+                className="flex items-center gap-2 text-white hover:text-white transition-colors"
               >
                 {copied ? <Check size={18} className="text-green-500 light:text-green-700" /> : <Copy size={18} />}
                 <span className="text-xs font-black ">{copied ? t('복사됨!') : t('코드 복사')}</span>
@@ -128,7 +128,7 @@ const Detail: React.FC = () => {
             <button className="flex items-center gap-2 px-8 py-2.5 rounded-full bg-white/5 hover:bg-white/10 text-xs font-black uppercase text-white transition hover:scale-105 active:scale-95">
               <Bookmark size={16} /> {t('저장하기')}
             </button>
-            <button className="flex items-center gap-2 px-8 py-2.5 rounded-full bg-brand-primary/20 hover:bg-brand-primary/30 text-xs font-black uppercase text-brand-accent transition hover:scale-105 active:scale-95">
+            <button className="flex items-center gap-2 px-8 py-2.5 rounded-full bg-brand-primary/20 hover:bg-brand-primary/30 text-xs font-black uppercase text-white transition hover:scale-105 active:scale-95">
               <Share2 size={16} /> {t('공유하기')}
             </button>
           </div>

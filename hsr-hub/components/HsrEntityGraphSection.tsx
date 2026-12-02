@@ -163,7 +163,7 @@ export const HsrEntityGraphSection: React.FC<HsrEntityGraphSectionProps> = ({ ch
                         {'★'.repeat(lc.rarity)}
                       </span>
                     </div>
-                    <h4 className="text-sm font-black text-white group-hover:text-brand-accent truncate transition-colors">
+                    <h4 className="text-sm font-black text-white group-hover:text-white truncate transition-colors">
                       {lc.name}
                     </h4>
                     {lc.note && (
@@ -209,7 +209,7 @@ export const HsrEntityGraphSection: React.FC<HsrEntityGraphSectionProps> = ({ ch
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-black text-white group-hover:text-brand-accent truncate transition-colors">
+                    <h4 className="text-sm font-black text-white group-hover:text-white truncate transition-colors">
                       {relic.name}
                     </h4>
                     <p className="text-[11px] text-gray-400 truncate">
@@ -251,7 +251,7 @@ export const HsrEntityGraphSection: React.FC<HsrEntityGraphSectionProps> = ({ ch
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-black text-white group-hover:text-brand-accent truncate transition-colors">
+                    <h4 className="text-sm font-black text-white group-hover:text-white truncate transition-colors">
                       {orn.name}
                     </h4>
                     <p className="text-[11px] text-gray-400 truncate">
@@ -270,7 +270,7 @@ export const HsrEntityGraphSection: React.FC<HsrEntityGraphSectionProps> = ({ ch
       <div className="sm:hidden">
         <Link
           to={`/gallery/hsr/character/${encodeURIComponent(character.id)}/guide`}
-          className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl bg-white/5 border border-white/10 text-xs font-black text-brand-accent hover:bg-white/10 transition"
+          className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl bg-white/5 border border-white/10 text-xs font-black text-white hover:bg-white/10 transition"
           style={{ color: adaptiveTextColor(theme.primary) }}
         >
           <BookOpen size={14} />

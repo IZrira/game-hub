@@ -22,7 +22,7 @@ const BlogPost: React.FC = () => {
       <div className="min-h-[100dvh] bg-surface-sunken text-white flex flex-col items-center justify-center p-8">
         <SEO title="검수 중인 공략" description="현재 검수 중이거나 공개가 종료된 공략입니다." noindex={true} />
         <h2 className="text-2xl font-black mb-4 tracking-tight">Post Not Found</h2>
-        <button onClick={() => navigate(`/blog${gameQuery}`)} className="text-brand-primary-text hover:text-brand-accent transition-colors font-bold flex items-center gap-2">
+        <button onClick={() => navigate(`/blog${gameQuery}`)} className="text-white hover:text-white transition-colors font-bold flex items-center gap-2">
           <ChevronLeft size={16} /> Return to Blog
         </button>
       </div>
@@ -64,8 +64,8 @@ const BlogPost: React.FC = () => {
           </h1>
           
           <div className="flex flex-wrap items-center gap-6 text-[11px] font-bold text-gray-400 uppercase ">
-            <span className="flex items-center gap-2"><Calendar size={14} className="text-brand-primary-text" /> {post.date}</span>
-            <span className="flex items-center gap-2"><User size={14} className="text-brand-accent" /> {post.author}</span>
+            <span className="flex items-center gap-2"><Calendar size={14} className="text-white" /> {post.date}</span>
+            <span className="flex items-center gap-2"><User size={14} className="text-white" /> {post.author}</span>
           </div>
         </div>
       </div>
@@ -78,13 +78,13 @@ const BlogPost: React.FC = () => {
 
           <div className="prose prose-invert prose-brand max-w-none 
             prose-headings:font-black prose-headings:tracking-tight 
-            prose-h3:text-2xl prose-h3:text-brand-accent prose-h3:border-b prose-h3:border-white/10 prose-h3:pb-4 prose-h3:mt-12
+            prose-h3:text-2xl prose-h3:text-white prose-h3:border-b prose-h3:border-white/10 prose-h3:pb-4 prose-h3:mt-12
             prose-p:text-gray-300 prose-p:leading-[1.8] prose-p:text-base
             prose-strong:text-white prose-strong:font-black prose-strong:bg-brand-primary/20 prose-strong:px-1 prose-strong:rounded
             prose-li:text-gray-300 prose-li:leading-[1.8]
             prose-ul:list-disc prose-ul:pl-6
             prose-ol:list-decimal prose-ol:pl-6
-            prose-a:text-brand-primary-text prose-a:no-underline hover:prose-a:underline"
+            prose-a:text-white prose-a:no-underline hover:prose-a:underline"
           >
             <ReactMarkdown>{post.content}</ReactMarkdown>
           </div>

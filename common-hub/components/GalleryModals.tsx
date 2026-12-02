@@ -71,7 +71,7 @@ export const RelicDetailModal = ({ relic, onClose }: { relic: any, onClose: () =
             </div>
             <div className="text-center md:text-left space-y-2 sm:space-y-3">
               <div className="flex flex-wrap justify-center md:justify-start gap-2">
-                <span className="px-3 py-1 bg-brand-primary/20 text-brand-accent text-xs font-black rounded-full uppercase border border-brand-primary/30">
+                <span className="px-3 py-1 bg-brand-primary/20 text-white text-xs font-black rounded-full uppercase border border-brand-primary/30">
                   {t(relic.type)}
                 </span>
                 <div className="flex gap-0.5 items-center bg-white/5 px-2 py-0.5 rounded-full border border-white/10">
@@ -141,19 +141,19 @@ export const RelicDetailModal = ({ relic, onClose }: { relic: any, onClose: () =
               <div className="grid grid-cols-1 gap-2.5 sm:gap-3">
               {effect2 && (
                   <div className="bg-white/5 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-white/5 space-y-1.5 sm:space-y-2">
-                    <div className="text-[11px] font-black text-brand-accent ">{t('2세트 효과')}</div>
+                    <div className="text-[11px] font-black text-white ">{t('2세트 효과')}</div>
                   <p className="text-gray-300 text-xs sm:text-sm font-medium leading-relaxed">{effect2}</p>
                   </div>
                 )}
               {effect4 && (
                   <div className="bg-white/5 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-white/5 space-y-1.5 sm:space-y-2">
-                    <div className="text-[11px] font-black text-brand-accent ">{t('4세트 효과')}</div>
+                    <div className="text-[11px] font-black text-white ">{t('4세트 효과')}</div>
                   <p className="text-gray-300 text-xs sm:text-sm font-medium leading-relaxed">{effect4}</p>
                   </div>
                 )}
                 {relic.description && !relic.setEffect && (
                   <div className="bg-white/5 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-white/5 space-y-1.5 sm:space-y-2">
-                    <div className="text-[11px] font-black text-brand-accent ">{t('효과')}</div>
+                    <div className="text-[11px] font-black text-white ">{t('효과')}</div>
                     <p className="text-gray-300 text-xs sm:text-sm font-medium leading-relaxed">{t(relic.description)}</p>
                   </div>
                 )}
@@ -192,7 +192,7 @@ export const ItemDetailModal = ({ item, onClose }: { item: any, onClose: () => v
   const getRarityColor = (r: number) => {
     switch (r) {
       case 5: return 'text-yellow-500 light:text-yellow-700 fill-yellow-500';
-      case 4: return 'text-purple-500 light:text-purple-700 fill-purple-500';
+      case 4: return 'text-white light:text-white fill-purple-500';
       case 3: return 'text-blue-500 light:text-blue-700 fill-blue-500';
       case 2: return 'text-green-500 light:text-green-700 fill-green-500';
       default: return 'text-gray-400 fill-gray-400';
@@ -253,7 +253,7 @@ export const ItemDetailModal = ({ item, onClose }: { item: any, onClose: () => v
                   {isCopied ? <Check size={16} className="text-green-400 animate-in zoom-in-50 duration-200" /> : <Copy size={16} className="opacity-70 group-hover/title:opacity-100 transition-opacity" />}
                 </button>
               </div>
-              <p className="text-[11px] sm:text-xs text-brand-accent font-bold uppercase ">{t(item.type)}</p>
+              <p className="text-[11px] sm:text-xs text-white font-bold uppercase ">{t(item.type)}</p>
             </div>
           </div>
 
@@ -332,7 +332,7 @@ export const OrnamentDetailModal = ({ ornament, onClose }: { ornament: any, onCl
             </div>
             <div className="text-center md:text-left space-y-2 sm:space-y-3">
               <div className="flex flex-wrap justify-center md:justify-start gap-2">
-                <span className="px-3 py-1 bg-brand-accent/20 text-brand-primary-text text-xs font-black rounded-full uppercase border border-brand-accent/30">
+                <span className="px-3 py-1 bg-brand-accent/20 text-white text-xs font-black rounded-full uppercase border border-brand-accent/30">
                   {t(ornament.type)}
                 </span>
                 <div className="flex gap-0.5 items-center bg-white/5 px-2 py-0.5 rounded-full border border-white/10">
@@ -402,7 +402,7 @@ export const OrnamentDetailModal = ({ ornament, onClose }: { ornament: any, onCl
               <div className="grid grid-cols-1 gap-2.5 sm:gap-3">
               {effect2 && (
                   <div className="bg-white/5 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-white/5 space-y-1.5 sm:space-y-2">
-                    <div className="text-[11px] font-black text-brand-accent ">{t('2세트 효과')}</div>
+                    <div className="text-[11px] font-black text-white ">{t('2세트 효과')}</div>
                   <p className="text-gray-300 text-xs sm:text-sm font-medium leading-relaxed">{effect2}</p>
                   </div>
                 )}

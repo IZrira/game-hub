@@ -57,7 +57,7 @@ const LightConeDetail: React.FC = () => {
   if (!data) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center bg-surface-sunken">
-        <RefreshCw size={20} className="animate-spin text-brand-primary-text" />
+        <RefreshCw size={20} className="animate-spin text-white" />
       </div>
     );
   }
@@ -110,7 +110,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
 
           if (shouldHighlight) {
             return (
-              <span key={i} className="font-black px-1.5 py-0.5 rounded-md bg-white/5 border border-white/10 mx-0.5" style={{ color: adaptiveTextColor(theme.primary) }}>
+              <span key={i} className="font-black px-1.5 py-0.5 rounded-md bg-white/5 border border-white/10 mx-0.5" style={{ color: 'var(--color-white)' }}>
                 {currentVal}
               </span>
             );
@@ -199,7 +199,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
             {/* Integrated Info Overlay (Bottom-Left) */}
             <div className="absolute bottom-8 left-8 right-8 space-y-4">
               <div className="space-y-1">
-                <div className="flex items-center gap-2 text-brand-primary-text font-black uppercase text-xs opacity-80" style={{ color: adaptiveTextColor(theme.primary) }}>
+                <div className="flex items-center gap-2 text-white font-black uppercase text-xs opacity-80" style={{ color: 'var(--color-white)' }}>
                   {t('운명의 길')} : {t(lc.path || '')}
                 </div>
                 <h1 className="text-3xl md:text-5xl font-black text-white tracking-tighter leading-tight drop-shadow-lg">
@@ -234,7 +234,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
                 <div className="space-y-3 relative group/lslider">
                   <div className="flex justify-between items-end">
                     <div className="flex items-center gap-2">
-                      <span className="text-xl font-black italic opacity-20" style={{ color: adaptiveTextColor(theme.primary) }}>01</span>
+                      <span className="text-xl font-black italic opacity-20" style={{ color: 'var(--color-white)' }}>01</span>
                       <h2 className="text-[11px] font-black text-gray-400">{t('레벨')}</h2>
                     </div>
                   </div>
@@ -268,7 +268,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
                 <div className="space-y-3 border-l border-white/5 pl-0 md:pl-8 relative group/rslider">
                   <div className="flex justify-between items-end">
                     <div className="flex items-center gap-2">
-                      <span className="text-xl font-black italic opacity-20" style={{ color: adaptiveTextColor(theme.primary) }}>02</span>
+                      <span className="text-xl font-black italic opacity-20" style={{ color: 'var(--color-white)' }}>02</span>
                       <h2 className="text-[11px] font-black text-gray-400">{t('중첩')}</h2>
                     </div>
                   </div>
@@ -317,7 +317,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
             {/* 02. Skill Detail Section (REDUCED SIZE) */}
             <div className="glass-card p-8 rounded-3xl border border-white/5 flex-grow group/skill">
               <div className="flex items-center gap-3 mb-6">
-                <span className="text-3xl font-black italic opacity-20 group-hover/skill:opacity-40 transition-opacity" style={{ color: adaptiveTextColor(theme.primary) }}>03</span>
+                <span className="text-3xl font-black italic opacity-20 group-hover/skill:opacity-40 transition-opacity" style={{ color: 'var(--color-white)' }}>03</span>
                 <div className="flex items-center gap-3">
                    <ShieldCheck size={20} style={{ color: adaptiveTextColor(theme.primary) }} />
                    <h2 className="text-xl font-black tracking-tighter uppercase text-white/90">{t(lc.skill?.name || '')}</h2>
@@ -332,7 +332,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
             {/* 03. Materials Section */}
             <div className="glass-card p-8 rounded-3xl border border-white/5 bg-black/20">
                <div className="flex items-center gap-5 mb-6">
-                  <span className="text-3xl font-black italic opacity-10" style={{ color: adaptiveTextColor(theme.primary) }}>04</span>
+                  <span className="text-3xl font-black italic opacity-10" style={{ color: 'var(--color-white)' }}>04</span>
                   <div className="flex items-center gap-2">
                     <Package size={16} style={{ color: adaptiveTextColor(theme.primary) }} />
                     <h3 className="text-lg font-black uppercase text-gray-400">
@@ -373,10 +373,10 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
               className="w-full p-8 flex items-center justify-between group/story hover:bg-white/[0.02] transition-colors"
             >
               <div className="flex items-center gap-6">
-                <span className="text-4xl font-black italic opacity-10" style={{ color: adaptiveTextColor(theme.primary) }}>05</span>
+                <span className="text-4xl font-black italic opacity-10" style={{ color: 'var(--color-white)' }}>05</span>
                 <h2 className="text-xl font-black text-gray-400 group-hover/story:text-white transition-colors">{t('스토리')}</h2>
               </div>
-              <div className={`p-3 rounded-full bg-white/5 border border-white/10 transition-transform duration-500 ${isStoryOpen ? 'rotate-180 bg-brand-primary/20 border-brand-primary/20' : ''}`} style={isStoryOpen ? { color: adaptiveTextColor(theme.primary) } : {}}>
+              <div className={`p-3 rounded-full bg-white/5 border border-white/10 transition-transform duration-500 ${isStoryOpen ? 'rotate-180 bg-brand-primary/20 border-brand-primary/20' : ''}`} style={isStoryOpen ? { color: 'var(--color-white)' } : {}}>
                 {isStoryOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
               </div>
             </button>
@@ -396,11 +396,11 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 px-6 py-8 rounded-3xl bg-white/[0.02] border border-white/5">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-brand-primary/10 flex items-center justify-center border border-brand-primary/20">
-                <Users size={20} className="text-brand-primary-text" />
+                <Users size={20} className="text-white" />
               </div>
               <div className="space-y-1">
                 <h4 className="text-sm font-black text-white">{t('데이터 출처')}</h4>
-                <p className="text-[11px] text-gray-400 font-medium">{t('작성·검수')}: <span className="text-brand-accent font-black">RIRA ARCHIVE</span></p>
+                <p className="text-[11px] text-gray-400 font-medium">{t('작성·검수')}: <span className="text-white font-black">RIRA ARCHIVE</span></p>
               </div>
             </div>
             <div className="text-xs text-gray-400 max-w-md text-center md:text-right font-medium leading-relaxed">

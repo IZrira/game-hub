@@ -529,7 +529,7 @@ const WuwaWeaponDetail = () => {
             {/* Integrated Info Overlay (Bottom-Left) */}
             <div className="absolute bottom-8 left-8 right-8 space-y-4">
               <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-brand-primary-text font-black uppercase text-xs opacity-80" style={{ color: adaptiveTextColor(theme.primary) }}>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-white font-black uppercase text-xs opacity-80" style={{ color: adaptiveTextColor(theme.primary) }}>
                   <span>{t('무기 종류')} : {t(weapon.type || '')}</span>
                   {weapon.obtain && (
                     <>

@@ -88,7 +88,7 @@ const WuwaWeaponModal = ({ weapon, isOpen, onClose }: any) => {
             </div>
             <div className="bg-white/5 p-6 rounded-3xl border border-white/5 space-y-1">
               <p className="text-xs font-black text-gray-500 uppercase ">{weapon.stats.subStatName}</p>
-              <p className="text-2xl font-black text-brand-accent italic">{weapon.stats.subStatValue}</p>
+              <p className="text-2xl font-black text-white italic">{weapon.stats.subStatValue}</p>
             </div>
           </section>
 

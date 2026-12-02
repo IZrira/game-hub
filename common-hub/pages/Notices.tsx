@@ -9,7 +9,7 @@ import { PAGE_DESCRIPTIONS, PAGE_TITLES } from '../utils/pageSeo.js';
 import { Link } from 'react-router';
 
 const TYPE_ICONS = {
-  update: <Sparkles size={16} className="text-brand-accent" />,
+  update: <Sparkles size={16} className="text-white" />,
   event: <Megaphone size={16} className="text-emerald-400" />,
   info: <Info size={16} className="text-blue-400" />,
 };
@@ -51,7 +51,7 @@ const Notices: React.FC = () => {
           <div className="bg-brand-dark rounded-3xl border border-white/5 p-12 relative overflow-hidden">
             <div className="relative z-10">
               <h1 className="text-5xl font-black italic tracking-tighter uppercase flex items-center gap-4">
-                <Bell className="text-brand-primary-text" size={40} />
+                <Bell className="text-white" size={40} />
                 {displayTitle}
               </h1>
               <p className="text-gray-400 font-bold text-lg mt-2">
@@ -75,13 +75,13 @@ const Notices: React.FC = () => {
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
                       <div className={`px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 shrink-0 ${
-                        notice.category === 'Update' ? 'bg-brand-accent/20 text-brand-accent border border-brand-accent/30' :
+                        notice.category === 'Update' ? 'bg-brand-accent/20 text-white border border-brand-accent/30' :
                         notice.category === 'Event' ? 'bg-emerald-400/20 text-emerald-400 border border-emerald-400/30' :
                         'bg-blue-400/20 text-blue-400 border border-blue-400/30'
                       }`}>
                         {notice.category}
                       </div>
-                      <h3 className="text-xl font-black text-white group-hover:text-brand-accent transition-colors truncate">
+                      <h3 className="text-xl font-black text-white group-hover:text-white transition-colors truncate">
                         {notice.title}
                       </h3>
                     </div>

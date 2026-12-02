@@ -60,7 +60,7 @@ export default function SkillTabs({ label, items }: SkillTabsProps) {
                   onClick={() => setActive(index)}
                   className={`inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent ${
                     selected
-                      ? 'border-brand-primary/40 bg-brand-primary/15 text-brand-accent'
+                      ? 'border-brand-primary/40 bg-brand-primary/15 text-white'
                       : 'border-white/10 bg-white/[0.03] text-gray-300 hover:border-white/25 hover:text-white'
                   }`}
                 >

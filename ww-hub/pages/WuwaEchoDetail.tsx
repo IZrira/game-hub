@@ -38,7 +38,7 @@ export const WuwaEchoDetail = () => {
     return (
       <div className="min-h-screen bg-surface-sunken flex flex-col items-center justify-center space-y-6 text-white">
         <h2 className="text-2xl font-black text-gray-400">에코를 찾을 수 없습니다</h2>
-        <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-brand-primary-text font-bold hover:underline">
+        <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-white font-bold hover:underline">
           <Zap size={18} /> Go Back to Gallery
         </button>
       </div>
@@ -99,7 +99,7 @@ export const WuwaEchoDetail = () => {
             {/* Integrated Info Overlay (Bottom-Left) */}
             <div className="absolute bottom-8 left-8 right-8 space-y-4">
               <div className="space-y-1">
-                <div className="flex items-center gap-2 text-brand-primary-text font-black uppercase text-xs opacity-80" style={{ color: adaptiveTextColor(theme.primary) }}>
+                <div className="flex items-center gap-2 text-white font-black uppercase text-xs opacity-80" style={{ color: adaptiveTextColor(theme.primary) }}>
                   COST {echo.cost} • {(echo as any).enemyInfo?.grade}
                 </div>
                 {(() => {
@@ -174,7 +174,7 @@ export const WuwaEchoDetail = () => {
                           <img src={`${SONATA_ICON_BASE}${encodeURIComponent(setName.normalize('NFC'))}.webp`} className="w-8 h-8 drop-shadow-[0_0_12px_rgba(255,255,255,0.2)]" alt={setName} />
                         </div>
                         <div className="flex flex-col">
-                          <span className="text-xl md:text-2xl font-black text-brand-accent italic tracking-tighter uppercase leading-none">{setName}</span>
+                          <span className="text-xl md:text-2xl font-black text-white italic tracking-tighter uppercase leading-none">{setName}</span>
                           <span className="text-[11px] font-black text-gray-500 pt-1">화음 효과</span>
                         </div>
                       </div>
@@ -183,7 +183,7 @@ export const WuwaEchoDetail = () => {
                         {effect.twoPiece && (
                           <div className="space-y-2">
                             <div className="flex items-center gap-3">
-                              <span className="text-[11px] font-black text-brand-primary-text uppercase bg-brand-primary/20 px-2 py-0.5 rounded-full border border-brand-primary/30">2-Piece</span>
+                              <span className="text-[11px] font-black text-white uppercase bg-brand-primary/20 px-2 py-0.5 rounded-full border border-brand-primary/30">2-Piece</span>
                               <div className="h-px flex-1 bg-gradient-to-r from-brand-primary/40 to-transparent" />
                             </div>
                             <p className="text-base text-gray-200 leading-relaxed font-medium whitespace-pre-wrap">{effect.twoPiece}</p>
@@ -192,7 +192,7 @@ export const WuwaEchoDetail = () => {
                         {effect.fivePiece && (
                           <div className="space-y-2">
                             <div className="flex items-center gap-3">
-                              <span className="text-[11px] font-black text-brand-accent uppercase bg-brand-accent/20 px-2 py-0.5 rounded-full border border-brand-accent/30">5-Piece</span>
+                              <span className="text-[11px] font-black text-white uppercase bg-brand-accent/20 px-2 py-0.5 rounded-full border border-brand-accent/30">5-Piece</span>
                               <div className="h-px flex-1 bg-gradient-to-r from-brand-accent/40 to-transparent" />
                             </div>
                             <p className="text-base text-gray-200 leading-relaxed font-medium whitespace-pre-wrap">{effect.fivePiece}</p>

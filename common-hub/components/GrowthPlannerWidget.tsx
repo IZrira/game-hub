@@ -147,13 +147,13 @@ export const GrowthPlannerWidget: React.FC<GrowthPlannerWidgetProps> = ({ game, 
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6 border-b border-white/10 pb-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-brand-primary/20 border border-brand-primary/40 flex items-center justify-center text-brand-primary-text">
+          <div className="w-10 h-10 rounded-2xl bg-brand-primary/20 border border-brand-primary/40 flex items-center justify-center text-white">
             <TrendingUp size={20} />
           </div>
           <div>
             <h3 className="text-lg md:text-xl font-black text-white tracking-tight flex items-center gap-2">
               {t('나만의 육성 플래너')}
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-brand-primary/20 text-brand-accent border border-brand-primary/30">
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-brand-primary/20 text-white border border-brand-primary/30">
                 {planner.length}개 캐릭터 육성 중
               </span>
             </h3>

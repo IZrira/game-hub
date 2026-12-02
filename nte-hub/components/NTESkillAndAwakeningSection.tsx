@@ -238,7 +238,7 @@ export default function NTESkillAndAwakeningSection({
                              <h3 className="text-2xl font-black text-white leading-none tracking-tight">{skill.name}</h3>
                           </div>
                           <div className="flex items-center gap-2">
-                             <span className="text-xs font-black text-brand-primary-text bg-brand-primary/10 px-3 py-1.5 rounded-lg border border-brand-primary/20">{t('공명')} {idx + 1}</span>
+                             <span className="text-xs font-black text-white bg-brand-primary/10 px-3 py-1.5 rounded-lg border border-brand-primary/20">{t('공명')} {idx + 1}</span>
                           </div>
                        </div>
                        <div className="text-base md:text-lg text-gray-300 leading-relaxed break-keep font-medium whitespace-pre-wrap">

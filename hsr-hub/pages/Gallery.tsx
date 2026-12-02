@@ -235,7 +235,7 @@ const GalleryHSR: React.FC = () => {
                     ))}
                 </div>
               </section>
-              <ReviewedGuideHighlights gameId="hsr" accentClassName="text-brand-accent" variant="list" />
+              <ReviewedGuideHighlights gameId="hsr" accentClassName="text-white" variant="list" />
 
               {/* 데이터베이스 카테고리 허브 (Category Hub) */}
               <section className="space-y-6">
@@ -270,7 +270,7 @@ const GalleryHSR: React.FC = () => {
                       action: () => handleSetActiveMenu('유물 & 장신구'),
                       icon: LayoutGrid,
                       stat: `${HSR_GALLERY_SUMMARY.counts.relics + HSR_GALLERY_SUMMARY.counts.ornaments}${t('세트')}`,
-                      color: 'text-purple-400'
+                      color: 'text-white'
                     },
                     {
                       title: t('캐릭터 육성 공략'),
@@ -295,7 +295,7 @@ const GalleryHSR: React.FC = () => {
                       path: '/gallery/hsr/parties',
                       icon: Sparkles,
                       stat: t('조합 가이드'),
-                      color: 'text-brand-accent'
+                      color: 'text-white'
                     }
                   ].map((cat) => {
                     const Icon = cat.icon;
@@ -317,9 +317,9 @@ const GalleryHSR: React.FC = () => {
                           </span>
                           <span className="text-xs font-black uppercase text-gray-400">{cat.stat}</span>
                         </div>
-                        <h3 className="mt-2 text-base font-black text-white group-hover:text-brand-primary-text transition-colors">{cat.title}</h3>
+                        <h3 className="mt-2 text-base font-black text-white group-hover:text-white transition-colors">{cat.title}</h3>
                         <p className="mt-2 text-xs leading-5 text-gray-400">{cat.description}</p>
-                        <span className="mt-4 inline-flex items-center gap-2 text-xs font-black text-brand-primary-text group-hover:translate-x-1 transition-transform">
+                        <span className="mt-4 inline-flex items-center gap-2 text-xs font-black text-white group-hover:translate-x-1 transition-transform">
                           {t('탐색하기')} <ArrowRight size={13} />
                         </span>
                       </Link>

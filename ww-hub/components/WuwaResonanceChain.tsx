@@ -50,7 +50,7 @@ const WuwaResonanceChain: React.FC<WuwaResonanceChainProps> = ({ char, theme, re
                   </div>
                 </div>
                 <div className="flex flex-col gap-1">
-                  <h3 className="text-xl font-black text-white tracking-tight group-hover:text-brand-accent transition-colors italic" style={{ color: adaptiveTextColor(theme.primary) }}>
+                  <h3 className="text-xl font-black text-white tracking-tight group-hover:text-white transition-colors italic" style={{ color: adaptiveTextColor(theme.primary) }}>
                     {cleanName}
                   </h3>
                   <div className="flex items-center gap-2">

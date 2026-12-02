@@ -88,7 +88,7 @@ const HsrItemIcon: React.FC<HsrItemIconProps> = ({ name, count, onClick, rarityO
         )}
       </div>
       <div className="w-full px-1 text-center">
-        <span className={`${sizeConfig.text} text-gray-400 font-bold leading-none whitespace-nowrap group-hover:text-brand-accent transition-colors uppercase tracking-tight block truncate w-full`} title={translatedName}>
+        <span className={`${sizeConfig.text} text-gray-400 font-bold leading-none whitespace-nowrap group-hover:text-white transition-colors uppercase tracking-tight block truncate w-full`} title={translatedName}>
           {displayName}
         </span>
       </div>

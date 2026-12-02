@@ -84,7 +84,7 @@ const DeferredSection: React.FC<{ children: React.ReactNode; minHeight?: number 
 
 const DeferredFallback = () => (
   <div className="flex min-h-48 items-center justify-center rounded-2xl border border-white/5 bg-white/[0.02]">
-    <RefreshCw size={20} className="animate-spin text-brand-primary-text" />
+    <RefreshCw size={20} className="animate-spin text-white" />
   </div>
 );
 const CDN_BASE = CDN_URL;
@@ -472,7 +472,7 @@ const CharacterDetailNTE: React.FC = () => {
           
           if (tooltipText) {
             return (
-              <span key={i} className="font-black inline-flex border-b border-dashed cursor-help active:scale-95 transition-transform" style={{ color: adaptiveTextColor('#b892ff'), borderColor: '#b892ff80' }}
+              <span key={i} className="font-black inline-flex border-b border-dashed cursor-help active:scale-95 transition-transform" style={{ color: 'var(--color-white)', borderColor: '#b892ff80' }}
                 onClick={(e) => {
                   e.stopPropagation();
                   const r = e.currentTarget.getBoundingClientRect();
@@ -491,13 +491,13 @@ const CharacterDetailNTE: React.FC = () => {
           
           const innerParts = innerText.split(innerRegex);
           return (
-            <span key={i} className="font-black" style={{ color: adaptiveTextColor('#b892ff') }}>
+            <span key={i} className="font-black" style={{ color: 'var(--color-white)' }}>
               {innerParts.map((innerPart, j) => {
                 const subClean = innerPart.replace(/^[「『\[<]+|[」』\]>]+$/g, '').trim();
                 const subTooltip = specialTerms[innerPart] || specialTerms[subClean] || specialTerms[`「${subClean}」`];
                 if (subTooltip) {
                   return (
-                    <span key={j} className="inline-flex border-b border-dashed cursor-help font-black active:scale-95 transition-transform" style={{ color: adaptiveTextColor('#b892ff'), borderColor: '#b892ff80' }}
+                    <span key={j} className="inline-flex border-b border-dashed cursor-help font-black active:scale-95 transition-transform" style={{ color: 'var(--color-white)', borderColor: '#b892ff80' }}
                       onClick={(e) => {
                         e.stopPropagation();
                         const r = e.currentTarget.getBoundingClientRect();
@@ -540,7 +540,7 @@ const CharacterDetailNTE: React.FC = () => {
         // Prioritize special terms (with tooltip)
         if (specialTerms[part]) {
           return (
-            <span key={i} className="inline-flex border-b border-dashed cursor-help font-bold px-0.5" style={{ color: adaptiveTextColor('#b892ff'), borderColor: '#b892ff80' }}
+            <span key={i} className="inline-flex border-b border-dashed cursor-help font-bold px-0.5" style={{ color: 'var(--color-white)', borderColor: '#b892ff80' }}
               onMouseEnter={(e) => { const r = e.currentTarget.getBoundingClientRect(); setTooltip({ text: specialTerms[part], x: r.left, y: r.top }); }}
               onMouseLeave={() => setTooltip(null)}>{part}</span>
           );
@@ -551,7 +551,7 @@ const CharacterDetailNTE: React.FC = () => {
         
         // Highlight damage
         if (part.endsWith('피해') && !part.includes('보너스') && part.length <= 15) {
-          return <span key={i} className="font-black" style={{ color: adaptiveTextColor('#c4b5fd') }}>{part}</span>;
+          return <span key={i} className="font-black" style={{ color: 'var(--color-white)' }}>{part}</span>;
         }
         
         return part;
@@ -806,7 +806,7 @@ const CharacterDetailNTE: React.FC = () => {
           <dl className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-brand-dark">
             {termEntries.map(([term, desc]) => (
               <div key={term} className="grid gap-1 px-5 py-4 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-5 sm:px-6">
-                <dt className="text-base font-bold" style={{ color: adaptiveTextColor(theme.primary) }}>{term.replace(/[「」]/g, '')}</dt>
+                <dt className="text-base font-bold" style={{ color: 'var(--color-white)' }}>{term.replace(/[「」]/g, '')}</dt>
                 <dd className="whitespace-pre-line text-base leading-relaxed text-gray-200">{desc.replace(/\*\*|==/g, '')}</dd>
               </div>
             ))}
@@ -864,7 +864,7 @@ const CharacterDetailNTE: React.FC = () => {
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-center justify-between gap-3 mb-2 pb-2 border-b border-white/10">
-            <span className="font-black text-brand-primary-text text-sm flex items-center gap-1.5">
+            <span className="font-black text-white text-sm flex items-center gap-1.5">
               <span>✦</span> {tooltip.title || t('용어 설명')}
             </span>
             <button 
@@ -987,11 +987,11 @@ const CharacterDetailNTE: React.FC = () => {
           <div className="flex flex-col items-center justify-between gap-6 rounded-2xl border border-white/5 bg-white/[0.02] px-6 py-8 md:flex-row">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-brand-primary/10 flex items-center justify-center border border-brand-primary/20">
-                <Users size={20} className="text-brand-primary-text" />
+                <Users size={20} className="text-white" />
               </div>
               <div className="space-y-1">
                 <h4 className="text-sm font-black text-white">{t('데이터 출처')}</h4>
-                <p className="text-[11px] text-gray-400 font-medium">{t('작성·검수')}: <span className="text-brand-accent font-black">RIRA ARCHIVE</span></p>
+                <p className="text-[11px] text-gray-400 font-medium">{t('작성·검수')}: <span className="text-white font-black">RIRA ARCHIVE</span></p>
               </div>
             </div>
             <div className="text-xs text-gray-400 max-w-md text-center md:text-right font-medium leading-relaxed">
@@ -1052,7 +1052,7 @@ const MetadataCard: React.FC<{
 }> = ({ label, value, icon, theme }) => (
   <div className="rounded-2xl border border-white/10 bg-brand-dark p-6 transition-colors hover:bg-surface-raised">
     <div className="flex items-center gap-3 mb-4">
-      <div className="rounded-xl border border-white/10 bg-white/5 p-2 text-gray-400" style={{ color: adaptiveTextColor(theme.primary) }}>
+      <div className="rounded-xl border border-white/10 bg-white/5 p-2 text-gray-400" style={{ color: 'var(--color-white)' }}>
         {icon}
       </div>
       <span className="text-xs font-bold text-gray-400">{label}</span>
@@ -1064,7 +1064,7 @@ const MetadataCard: React.FC<{
 const StatCard: React.FC<{ label: string; value: string | number }> = ({ label, value }) => (
   <div className="space-y-4 group">
     <div className="text-[11px] font-black text-gray-400 uppercase group-hover:text-gray-400 transition-colors">{label}</div>
-    <div className="text-3xl font-black tabular-nums text-white group-hover:text-brand-accent transition">{value}</div>
+    <div className="text-3xl font-black tabular-nums text-white group-hover:text-white transition">{value}</div>
   </div>
 );
 

@@ -153,7 +153,7 @@ export const HsrRecommendedCharactersSection: React.FC<HsrRecommendedCharactersS
                     {char.attribute} · {char.path}
                   </span>
                 </div>
-                <h4 className="text-sm font-black text-white group-hover:text-brand-accent truncate transition-colors">
+                <h4 className="text-sm font-black text-white group-hover:text-white truncate transition-colors">
                   {char.name}
                 </h4>
                 {char.note && (

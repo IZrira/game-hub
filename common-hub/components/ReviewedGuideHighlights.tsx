@@ -11,7 +11,7 @@ interface ReviewedGuideHighlightsProps {
 
 const ReviewedGuideHighlights: React.FC<ReviewedGuideHighlightsProps> = ({
   gameId,
-  accentClassName = 'text-violet-300',
+  accentClassName = 'text-white',
   variant = 'cards',
 }) => {
   const guides = getPublishedGuides(gameId);
@@ -48,7 +48,7 @@ const ReviewedGuideHighlights: React.FC<ReviewedGuideHighlightsProps> = ({
             to={`/gallery/${gameId}/guides/${guide.slug}`}
             className={variant === 'list' ? 'group block py-4 transition-colors hover:bg-white/[0.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-300' : 'group rounded-3xl border border-white/5 bg-white/[0.025] p-5 transition hover:border-white/15 hover:bg-white/[0.05]'}
           >
-            <h3 className="text-base font-black leading-6 text-white transition group-hover:text-violet-200">
+            <h3 className="text-base font-black leading-6 text-white transition group-hover:text-white">
               {guide.title}
             </h3>
             <p className="mt-2 line-clamp-3 text-xs leading-5 text-gray-400">{guide.excerpt}</p>

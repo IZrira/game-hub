@@ -78,7 +78,7 @@ export function readableOnLight(color: string, background: string = LIGHT_SURFAC
   const ratio = contrastRatio(color, background);
   let result = color;
   if (rgb && ratio !== null && ratio < minRatio) {
-    result = '#17171d';
+    result = '#1d1d23';
     for (let step = 1; step <= 20; step++) {
       const mixed = toHex(rgb.map(v => v * (1 - step / 20)) as Rgb);
       if ((contrastRatio(mixed, background) ?? 0) >= minRatio) { result = mixed; break; }

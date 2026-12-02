@@ -145,7 +145,7 @@ const NTEArcDetail: React.FC = () => {
                     return (
                       <Link 
                         to={`/gallery/nte/character/${encodeURIComponent(charName)}`}
-                        className="px-3 py-1 rounded-xl text-xs font-black uppercase bg-brand-primary/20 text-brand-accent hover:text-white border border-brand-primary/40 flex items-center gap-1 transition hover:scale-105"
+                        className="px-3 py-1 rounded-xl text-xs font-black uppercase bg-brand-primary/20 text-white hover:text-white border border-brand-primary/40 flex items-center gap-1 transition hover:scale-105"
                       >
                         <User size={12} /> {charName} {t('전용')}
                       </Link>
@@ -215,7 +215,7 @@ const NTEArcDetail: React.FC = () => {
                     <div className="w-2 h-6 rounded-full" style={{ backgroundColor: theme.primary, color: textOn(theme.primary) }} />
                     <span className="text-xs font-black text-gray-400 ">{t(levelStat.subStatName || '방어력')}</span>
                   </div>
-                  <div className="text-2xl font-black tabular-nums text-brand-accent">{levelStat.subStatValue}</div>
+                  <div className="text-2xl font-black tabular-nums text-white">{levelStat.subStatValue}</div>
                 </div>
               </div>
             </div>

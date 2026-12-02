@@ -15,7 +15,7 @@ const openAdConsentSettings = () => {
 };
 
 const sectionTitle = 'text-2xl font-black text-white border-b border-white/10 pb-4';
-const link = 'text-brand-primary-text hover:underline';
+const link = 'text-white hover:underline';
 
 const PrivacyPolicy: React.FC = () => {
   return (

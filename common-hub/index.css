@@ -25,7 +25,12 @@
   --color-brand-primary-text: #B794F6;
   --color-brand-accent: #E26EE5;
   --color-brand-dark: #121212;
-  --color-brand-light: #F3F8FF;
+  /* 본문 글자색(2026-12-02 사용자 결정): 어두운 배경은 순백 대신 눈부심이 덜한 흰색(#121212에서 15:1),
+     흰 배경은 순흑 대신 부드러운 검정(#f4f4f7에서 15:1). text-white·text-brand-light가 이 값을 읽는다. */
+  --color-white: #ececf1;
+  --color-brand-light: #ececf1;
+  /* 어두운 배경의 흐린 글씨(gray-500)도 판 위에서 4.5:1 이상(기본값은 3.7:1). */
+  --color-gray-500: oklch(66% 0.024 264);
   --color-brand-deep: #49108B;
   /* 바탕 단계: 가라앉은 바탕(#0a0a0a) · 기본 바탕(brand-dark) · 올라온 판(#1a1a1a). 흰 배경에서 아래 값으로 바뀐다. */
   --color-surface-sunken: #0a0a0a;
@@ -39,10 +44,10 @@
    값은 Tailwind 기본 팔레트에서 그대로 가져왔다. */
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-white: #17171d;
+  --color-white: #1d1d23;
   --color-black: #ffffff;
   --color-brand-dark: #f4f4f7;
-  --color-brand-light: #17171d;
+  --color-brand-light: #1d1d23;
   --color-surface-sunken: #ebebf0;
   --color-surface-raised: #ffffff;
   /* 흰 바탕에서 보라 글씨 7.1:1, 분홍 강조 7:1. */
@@ -308,11 +313,11 @@
 }
 
 .prose strong {
-  @apply text-brand-accent font-bold;
+  @apply text-white font-bold;
 }
 
 .prose a {
-  @apply text-brand-primary underline hover:text-brand-accent transition-colors;
+  @apply text-white underline decoration-white/40 underline-offset-2 hover:decoration-white transition-colors;
 }
 
 /* Responsive Table Scroll Shadow Indicator */
@@ -353,20 +358,27 @@
 }
 
 /* 흰 배경에서 글 본문(prose-invert)을 진한 글씨로 되돌린다. 값은 typography 기본(밝은 바탕) 계열. */
+/* 글 본문 제목·굵은 글씨·링크도 본문 글자색 하나로 맞춘다(보라 글자 없음). */
+.prose-invert {
+  --tw-prose-headings: var(--color-white);
+  --tw-prose-bold: var(--color-white);
+  --tw-prose-links: var(--color-white);
+}
+
 :root[data-theme="light"] .prose-invert {
   --tw-prose-body: #3f3f46;
-  --tw-prose-headings: #17171d;
+  --tw-prose-headings: #1d1d23;
   --tw-prose-lead: #52525b;
-  --tw-prose-links: #5b21b6;
-  --tw-prose-bold: #17171d;
+  --tw-prose-links: #1d1d23;
+  --tw-prose-bold: #1d1d23;
   --tw-prose-counters: #52525b;
   --tw-prose-bullets: #a1a1aa;
   --tw-prose-hr: #e4e4e7;
-  --tw-prose-quotes: #17171d;
+  --tw-prose-quotes: #1d1d23;
   --tw-prose-quote-borders: #d4d4d8;
   --tw-prose-captions: #52525b;
-  --tw-prose-kbd: #17171d;
-  --tw-prose-code: #17171d;
+  --tw-prose-kbd: #1d1d23;
+  --tw-prose-code: #1d1d23;
   --tw-prose-pre-code: #e5e7eb;
   --tw-prose-pre-bg: #1f2937;
   --tw-prose-th-borders: #d4d4d8;

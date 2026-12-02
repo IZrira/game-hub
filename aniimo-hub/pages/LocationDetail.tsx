@@ -115,7 +115,7 @@ const LocationDetailAniimo: React.FC = () => {
       <main className="min-h-[70vh] bg-surface-sunken px-6 py-24 text-center text-white">
         <h1 className="text-3xl font-black">공식 서식지를 찾을 수 없습니다.</h1>
         <p className="mt-2 text-sm text-gray-400">요청하신 지역의 도감 정보를 확인할 수 없습니다.</p>
-        <Link to="/gallery/aniimo/locations" className="mt-6 inline-block text-violet-300">
+        <Link to="/gallery/aniimo/locations" className="mt-6 inline-block text-white">
           서식지 도감으로 돌아가기
         </Link>
       </main>
@@ -204,7 +204,7 @@ const LocationDetailAniimo: React.FC = () => {
             <section className="rounded-3xl border border-white/10 bg-brand-dark p-6 space-y-3">
               <h2 className="font-black">지역 한눈에 보기</h2>
               {regionSummary.map(paragraph => <p key={paragraph} className="text-sm leading-7 text-gray-300">{paragraph}</p>)}
-              <Link to="/gallery/aniimo/type-chart" className="inline-flex min-h-6 items-center text-xs font-bold text-violet-300 hover:text-white">원소 상성표 전체 보기</Link>
+              <Link to="/gallery/aniimo/type-chart" className="inline-flex min-h-6 items-center text-xs font-bold text-white hover:text-white">원소 상성표 전체 보기</Link>
             </section>
           )}
 
@@ -264,7 +264,7 @@ const LocationDetailAniimo: React.FC = () => {
                                 ? 'bg-amber-400/20 text-amber-300 border border-amber-400/30 hover:bg-amber-400/30'
                                 : isSpecial
                                 ? 'bg-cyan-400/10 text-cyan-300 hover:bg-cyan-400/20'
-                                : 'bg-violet-400/10 text-violet-300 hover:bg-violet-400/20'
+                                : 'bg-violet-400/10 text-white hover:bg-violet-400/20'
                             }`}
                           >
                             {form.label.replace(' 형태', '')}

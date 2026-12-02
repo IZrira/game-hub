@@ -82,7 +82,7 @@ export const WuwaEchoModal = ({ echo, isOpen, onClose, onShowItemDetail, onSelec
               </div>
               <div className="text-center md:text-left space-y-4 flex-1">
                 <div className="flex flex-wrap justify-center md:justify-start gap-2">
-                  <span className="px-3 py-1 bg-brand-accent/20 text-brand-primary-text text-xs font-black rounded-full uppercase border border-brand-accent/30">
+                  <span className="px-3 py-1 bg-brand-accent/20 text-white text-xs font-black rounded-full uppercase border border-brand-accent/30">
                     COST {echo.cost}
                   </span>
                   <span className="px-3 py-1 bg-white/5 text-gray-400 text-xs font-black rounded-full uppercase border border-white/10">
@@ -112,14 +112,14 @@ export const WuwaEchoModal = ({ echo, isOpen, onClose, onShowItemDetail, onSelec
             <div className="flex gap-8 border-b border-white/5 shrink-0 px-2">
               <button 
                 onClick={() => setActiveTab('ability')} 
-                className={`pb-4 text-xs font-black  transition relative ${activeTab === 'ability' ? 'text-brand-accent' : 'text-gray-400 hover:text-gray-300'}`}
+                className={`pb-4 text-xs font-black  transition relative ${activeTab === 'ability' ? 'text-white' : 'text-gray-400 hover:text-gray-300'}`}
               >
                 ECHO ABILITY
                 {activeTab === 'ability' && <div className="absolute bottom-0 left-0 w-full h-0.5 bg-brand-accent animate-in fade-in slide-in-from-left-2" />}
               </button>
               <button 
                 onClick={() => setActiveTab('enemy')} 
-                className={`pb-4 text-xs font-black  transition relative ${activeTab === 'enemy' ? 'text-brand-accent' : 'text-gray-400 hover:text-gray-300'}`}
+                className={`pb-4 text-xs font-black  transition relative ${activeTab === 'enemy' ? 'text-white' : 'text-gray-400 hover:text-gray-300'}`}
               >
                 ENEMY INTEL
                 {activeTab === 'enemy' && <div className="absolute bottom-0 left-0 w-full h-0.5 bg-brand-accent animate-in fade-in slide-in-from-left-2" />}
@@ -149,7 +149,7 @@ export const WuwaEchoModal = ({ echo, isOpen, onClose, onShowItemDetail, onSelec
                 {/* 어빌리티 원문 설명 */}
                 <section className="space-y-4">
                   <h4 className="text-xs font-black text-gray-400 uppercase flex items-center gap-2">
-                    <Zap size={14} className="text-brand-accent"/> Ability Description
+                    <Zap size={14} className="text-white"/> Ability Description
                   </h4>
                   <div className="bg-white/5 p-6 md:p-8 rounded-3xl border border-white/5 shadow-inner">
                     <p className="text-gray-300 leading-relaxed font-medium text-base whitespace-pre-wrap break-words">
@@ -161,7 +161,7 @@ export const WuwaEchoModal = ({ echo, isOpen, onClose, onShowItemDetail, onSelec
                 {/* 소나타 세트 효과 상세 (툴팁 대신 하단 배치) */}
                 <section className="space-y-6 pt-4 border-t border-white/5">
                   <h4 className="text-xs font-black text-gray-400 uppercase flex items-center gap-2">
-                    <Shield size={14} className="text-brand-accent"/> Sonata Synergy Effects
+                    <Shield size={14} className="text-white"/> Sonata Synergy Effects
                   </h4>
                   <div className="space-y-4">
                     {(echo as any).sonataSets.map((setName: any) => {
@@ -171,24 +171,24 @@ export const WuwaEchoModal = ({ echo, isOpen, onClose, onShowItemDetail, onSelec
                         <div key={setName} className="bg-white/[0.02] border border-white/5 rounded-3xl p-6 space-y-4">
                           <div className="flex items-center gap-3 border-b border-white/5 pb-3">
                             <img src={`${SONATA_ICON_BASE}${encodeURIComponent(setName.normalize('NFC'))}.webp`} className="w-6 h-6" alt={setName} />
-                            <span className="text-sm font-black text-brand-accent">{setName}</span>
+                            <span className="text-sm font-black text-white">{setName}</span>
                           </div>
                           <div className="grid grid-cols-1 gap-4">
                             {effect.twoPiece && (
                               <div className="space-y-1">
-                                <p className="text-[11px] font-black text-brand-primary-text uppercase tracking-tighter">2-Piece Set Effect</p>
+                                <p className="text-[11px] font-black text-white uppercase tracking-tighter">2-Piece Set Effect</p>
                                 <p className="text-sm text-gray-300 leading-snug font-medium">{effect.twoPiece}</p>
                               </div>
                             )}
                             {effect.threePiece && (
                               <div className="space-y-1">
-                                <p className="text-[11px] font-black text-brand-primary-text uppercase tracking-tighter">3-Piece Set Effect</p>
+                                <p className="text-[11px] font-black text-white uppercase tracking-tighter">3-Piece Set Effect</p>
                                 <p className="text-sm text-gray-300 leading-snug font-medium">{effect.threePiece}</p>
                               </div>
                             )}
                             {effect.fivePiece && (
                               <div className="space-y-1">
-                                <p className="text-[11px] font-black text-brand-primary-text uppercase tracking-tighter">5-Piece Set Effect</p>
+                                <p className="text-[11px] font-black text-white uppercase tracking-tighter">5-Piece Set Effect</p>
                                 <p className="text-base text-gray-300 leading-relaxed font-medium whitespace-pre-wrap">{effect.fivePiece}</p>
                               </div>
                             )}

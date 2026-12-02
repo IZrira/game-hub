@@ -50,7 +50,7 @@ const BlogList: React.FC = () => {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute top-4 left-4 z-20">
-                    <span className="px-3 py-1 bg-black/60 backdrop-blur-md rounded-full text-xs font-black text-brand-primary-text uppercase border border-white/10">
+                    <span className="px-3 py-1 bg-black/60 backdrop-blur-md rounded-full text-xs font-black text-white uppercase border border-white/10">
                       {post.category}
                     </span>
                   </div>
@@ -58,7 +58,7 @@ const BlogList: React.FC = () => {
               )}
               
               <div className="p-8 flex flex-col flex-1">
-                <h2 className="text-xl md:text-2xl font-black text-white group-hover:text-brand-accent transition-colors leading-tight mb-4">
+                <h2 className="text-xl md:text-2xl font-black text-white group-hover:text-white transition-colors leading-tight mb-4">
                   {post.title}
                 </h2>
                 

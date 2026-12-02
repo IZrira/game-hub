@@ -17,7 +17,7 @@ const MarkdownRenderer = React.lazy(() => import('../components/MarkdownRenderer
 
 const AdminSectionFallback = () => (
   <div className="flex min-h-48 items-center justify-center gap-3 text-gray-500">
-    <Loader2 size={20} className="animate-spin text-brand-primary" />
+    <Loader2 size={20} className="animate-spin text-white" />
     <span className="text-xs font-black uppercase tracking-[0.2em]">관리 도구 불러오는 중</span>
   </div>
 );

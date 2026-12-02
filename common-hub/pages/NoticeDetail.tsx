@@ -76,7 +76,7 @@ const NoticeDetail: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12 border-b border-white/10 pb-8">
             <div className="space-y-3 flex-1">
               <div className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${
-                notice.category === 'Update' ? 'bg-brand-accent/20 text-brand-accent border border-brand-accent/30' :
+                notice.category === 'Update' ? 'bg-brand-accent/20 text-white border border-brand-accent/30' :
                 notice.category === 'Event' ? 'bg-emerald-400/20 text-emerald-400 border border-emerald-400/30' :
                 'bg-blue-400/20 text-blue-400 border border-blue-400/30'
               }`}>

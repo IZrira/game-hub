@@ -39,7 +39,7 @@ const CHANGE_BADGES: Record<string, React.ReactNode> = {
     </div>
   ),
   'new': (
-    <div className="flex items-center gap-0.5 text-brand-accent bg-brand-accent/10 px-1.5 py-0.5 rounded-md border border-brand-accent/20">
+    <div className="flex items-center gap-0.5 text-white bg-brand-accent/10 px-1.5 py-0.5 rounded-md border border-brand-accent/20">
       <Sparkles size={10} strokeWidth={3} />
       <span className="text-[11px] font-black uppercase">New</span>
     </div>
@@ -121,7 +121,7 @@ const CharacterCard = memo(({ char, gameId, getIconUrl }: { char: TierCharacter,
       <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity" />
       
       {/* Role Badge */}
-      <div className="absolute top-1.5 right-1.5 p-1 bg-black/60 backdrop-blur-md rounded-lg border border-white/10 text-brand-accent z-10">
+      <div className="absolute top-1.5 right-1.5 p-1 bg-black/60 backdrop-blur-md rounded-lg border border-white/10 text-white z-10">
         {ROLE_ICONS[char.role]}
       </div>
 
@@ -133,7 +133,7 @@ const CharacterCard = memo(({ char, gameId, getIconUrl }: { char: TierCharacter,
       )}
 
       <div className="absolute bottom-0 left-0 p-2.5 w-full z-10">
-        <p className="text-xs font-black text-white leading-none truncate group-hover:text-brand-accent transition-colors drop-shadow-md">
+        <p className="text-xs font-black text-white leading-none truncate group-hover:text-white transition-colors drop-shadow-md">
           {char.name}
         </p>
       </div>
@@ -394,12 +394,12 @@ const TierList: React.FC = () => {
               <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 sm:gap-8">
                 <div className="space-y-2">
                   <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight flex items-center gap-3 sm:gap-4">
-                    <Trophy className="text-brand-primary-text" size={32} />
+                    <Trophy className="text-white" size={32} />
                     <span>{HSR_TIER_CATEGORIES.find(c => c.id === activeCategory)?.name} 티어표</span>
                   </h1>
                   <p className="text-gray-400 font-bold text-sm sm:text-lg">
                     {HSR_TIER_CATEGORIES.find(c => c.id === activeCategory)?.description}
-                    {isSyncing && <span className="ml-3 text-xs text-brand-primary-text">불러오는 중</span>}
+                    {isSyncing && <span className="ml-3 text-xs text-white">불러오는 중</span>}
                   </p>
                 </div>
 

@@ -29,7 +29,7 @@ const GameCard: React.FC<GameCardProps> = ({ game }) => {
         <h3 className="text-2xl font-bold text-white mb-1">{game.title}</h3>
         <p className="text-brand-light/60 text-sm mb-4">{game.subTitle}</p>
         
-        <div className="flex items-center gap-2 text-brand-accent font-medium text-sm group-hover:translate-x-1 transition-transform">
+        <div className="flex items-center gap-2 text-white font-medium text-sm group-hover:translate-x-1 transition-transform">
           전체 공략 보기 <ChevronRight size={16} />
         </div>
       </div>

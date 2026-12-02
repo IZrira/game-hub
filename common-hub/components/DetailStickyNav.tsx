@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { adaptiveTextColor } from '../utils/colorContrast';
 
 export interface StickyNavTab {
   id: string;
@@ -144,7 +143,7 @@ export const DetailStickyNav: React.FC<DetailStickyNavProps> = ({
                 }`}
                 style={isActive ? { borderColor: activeColor, backgroundColor: `color-mix(in srgb, ${activeColor} 18%, var(--color-brand-dark))` } : undefined}
               >
-                {tab.num != null && <><span className="text-xs font-bold tabular-nums" style={{ color: adaptiveTextColor(activeColor) }}>{tab.num}</span>{' '}</>}
+                {tab.num != null && <><span className="text-xs font-bold tabular-nums opacity-75">{tab.num}</span>{' '}</>}
                 <span>{tab.label}</span>
               </button>
             );

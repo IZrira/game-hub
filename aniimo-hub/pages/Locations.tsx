@@ -44,7 +44,7 @@ const LocationsAniimo: React.FC = () => (
                 className="group rounded-2xl border border-white/10 bg-brand-dark p-5 hover:border-violet-400/40"
               >
                 <div className="flex items-center justify-between">
-                  <h2 className="font-black group-hover:text-violet-300">{habitat.name}</h2>
+                  <h2 className="font-black group-hover:text-white">{habitat.name}</h2>
                   <span className="text-xs font-bold text-gray-500">{habitat.count}종</span>
                 </div>
                 {habitat.regionName && <p className="mt-2 text-xs text-cyan-300">{habitat.regionName}</p>}

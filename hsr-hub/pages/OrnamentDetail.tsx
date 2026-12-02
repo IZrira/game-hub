@@ -36,7 +36,7 @@ const OrnamentDetail: React.FC = () => {
     return (
       <div className="min-h-screen bg-surface-sunken text-white flex flex-col items-center justify-center p-8">
         <h1 className="text-2xl font-black mb-4 uppercase">{t('Ornament Not Found')}</h1>
-        <Link to={`/gallery/${gameId}`} className="text-brand-primary-text hover:underline font-bold">{t('Back to Gallery')}</Link>
+        <Link to={`/gallery/${gameId}`} className="text-white hover:underline font-bold">{t('Back to Gallery')}</Link>
       </div>
     );
   }
@@ -112,7 +112,7 @@ const OrnamentDetail: React.FC = () => {
               </div>
               <div className="space-y-4 text-center md:text-left">
                 <div className="flex flex-wrap justify-center md:justify-start gap-3">
-                  <span className="px-4 py-1.5 bg-brand-accent/20 text-brand-primary-text text-xs font-black rounded-full uppercase border border-brand-accent/30">
+                  <span className="px-4 py-1.5 bg-brand-accent/20 text-white text-xs font-black rounded-full uppercase border border-brand-accent/30">
                   {t(ornament.type)}
                   </span>
                   <div className="flex gap-1 items-center bg-white/5 px-3 py-1 rounded-full border border-white/10">
@@ -176,7 +176,7 @@ const OrnamentDetail: React.FC = () => {
                 <div className="w-2 h-2 rounded-full bg-brand-primary" /> {t('세트 효과')}
                 </h4>
                 <div className="bg-white/5 rounded-3xl p-8 border border-white/5 space-y-3">
-              <div className="text-[11px] font-black text-brand-accent ">{t('2세트 효과')}</div>
+              <div className="text-[11px] font-black text-white ">{t('2세트 효과')}</div>
               {effect2 && (
               <p className="text-gray-300 text-lg font-medium leading-relaxed italic">"{effect2}"</p>
               )}
@@ -190,22 +190,22 @@ const OrnamentDetail: React.FC = () => {
                     <p className="text-gray-300 leading-7">{ornament.guide.summary}</p>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       <div className="space-y-3">
-                        <h3 className="text-sm font-black text-brand-accent">추천 대상</h3>
+                        <h3 className="text-sm font-black text-white">추천 대상</h3>
                         <ul className="space-y-3 text-sm text-gray-300">
                           {ornament.guide.bestFor.map((item: string) => (
                             <li key={item} className="flex gap-3 leading-6">
-                              <span className="text-brand-accent" aria-hidden="true">•</span>
+                              <span className="text-white" aria-hidden="true">•</span>
                               <span>{item}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
                       <div className="space-y-3">
-                        <h3 className="text-sm font-black text-brand-accent">선택 전 확인</h3>
+                        <h3 className="text-sm font-black text-white">선택 전 확인</h3>
                         <ul className="space-y-3 text-sm text-gray-300">
                           {ornament.guide.selectionTips.map((item: string) => (
                             <li key={item} className="flex gap-3 leading-6">
-                              <span className="text-brand-accent" aria-hidden="true">•</span>
+                              <span className="text-white" aria-hidden="true">•</span>
                               <span>{item}</span>
                             </li>
                           ))}

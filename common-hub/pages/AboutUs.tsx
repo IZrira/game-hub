@@ -20,7 +20,7 @@ const AboutUs: React.FC = () => {
           <h1 className="text-5xl md:text-6xl font-black italic tracking-tighter uppercase text-white">
             Beyond the Data,
             <br className="hidden md:block" />
-            <span className="text-brand-accent"> Towards Victory.</span>
+            <span className="text-white"> Towards Victory.</span>
           </h1>
           <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto font-medium leading-relaxed">
             {t('Rira Game Hub는 여러 서브컬쳐 게임의 도감과 공략을 한곳에서 확인할 수 있도록 직접 운영하는 비공식 팬 아카이브입니다. 사실 정보와 편집 판단을 구분하고, 확인 가능한 범위 안에서 내용을 계속 보완합니다.')}
@@ -30,12 +30,12 @@ const AboutUs: React.FC = () => {
         {/* 3대 핵심 가치 */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <ValueCard 
-            icon={<ShieldCheck size={32} className="text-brand-primary-text" />}
+            icon={<ShieldCheck size={32} className="text-white" />}
             title={t('검증 가능한 정보')}
             desc={t('게임 내 설명과 공개된 패치 정보를 기준으로 정리하고, 적용 버전과 검토 시점을 함께 관리합니다.')}
           />
           <ValueCard 
-            icon={<Database size={32} className="text-brand-accent" />}
+            icon={<Database size={32} className="text-white" />}
             title={t('지속적인 업데이트')}
             desc={t('자동화된 데이터 생성 결과를 검증한 뒤 반영하며, 패치 이후 달라진 수치와 공략을 순차적으로 갱신합니다.')}
           />

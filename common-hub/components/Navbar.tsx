@@ -84,7 +84,7 @@ const Navbar: React.FC = () => {
 
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-4 lg:gap-6">
-          <Link to="/" className={`inline-flex h-9 items-center rounded-lg px-3 text-xs font-black uppercase tracking-widest transition-colors hover:bg-white/5 ${location.pathname === '/' ? 'text-brand-accent' : 'text-gray-400 hover:text-white'}`}>{t('HOME')}</Link>
+          <Link to="/" className={`inline-flex h-9 items-center rounded-lg px-3 text-xs font-black uppercase tracking-widest transition-colors hover:bg-white/5 ${location.pathname === '/' ? 'text-white' : 'text-gray-400 hover:text-white'}`}>{t('HOME')}</Link>
 
           {isAdmin(user?.id) && (
             <Link to="/admin" className="flex h-9 items-center gap-1.5 px-3 bg-amber-500/10 text-amber-500 light:text-amber-700 rounded-lg text-xs font-black uppercase tracking-widest border border-amber-500/20 hover:bg-amber-500/20 transition">
@@ -108,7 +108,7 @@ const Navbar: React.FC = () => {
 
           {/* PWA 설치 버튼 (조건부 노출) */}
           {deferredPrompt && (
-            <button onClick={handleInstallPWA} className="flex h-9 items-center gap-1 text-gray-400 hover:text-brand-primary-text transition-colors text-xs font-bold uppercase px-3 rounded-lg hover:bg-white/5">
+            <button onClick={handleInstallPWA} className="flex h-9 items-center gap-1 text-gray-400 hover:text-white transition-colors text-xs font-bold uppercase px-3 rounded-lg hover:bg-white/5">
               <Download size={18} /> App
             </button>
           )}
@@ -116,7 +116,7 @@ const Navbar: React.FC = () => {
           {user ? (
             <div className="flex items-center gap-4">
               <div className="flex h-9 items-center gap-2 bg-white/5 px-3 rounded-lg border border-white/10">
-                <div className="w-6 h-6 rounded-full bg-brand-primary/20 flex items-center justify-center text-brand-primary-text">
+                <div className="w-6 h-6 rounded-full bg-brand-primary/20 flex items-center justify-center text-white">
                   <UserIcon size={14} />
                 </div>
                 <span className="text-xs font-black text-white uppercase tracking-wider">{user.user_metadata?.full_name || user.email?.split('@')[0]}</span>
@@ -149,7 +149,7 @@ const Navbar: React.FC = () => {
             data-global-search-trigger
             title="통합 검색"
           >
-            <Search size={18} className="text-brand-primary-text" />
+            <Search size={18} className="text-white" />
           </button>
 
           <button
@@ -186,10 +186,10 @@ const Navbar: React.FC = () => {
               className="p-3.5 rounded-2xl bg-brand-primary/10 border border-brand-primary/20 text-white font-black text-sm uppercase tracking-widest flex items-center justify-between"
             >
               <span className="flex items-center gap-2.5">
-                <Search size={16} className="text-brand-primary-text" />
+                <Search size={16} className="text-white" />
                 <span>{t('통합 아카이브 검색')}</span>
               </span>
-              <kbd className="px-2 py-0.5 text-xs font-mono text-brand-primary-text bg-brand-primary/20 rounded">⌘K</kbd>
+              <kbd className="px-2 py-0.5 text-xs font-mono text-white bg-brand-primary/20 rounded">⌘K</kbd>
             </button>
 
             <nav aria-label={t('게임 허브')}>
@@ -203,7 +203,7 @@ const Navbar: React.FC = () => {
                         to={`/gallery/${game.id}`}
                         onClick={() => setIsMobileMenuOpen(false)}
                         aria-current={current ? 'page' : undefined}
-                        className={`flex min-h-11 items-center rounded-xl border px-3 text-sm font-bold ${current ? 'border-brand-primary/30 bg-brand-primary/10 text-brand-accent' : 'border-white/10 bg-white/5 text-gray-200'}`}
+                        className={`flex min-h-11 items-center rounded-xl border px-3 text-sm font-bold ${current ? 'border-brand-primary/30 bg-brand-primary/10 text-white' : 'border-white/10 bg-white/5 text-gray-200'}`}
                       >
                         {t(game.title)}
                       </Link>
@@ -217,11 +217,11 @@ const Navbar: React.FC = () => {
               to="/"
               onClick={() => setIsMobileMenuOpen(false)}
               className={`p-3.5 rounded-2xl flex items-center justify-between font-black text-sm uppercase tracking-widest transition-colors ${
-                location.pathname === '/' ? 'bg-brand-primary/10 text-brand-accent border border-brand-primary/20' : 'bg-white/5 text-white'
+                location.pathname === '/' ? 'bg-brand-primary/10 text-white border border-brand-primary/20' : 'bg-white/5 text-white'
               }`}
             >
               <span>{t('HOME')}</span>
-              <Gamepad2 size={16} className="text-brand-accent" />
+              <Gamepad2 size={16} className="text-white" />
             </Link>
 
             {isAdmin(user?.id) && (
@@ -241,7 +241,7 @@ const Navbar: React.FC = () => {
                 className="p-3.5 rounded-2xl bg-white/5 border border-white/10 text-gray-300 font-black text-sm uppercase tracking-widest flex items-center justify-between hover:text-white"
               >
                 <span>{t('앱 설치 (PWA)')}</span>
-                <Download size={16} className="text-brand-primary-text" />
+                <Download size={16} className="text-white" />
               </button>
             )}
 
@@ -250,7 +250,7 @@ const Navbar: React.FC = () => {
             {user ? (
               <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-3 p-3.5 bg-white/5 rounded-2xl border border-white/10">
-                  <UserIcon size={18} className="text-brand-primary-text" />
+                  <UserIcon size={18} className="text-white" />
                   <span className="text-white text-xs font-black truncate">{user.email}</span>
                 </div>
                 <button

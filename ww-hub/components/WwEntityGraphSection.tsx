@@ -147,7 +147,7 @@ export const WwEntityGraphSection: React.FC<WwEntityGraphSectionProps> = ({ char
 
         <Link
           to={`/gallery/ww/character/${encodeURIComponent(character.id)}/guide`}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-primary/10 hover:bg-brand-primary/20 border border-brand-primary/30 text-xs font-black text-brand-accent hover:text-white transition shadow-sm group self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-primary/10 hover:bg-brand-primary/20 border border-brand-primary/30 text-xs font-black text-white hover:text-white transition shadow-sm group self-start sm:self-auto"
         >
           <BookOpen size={14} className="group-hover:scale-110 transition-transform" />
           <span>상세 육성 공략 보기</span>
@@ -210,7 +210,7 @@ export const WwEntityGraphSection: React.FC<WwEntityGraphSectionProps> = ({ char
                         </span>
                       )}
                     </div>
-                    <h5 className="text-sm font-black text-white group-hover:text-brand-accent truncate transition-colors">
+                    <h5 className="text-sm font-black text-white group-hover:text-white truncate transition-colors">
                       {weapon.name}
                     </h5>
                     {weapon.note && (
@@ -298,7 +298,7 @@ export const WwEntityGraphSection: React.FC<WwEntityGraphSectionProps> = ({ char
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <h5 className="text-sm font-black text-white group-hover:text-brand-accent truncate transition-colors">
+                        <h5 className="text-sm font-black text-white group-hover:text-white truncate transition-colors">
                           {echo.name}
                         </h5>
                         <p className="text-[11px] text-gray-400 truncate">

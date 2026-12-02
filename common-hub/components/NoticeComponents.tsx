@@ -18,7 +18,7 @@ const MarkdownRenderer: React.FC<{ content: string }> = ({ content }) => {
     return lines.map((line, idx) => {
       // 제목 (#)
       if (line.startsWith('# ')) return <h1 key={idx} className="text-2xl font-black text-white mt-6 mb-4">{line.replace('# ', '')}</h1>;
-      if (line.startsWith('## ')) return <h2 key={idx} className="text-xl font-bold text-brand-accent mt-5 mb-3">{line.replace('## ', '')}</h2>;
+      if (line.startsWith('## ')) return <h2 key={idx} className="text-xl font-bold text-white mt-5 mb-3">{line.replace('## ', '')}</h2>;
       
       // 리스트 (-)
       if (line.startsWith('- ')) return <li key={idx} className="ml-4 text-gray-400 list-disc mb-1">{line.replace('- ', '')}</li>;
@@ -50,12 +50,12 @@ export const NoticeDetailModal: React.FC<{ notice: Notice; onClose: () => void }
       <div className="relative w-full max-w-2xl bg-brand-dark border border-white/10 rounded-3xl overflow-hidden flex flex-col max-h-[85vh]">
         <div className="p-8 border-b border-white/5 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <div className={`p-3 rounded-2xl bg-white/5 ${notice.isCritical ? 'text-red-400' : 'text-brand-accent'}`}>
+            <div className={`p-3 rounded-2xl bg-white/5 ${notice.isCritical ? 'text-red-400' : 'text-white'}`}>
               <Bell size={20} />
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs font-black text-brand-primary-text uppercase ">{t(notice.category)}</span>
+                <span className="text-xs font-black text-white uppercase ">{t(notice.category)}</span>
                 {notice.version && <span className="text-xs font-bold text-gray-400">v{notice.version}</span>}
               </div>
               <h3 className="text-xl font-black text-white">{notice.title}</h3>
@@ -138,16 +138,16 @@ export const NoticeListView: React.FC<{ notices: Notice[]; onNoticeClick: (n: No
           <div className="relative z-10 flex items-start justify-between gap-4">
             <div className="space-y-2">
               <div className="flex items-center gap-2">
-                <span className={`text-[11px] font-black uppercase  ${notice.isCritical ? 'text-red-400' : 'text-brand-primary-text'}`}>
+                <span className={`text-[11px] font-black uppercase  ${notice.isCritical ? 'text-red-400' : 'text-white'}`}>
                   {t(notice.category)}
                 </span>
                 <span className="text-[11px] font-black text-gray-400 tracking-tighter">{notice.createdAt}</span>
               </div>
-              <h3 className="text-sm font-bold text-gray-200 group-hover:text-brand-accent transition-colors leading-snug">
+              <h3 className="text-sm font-bold text-gray-200 group-hover:text-white transition-colors leading-snug">
                 {notice.title}
               </h3>
             </div>
-            <ChevronRight size={16} className="text-gray-400 group-hover:text-brand-accent transition-transform group-hover:translate-x-1 shrink-0 mt-1" />
+            <ChevronRight size={16} className="text-gray-400 group-hover:text-white transition-transform group-hover:translate-x-1 shrink-0 mt-1" />
           </div>
         </div>
       ))}

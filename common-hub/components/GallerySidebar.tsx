@@ -116,13 +116,13 @@ const GallerySidebar: React.FC<GallerySidebarProps> = ({ activeMenu, setActiveMe
               onClick={() => handleItemClick({ ...item, menuKey })}
               className={`flex min-h-11 shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-sm font-black tracking-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent ${
                 isActive
-                  ? 'border-brand-primary/30 bg-brand-primary/15 text-brand-accent'
+                  ? 'border-brand-primary/30 bg-brand-primary/15 text-white'
                   : inBar
                     ? 'border-transparent text-gray-400 hover:bg-white/[0.06] hover:text-gray-200'
                     : 'border-white/5 bg-white/[0.03] text-gray-400 hover:bg-white/[0.06] hover:text-gray-200'
               }`}
             >
-              <span aria-hidden="true" className={isActive ? 'text-brand-accent' : ''}>{item.icon}</span>
+              <span aria-hidden="true" className={isActive ? 'text-white' : ''}>{item.icon}</span>
               <span>{t(displayLabel)}</span>
               {item.label === '공지사항' && showNewBadge && (
                 <span className="flex h-2 w-2 rounded-full bg-red-500 animate-pulse" />

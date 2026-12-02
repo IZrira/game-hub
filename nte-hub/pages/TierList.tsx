@@ -58,12 +58,12 @@ const CharacterCard = memo(({ char, gameId }: { char: NTETierCharacter, gameId: 
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity" />
       
-      <div className="absolute top-1.5 right-1.5 p-1 bg-black/60 backdrop-blur-md rounded-lg border border-white/10 text-brand-accent z-10">
+      <div className="absolute top-1.5 right-1.5 p-1 bg-black/60 backdrop-blur-md rounded-lg border border-white/10 text-white z-10">
         {ROLE_ICONS[char.role]}
       </div>
 
       <div className="absolute bottom-2 left-2 right-2 flex flex-col justify-end">
-        <span className="text-xs font-black text-white truncate group-hover:text-brand-accent transition-colors">
+        <span className="text-xs font-black text-white truncate group-hover:text-white transition-colors">
           {char.name}
         </span>
         <div className="flex items-center gap-1 mt-0.5">
@@ -138,7 +138,7 @@ const NTETierList: React.FC = () => {
             <div>
               <div className="flex items-center gap-3">
                 <div className="w-2 h-2 rounded-full bg-brand-accent animate-pulse" />
-                <span className="text-xs font-black text-brand-accent">메타 순위</span>
+                <span className="text-xs font-black text-white">메타 순위</span>
               </div>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white italic tracking-tighter mt-1">
                 ESPER TIER LIST

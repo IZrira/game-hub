@@ -42,12 +42,12 @@ export default function FilterChips({ label, value, onChange, options, formatOpt
         onClick={() => onChange(optionValue)}
         className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent ${
           active
-            ? 'border-brand-primary/40 bg-brand-primary/15 text-brand-accent'
+            ? 'border-brand-primary/40 bg-brand-primary/15 text-white'
             : 'border-white/10 bg-white/[0.03] text-gray-300 hover:border-white/25 hover:text-white'
         }`}
       >
         <span className="inline-flex items-center gap-1.5">{text}</span>
-        {count !== undefined && <span className={`tabular-nums ${active ? 'text-brand-accent/80' : 'text-gray-400'}`}>{count}</span>}
+        {count !== undefined && <span className={`tabular-nums ${active ? 'text-white/80' : 'text-gray-400'}`}>{count}</span>}
       </button>
     );
   };

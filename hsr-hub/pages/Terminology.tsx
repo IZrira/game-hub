@@ -43,7 +43,7 @@ const Terminology: React.FC = () => {
       <main className="max-w-7xl mx-auto px-8 py-16 space-y-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
           <div className="space-y-4">
-            <div className="flex items-center gap-3 text-brand-accent">
+            <div className="flex items-center gap-3 text-white">
               <Info size={16} />
               <span className="text-[11px] font-black">용어 사전</span>
             </div>
@@ -55,7 +55,7 @@ const Terminology: React.FC = () => {
           </div>
 
           <div className="relative group w-full max-w-md">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-brand-accent transition-colors" size={16} />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-white transition-colors" size={16} />
             <input 
               type="text" 
               placeholder="용어 또는 설명 검색..." 
@@ -74,7 +74,7 @@ const Terminology: React.FC = () => {
               </div>
               
               <div className="relative z-10 space-y-4">
-                <h3 className="text-2xl font-black text-brand-light group-hover:text-brand-accent transition-colors italic tracking-tight">
+                <h3 className="text-2xl font-black text-brand-light group-hover:text-white transition-colors italic tracking-tight">
                   {item.term}
                 </h3>
                 <div className="w-8 h-1 bg-white/10 rounded-full group-hover:w-20 group-hover:bg-brand-primary transition-[width,background-color] duration-500" />

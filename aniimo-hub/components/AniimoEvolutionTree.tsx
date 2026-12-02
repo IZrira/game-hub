@@ -97,7 +97,7 @@ export const AniimoEvolutionTree: React.FC<AniimoEvolutionTreeProps> = ({
             <React.Fragment key={stageName}>
               {/* Stage Column */}
               <div className="flex flex-col items-center gap-4 shrink-0">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-black text-violet-300">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-black text-white">
                   <span>{stageName}</span>
                   {items.length > 1 && (
                     <span className="text-[11px] text-gray-400">({items.length}종 분기)</span>
@@ -152,11 +152,11 @@ export const AniimoEvolutionTree: React.FC<AniimoEvolutionTreeProps> = ({
                               {node.number ? `NO.${node.number}` : '공식 정보 미제공'}
                             </span>
                             <h4 className={`text-sm font-black truncate transition-colors ${
-                              isCurrentChar ? 'text-violet-300' : 'text-white group-hover:text-violet-300'
+                              isCurrentChar ? 'text-white' : 'text-white group-hover:text-white'
                             }`}>
                               {node.name || '미확인'}
                             </h4>
-                            {regionId && node.formLabel && <span className="text-xs text-violet-300">{node.formLabel}</span>}
+                            {regionId && node.formLabel && <span className="text-xs text-white">{node.formLabel}</span>}
                             <div className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-gray-400">
                               {displayElements.length > 0 && <span>{displayElements.join('/')}</span>}
                               {displayPositions.length > 0 && (
@@ -188,7 +188,7 @@ export const AniimoEvolutionTree: React.FC<AniimoEvolutionTreeProps> = ({
                                     className={`px-1.5 py-0.5 rounded text-[11px] font-black transition ${
                                       isFormActive
                                         ? 'bg-violet-400 text-black shadow-sm'
-                                        : 'bg-white/5 text-gray-400 hover:bg-violet-400/20 hover:text-violet-300'
+                                        : 'bg-white/5 text-gray-400 hover:bg-violet-400/20 hover:text-white'
                                     }`}
                                   >
                                     {cleanLabel}
@@ -207,15 +207,15 @@ export const AniimoEvolutionTree: React.FC<AniimoEvolutionTreeProps> = ({
               {/* Branch Connector */}
               {!isLastStage && (
                 <div className="flex flex-col items-center justify-center px-1 shrink-0">
-                  <div className="flex items-center gap-1 text-violet-400/70">
+                  <div className="flex items-center gap-1 text-white/70">
                     <div className="w-6 h-px bg-gradient-to-r from-violet-500/40 to-violet-400" />
                     {hasBranching ? (
-                      <div className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-violet-500/10 border border-violet-500/20 text-[11px] font-black text-violet-300">
-                        <GitBranch size={10} className="text-violet-400" />
+                      <div className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-violet-500/10 border border-violet-500/20 text-[11px] font-black text-white">
+                        <GitBranch size={10} className="text-white" />
                         <span>분기</span>
                       </div>
                     ) : (
-                      <ChevronRight size={18} className="text-violet-400" />
+                      <ChevronRight size={18} className="text-white" />
                     )}
                     <div className="w-6 h-px bg-gradient-to-r from-violet-400 to-violet-500/40" />
                   </div>
@@ -233,7 +233,7 @@ export const AniimoEvolutionTree: React.FC<AniimoEvolutionTreeProps> = ({
             <div key={stageName} className="space-y-3">
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-violet-400" />
-                <span className="text-xs font-black text-violet-300">{stageName}</span>
+                <span className="text-xs font-black text-white">{stageName}</span>
                 <span className="text-xs text-gray-500">({items.length}종)</span>
                 <div className="h-px flex-1 bg-white/10" />
               </div>
@@ -273,15 +273,15 @@ export const AniimoEvolutionTree: React.FC<AniimoEvolutionTreeProps> = ({
                           <div className="flex items-center justify-between">
                             <span className="text-[11px] font-bold text-gray-500">{node.number ? `NO.${node.number}` : '공식 정보 미제공'}</span>
                             {isCurrentChar && (
-                              <span className="text-[11px] font-black text-violet-300 bg-violet-400/20 px-1.5 py-0.5 rounded">
+                              <span className="text-[11px] font-black text-white bg-violet-400/20 px-1.5 py-0.5 rounded">
                                 현재 선택
                               </span>
                             )}
                           </div>
-                          <strong className={`block text-sm font-black ${isCurrentChar ? 'text-violet-300' : 'text-white'}`}>
+                          <strong className={`block text-sm font-black ${isCurrentChar ? 'text-white' : 'text-white'}`}>
                             {node.name || '미확인'}
                           </strong>
-                          {regionId && node.formLabel && <span className="block text-xs text-violet-300">{node.formLabel}</span>}
+                          {regionId && node.formLabel && <span className="block text-xs text-white">{node.formLabel}</span>}
                           <span className="text-xs text-gray-400 font-semibold">
                             {displayElements.join('/')}
                           </span>

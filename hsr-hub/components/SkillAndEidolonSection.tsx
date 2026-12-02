@@ -268,8 +268,8 @@ export default function SkillAndEidolonSection({
                                )}
                                {simplifyValue('약점 격파', skill.toughnessDMG || '') && (
                                  <div className="flex items-center gap-2 px-4 py-2 bg-white/[0.03] rounded-xl border border-white/5 shadow-inner">
-                                   <ShieldAlert size={14} className="text-brand-accent" />
-                                   <span className="text-sm font-black text-brand-accent">{simplifyValue('약점 격파', skill.toughnessDMG || '')}</span>
+                                   <ShieldAlert size={14} className="text-white" />
+                                   <span className="text-sm font-black text-white">{simplifyValue('약점 격파', skill.toughnessDMG || '')}</span>
                                  </div>
                                )}
                             </div>
@@ -355,8 +355,8 @@ export default function SkillAndEidolonSection({
                                  )}
                                  {simplifyValue('약점 격파', skill.toughnessDMG || '') && (
                                    <div className="flex items-center gap-2 px-4 py-2 bg-white/[0.03] rounded-xl border border-white/5 shadow-inner">
-                                     <ShieldAlert size={14} className="text-brand-accent" />
-                                     <span className="text-sm font-black text-brand-accent">{simplifyValue('약점 격파', skill.toughnessDMG || '')}</span>
+                                     <ShieldAlert size={14} className="text-white" />
+                                     <span className="text-sm font-black text-white">{simplifyValue('약점 격파', skill.toughnessDMG || '')}</span>
                                    </div>
                                  )}
                               </div>
@@ -409,7 +409,7 @@ export default function SkillAndEidolonSection({
               icon={<img src={`${STAT_ICON_BASE}${STAT_ICON_MAP[stat.type] || 'atk.webp'}`} className="w-full h-full object-contain" alt={stat.type} loading="lazy" decoding="async" onError={(e) => e.currentTarget.src = `${STAT_ICON_BASE}atk.webp`} />}
               label={t(stat.type, { keySeparator: false, nsSeparator: false })}
               value={`+${stat.value}`}
-              color="text-brand-accent"
+              color="text-white"
             />
           ))}
         </div>
@@ -439,7 +439,7 @@ export default function SkillAndEidolonSection({
                   </div>
                   
                   <div className="text-center z-10 relative w-full sm:px-2">
-                    <span className="inline-block text-xs font-black text-brand-primary-text px-2.5 py-0.5 rounded-lg bg-brand-primary/10 border border-brand-primary/20 mb-1.5">{eidolon.rank || `E${String(idx + 1).padStart(2, '0')}`}</span>
+                    <span className="inline-block text-xs font-black text-white px-2.5 py-0.5 rounded-lg bg-brand-primary/10 border border-brand-primary/20 mb-1.5">{eidolon.rank || `E${String(idx + 1).padStart(2, '0')}`}</span>
                     <EidolonName>{t(eidolon.name, { keySeparator: false, nsSeparator: false })}</EidolonName>
                   </div>
                 </div>
@@ -481,7 +481,7 @@ export default function SkillAndEidolonSection({
                   <img src={`${CDN_BASE}${char.exEidolon.icon}.webp`} className="w-full h-full object-contain" alt={char.exEidolon.name} loading="lazy" decoding="async" onError={(e) => (e.currentTarget.style.opacity = '0.3')} />
                 </div>
                 <div className="min-w-0">
-                  <span className="inline-block text-xs font-black text-brand-primary-text px-2.5 py-0.5 rounded-lg bg-brand-primary/10 border border-brand-primary/20 mb-1">{char.exEidolon.rank}</span>
+                  <span className="inline-block text-xs font-black text-white px-2.5 py-0.5 rounded-lg bg-brand-primary/10 border border-brand-primary/20 mb-1">{char.exEidolon.rank}</span>
                   <h3 className="text-lg font-black text-white leading-tight">{t(char.exEidolon.name, { keySeparator: false, nsSeparator: false })}</h3>
                   {char.exEidolon.tag && <p className="text-xs text-gray-400 font-bold mt-0.5">{t(char.exEidolon.tag, { keySeparator: false, nsSeparator: false })}</p>}
                 </div>
@@ -498,7 +498,7 @@ export default function SkillAndEidolonSection({
               {!!char.exEidolon.relatedSkills?.length && (
                 <div className="flex flex-wrap gap-2 pt-4 border-t border-white/5">
                   {char.exEidolon.relatedSkills.map((name: string) => (
-                    <span key={name} className="px-3 py-1 rounded-xl bg-brand-primary/10 text-brand-primary-text text-sm font-bold">
+                    <span key={name} className="px-3 py-1 rounded-xl bg-brand-primary/10 text-white text-sm font-bold">
                       {t(name, { keySeparator: false, nsSeparator: false })}
                     </span>
                   ))}
@@ -558,7 +558,7 @@ const EidolonName: React.FC<{ children: string }> = ({ children }) => {
     void document.fonts?.ready.then(() => { if (active) fit(); });
     return () => { active = false; observer?.disconnect(); };
   }, [children]);
-  return <h3 ref={ref} className="text-lg font-black text-white leading-tight group-hover:text-brand-accent transition-colors whitespace-nowrap"><span className="inline-block">{children}</span></h3>;
+  return <h3 ref={ref} className="text-lg font-black text-white leading-tight group-hover:text-white transition-colors whitespace-nowrap"><span className="inline-block">{children}</span></h3>;
 };
 
 const CharacterEidolonEffects: React.FC<{

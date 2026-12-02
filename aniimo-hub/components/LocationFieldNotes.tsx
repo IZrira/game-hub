@@ -18,7 +18,7 @@ export default function LocationFieldNotes({ habitat, regionId }: { habitat: str
             <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
               {entry.links.map(link => (
                 <li key={`${link.name}-${link.formKey}`}>
-                  <Link to={getLocationNotePath(link)} className="inline-flex min-h-6 items-center text-sm font-bold text-violet-300 underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-300">
+                  <Link to={getLocationNotePath(link)} className="inline-flex min-h-6 items-center text-sm font-bold text-white underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-300">
                     {link.label}
                   </Link>
                 </li>

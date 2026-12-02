@@ -113,7 +113,7 @@ export const NteEntityGraphSection: React.FC<NteEntityGraphSectionProps> = ({ ch
                           </span>
                         )}
                       </div>
-                      <h5 className="text-sm font-black text-white group-hover:text-brand-accent truncate transition-colors">
+                      <h5 className="text-sm font-black text-white group-hover:text-white truncate transition-colors">
                         {arc.name}
                       </h5>
                       {arc.skill?.name && (
@@ -157,7 +157,7 @@ export const NteEntityGraphSection: React.FC<NteEntityGraphSectionProps> = ({ ch
                     <span className="text-[11px] font-black uppercase text-gray-400 block truncate">
                       {member.role || '팀원'}
                     </span>
-                    <h5 className="text-xs font-black text-white group-hover:text-brand-accent truncate transition-colors">
+                    <h5 className="text-xs font-black text-white group-hover:text-white truncate transition-colors">
                       {member.name}
                     </h5>
                   </div>

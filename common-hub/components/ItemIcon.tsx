@@ -98,7 +98,7 @@ const ItemIcon: React.FC<ItemIconProps> = ({ name, count, onClick, rarityOverrid
       </div>
       
       <div className="w-full px-1 text-center">
-        <span className={`${currentSize.text} text-gray-400 font-bold leading-none whitespace-nowrap group-hover:text-brand-accent transition-colors uppercase tracking-tight block truncate w-full`} title={translatedName}>
+        <span className={`${currentSize.text} text-gray-400 font-bold leading-none whitespace-nowrap group-hover:text-white transition-colors uppercase tracking-tight block truncate w-full`} title={translatedName}>
           {displayName}
         </span>
       </div>

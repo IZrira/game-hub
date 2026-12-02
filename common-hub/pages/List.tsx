@@ -114,16 +114,16 @@ const List: React.FC = () => {
                   </div>
                 </div>
                 <div className="p-6">
-                  <h3 className="text-lg font-bold text-white mb-3 line-clamp-2 group-hover:text-brand-accent transition-colors">
+                  <h3 className="text-lg font-bold text-white mb-3 line-clamp-2 group-hover:text-white transition-colors">
                     {post.title}
                   </h3>
                   <div className="flex items-center justify-between text-xs font-bold uppercase text-gray-400">
                     <div className="flex items-center gap-2">
-                      <User size={12} className="text-brand-primary-text" />
+                      <User size={12} className="text-white" />
                       {post.author}
                     </div>
                     <div className="flex items-center gap-2">
-                      <Clock size={12} className="text-brand-primary-text" />
+                      <Clock size={12} className="text-white" />
                       {post.date}
                     </div>
                   </div>
@@ -149,14 +149,14 @@ const List: React.FC = () => {
                 </div>
                 <div className="flex-grow">
                   <div className="flex items-center gap-3 mb-2">
-                    <span className="text-xs font-black text-brand-accent uppercase ">
+                    <span className="text-xs font-black text-white uppercase ">
                       {post.category}
                     </span>
                     <span className="text-xs font-bold text-gray-400 uppercase ">
                       {post.date}
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-white group-hover:text-brand-accent transition-colors">
+                  <h3 className="text-xl font-bold text-white group-hover:text-white transition-colors">
                     {post.title}
                   </h3>
                   <div className="flex gap-2 mt-3">
@@ -166,7 +166,7 @@ const List: React.FC = () => {
                   </div>
                 </div>
                 <div className="pr-4">
-                  <ChevronRight className="text-gray-400 group-hover:text-brand-primary-text transition-colors" />
+                  <ChevronRight className="text-gray-400 group-hover:text-white transition-colors" />
                 </div>
               </Link>
             ))}

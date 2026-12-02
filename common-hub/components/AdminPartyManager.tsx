@@ -1392,7 +1392,7 @@ export const AdminPartyManager: React.FC<AdminPartyManagerProps> = ({ activeGame
                 </button>
                 <button
                   onClick={() => setPickerRarity(4)}
-                  className={`px-3 py-1 rounded-lg text-[11px] font-black transition-all ${pickerRarity === 4 ? 'bg-purple-500 text-on-color' : 'bg-white/5 text-purple-400/70'}`}
+                  className={`px-3 py-1 rounded-lg text-[11px] font-black transition-all ${pickerRarity === 4 ? 'bg-purple-500 text-on-color' : 'bg-white/5 text-white/70'}`}
                 >
                   4★ 전용
                 </button>

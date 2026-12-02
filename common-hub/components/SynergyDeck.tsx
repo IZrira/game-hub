@@ -129,7 +129,7 @@ export const SynergyDeck: React.FC<SynergyDeckProps> = ({
   const getRoleBadgeStyle = (role: string) => {
     const lowerRole = role.toLowerCase();
     if (role.includes('서브 딜러') || lowerRole.includes('sub')) {
-      return 'bg-purple-500/15 text-purple-300 border-purple-500/30';
+      return 'bg-purple-500/15 text-white border-purple-500/30';
     }
     if (role.includes('메인 딜러') || role.includes('딜러') || lowerRole.includes('main') || lowerRole.includes('dps')) {
       return 'bg-rose-500/15 text-rose-300 border-rose-500/30';

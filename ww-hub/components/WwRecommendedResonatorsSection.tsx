@@ -163,7 +163,7 @@ export const WwRecommendedResonatorsSection: React.FC<WwRecommendedResonatorsSec
                       </span>
                     )}
                   </div>
-                  <h4 className="text-sm font-black text-white group-hover:text-brand-accent truncate transition-colors">
+                  <h4 className="text-sm font-black text-white group-hover:text-white truncate transition-colors">
                     {char.name}
                   </h4>
                   {char.note && (
@@ -177,7 +177,7 @@ export const WwRecommendedResonatorsSection: React.FC<WwRecommendedResonatorsSec
               <div className="flex items-center justify-between pt-3 mt-2 border-t border-white/5">
                 <Link
                   to={`/gallery/ww/character/${encodeURIComponent(char.charId)}/guide`}
-                  className="flex items-center gap-1 text-xs font-bold text-gray-400 hover:text-brand-accent transition-colors"
+                  className="flex items-center gap-1 text-xs font-bold text-gray-400 hover:text-white transition-colors"
                 >
                   <BookOpen size={12} />
                   <span>세팅 공략</span>

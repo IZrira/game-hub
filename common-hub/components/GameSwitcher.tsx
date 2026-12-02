@@ -63,7 +63,7 @@ export default function GameSwitcher() {
                 to={`/gallery/${game.id}`}
                 aria-current={game.id === activeId ? 'page' : undefined}
                 className={`flex min-h-10 items-center rounded-lg px-3 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent ${
-                  game.id === activeId ? 'bg-brand-primary/15 text-brand-accent' : 'text-gray-300 hover:bg-white/5 hover:text-white'
+                  game.id === activeId ? 'bg-brand-primary/15 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white'
                 }`}
               >
                 {t(game.title)}

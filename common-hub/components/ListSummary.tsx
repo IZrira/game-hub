@@ -32,7 +32,7 @@ export default function ListSummary({ shown, total, unit, help, onReset }: ListS
         {filtered ? <>전체 {total}{unit} 중 <strong className="font-bold text-white tabular-nums">{shown}{unit}</strong> 표시</> : <>전체 <strong className="font-bold text-white tabular-nums">{total}{unit}</strong></>}
       </span>
       <span>칩을 눌러 좁히고, 전체를 누르면 조건이 풀립니다.</span>
-      {help && <Link to={help.to} className="inline-flex min-h-6 items-center font-bold text-brand-primary-text underline-offset-4 hover:underline">{help.label}</Link>}
+      {help && <Link to={help.to} className="inline-flex min-h-6 items-center font-bold text-white underline-offset-4 hover:underline">{help.label}</Link>}
     </p>
   );
 }

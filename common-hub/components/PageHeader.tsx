@@ -105,7 +105,7 @@ export default function PageHeader({ gameId, category, categoryUrl, title }: Pag
         <nav aria-label={t('현재 위치')} className="flex min-w-0 items-center gap-1 truncate text-xs font-bold text-gray-400 sm:gap-2">
           {!hasNav && (
             <>
-              <Link to="/" className="inline-flex min-h-6 min-w-6 shrink-0 items-center justify-center gap-1 rounded px-1 transition-colors hover:text-brand-accent">
+              <Link to="/" className="inline-flex min-h-6 min-w-6 shrink-0 items-center justify-center gap-1 rounded px-1 transition-colors hover:text-white">
                 <Home size={12} className="hidden sm:block" /> {t('메인')}
               </Link>
               <ChevronRight size={10} className="shrink-0 opacity-60" />
@@ -116,7 +116,7 @@ export default function PageHeader({ gameId, category, categoryUrl, title }: Pag
             <>
               <Link
                 to={`/gallery/${gameId}?menu=홈`}
-                className={`inline-flex min-h-6 shrink-0 items-center rounded px-1 transition-colors hover:text-brand-accent ${hasNav ? 'text-sm text-white' : ''}`}
+                className={`inline-flex min-h-6 shrink-0 items-center rounded px-1 transition-colors hover:text-white ${hasNav ? 'text-sm text-white' : ''}`}
               >
                 {t(GAME_NAME_KEYS[gameId] || gameId)}
               </Link>
@@ -126,14 +126,14 @@ export default function PageHeader({ gameId, category, categoryUrl, title }: Pag
 
           {!hasNav && category && (
             <>
-              <Link to={categoryUrl || defaultCategoryUrl} className="hidden min-h-6 shrink-0 items-center rounded px-1 transition-colors hover:text-brand-accent xs:inline-flex">
+              <Link to={categoryUrl || defaultCategoryUrl} className="hidden min-h-6 shrink-0 items-center rounded px-1 transition-colors hover:text-white xs:inline-flex">
                 {t(category)}
               </Link>
               <ChevronRight size={10} className="hidden shrink-0 opacity-60 xs:inline-block" />
             </>
           )}
 
-          {!hasNav && <span className="truncate text-brand-accent">{t(title)}</span>}
+          {!hasNav && <span className="truncate text-white">{t(title)}</span>}
         </nav>
       </div>
 
@@ -149,7 +149,7 @@ export default function PageHeader({ gameId, category, categoryUrl, title }: Pag
           type="button"
           onClick={toggleSticky}
           className={`rounded-xl border p-2 transition ${
-            isSticky ? 'border-brand-primary/30 bg-brand-primary/10 text-brand-primary-text' : 'border-white/5 bg-white/5 text-gray-400 hover:bg-white/10 hover:text-white'
+            isSticky ? 'border-brand-primary/30 bg-brand-primary/10 text-white' : 'border-white/5 bg-white/5 text-gray-400 hover:bg-white/10 hover:text-white'
           }`}
           title={isSticky ? t('고정 해제') : t('상단 고정')}
           aria-label={isSticky ? t('고정 해제') : t('상단 고정')}

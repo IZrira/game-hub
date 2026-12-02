@@ -148,7 +148,7 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
   ];
 
   const shortcuts = [
-    { label: '캐릭터', icon: <Users size={20} />, action: () => setActiveMenu('캐릭터'), color: 'text-brand-accent' },
+    { label: '캐릭터', icon: <Users size={20} />, action: () => setActiveMenu('캐릭터'), color: 'text-white' },
     { label: game.id === 'ww' ? '무기' : '광추', icon: <Zap size={20} />, action: () => setActiveMenu(game.id === 'ww' ? '무기' : '광추'), color: 'text-yellow-400' },
     { label: game.id === 'ww' ? '에코' : '유물 & 장신구', icon: <Shield size={20} />, action: () => setActiveMenu(game.id === 'ww' ? '에코' : '유물 & 장신구'), color: 'text-blue-400' },
     { label: '공략 모음', icon: <BookOpen size={20} />, action: () => setActiveMenu('공략'), color: 'text-green-400' },
@@ -177,7 +177,7 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
           <div className="space-y-2">
             <div className="flex items-center gap-3">
               <h1 className="text-4xl font-black text-white italic tracking-tighter">{game.title}</h1>
-              <span className="px-2 py-1 rounded bg-white/10 text-xs font-bold text-brand-accent uppercase border border-white/5">
+              <span className="px-2 py-1 rounded bg-white/10 text-xs font-bold text-white uppercase border border-white/5">
                 {currentVersion} Updated
               </span>
             </div>
@@ -216,7 +216,7 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
             <div className="bg-brand-dark rounded-3xl border border-white/5 p-6">
               <div className="flex justify-between items-center mb-6">
                 <h2 className="text-lg font-black text-white flex items-center gap-2">
-                  <Sparkles size={18} className="text-brand-accent" /> {t('최신 캐릭터')}
+                  <Sparkles size={18} className="text-white" /> {t('최신 캐릭터')}
                 </h2>
                 <button onClick={() => setActiveMenu('캐릭터')} className="text-xs font-bold text-gray-400 hover:text-white flex items-center gap-1 transition-colors">
                   {t('전체보기')} <ChevronRight size={12} />
@@ -269,7 +269,7 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
             <div className="bg-brand-dark rounded-3xl border border-white/5 p-6">
               <div className="flex justify-between items-center mb-6">
                 <h2 className="text-lg font-black text-white flex items-center gap-2">
-                  <Sparkles size={18} className="text-brand-primary-text" /> {t('최신 업데이트 목록')}
+                  <Sparkles size={18} className="text-white" /> {t('최신 업데이트 목록')}
                 </h2>
                 <div className="text-xs font-bold text-gray-400 uppercase bg-white/5 px-2 py-1 rounded border border-white/5">
                   {t('New Content')}
@@ -300,7 +300,7 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
                         <div className="min-w-0">
                           <p className="text-white font-bold text-sm leading-none mb-1 truncate">{t(item.name)}</p>
                           <p className={`text-[11px] font-black uppercase ${
-                            item.type === '캐릭터' || item.type === 'Character' ? 'text-brand-accent' :
+                            item.type === '캐릭터' || item.type === 'Character' ? 'text-white' :
                             item.type === '광추' || item.type === 'Light Cone' ? 'text-yellow-500 light:text-yellow-700' :
                             'text-blue-500 light:text-blue-700'
                           }`}>{t(item.type)}</p>
@@ -319,7 +319,7 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
             {/* Notice / Updates */}
             <div className="bg-brand-dark rounded-3xl border border-white/5 p-6 shadow-xl">
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-sm font-black text-brand-accent uppercase flex items-center gap-2">
+                <h2 className="text-sm font-black text-white uppercase flex items-center gap-2">
                   <Bell size={16} /> {t('Notice')}
                 </h2>
                 <div className="w-2 h-2 rounded-full bg-brand-accent animate-pulse" />
@@ -330,7 +330,7 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
                   <div key={notice.id} className="group cursor-default">
                     <div className="flex items-center gap-2 mb-1">
                       <span className={`text-[11px] font-black px-1.5 py-0.5 rounded border ${
-                        notice.type === 'update' ? 'text-brand-accent border-brand-accent/30 bg-brand-accent/10' :
+                        notice.type === 'update' ? 'text-white border-brand-accent/30 bg-brand-accent/10' :
                         notice.type === 'event' ? 'text-emerald-400 border-emerald-400/30 bg-emerald-400/10' :
                         'text-blue-400 border-blue-400/30 bg-blue-400/10'
                       }`}>

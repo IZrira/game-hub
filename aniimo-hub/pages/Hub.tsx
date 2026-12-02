@@ -39,7 +39,7 @@ const HubAniimo: React.FC = () => <div className="min-h-[100dvh] bg-surface-sunk
       <section aria-labelledby="aniimo-browse-heading" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 id="aniimo-browse-heading" className="text-xl font-bold">애니모 찾아보기</h2>
-          <Link to="/gallery/aniimo/characters" className="inline-flex min-h-11 items-center text-sm text-violet-300 hover:text-white">전체 도감 <ArrowRight size={14} /></Link>
+          <Link to="/gallery/aniimo/characters" className="inline-flex min-h-11 items-center text-sm text-white hover:text-white">전체 도감 <ArrowRight size={14} /></Link>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {entries.slice(0, 4).map((entry, index) => <Link key={entry.number} to={`/gallery/aniimo/character/${encodeURIComponent(entry.name)}`} className="min-w-0 rounded-2xl border border-white/10 p-3 transition-colors hover:bg-white/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-300">
@@ -58,7 +58,7 @@ const HubAniimo: React.FC = () => <div className="min-h-[100dvh] bg-surface-sunk
           <div className="flex flex-wrap gap-2">
             {entries.slice(0, 2).map(entry => <Link key={entry.number} to={`/gallery/aniimo/character/${encodeURIComponent(entry.name)}`} className="inline-flex min-h-11 items-center rounded-xl border border-white/10 px-3 text-sm hover:bg-white/5">{entry.name} 상세 <ArrowRight size={14} /></Link>)}
           </div>
-          <Link to="/gallery/aniimo/guides/evolution-and-forms-guide" className="inline-flex min-h-11 items-center gap-2 text-sm text-violet-300 hover:text-white">진화·형태 선택 가이드 <ArrowRight size={14} /></Link>
+          <Link to="/gallery/aniimo/guides/evolution-and-forms-guide" className="inline-flex min-h-11 items-center gap-2 text-sm text-white hover:text-white">진화·형태 선택 가이드 <ArrowRight size={14} /></Link>
         </section>
         <section className="space-y-4 border-t border-white/10 pt-5">
           <h2 className="text-xl font-bold">서식지로 찾기</h2>
@@ -66,7 +66,7 @@ const HubAniimo: React.FC = () => <div className="min-h-[100dvh] bg-surface-sunk
           <div className="flex flex-wrap gap-2">
             {OFFICIAL_ANIIMO_HABITATS.slice(0, 4).map(habitat => <Link key={habitat} to={getAniimoLocationPath(habitat)} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/10 px-3 text-sm hover:bg-white/5"><MapPin size={14} />{habitat}</Link>)}
           </div>
-          <Link to="/gallery/aniimo/locations" className="inline-flex min-h-11 items-center gap-2 text-sm text-violet-300 hover:text-white">전체 서식지 보기 <ArrowRight size={14} /></Link>
+          <Link to="/gallery/aniimo/locations" className="inline-flex min-h-11 items-center gap-2 text-sm text-white hover:text-white">전체 서식지 보기 <ArrowRight size={14} /></Link>
         </section>
       </div>
       <section className="flex flex-wrap items-center justify-between gap-4 border-y border-white/10 py-5">
@@ -80,7 +80,7 @@ const HubAniimo: React.FC = () => <div className="min-h-[100dvh] bg-surface-sunk
           <div className="flex flex-wrap items-baseline justify-between gap-2"><h3 className="text-base font-bold">{title}</h3><span className="text-xs text-gray-400">{stat}</span></div>
           <p className="mt-2 text-sm leading-6 text-gray-400">{description}</p>
         </Link>)}</div>
-        <a href="https://www.aniimo.com/ko" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm text-violet-300 hover:text-white">애니모 공식 사이트 <ExternalLink size={13} /></a>
+        <a href="https://www.aniimo.com/ko" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm text-white hover:text-white">애니모 공식 사이트 <ExternalLink size={13} /></a>
       </section>
 
     </div>
