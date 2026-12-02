@@ -146,7 +146,7 @@ const WuwaSkillSection: React.FC<WuwaSkillSectionProps> = ({ char, theme, render
 
           <div className="space-y-8">
             {activeSkills.map(({ skill, filename }: any, idx) => (
-              <div key={idx} className="group glass-card rounded-3xl border border-white/5 p-1 bg-gradient-to-br from-white/[0.05] to-transparent shadow-2xl relative overflow-hidden transition duration-500 hover:border-white/20">
+              <div key={idx} className="group glass-card rounded-3xl border border-white/5 p-1 bg-gradient-to-br from-white/[0.05] to-transparent relative overflow-hidden transition duration-500 hover:border-white/20">
                  <div className="absolute top-0 right-0 w-64 h-64 -mr-16 -mt-16 opacity-[0.03] grayscale brightness-200 pointer-events-none group-hover:opacity-[0.05] transition-opacity duration-700">
                    <img src={`${ICON_BASE}${safeEncodeURIComponent(filename.replace('.webp', ''))}.webp`} className="w-full h-full object-contain rotate-12" alt="" loading="lazy" decoding="async" onError={handleSkillImageError} />
                  </div>

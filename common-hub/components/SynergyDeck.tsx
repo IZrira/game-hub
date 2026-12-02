@@ -49,7 +49,7 @@ const SectionHeader: React.FC<{
     <div className="flex items-center justify-between w-full mb-5">
       <div className="flex items-center gap-3 md:gap-4">
         <div 
-          className="w-12 h-12 md:w-14 md:h-14 rounded-3xl border-2 flex items-center justify-center font-black text-lg md:text-xl shadow-2xl transition-transform hover:scale-105"
+          className="w-12 h-12 md:w-14 md:h-14 rounded-3xl border-2 flex items-center justify-center font-black text-lg md:text-xl transition-transform hover:scale-105"
           style={{ 
             backgroundColor: `${primaryColor}20`, 
             color: primaryColor, 
@@ -159,7 +159,7 @@ export const SynergyDeck: React.FC<SynergyDeckProps> = ({
 
       {!hideHeader && <SectionHeader num={defaultNum} title="추천 파티 조합" theme={theme} />}
 
-      <div ref={partyCardRef} className="bg-[#0f0f0f]/40 backdrop-blur-xl border border-white/10 shadow-2xl rounded-3xl p-5 md:p-6 relative overflow-hidden">
+      <div ref={partyCardRef} className="bg-[#0f0f0f]/40 backdrop-blur-xl border border-white/10 rounded-3xl p-5 md:p-6 relative overflow-hidden">
         
         {/* Header & Share Actions */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6 border-b border-white/10 pb-4">

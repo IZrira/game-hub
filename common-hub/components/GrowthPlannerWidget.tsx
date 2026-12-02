@@ -140,7 +140,7 @@ export const GrowthPlannerWidget: React.FC<GrowthPlannerWidgetProps> = ({ game, 
   };
 
   return (
-    <div className="w-full bg-[#121216]/80 backdrop-blur-2xl border border-white/10 rounded-3xl p-5 md:p-6 shadow-2xl relative overflow-hidden my-8">
+    <div className="w-full bg-[#121216]/80 backdrop-blur-2xl border border-white/10 rounded-3xl p-5 md:p-6 relative overflow-hidden my-8">
       {/* Background Accent */}
       <div className="absolute top-0 right-0 w-72 h-72 bg-brand-primary/10 rounded-full blur-3xl pointer-events-none" />
 

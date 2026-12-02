@@ -271,7 +271,7 @@ const TierList: React.FC = () => {
         <GallerySidebar />
 
         <div className="space-y-12">
-          <div className="bg-[#121212] rounded-3xl sm:rounded-3xl md:rounded-3xl border border-white/5 p-5 sm:p-8 md:p-12 shadow-2xl relative overflow-hidden">
+          <div className="bg-[#121212] rounded-3xl sm:rounded-3xl md:rounded-3xl border border-white/5 p-5 sm:p-8 md:p-12 relative overflow-hidden">
             <div className="relative z-10 space-y-6 sm:space-y-8">
               <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 sm:gap-8">
                 <div className="space-y-2">

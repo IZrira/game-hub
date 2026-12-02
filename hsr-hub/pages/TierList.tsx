@@ -384,7 +384,7 @@ const TierList: React.FC = () => {
         <GallerySidebar />
 
         <div className="space-y-12">
-          <div className="bg-[#121212] rounded-3xl sm:rounded-3xl md:rounded-3xl border border-white/5 p-5 sm:p-8 md:p-12 shadow-2xl relative overflow-hidden">
+          <div className="bg-[#121212] rounded-3xl sm:rounded-3xl md:rounded-3xl border border-white/5 p-5 sm:p-8 md:p-12 relative overflow-hidden">
             <div className="absolute top-0 right-0 p-12 opacity-5 pointer-events-none">
               <Trophy size={200} />
             </div>

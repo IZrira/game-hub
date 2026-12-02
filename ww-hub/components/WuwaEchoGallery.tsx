@@ -33,7 +33,7 @@ const WuwaEchoGallery: React.FC = () => {
 
   return (
     <div className="space-y-8 sm:space-y-12 animate-in fade-in duration-500">
-      <div className="bg-[#121212] rounded-3xl sm:rounded-3xl border border-white/5 p-4 sm:p-6 lg:p-10 shadow-2xl space-y-6 sm:space-y-8">
+      <div className="bg-[#121212] rounded-3xl sm:rounded-3xl border border-white/5 p-4 sm:p-6 lg:p-10 space-y-6 sm:space-y-8">
         {/* 상단 헤더 */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-8 border-b border-white/5 pb-8">
           <div className="space-y-2 w-full">
@@ -115,7 +115,7 @@ const WuwaEchoGallery: React.FC = () => {
       </div>
 
       {/* 에코 리스트 그리드 */}
-      <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-3 sm:gap-x-5 sm:gap-y-8 lg:gap-y-10 bg-white/[0.01] p-3 sm:p-6 lg:p-10 rounded-3xl sm:rounded-3xl border border-white/5 shadow-2xl min-h-[400px]">
+      <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-3 sm:gap-x-5 sm:gap-y-8 lg:gap-y-10 bg-white/[0.01] p-3 sm:p-6 lg:p-10 rounded-3xl sm:rounded-3xl border border-white/5 min-h-[400px]">
         {filteredEchoes.map((echo) => (
           <EchoPremiumCard 
             key={echo.id} 

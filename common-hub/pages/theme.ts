@@ -11,6 +11,6 @@ export const DESIGN_CONCEPT = {
   
   EFFECTS: {
     GLOW: "shadow-[0_0_20px_rgba(126,48,225,0.3)]",
-    GLASS: "backdrop-blur-xl bg-white/[0.02] border border-white/5",
+    GLASS: "bg-white/[0.02] border border-white/5",
   }
 };

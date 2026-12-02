@@ -39,7 +39,7 @@ const BlogList: React.FC = () => {
             <Link 
               key={post.id} 
               to={`/blog/${post.id}${gameQuery}`}
-              className="group glass-card rounded-3xl overflow-hidden border border-white/5 hover:border-brand-primary/30 transition duration-500 flex flex-col bg-gradient-to-br from-white/[0.03] to-transparent hover:shadow-2xl"
+              className="group glass-card rounded-3xl overflow-hidden border border-white/5 hover:border-brand-primary/30 transition duration-500 flex flex-col bg-gradient-to-br from-white/[0.03] to-transparent"
             >
               {post.imageUrl && (
                 <div className="w-full aspect-[2/1] overflow-hidden relative">

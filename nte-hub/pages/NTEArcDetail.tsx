@@ -111,7 +111,7 @@ const NTEArcDetail: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-[520px_1fr] gap-8 items-start">
           
           {/* 좌측: 일러스트 카드 */}
-          <div className="relative group rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-[#0f0f0f] aspect-[3/4.2] flex items-center justify-center">
+          <div className="relative group rounded-3xl overflow-hidden border border-white/10 bg-[#0f0f0f] aspect-[3/4.2] flex items-center justify-center">
             <img 
               src={getIllustrationUrl()} 
               alt={t(arc.name)} 
@@ -223,7 +223,7 @@ const NTEArcDetail: React.FC = () => {
             {/* 02. 아크 스킬 상세 및 중첩 효과 */}
             <div className="glass-card p-8 rounded-3xl border border-white/5 flex-grow space-y-6">
               <div className="flex items-center gap-6">
-                <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl shadow-2xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>02</div>
+                <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>02</div>
                 <div className="flex flex-col">
                   <span className="text-xs font-black uppercase tracking-widest text-gray-500 mb-1">{t('아크 스킬')}</span>
                   <h2 className="text-2xl font-black tracking-tighter uppercase text-white leading-none">{t((arc.skill?.name || '아크 스킬').replace(/\*\*/g, '').trim())}</h2>
@@ -280,7 +280,7 @@ const NTEArcDetail: React.FC = () => {
         <div className="space-y-6">
           <div className="flex items-center justify-between w-full group">
             <div className="flex items-center gap-6">
-              <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl shadow-2xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>03</div>
+              <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>03</div>
               <h2 className="text-2xl font-black text-white tracking-tighter uppercase leading-none py-1">{t("돌파 재료 (Breakthrough Materials)")}</h2>
             </div>
           </div>
@@ -354,7 +354,7 @@ const NTEArcDetail: React.FC = () => {
         {(arc.description || arc.story || arc.weaponStory) && (
           <div className="space-y-6">
             <div className="flex items-center gap-6">
-              <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl shadow-2xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>04</div>
+              <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>04</div>
               <h2 className="text-2xl font-black text-white tracking-tighter uppercase leading-none py-1">{t("아크 스토리 (Arc Lore)")}</h2>
             </div>
             <div className="glass-card p-8 rounded-3xl border border-white/5">

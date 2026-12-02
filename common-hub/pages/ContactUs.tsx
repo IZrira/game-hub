@@ -27,7 +27,7 @@ const ContactUs: React.FC = () => {
           </p>
         </div>
 
-        <div className="glass-card p-8 md:p-12 rounded-3xl border border-white/5 shadow-2xl relative overflow-hidden">
+        <div className="glass-card p-8 md:p-12 rounded-3xl border border-white/5 relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-primary via-brand-accent to-brand-primary" />
           
           <div className="space-y-8 relative z-10">

@@ -517,7 +517,7 @@ const WuwaWeaponDetail = () => {
         <div className="grid grid-cols-1 lg:grid-cols-[550px_1fr] gap-8 items-start">
           
           {/* Left: Image with Overlay */}
-          <div className="relative group rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-[#0f0f0f] aspect-[3/4.2] flex items-center justify-center">
+          <div className="relative group rounded-3xl overflow-hidden border border-white/10 bg-[#0f0f0f] aspect-[3/4.2] flex items-center justify-center">
             <img 
               src={getIllustrationUrl()} 
               alt={t(weapon.name)} 
@@ -604,7 +604,7 @@ const WuwaWeaponDetail = () => {
             {/* 02. Skill Detail Section */}
             <div className="glass-card p-8 rounded-3xl border border-white/5 flex-grow group/skill">
               <div className="flex items-center gap-6 mb-6">
-                <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl shadow-2xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>02</div>
+                <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>02</div>
                 <div className="flex flex-col">
                   <span className="text-xs font-black uppercase tracking-widest text-gray-500 mb-1">{t('무기 스킬')}</span>
                   <h2 className="text-xl font-black tracking-tighter uppercase text-white/90 leading-none">{t(weapon.skill?.name || '').replace(/\*\*/g, '').trim()}</h2>
@@ -814,7 +814,7 @@ const SectionHeader: React.FC<{
 }> = ({ num, title, theme, expanded, onToggle }) => (
   <div className="flex items-center justify-between w-full group">
     <div className="flex items-center gap-6">
-      <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl shadow-2xl transition-transform group-hover:scale-110" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>{num}</div>
+      <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl transition-transform group-hover:scale-110" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>{num}</div>
       <h2 className="text-2xl font-black text-white tracking-tighter uppercase leading-none py-1">{title}</h2>
     </div>
     {onToggle && (<button onClick={onToggle} className="p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition">{expanded ? <ChevronUp size={24} /> : <ChevronDown size={24} />}</button>)}

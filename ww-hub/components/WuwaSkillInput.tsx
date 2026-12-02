@@ -96,7 +96,7 @@ const WuwaSkillInput: React.FC<WuwaSkillInputProps> = ({ char, specialTerms = {}
           <div key={index} className="my-6 bg-white/[0.02] p-4 rounded-3xl border border-white/5 flex justify-center items-center overflow-hidden w-full text-center">
             <img 
               src={`${CDN_URL}/ww%20images/skills/${safeEncodeURIComponent(char?.folderName)}/${safeEncodeURIComponent(imageName)}`}
-              className="max-w-xl w-full h-auto object-contain rounded-2xl shadow-2xl transition-transform hover:scale-105 duration-700"
+              className="max-w-xl w-full h-auto object-contain rounded-2xl transition-transform hover:scale-105 duration-700"
               alt={imageName}
               onError={(e) => {
                 (e.target as HTMLImageElement).src = `${CDN_URL}/ww%20images/common/skill_placeholder.webp`;
@@ -160,7 +160,7 @@ const WuwaSkillInput: React.FC<WuwaSkillInputProps> = ({ char, specialTerms = {}
   const hasInlineImage = overviewText.includes('.webp');
 
   return (
-    <div className="glass-card p-8 rounded-3xl border border-white/10 bg-black/40 font-sans shadow-2xl relative overflow-hidden">
+    <div className="glass-card p-8 rounded-3xl border border-white/10 bg-black/40 font-sans relative overflow-hidden">
        {/* Background Accent */}
       <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-white/[0.02] to-transparent rounded-bl-[100px] pointer-events-none" />
 
@@ -173,7 +173,7 @@ const WuwaSkillInput: React.FC<WuwaSkillInputProps> = ({ char, specialTerms = {}
         <div className="mb-10 bg-white/[0.02] p-4 rounded-3xl border border-white/5 flex justify-center items-center overflow-hidden">
           <img 
             src={`${CDN_URL}/ww%20images/skills/${safeEncodeURIComponent(char.folderName)}/공명 회로 게이지.webp`}
-            className="w-full max-w-xl h-auto object-contain rounded-2xl shadow-2xl transition-transform hover:scale-105 duration-700"
+            className="w-full max-w-xl h-auto object-contain rounded-2xl transition-transform hover:scale-105 duration-700"
             alt={t('공명 회로 게이지')}
             onError={(e) => {
               (e.target as HTMLImageElement).src = `${CDN_URL}/ww%20images/common/skill_placeholder.webp`;

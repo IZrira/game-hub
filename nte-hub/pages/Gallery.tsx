@@ -379,7 +379,7 @@ const GalleryNTE: React.FC = () => {
             </div>
           ) : activeMenu === "콘솔" ? (
             <div className="space-y-8">
-              <section className={`${DESIGN_CONCEPT.EFFECTS.GLASS} p-5 sm:p-8 md:p-10 shadow-2xl relative z-20`} style={{ borderRadius: DESIGN_CONCEPT.ROUNDING.MODAL }}>
+              <section className={`${DESIGN_CONCEPT.EFFECTS.GLASS} p-5 sm:p-8 md:p-10 relative z-20`} style={{ borderRadius: DESIGN_CONCEPT.ROUNDING.MODAL }}>
                 <div className="flex flex-col gap-2 mb-6">
                   <span className="text-xs font-black text-violet-400">콘솔 도감</span>
                   <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tighter uppercase">콘솔 카트리지</h2>
@@ -477,7 +477,7 @@ const GalleryNTE: React.FC = () => {
             </div>
           ) : (activeMenu === "이동 수단" || activeMenu === "차량") ? (
             <div className="space-y-8">
-              <section className={`${DESIGN_CONCEPT.EFFECTS.GLASS} p-5 sm:p-8 md:p-10 shadow-2xl relative z-20`} style={{ borderRadius: DESIGN_CONCEPT.ROUNDING.MODAL }}>
+              <section className={`${DESIGN_CONCEPT.EFFECTS.GLASS} p-5 sm:p-8 md:p-10 relative z-20`} style={{ borderRadius: DESIGN_CONCEPT.ROUNDING.MODAL }}>
                 <div className="flex flex-col gap-2 mb-6">
                   <span className="text-xs font-black text-emerald-400">이동 수단 도감</span>
                   <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tighter uppercase">이동 수단 도감</h2>

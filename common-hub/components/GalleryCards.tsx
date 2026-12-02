@@ -19,6 +19,21 @@ const getItemUrl = (name: string, gameId = 'hsr', fileName?: string) => {
   return `${CDN_URL}/${gameId}%20images/items/${safeEncodeURIComponent(targetName)}.webp`;
 };
 
+/** 카드 그림이 오는 동안 빈 검은 칸 대신 이름 첫 글자를 보여 준다. 그림이 뜨면 숨긴다(투명 배경 그림 뒤로 비치지 않게). */
+const useCardArtLoaded = () => {
+  const [loaded, setLoaded] = React.useState(false);
+  const ref = React.useCallback((node: HTMLImageElement | null) => {
+    if (node?.complete && node.naturalWidth > 0) setLoaded(true);
+  }, []);
+  return { loaded, ref, onLoad: () => setLoaded(true) };
+};
+
+const CardArtPlaceholder = ({ name, hidden }: { name: string; hidden: boolean }) => hidden ? null : (
+  <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-white/[0.04] text-4xl font-black text-white/15">
+    {Array.from(name.trim())[0] || ''}
+  </span>
+);
+
 export const CharacterPremiumCard = ({ char, index = 0 }: { char: any, index?: number }) => {
   const { t } = useTranslation();
   const { gameId } = useParams();
@@ -51,10 +66,14 @@ export const CharacterPremiumCard = ({ char, index = 0 }: { char: any, index?: n
 
   const thumbnail = gameId === 'ww' ? (wwCardThumbnails as Record<string, CardThumbnail>)[imgPath.split('?')[0]] : undefined;
   const isCharacterList = searchParams.get('menu') === '캐릭터';
+  const art = useCardArtLoaded();
 
   return (
     <Link to={`/gallery/${gameId}/character/${encodeURIComponent(characterSlug || '')}`} className="group relative aspect-[3/4] rounded-xl overflow-hidden bg-[#0a0a0a] border border-white/5 hover:border-brand-primary/50 transition duration-500">
-      <img 
+      <CardArtPlaceholder name={t(char.name || '')} hidden={art.loaded} />
+      <img
+        ref={art.ref}
+        onLoad={art.onLoad}
         src={thumbnail?.large || imgPath}
         srcSet={thumbnail ? `${thumbnail.small} ${thumbnail.smallWidth}w, ${thumbnail.large} ${thumbnail.largeWidth}w` : undefined}
         sizes={thumbnail ? (isCharacterList ? '(min-width: 1024px) 180px, (min-width: 640px) 25vw, 50vw' : '(min-width: 1024px) 240px, (min-width: 640px) 33vw, 50vw') : undefined}
@@ -120,6 +139,7 @@ export const LightConePremiumCard = ({ lc }: { lc: any }) => {
     imgPath = `${CDN_URL}/hsr%20images/광추/${safeEncodeURIComponent(lc.path || '')}/${safeEncodeURIComponent(fileName)}.webp`;
   }
 
+  const art = useCardArtLoaded();
   const targetUrl = gameId === 'ww' 
     ? `/gallery/ww/weapon/${encodeURIComponent(lc.name || '')}` 
     : (gameId === 'nte' 
@@ -128,7 +148,10 @@ export const LightConePremiumCard = ({ lc }: { lc: any }) => {
 
   return (
     <Link to={targetUrl} className="group relative aspect-[3/4] rounded-xl overflow-hidden bg-[#0a0a0a] border border-white/5 hover:border-brand-primary/50 transition">
-      <img 
+      <CardArtPlaceholder name={t(lc.name || '')} hidden={art.loaded} />
+      <img
+        ref={art.ref}
+        onLoad={art.onLoad}
         src={imgPath} 
         alt={`${t(lc.name || '')} - ${t('상세 데이터 및 효과 정보')}`} 
         className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" 

@@ -206,7 +206,7 @@ export default function SkillAndEidolonSection({
 
           <div className="space-y-8">
             {activeSkills.map(({ skill, filename }, idx) => (
-              <div key={idx} className="group glass-card rounded-3xl border border-white/5 p-1 bg-gradient-to-br from-white/[0.05] to-transparent shadow-2xl relative overflow-hidden transition duration-500 hover:border-white/20">
+              <div key={idx} className="group glass-card rounded-3xl border border-white/5 p-1 bg-gradient-to-br from-white/[0.05] to-transparent relative overflow-hidden transition duration-500 hover:border-white/20">
                  {filename && <div className="absolute top-0 right-0 w-64 h-64 -mr-16 -mt-16 opacity-[0.03] grayscale brightness-200 pointer-events-none group-hover:opacity-[0.05] transition-opacity duration-700">
                    <img
                      src={`${CDN_BASE}${filename}`}
@@ -292,7 +292,7 @@ export default function SkillAndEidolonSection({
 
           <div className="grid grid-cols-1 gap-10">
             {groupedSkills.memo_info.map(({ skill, filename }, idx) => (
-              <div key={`info-${idx}`} className="glass-card rounded-3xl border border-white/10 bg-black shadow-2xl overflow-hidden flex justify-center p-8 bg-gradient-to-b from-white/[0.02] to-transparent">
+              <div key={`info-${idx}`} className="glass-card rounded-3xl border border-white/10 bg-black overflow-hidden flex justify-center p-8 bg-gradient-to-b from-white/[0.02] to-transparent">
                  <img src={`${CDN_BASE}${filename}`} className="w-auto h-auto max-h-[400px] object-contain drop-shadow-2xl" alt={skill.name} loading="lazy" decoding="async" />
               </div>
             ))}
@@ -321,7 +321,7 @@ export default function SkillAndEidolonSection({
 
             <div className="space-y-8">
               {activeServantSkills.map(({ skill, filename }, idx) => (
-                <div key={idx} className="group glass-card rounded-3xl border border-white/5 p-1 bg-gradient-to-br from-white/[0.05] to-transparent shadow-2xl relative overflow-hidden transition duration-500 hover:border-white/20">
+                <div key={idx} className="group glass-card rounded-3xl border border-white/5 p-1 bg-gradient-to-br from-white/[0.05] to-transparent relative overflow-hidden transition duration-500 hover:border-white/20">
                    <div className="absolute top-0 right-0 w-64 h-64 -mr-16 -mt-16 opacity-[0.03] grayscale brightness-200 pointer-events-none group-hover:opacity-[0.05] transition-opacity duration-700">
                      <img src={`${CDN_BASE}${filename}`} className="w-full h-full object-contain rotate-12" alt="" loading="lazy" decoding="async" />
                    </div>
@@ -379,7 +379,7 @@ export default function SkillAndEidolonSection({
         
         <div className="flex flex-col gap-6">
           {(char.additionalAbilities || char.bonusAbilities || []).map((ability, idx) => (
-            <div key={idx} className="group glass-card rounded-3xl border border-white/5 p-1 bg-gradient-to-br from-white/[0.05] to-transparent shadow-2xl relative overflow-hidden transition duration-500 hover:border-white/20">
+            <div key={idx} className="group glass-card rounded-3xl border border-white/5 p-1 bg-gradient-to-br from-white/[0.05] to-transparent relative overflow-hidden transition duration-500 hover:border-white/20">
                <div className="bg-[#0c0c0c]/80 rounded-3xl p-8 md:p-10 relative z-10">
                  <div className="flex flex-col md:flex-row items-start gap-8">
                     <div className="relative shrink-0">

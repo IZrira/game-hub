@@ -47,7 +47,7 @@ export const NoticeDetailModal: React.FC<{ notice: Notice; onClose: () => void }
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full max-w-2xl bg-[#121212] border border-white/10 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[85vh]">
+      <div className="relative w-full max-w-2xl bg-[#121212] border border-white/10 rounded-3xl overflow-hidden flex flex-col max-h-[85vh]">
         <div className="p-8 border-b border-white/5 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <div className={`p-3 rounded-2xl bg-white/5 ${notice.isCritical ? 'text-red-400' : 'text-brand-accent'}`}>

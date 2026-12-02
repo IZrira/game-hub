@@ -48,7 +48,7 @@ const Notices: React.FC = () => {
 
       <div className="max-w-[1000px] mx-auto w-full px-8 pt-10 pb-24">
         <div className="space-y-8">
-          <div className="bg-[#121212] rounded-3xl border border-white/5 p-12 shadow-2xl relative overflow-hidden">
+          <div className="bg-[#121212] rounded-3xl border border-white/5 p-12 relative overflow-hidden">
             <div className="relative z-10">
               <h1 className="text-5xl font-black italic tracking-tighter uppercase flex items-center gap-4">
                 <Bell className="text-brand-primary-text" size={40} />

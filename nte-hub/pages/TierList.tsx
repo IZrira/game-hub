@@ -218,7 +218,7 @@ const NTETierList: React.FC = () => {
             {filteredTiers.map(group => (
               <div 
                 key={group.tier}
-                className="bg-[#121212] rounded-3xl sm:rounded-3xl border border-white/5 overflow-hidden shadow-2xl flex flex-col md:flex-row"
+                className="bg-[#121212] rounded-3xl sm:rounded-3xl border border-white/5 overflow-hidden flex flex-col md:flex-row"
               >
                 {/* Tier Badge Left Header */}
                 <div 

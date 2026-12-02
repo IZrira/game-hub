@@ -73,7 +73,7 @@ export default function ItemDetail() {
           <span className="text-xs font-bold uppercase tracking-widest">{t("BACK TO GALLERY")}</span>
         </button>
 
-        <div className={`relative bg-[#0a0a0a] rounded-3xl border ${theme.border} ${theme.accent} overflow-hidden shadow-2xl flex flex-col lg:flex-row`}>
+        <div className={`relative bg-[#0a0a0a] rounded-3xl border ${theme.border} ${theme.accent} overflow-hidden flex flex-col lg:flex-row`}>
           {/* Left Section: Visuals */}
           <div className={`w-full lg:w-5/12 relative bg-gradient-to-br from-black via-[#0a0a0a] to-[#111] p-12 lg:p-20 flex items-center justify-center min-h-[400px] lg:min-h-[600px]`}>
             <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_white_1px,_transparent_1px)] bg-[size:20px_20px]" />

@@ -104,7 +104,7 @@ const Detail: React.FC = () => {
               prose-h2:text-2xl prose-h2:font-bold prose-h2:mb-6 prose-h2:mt-10 prose-h2:text-brand-accent
               prose-p:text-gray-300 prose-p:text-lg prose-p:leading-[1.8] prose-p:mb-6
               prose-strong:text-brand-light prose-strong:font-bold prose-strong:bg-brand-primary/20 prose-strong:px-1 prose-strong:rounded
-              prose-img:rounded-2xl prose-img:shadow-2xl prose-img:cursor-pointer hover:prose-img:opacity-90 transition-opacity"
+              prose-img:rounded-2xl prose-img:cursor-pointer hover:prose-img:opacity-90 transition-opacity"
             dangerouslySetInnerHTML={{ __html: sanitizedContent }}
           />
 
