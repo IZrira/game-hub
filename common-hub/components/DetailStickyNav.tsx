@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { textOn } from '../utils/colorContrast';
 
 export interface StickyNavTab {
   id: string;
@@ -138,13 +139,21 @@ export const DetailStickyNav: React.FC<DetailStickyNavProps> = ({
                 type="button"
                 onClick={() => scrollToSection(tab.id)}
                 aria-current={isActive ? 'location' : undefined}
-                className={`shrink-0 rounded-xl border px-3 py-2 text-sm text-left transition select-none ${
-                  isActive ? 'text-white' : 'border-white/10 bg-brand-dark text-gray-200 hover:border-white/30'
+                // 목차는 흰·어두운 배경 모두에서 또렷해야 한다(2026-12-03 사용자 요청): 본문 글자색·굵은 글씨,
+                // 번호는 작은 원, 현재 칸은 허브 색 두꺼운 테두리와 진한 바탕.
+                className={`shrink-0 flex items-center gap-2 rounded-xl border-2 px-3 py-2 text-sm font-bold text-left text-white transition select-none ${
+                  isActive ? 'shadow-md' : 'border-white/15 bg-brand-dark hover:border-white/40'
                 }`}
-                style={isActive ? { borderColor: activeColor, backgroundColor: `color-mix(in srgb, ${activeColor} 18%, var(--color-brand-dark))` } : undefined}
+                style={isActive ? { borderColor: activeColor, backgroundColor: `color-mix(in srgb, ${activeColor} 28%, var(--color-brand-dark))` } : undefined}
               >
-                {tab.num != null && <><span className="text-xs font-black tabular-nums text-white">{tab.num}</span>{' '}</>}
-                <span>{tab.label}</span>
+                {tab.num != null && (
+                  <span
+                    className={`grid h-5 w-5 shrink-0 place-items-center rounded-full text-[11px] font-black tabular-nums ${isActive ? '' : 'bg-white/10 text-white'}`}
+                    style={isActive ? { backgroundColor: activeColor, color: textOn(activeColor) } : undefined}
+                  >{tab.num}</span>
+                )}
+                {tab.num != null && ' '}
+                <span className="truncate">{tab.label}</span>
               </button>
             );
           })}
