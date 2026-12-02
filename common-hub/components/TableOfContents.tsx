@@ -62,7 +62,7 @@ export default function TableOfContents({ selector = '.prose' }: { selector?: st
       <div className="p-6 bg-[#121212] border border-white/5 rounded-3xl shadow-xl flex flex-col max-h-[45vh]">
         <div className="flex items-center gap-2 mb-4 text-brand-primary-text shrink-0">
           <List size={18} />
-          <h3 className="font-black uppercase tracking-widest text-[11px]">On this page</h3>
+          <h3 className="font-black text-[11px]">이 페이지 목차</h3>
         </div>
         
         <nav className="space-y-3 overflow-y-auto pr-2 pb-2">

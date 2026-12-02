@@ -60,7 +60,7 @@ const WuwaEchoGallery: React.FC = () => {
 
             {/* 코스트 필터 */}
             <div className="space-y-3 w-full">
-              <span className="text-xs font-black text-gray-400 uppercase tracking-widest flex items-center gap-2">Cost Filter</span>
+              <span className="text-xs font-black text-gray-400 flex items-center gap-2">코스트</span>
               <div className="flex flex-wrap gap-3">
                 {['전체', 4, 3, 1].map(cost => (
                   <button
@@ -79,7 +79,7 @@ const WuwaEchoGallery: React.FC = () => {
 
           {/* 세트 필터 */}
           <div className="space-y-3">
-            <span className="text-xs font-black text-gray-400 uppercase tracking-widest flex items-center gap-2">Sonata Sets</span>
+            <span className="text-xs font-black text-gray-400 flex items-center gap-2">화음 세트</span>
             <div className="flex flex-wrap gap-3 overflow-x-auto pb-2 scrollbar-hide">
               <button
                 onClick={() => setActiveSonata('전체')}
@@ -88,7 +88,7 @@ const WuwaEchoGallery: React.FC = () => {
                 }`}
                 title="전체"
               >
-                <div className="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center font-black text-[11px]">ALL</div>
+                <div className="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center font-black text-[11px]">전체</div>
                 <span className="text-[11px] font-bold truncate w-full text-center px-1">전체</span>
               </button>
               {SONATA_SETS.map((set: SonataType) => (

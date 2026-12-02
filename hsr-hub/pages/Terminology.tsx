@@ -45,7 +45,7 @@ const Terminology: React.FC = () => {
           <div className="space-y-4">
             <div className="flex items-center gap-3 text-brand-accent">
               <Info size={16} />
-              <span className="text-[11px] font-black uppercase tracking-[0.3em]">Terminology Database</span>
+              <span className="text-[11px] font-black">용어 사전</span>
             </div>
             <h2 className="text-4xl font-black tracking-tight">모든 게임 용어 정리</h2>
             <p className="text-gray-400 max-w-2xl font-medium leading-relaxed">

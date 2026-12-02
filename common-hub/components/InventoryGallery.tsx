@@ -116,13 +116,11 @@ const InventoryGallery: React.FC<InventoryGalleryProps> = ({ gameId = 'hsr', cus
   return (
     <div className="w-full space-y-10 animate-in fade-in duration-700">
       {/* Clean Header Section */}
-      <div className="flex flex-col gap-8 pb-8 border-b border-white/5">
+      <div className="flex flex-col gap-4 pb-5 border-b border-white/5">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1">
-            <h2 className="text-3xl font-black tracking-tight text-white uppercase">
-              {t('Archive')} <span className="text-gray-400">Index</span>
-            </h2>
-            <p className="text-xs text-gray-400 font-bold tracking-[0.2em] uppercase">Status: Core Database Synchronized</p>
+            <h2 className="text-2xl font-black text-white">{t('인벤토리 도감')}</h2>
+            <p className="text-sm text-gray-400">{t('재료·소모품·화폐를 분류별로 찾아볼 수 있습니다.')}</p>
           </div>
         </div>
 
@@ -151,7 +149,7 @@ const InventoryGallery: React.FC<InventoryGalleryProps> = ({ gameId = 'hsr', cus
                       : "text-gray-400 border-white/5 hover:border-white/10 hover:text-gray-400"
                   }`}
                 >
-                  {t(cat === '전체' ? 'ALL' : cat)}
+                  {t(cat)}
                 </button>
               );
             })}

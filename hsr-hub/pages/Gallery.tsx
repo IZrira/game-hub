@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useState, useMemo, useEffect } from 'react';
+import FilterChips, { countBy } from '../../common-hub/components/FilterChips';
 import { resolveGalleryMenu } from '../../common-hub/utils/galleryMenu';
 import { useParams, Link, useSearchParams } from 'react-router';
 import { 
@@ -176,6 +177,9 @@ const GalleryHSR: React.FC = () => {
     gameId, debouncedSearchQuery, attrFilter, secondFilter, rarityFilter,
     CHARACTER_DB, LIGHTCONE_DB, [], RELIC_DB, ORNAMENT_DB, {}, categoryFilter
   );
+  // 필터 칩 옆 개수(필터와 무관한 전체 기준)
+  const facetCharacters = (CHARACTER_DB || []).filter((c: any) => c.gameId === gameId);
+  const facetLightCones = LIGHTCONE_DB || [];
 
   if (!game) return null;
 
@@ -334,18 +338,18 @@ const GalleryHSR: React.FC = () => {
               </details>
             </div>
           ) : activeMenu === '캐릭터' ? (
-            <div className="space-y-12">
-              <div className={`${DESIGN_CONCEPT.EFFECTS.GLASS} p-5 sm:p-8 md:p-12 shadow-2xl relative z-20`} style={{ borderRadius: DESIGN_CONCEPT.ROUNDING.MODAL }}>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tighter uppercase mb-6 sm:mb-8">{t('캐릭터 도감')}</h2>
-                <div className="flex flex-col xl:flex-row gap-4 items-center">
-                  <div className="relative w-full xl:w-72">
+            <div className="space-y-6">
+              <div className="space-y-4 border-b border-white/5 pb-5">
+                <h2 className="text-2xl font-black">{t('캐릭터 도감')}</h2>
+                <div className="space-y-3">
+                  <div className="relative w-full max-w-md">
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
                     <input type="text" placeholder={t('캐릭터 명칭...')} className="w-full h-12 bg-white/[0.03] border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:outline-none focus:border-brand-primary" value={searchQuery} onChange={(e) => handleSearchChange(e.target.value)} />
                   </div>
-                  <div className="flex flex-wrap gap-3 items-center w-full xl:w-auto">
-                    <FilterSelect label={t('운명의 길')} value={secondFilter} onChange={(val: string) => updateFilterParams('path', val)} options={filterOptions.second} />
-                    <FilterSelect label={t('속성')} value={attrFilter} onChange={(val: string) => updateFilterParams('attr', val)} options={filterOptions.attr} />
-                    <FilterSelect label={t('등급')} value={rarityFilter} onChange={(val: string) => updateFilterParams('rarity', val)} options={['5', '4']} formatOption={(opt: string) => `${opt}${t('성')}`} />
+                  <div className="space-y-2">
+                    <FilterSelect label={t('운명의 길')} value={secondFilter} onChange={(val: string) => updateFilterParams('path', val)} options={filterOptions.second} counts={countBy(facetCharacters, (c: any) => c.path)} total={facetCharacters.length} />
+                    <FilterSelect label={t('속성')} value={attrFilter} onChange={(val: string) => updateFilterParams('attr', val)} options={filterOptions.attr} counts={countBy(facetCharacters, (c: any) => c.attribute)} total={facetCharacters.length} />
+                    <FilterSelect label={t('등급')} value={rarityFilter} onChange={(val: string) => updateFilterParams('rarity', val)} options={['5', '4']} formatOption={(opt: string) => `${opt}${t('성')}`} counts={countBy(facetCharacters, (c: any) => c.rarity)} total={facetCharacters.length} />
                   </div>
                 </div>
               </div>
@@ -355,17 +359,17 @@ const GalleryHSR: React.FC = () => {
             </div>
 
           ) : activeMenu === '광추' ? (
-            <div className="space-y-12">
-              <div className={`${DESIGN_CONCEPT.EFFECTS.GLASS} p-5 sm:p-8 md:p-12 shadow-2xl relative z-20`} style={{ borderRadius: DESIGN_CONCEPT.ROUNDING.MODAL }}>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tighter uppercase mb-6 sm:mb-8">{t('광추 도감')}</h2>
-                <div className="flex flex-col xl:flex-row gap-4 items-center">
-                  <div className="relative w-full xl:w-72">
+            <div className="space-y-6">
+              <div className="space-y-4 border-b border-white/5 pb-5">
+                <h2 className="text-2xl font-black">{t('광추 도감')}</h2>
+                <div className="space-y-3">
+                  <div className="relative w-full max-w-md">
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
                     <input type="text" placeholder={t('명칭 필터링...')} className="w-full h-12 bg-white/[0.03] border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:outline-none focus:border-brand-primary" value={searchQuery} onChange={(e) => handleSearchChange(e.target.value)} />
                   </div>
-                  <div className="flex flex-wrap gap-3 items-center w-full xl:w-auto">
-                    <FilterSelect label={t('운명의 길')} value={secondFilter} onChange={(val: string) => updateFilterParams('path', val)} options={filterOptions.second} />
-                    <FilterSelect label={t('등급')} value={rarityFilter} onChange={(val: string) => updateFilterParams('rarity', val)} options={['5', '4', '3']} formatOption={(opt: string) => `${opt}${t('성')}`} />
+                  <div className="space-y-2">
+                    <FilterSelect label={t('운명의 길')} value={secondFilter} onChange={(val: string) => updateFilterParams('path', val)} options={filterOptions.second} counts={countBy(facetLightCones, (lc: any) => lc.path)} total={facetLightCones.length} />
+                    <FilterSelect label={t('등급')} value={rarityFilter} onChange={(val: string) => updateFilterParams('rarity', val)} options={['5', '4', '3']} formatOption={(opt: string) => `${opt}${t('성')}`} counts={countBy(facetLightCones, (lc: any) => lc.rarity)} total={facetLightCones.length} />
                   </div>
                 </div>
               </div>
@@ -378,9 +382,9 @@ const GalleryHSR: React.FC = () => {
               )}
             </div>
           ) : activeMenu === '유물 & 장신구' ? (
-            <div className="space-y-12">
-              <div className={`${DESIGN_CONCEPT.EFFECTS.GLASS} p-5 sm:p-8 md:p-12 shadow-2xl relative z-20`} style={{ borderRadius: DESIGN_CONCEPT.ROUNDING.MODAL }}>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tighter uppercase mb-6 sm:mb-8">{t('유물 & 장신구 도감')}</h2>
+            <div className="space-y-6">
+              <div className="space-y-4 border-b border-white/5 pb-5">
+                <h2 className="text-2xl font-black">{t('유물 & 장신구 도감')}</h2>
                 <div className="flex flex-wrap gap-3 items-center">
                   <button onClick={() => setRelicSubTab('유물')} className={`h-11 px-6 rounded-xl font-black ${relicSubTab === '유물' ? 'bg-brand-primary text-white' : 'bg-white/5 text-gray-400'}`}>{t('터널 유물')}</button>
                   <button onClick={() => setRelicSubTab('차원 장신구')} className={`h-11 px-6 rounded-xl font-black ${relicSubTab === '차원 장신구' ? 'bg-brand-accent text-black' : 'bg-white/5 text-gray-400'}`}>{t('차원 장신구')}</button>
@@ -401,10 +405,10 @@ const GalleryHSR: React.FC = () => {
               {selectedOrnament && <OrnamentDetailModal ornament={selectedOrnament} onClose={() => setSelectedOrnament(null)} />}
             </div>
           ) : activeMenu === '공략' ? (
-            <div className="space-y-12">
-              <div className={`${DESIGN_CONCEPT.EFFECTS.GLASS} p-5 sm:p-8 md:p-12 shadow-2xl relative z-20`} style={{ borderRadius: DESIGN_CONCEPT.ROUNDING.MODAL }}>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tighter uppercase mb-6 sm:mb-8">{t('캐릭터 육성 공략')}</h2>
-                <div className="relative w-full xl:w-72">
+            <div className="space-y-6">
+              <div className="space-y-4 border-b border-white/5 pb-5">
+                <h2 className="text-2xl font-black">{t('캐릭터 육성 공략')}</h2>
+                <div className="relative w-full max-w-md">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
                   <input type="text" placeholder={t('캐릭터 명칭...')} className="w-full h-12 bg-white/[0.03] border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:outline-none focus:border-brand-primary" value={searchQuery} onChange={(e) => handleSearchChange(e.target.value)} />
                 </div>
@@ -469,62 +473,7 @@ const GalleryHSR: React.FC = () => {
   );
 };
 
-const FilterSelect = ({ label, value, onChange, options, formatOption }: any) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const containerRef = React.useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
-  return (
-    <div className="relative" ref={containerRef}>
-      <button 
-        onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center gap-3 bg-[#1a1a1a] rounded-2xl px-4 h-11 border transition ${isOpen ? 'border-brand-primary/50 bg-[#222]' : 'border-white/5 hover:border-white/20'}`}
-      >
-        <span className="text-xs font-black text-gray-400 uppercase tracking-widest whitespace-nowrap">{label}</span>
-        <span className="text-xs font-bold text-white min-w-[60px] text-left">
-          {value === '전체' ? 'ALL' : (formatOption ? formatOption(value) : value)}
-        </span>
-        <ChevronRight size={12} className={`text-gray-400 transition-transform duration-300 ${isOpen ? 'rotate-[-90deg]' : 'rotate-90'}`} />
-      </button>
-
-      {isOpen && (
-        <div className="absolute top-full left-0 mt-2 w-full min-w-[160px] bg-[#1a1a1a]/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden animate-fade-in z-[100]">
-          <div className="max-h-[300px] overflow-y-auto py-2 custom-scrollbar">
-            <button
-              onClick={() => {
-                onChange('전체');
-                setIsOpen(false);
-              }}
-              className={`w-full px-4 py-2.5 text-left text-xs font-bold transition-colors ${value === '전체' ? 'bg-brand-primary/20 text-brand-accent' : 'text-gray-400 hover:bg-white/5 hover:text-white'}`}
-            >
-              ALL
-            </button>
-            {options.map((opt: string) => (
-              <button
-                key={opt}
-                onClick={() => {
-                  onChange(opt);
-                  setIsOpen(false);
-                }}
-                className={`w-full px-4 py-2.5 text-left text-xs font-bold transition-colors ${value === opt ? 'bg-brand-primary/20 text-brand-accent' : 'text-gray-400 hover:bg-white/5 hover:text-white'}`}
-              >
-                {formatOption ? formatOption(opt) : opt}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-  );
-};
+// 목록 필터는 공용 칩 필터를 쓴다(2026-12-02, 드롭다운 대체).
+const FilterSelect = FilterChips;
 
 export default GalleryHSR;

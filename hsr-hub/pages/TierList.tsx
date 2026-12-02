@@ -113,7 +113,7 @@ const CharacterCard = memo(({ char, gameId, getIconUrl }: { char: TierCharacter,
           const parent = e.currentTarget.parentElement;
           if (parent) {
             parent.classList.add('bg-white/5', 'flex', 'items-center', 'justify-center');
-            parent.innerHTML = '<span class="text-[11px] text-gray-400 font-black uppercase">No Image</span>';
+            parent.innerHTML = '<span class="text-[11px] text-gray-400 font-black uppercase">이미지 없음</span>';
           }
         }}
       />
@@ -479,7 +479,7 @@ const TierList: React.FC = () => {
                         </div>
                       ) : (
                         <div className="h-full flex items-center justify-center py-4">
-                          <p className="text-gray-400 font-black uppercase tracking-widest text-xs opacity-30">Empty</p>
+                          <p className="text-gray-400 font-black text-xs opacity-30">비어 있음</p>
                         </div>
                       )}
                     </div>

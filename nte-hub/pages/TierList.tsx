@@ -137,7 +137,7 @@ const NTETierList: React.FC = () => {
             <div>
               <div className="flex items-center gap-3">
                 <div className="w-2 h-2 rounded-full bg-brand-accent animate-pulse" />
-                <span className="text-xs font-black text-brand-accent tracking-[0.3em] uppercase">Meta Rankings</span>
+                <span className="text-xs font-black text-brand-accent">메타 순위</span>
               </div>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white italic tracking-tighter mt-1">
                 ESPER TIER LIST

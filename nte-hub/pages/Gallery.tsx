@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import FilterChips, { countBy } from '../../common-hub/components/FilterChips';
 import { resolveGalleryMenu } from '../../common-hub/utils/galleryMenu';
 import { useNavigate, useSearchParams, Link } from 'react-router';
 import { Search, Users, Zap, Shield, Backpack, Bell, ChevronRight, Book, Filter, Star, Sparkles, ArrowRight, Boxes, CarFront, Gauge, Timer, Wrench, MapPin } from 'lucide-react';
@@ -121,6 +122,9 @@ const GalleryNTE: React.FC = () => {
     gameId, debouncedSearchQuery, attrFilter, secondFilter, rarityFilter,
     CHARACTER_DB, WEAPON_DB, WEAPON_DB, ECHO_DB, [], INVENTORY_DB, categoryFilter
   );
+  // 필터 칩 옆 개수(필터와 무관한 전체 기준)
+  const facetCharacters = (CHARACTER_DB || []).filter((c: any) => c.gameId === gameId);
+  const facetArcs = WEAPON_DB || [];
 
   const filteredCartridges = useMemo(() => {
     const normalizedQuery = debouncedSearchQuery.trim().toLocaleLowerCase('ko-KR');
@@ -311,17 +315,17 @@ const GalleryNTE: React.FC = () => {
 
             </div>
           ) : activeMenu === "캐릭터" ? (
-            <div className="space-y-12">
-              <div className={`${DESIGN_CONCEPT.EFFECTS.GLASS} p-5 sm:p-8 md:p-12 shadow-2xl relative z-20`} style={{ borderRadius: DESIGN_CONCEPT.ROUNDING.MODAL }}>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tighter uppercase mb-6 sm:mb-8">{t("캐릭터 도감")}</h2>
-                <div className="flex flex-col xl:flex-row gap-4 items-center">
-                  <div className="relative w-full xl:w-72">
+            <div className="space-y-6">
+              <div className="space-y-4 border-b border-white/5 pb-5">
+                <h2 className="text-2xl font-black">{t("캐릭터 도감")}</h2>
+                <div className="space-y-3">
+                  <div className="relative w-full max-w-md">
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" size={16} />
                     <input type="text" placeholder={t("캐릭터 명칭...")} className="w-full h-12 bg-white/[0.03] border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:outline-none focus:border-brand-primary" value={searchQuery} onChange={(e) => handleSearchChange(e.target.value)} />
                   </div>
-                  <div className="flex flex-wrap gap-3 items-center w-full xl:w-auto">
-                    <FilterSelect label={t("이능력 속성")} value={attrFilter} onChange={(val: string) => updateFilterParams('attr', val)} options={filterOptions.attr} />
-                    <FilterSelect label={t("등급")} value={rarityFilter} onChange={(val: string) => updateFilterParams('rarity', val)} options={["5", "4"]} formatOption={(opt: string) => opt === '5' ? 'S' : opt === '4' ? 'A' : opt} />
+                  <div className="space-y-2">
+                    <FilterSelect label={t("이능력 속성")} value={attrFilter} onChange={(val: string) => updateFilterParams('attr', val)} options={filterOptions.attr} counts={countBy(facetCharacters, (c: any) => c.attribute)} total={facetCharacters.length} />
+                    <FilterSelect label={t("등급")} value={rarityFilter} onChange={(val: string) => updateFilterParams('rarity', val)} options={["5", "4"]} formatOption={(opt: string) => opt === '5' ? 'S' : opt === '4' ? 'A' : opt} counts={countBy(facetCharacters, (c: any) => c.rarity)} total={facetCharacters.length} />
                   </div>
                 </div>
               </div>
@@ -330,11 +334,11 @@ const GalleryNTE: React.FC = () => {
               </div>
             </div>
           ) : (activeMenu === "아크" || activeMenu === "무기") ? (
-            <div className="space-y-12">
-              <div className={`${DESIGN_CONCEPT.EFFECTS.GLASS} p-5 sm:p-8 md:p-12 shadow-2xl relative z-20`} style={{ borderRadius: DESIGN_CONCEPT.ROUNDING.MODAL }}>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tighter uppercase mb-6 sm:mb-8">{t("아크 도감")}</h2>
-                <div className="flex flex-col xl:flex-row gap-4 items-center">
-                  <div className="relative w-full xl:w-72">
+            <div className="space-y-6">
+              <div className="space-y-4 border-b border-white/5 pb-5">
+                <h2 className="text-2xl font-black">{t("아크 도감")}</h2>
+                <div className="space-y-3">
+                  <div className="relative w-full max-w-md">
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" size={16} />
                     <input 
                       type="text" 
@@ -344,12 +348,14 @@ const GalleryNTE: React.FC = () => {
                       onChange={(e) => handleSearchChange(e.target.value)} 
                     />
                   </div>
-                  <div className="flex flex-wrap gap-3 items-center w-full xl:w-auto">
+                  <div className="space-y-2">
                     <FilterSelect 
                       label={t("종류")} 
                       value={secondFilter} 
                       onChange={(val: string) => updateFilterParams('second', val)} 
                       options={filterOptions.second} 
+                      counts={countBy(facetArcs, (a: any) => a.type || a.weaponType || a.weapon)}
+                      total={facetArcs.length}
                     />
                     <FilterSelect 
                       label={t("등급")} 
@@ -357,6 +363,8 @@ const GalleryNTE: React.FC = () => {
                       onChange={(val: string) => updateFilterParams('rarity', val)} 
                       options={["5", "4", "3"]} 
                       formatOption={(opt: string) => opt === '5' ? 'S' : opt === '4' ? 'A' : opt === '3' ? 'B' : opt} 
+                      counts={countBy(facetArcs, (a: any) => a.rarity)}
+                      total={facetArcs.length}
                     />
                   </div>
                 </div>
@@ -373,7 +381,7 @@ const GalleryNTE: React.FC = () => {
             <div className="space-y-8">
               <section className={`${DESIGN_CONCEPT.EFFECTS.GLASS} p-5 sm:p-8 md:p-10 shadow-2xl relative z-20`} style={{ borderRadius: DESIGN_CONCEPT.ROUNDING.MODAL }}>
                 <div className="flex flex-col gap-2 mb-6">
-                  <span className="text-xs font-black uppercase tracking-[0.25em] text-violet-400">NTE CONSOLE DATABASE</span>
+                  <span className="text-xs font-black text-violet-400">콘솔 도감</span>
                   <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tighter uppercase">콘솔 카트리지</h2>
                   <p className="max-w-2xl text-sm leading-6 text-gray-400">카트리지 이름, 세트 효과와 콘솔 배치에 필요한 블록 구성을 한 화면에서 비교할 수 있습니다.</p>
                 </div>
@@ -415,7 +423,7 @@ const GalleryNTE: React.FC = () => {
                           <span className="absolute bottom-1 right-1 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-black text-amber-300">5성</span>
                         </div>
                         <div className="min-w-0">
-                          <span className="text-[11px] font-black uppercase tracking-[0.22em] text-violet-400">CARTRIDGE</span>
+                          <span className="text-[11px] font-black text-violet-400">카트리지</span>
                           <h2 className="mt-1 text-xl font-black text-white">{cartridge.name}</h2>
                         </div>
                       </div>
@@ -471,7 +479,7 @@ const GalleryNTE: React.FC = () => {
             <div className="space-y-8">
               <section className={`${DESIGN_CONCEPT.EFFECTS.GLASS} p-5 sm:p-8 md:p-10 shadow-2xl relative z-20`} style={{ borderRadius: DESIGN_CONCEPT.ROUNDING.MODAL }}>
                 <div className="flex flex-col gap-2 mb-6">
-                  <span className="text-xs font-black uppercase tracking-[0.25em] text-emerald-400">NTE VEHICLE DATABASE</span>
+                  <span className="text-xs font-black text-emerald-400">이동 수단 도감</span>
                   <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tighter uppercase">이동 수단 도감</h2>
                   <p className="max-w-2xl text-sm leading-6 text-gray-400">종류별 설명과 최고 속도, 가속, 내구도, 획득 방법을 비교할 수 있습니다.</p>
                 </div>
@@ -542,7 +550,7 @@ const GalleryNTE: React.FC = () => {
                       </div>
                       <div className="p-5 sm:p-6">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-[11px] font-black uppercase tracking-[0.22em] text-emerald-400">MOBILITY</span>
+                          <span className="text-[11px] font-black text-emerald-400">이동 수단</span>
                           <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-[11px] font-black text-emerald-300">{vehicle.type}</span>
                           {vehicle.ownership && <span className="rounded-full border border-amber-400/20 px-2.5 py-1 text-xs font-bold text-amber-300">{vehicle.ownership}</span>}
                           {vehicle.releaseVersion && <span className="text-xs text-gray-400">Ver {vehicle.releaseVersion}</span>}
@@ -605,7 +613,7 @@ const GalleryNTE: React.FC = () => {
               </div>
             </div>
           ) : activeMenu === "인벤토리" ? (
-            <React.Suspense fallback={<div className="py-32 text-center text-xs font-black uppercase tracking-[0.3em] text-gray-400">Loading Archive...</div>}>
+            <React.Suspense fallback={<div className="py-32 text-center text-sm font-bold text-gray-400">불러오는 중입니다</div>}>
               <InventoryGallery
                 gameId="nte"
                 customCategories={["전체"]}
@@ -623,62 +631,7 @@ const GalleryNTE: React.FC = () => {
   );
 };
 
-const FilterSelect = ({ label, value, onChange, options, formatOption, allLabel = 'ALL' }: any) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const containerRef = React.useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
-  return (
-    <div className="relative" ref={containerRef}>
-      <button 
-        onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center gap-3 bg-[#1a1a1a] rounded-2xl px-4 h-11 border transition ${isOpen ? 'border-brand-primary/50 bg-[#222]' : 'border-white/5 hover:border-white/20'}`}
-      >
-        <span className="text-xs font-black text-gray-400 uppercase tracking-widest whitespace-nowrap">{label}</span>
-        <span className="text-xs font-bold text-white min-w-[60px] text-left">
-          {value === '전체' ? allLabel : (formatOption ? formatOption(value) : value)}
-        </span>
-        <ChevronRight size={12} className={`text-gray-400 transition-transform duration-300 ${isOpen ? 'rotate-[-90deg]' : 'rotate-90'}`} />
-      </button>
-
-      {isOpen && (
-        <div className="absolute top-full left-0 mt-2 w-full min-w-[160px] bg-[#1a1a1a]/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden animate-fade-in z-[100]">
-          <div className="max-h-[300px] overflow-y-auto py-2 custom-scrollbar">
-            <button
-              onClick={() => {
-                onChange('전체');
-                setIsOpen(false);
-              }}
-              className={`w-full px-4 py-2.5 text-left text-xs font-bold transition-colors ${value === '전체' ? 'bg-brand-primary/20 text-brand-accent' : 'text-gray-400 hover:bg-white/5 hover:text-white'}`}
-            >
-              {allLabel}
-            </button>
-            {options.map((opt: string) => (
-              <button
-                key={opt}
-                onClick={() => {
-                  onChange(opt);
-                  setIsOpen(false);
-                }}
-                className={`w-full px-4 py-2.5 text-left text-xs font-bold transition-colors ${value === opt ? 'bg-brand-primary/20 text-brand-accent' : 'text-gray-400 hover:bg-white/5 hover:text-white'}`}
-              >
-                {formatOption ? formatOption(opt) : opt}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-  );
-};
+// 목록 필터는 공용 칩 필터를 쓴다(2026-12-02, 드롭다운 대체).
+const FilterSelect = FilterChips;
 
 export default GalleryNTE;

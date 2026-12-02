@@ -83,7 +83,7 @@ const WuwaWeaponModal = ({ weapon, isOpen, onClose }: any) => {
           {/* 스탯 정보 */}
           <section className="grid grid-cols-2 gap-4">
             <div className="bg-white/5 p-6 rounded-3xl border border-white/5 space-y-1">
-              <p className="text-xs font-black text-gray-500 uppercase tracking-widest">Base ATK</p>
+              <p className="text-xs font-black text-gray-500">기초 공격력</p>
               <p className="text-2xl font-black text-white italic">{weapon.stats.atk}</p>
             </div>
             <div className="bg-white/5 p-6 rounded-3xl border border-white/5 space-y-1">
@@ -107,7 +107,7 @@ const WuwaWeaponModal = ({ weapon, isOpen, onClose }: any) => {
 
           {/* 스토리 */}
           <section className="space-y-4 opacity-50 hover:opacity-100 transition-opacity">
-            <h4 className="text-xs font-black text-gray-500 uppercase tracking-[0.3em]">Archive Story</h4>
+            <h4 className="text-xs font-black text-gray-500">이야기</h4>
             <p className="text-xs text-gray-400 leading-loose italic">{weapon.description}</p>
           </section>
         </div>

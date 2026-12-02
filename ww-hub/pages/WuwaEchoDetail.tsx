@@ -37,7 +37,7 @@ export const WuwaEchoDetail = () => {
   if (!echo) {
     return (
       <div className="min-h-screen bg-[#0a0a0a] flex flex-col items-center justify-center space-y-6 text-white">
-        <h2 className="text-2xl font-black text-gray-400 uppercase tracking-widest">Echo Not Found</h2>
+        <h2 className="text-2xl font-black text-gray-400">에코를 찾을 수 없습니다</h2>
         <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-brand-primary-text font-bold hover:underline">
           <Zap size={18} /> Go Back to Gallery
         </button>
@@ -147,7 +147,7 @@ export const WuwaEchoDetail = () => {
                 <span className="text-3xl font-black italic opacity-20 group-hover/skill:opacity-40 transition-opacity" style={{ color: readableTextColor(theme.primary) }}>01</span>
                 <div className="flex items-center gap-3">
                    <Zap size={20} style={{ color: readableTextColor(theme.primary) }} />
-                   <h2 className="text-xl font-black tracking-tighter italic uppercase text-white/90">Echo Ability</h2>
+                   <h2 className="text-xl font-black tracking-tighter italic text-white/90">에코 스킬</h2>
                 </div>
               </div>
               
@@ -175,7 +175,7 @@ export const WuwaEchoDetail = () => {
                         </div>
                         <div className="flex flex-col">
                           <span className="text-xl md:text-2xl font-black text-brand-accent italic tracking-tighter uppercase leading-none">{setName}</span>
-                          <span className="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em] pt-1">Resonance Synergy</span>
+                          <span className="text-[11px] font-black text-gray-500 pt-1">화음 효과</span>
                         </div>
                       </div>
                       
@@ -220,7 +220,7 @@ export const WuwaEchoDetail = () => {
             <span className="text-4xl font-black italic opacity-10" style={{ color: readableTextColor(theme.primary) }}>03</span>
             <div className="flex items-center gap-3">
               <Box size={20} className="text-gray-400" />
-              <h4 className="text-xl font-black uppercase tracking-widest text-gray-300">Acquisition Sources</h4>
+              <h4 className="text-xl font-black text-gray-300">획득처</h4>
             </div>
           </div>
           

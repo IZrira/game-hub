@@ -130,7 +130,7 @@ export const WuwaEchoModal = ({ echo, isOpen, onClose, onShowItemDetail, onSelec
               <div className="space-y-10 animate-in fade-in duration-300">
                 {/* 세트 정보 및 호버 효과 */}
                 <section className="space-y-4">
-                  <h4 className="text-xs font-black text-gray-400 uppercase tracking-[0.3em]">Sonata Synergy</h4>
+                  <h4 className="text-xs font-black text-gray-400">화음 효과</h4>
                   <div className="flex flex-wrap gap-3">
                     {(echo as any).sonataSets.map((setName: any) => (
                       <div 
@@ -202,7 +202,7 @@ export const WuwaEchoModal = ({ echo, isOpen, onClose, onShowItemDetail, onSelec
               <div className="space-y-10 animate-in fade-in duration-300">
                 {/* 저항 캡슐 */}
                 <section className="space-y-4">
-                  <h4 className="text-xs font-black text-gray-400 uppercase tracking-[0.3em]">Resistance Matrix</h4>
+                  <h4 className="text-xs font-black text-gray-400">저항</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {Object.entries((echo as any).enemyInfo?.resistances || {}).map(([attr, val]) => (
                       <div key={attr} className="flex items-center gap-3 px-4 py-2.5 rounded-full border border-white/5 bg-white/[0.03]">
@@ -218,7 +218,7 @@ export const WuwaEchoModal = ({ echo, isOpen, onClose, onShowItemDetail, onSelec
   
                 {/* 드랍 아이템 */}
                 <section className="space-y-4">
-                  <h4 className="text-xs font-black text-gray-400 uppercase tracking-[0.3em]">Drop Materials</h4>
+                  <h4 className="text-xs font-black text-gray-400">드롭 재료</h4>
                   <div className="flex flex-wrap gap-4">
                     {(echo as any).enemyInfo?.drops.map((itemName: string) => {
                       const db = getItemMetaDB();
