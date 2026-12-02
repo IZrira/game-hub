@@ -1,6 +1,7 @@
 import SkillTabs from '../../common-hub/components/SkillTabs';
-import React, { useState, useMemo, useRef, useLayoutEffect, useId } from 'react';
+import React, { useState, useMemo, useId } from 'react';
 import DetailSubHeading from '../../common-hub/components/characterDetail/DetailSubHeading';
+import ChainCard from '../../common-hub/components/characterDetail/ChainCard';
 import { SkillDetail } from '../../common-hub/types';
 import { HsrCharacter } from '../types';
 import { ShieldAlert, PlusCircle, MinusCircle, Sparkles, Zap } from 'lucide-react';
@@ -428,30 +429,17 @@ export default function SkillAndEidolonSection({
             const filename = iconKey ? `${iconKey}.webp` : `eidolon_${idx + 1}.webp`;
 
             return { key: String(idx), label: `${idx + 1}성혼`, content: (
-              <div className="group flex flex-col md:flex-row glass-card rounded-3xl border border-white/5 hover:bg-white/[0.04] shadow-xl overflow-hidden transition duration-300">
-                <div className="py-6 px-3 sm:px-6 md:w-[360px] shrink-0 flex flex-col items-center justify-center gap-4 relative overflow-hidden border-b md:border-b-0 md:border-r border-white/5 bg-black/20">
-                  <span className="absolute top-0 right-0 text-[100px] font-black text-white/[0.02] leading-none -mr-4 -mt-4 select-none">{String(idx + 1).padStart(2, '0')}</span>
-                  
-                  <div className="relative w-24 h-24 z-10">
-                    <div className="relative w-full h-full rounded-full border border-white/10 flex items-center justify-center p-3 group-hover:border-brand-primary/50 overflow-hidden transition duration-500">
-                      <img src={`${CDN_BASE}${filename}`} className="w-full h-full object-contain scale-[1.2] group-hover:scale-[1.5] transition-transform duration-700" alt={eidolon.name} loading="lazy" decoding="async" onError={(e) => (e.currentTarget.style.opacity = '0.3')} />
-                    </div>
-                  </div>
-                  
-                  <div className="text-center z-10 relative w-full sm:px-2">
-                    <span className="inline-block text-xs font-black text-white px-2.5 py-0.5 rounded-lg bg-brand-primary/10 border border-brand-primary/20 mb-1.5">{eidolon.rank || `E${String(idx + 1).padStart(2, '0')}`}</span>
-                    <EidolonName>{t(eidolon.name, { keySeparator: false, nsSeparator: false })}</EidolonName>
-                  </div>
-                </div>
-                
-                <div className="p-6 md:p-8 flex items-center flex-1 min-w-0 bg-black/10">
-                  <div className="w-full text-base md:text-lg text-gray-300 leading-relaxed font-medium whitespace-pre-line">
-                    {char.id === 'aeon_aha' && idx === 1
-                      ? <CharacterEidolonEffects description={t(eidolon.description, { keySeparator: false, nsSeparator: false })} renderContent={renderContent} />
-                      : renderContent(t(eidolon.description, { keySeparator: false, nsSeparator: false }))}
-                  </div>
-                </div>
-              </div>
+              <ChainCard
+                index={idx}
+                iconSrc={`${CDN_BASE}${filename}`}
+                iconClassName="scale-[1.2] group-hover:scale-[1.5] transition-transform duration-700"
+                badge={eidolon.rank || `E${String(idx + 1).padStart(2, '0')}`}
+                name={t(eidolon.name, { keySeparator: false, nsSeparator: false })}
+              >
+                {char.id === 'aeon_aha' && idx === 1
+                  ? <CharacterEidolonEffects description={t(eidolon.description, { keySeparator: false, nsSeparator: false })} renderContent={renderContent} />
+                  : renderContent(t(eidolon.description, { keySeparator: false, nsSeparator: false }))}
+              </ChainCard>
             ) };
           })}
         />
@@ -536,29 +524,6 @@ export default function SkillAndEidolonSection({
       )}
     </div>
   );
-};
-
-// Fit the complete name to its existing column without truncation or horizontal scrolling.
-const EidolonName: React.FC<{ children: string }> = ({ children }) => {
-  const ref = useRef<HTMLHeadingElement>(null);
-  useLayoutEffect(() => {
-    const heading = ref.current;
-    if (!heading) return;
-    const fit = () => {
-      heading.style.fontSize = '18px';
-      const text = heading.firstElementChild as HTMLElement | null;
-      if (text && heading.clientWidth > 0 && text.offsetWidth > heading.clientWidth) {
-        heading.style.fontSize = `${18 * heading.clientWidth / text.offsetWidth}px`;
-      }
-    };
-    fit();
-    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(fit);
-    observer?.observe(heading);
-    let active = true;
-    void document.fonts?.ready.then(() => { if (active) fit(); });
-    return () => { active = false; observer?.disconnect(); };
-  }, [children]);
-  return <h3 ref={ref} className="text-lg font-black text-white leading-tight group-hover:text-white transition-colors whitespace-nowrap"><span className="inline-block">{children}</span></h3>;
 };
 
 const CharacterEidolonEffects: React.FC<{

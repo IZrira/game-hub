@@ -1,10 +1,12 @@
 import SkillTabs from '../../common-hub/components/SkillTabs';
 import React, { useState, useMemo } from 'react';
 import { SkillDetail } from '../../common-hub/types';
-import { ShieldAlert, PlusCircle, MinusCircle, Sparkles, Zap } from 'lucide-react';
+import { ShieldAlert, PlusCircle, MinusCircle, Zap } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { safeEncodeURIComponent } from '../../common-hub/utils/assetManager';
 import { adaptiveTextColor } from '../../common-hub/utils/colorContrast';
+import ChainCard from '../../common-hub/components/characterDetail/ChainCard';
+import DetailSubHeading from '../../common-hub/components/characterDetail/DetailSubHeading';
 
 interface NTESkillAndAwakeningSectionProps {
   char: any;
@@ -188,32 +190,20 @@ export default function NTESkillAndAwakeningSection({
         {/* 각성 섹션 */}
       {char.eidolons && char.eidolons.length > 0 && (
         <section className="pt-8 border-t border-white/5">
-          <div className="flex items-center gap-3 mb-6 mt-4">
-            <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10" style={{ boxShadow: `0 0 20px ${theme.shadow}` }}>
-              <Sparkles size={20} style={{ color: adaptiveTextColor(theme.primary) }} />
-            </div>
-            <h3 className="text-2xl font-black text-white/90 tracking-tight">{t("각성")}</h3>
-          </div>
+          <DetailSubHeading title={t("각성")} />
             
             {/* 각성을 탭으로 하나씩 본다(모두 펼치기 가능). */}
             <SkillTabs label={t("각성")} items={char.eidolons.map((awakening: any, idx: number) => {
-                const desc = awakening.description;
-                return { key: String(idx), label: awakening.rank ? `${awakening.rank} ${awakening.name}` : awakening.name, content: (
-                  <div className="group flex gap-4 p-5 rounded-2xl bg-gradient-to-br from-white/[0.03] to-transparent border border-white/5 hover:border-white/10 hover:bg-white/[0.05] transition duration-300">
-                    <div className="flex-shrink-0">
-                      <div className="w-14 h-14 rounded-xl flex items-center justify-center border border-white/20 relative overflow-hidden"
-                           style={{ background: `linear-gradient(135deg, ${theme.primary}20, transparent)`, borderColor: `${theme.primary}50` }}>
-                        <span className="text-xl font-black italic text-white z-10">{awakening.rank}</span>
-                        <div className="absolute inset-0 opacity-20 bg-cover bg-center" style={{ backgroundImage: `url(${CDN_BASE}${safeEncodeURIComponent(awakening.iconKey)}.webp)` }} />
-                      </div>
-                    </div>
-                    <div className="flex-1 pt-1">
-                      <h3 className="text-base font-bold text-white/90 mb-2">{awakening.name}</h3>
-                      <div className="text-sm font-medium text-gray-400 leading-relaxed break-keep">
-                        {renderContent(desc)}
-                      </div>
-                    </div>
-                  </div>
+                // 탭과 배지는 '각성 1'처럼 단계만 적는다(2026-12-02 사용자 요청). 설명 첫 줄이 짧은 제목이면 카드 이름으로 쓴다.
+                const step = `${t("각성")} ${awakening.rank ?? idx + 1}`;
+                const [firstLine, ...restLines] = String(awakening.description || '').split('\n');
+                const titled = firstLine.trim().length > 0 && firstLine.trim().length <= 20 && !/[.。]$/.test(firstLine.trim()) && restLines.join('').trim().length > 0;
+                const name = titled ? firstLine.replace(/\*\*/g, '').trim() : (awakening.name && awakening.name !== step ? awakening.name : step);
+                const desc = titled ? restLines.join('\n').trim() : awakening.description;
+                return { key: String(idx), label: step, content: (
+                  <ChainCard index={idx} iconSrc={`${CDN_BASE}${safeEncodeURIComponent(awakening.iconKey)}.webp`} badge={step} name={name}>
+                    {renderContent(desc)}
+                  </ChainCard>
                 ) };
               })} />
           </section>
@@ -222,12 +212,7 @@ export default function NTESkillAndAwakeningSection({
         {/* 공명 섹션 */}
         {groupedSkills['공명']?.length > 0 && (
           <section>
-            <div className="flex items-center gap-3 mb-6 mt-12">
-              <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10" style={{ boxShadow: `0 0 20px ${theme.shadow}` }}>
-                <Zap size={20} style={{ color: adaptiveTextColor(theme.primary) }} />
-              </div>
-              <h3 className="text-2xl font-black text-white/90 tracking-tight">{t("공명")}</h3>
-            </div>
+            <DetailSubHeading title={t("공명")} />
             
             <SkillTabs label={t("공명")} items={groupedSkills['공명'].map(({ skill }, idx) => ({ key: String(idx), label: skill.name, content: (
                 <div className="group glass-card rounded-3xl border border-white/5 p-1 bg-gradient-to-br from-white/[0.02] to-transparent shadow-xl relative overflow-hidden transition duration-300 hover:border-white/10 hover:bg-white/[0.04]">
