@@ -57,12 +57,13 @@ describe('Tier 2: Boundary & Corner Cases — PageSpeed Insights Optimization', 
     it('2.5 should verify the text-first home cards do not introduce image layout shifts', () => {
       const content = fs.readFileSync(homePath, 'utf8');
       expect(content).not.toContain('<LazyImage');
-      expect(content).toContain('min-h-[158px]');
+      // 게임 카드는 글자와 링크만 있어 그림이 늦게 떠도 높이가 바뀌지 않는다.
+      expect(content).not.toMatch(/<img/);
     });
 
     it('2.6 should verify the game-card grid has stable responsive columns', () => {
       const content = fs.readFileSync(homePath, 'utf8');
-      expect(content).toContain('md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5');
+      expect(content).toContain('sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5');
     });
 
     it('2.7 should verify LazyImage component passes width and height through ...props to underlying <img> tag', () => {

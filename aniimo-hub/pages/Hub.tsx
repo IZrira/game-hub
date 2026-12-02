@@ -30,7 +30,7 @@ const HubAniimo: React.FC = () => <div className="min-h-[100dvh] bg-[#0a0a0a] te
   <SEO title={PAGE_TITLES.aniimoHub} description={aniimoHubDescription({ entries: entries.length, locations: locationCount })} url="/gallery/aniimo" gameCategory="애니모" breadcrumbData={[{ name: '홈', url: '/' }, { name: '애니모 허브', url: '/gallery/aniimo' }]} />
   <PageHeader gameId="aniimo" title="애니모 허브" />
   <AniimoMobileNav />
-  <main className="mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-6 px-4 pb-24 pt-8 sm:px-6 md:px-8">
+  <main className="mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-6 px-4 pb-24 pt-6 sm:px-6 md:px-8">
     <div className="min-w-0 space-y-8 sm:space-y-10">
       <HubIntro title="애니모" description="형태·진화·서식 정보를 찾고, 능력치와 성격을 비교하세요." searchPath="/gallery/aniimo/characters" searchLabel="이름 또는 도감 번호 검색"
         stats={[{ label: '등록 애니모', value: entries.length }, { label: '형태 데이터', value: formCount }, { label: '원소 상성', value: 9 }, { label: '출현 지역', value: locationCount }]}

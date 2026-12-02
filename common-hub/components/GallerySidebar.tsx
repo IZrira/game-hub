@@ -19,6 +19,7 @@ import { useNoticeBadge } from './NoticeComponents';
 import { GLOBAL_NOTICES } from '../data/notices';
 import { Notice } from '../data/types';
 import { getPublishedGuides } from '../data/guideSummaries';
+import { useHubNavPortal } from './HubNavSlot';
 
 interface SidebarItem {
   label: string;
@@ -39,6 +40,7 @@ const GallerySidebar: React.FC<GallerySidebarProps> = ({ activeMenu, setActiveMe
   const [searchParams] = useSearchParams();
   const { pathname: currentPath } = useLocation();
   const { hasUnread } = useNoticeBadge();
+  const { inBar, render } = useHubNavPortal();
 
   const gameNotices = GLOBAL_NOTICES.filter(n => n.gameId === gameId || n.gameId === 'common');
   const showNewBadge = hasUnread(gameNotices);
@@ -71,10 +73,10 @@ const GallerySidebar: React.FC<GallerySidebarProps> = ({ activeMenu, setActiveMe
     }
   };
 
-  return (
-    // 모든 화면 크기에서 본문 위 가로 메뉴 한 줄. 넘치면 가로로 스크롤한다.
-    <nav aria-label={t('허브 메뉴')} className="min-w-0 border-b border-white/5 pb-3">
-      <div className="flex gap-2 overflow-x-auto scrollbar-hide">
+  // 경로 줄(PageHeader) 안에 자리가 있으면 그 줄에 합쳐 그린다. 넘치면 가로로 스크롤한다.
+  return render(
+    <nav aria-label={t('허브 메뉴')} className={inBar ? 'min-w-0' : 'min-w-0 border-b border-white/5 pb-3'}>
+      <div className={`flex overflow-x-auto scrollbar-hide ${inBar ? 'gap-1' : 'gap-2'}`}>
         {MAIN_NAVIGATION.map(item => {
           let displayLabel = item.label;
           let menuKey = item.menuKey;
@@ -115,7 +117,9 @@ const GallerySidebar: React.FC<GallerySidebarProps> = ({ activeMenu, setActiveMe
               className={`flex min-h-11 shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-sm font-black tracking-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent ${
                 isActive
                   ? 'border-brand-primary/30 bg-brand-primary/15 text-brand-accent'
-                  : 'border-white/5 bg-white/[0.03] text-gray-400 hover:bg-white/[0.06] hover:text-gray-200'
+                  : inBar
+                    ? 'border-transparent text-gray-400 hover:bg-white/[0.06] hover:text-gray-200'
+                    : 'border-white/5 bg-white/[0.03] text-gray-400 hover:bg-white/[0.06] hover:text-gray-200'
               }`}
             >
               <span aria-hidden="true" className={isActive ? 'text-brand-accent' : ''}>{item.icon}</span>
@@ -127,7 +131,7 @@ const GallerySidebar: React.FC<GallerySidebarProps> = ({ activeMenu, setActiveMe
           );
         })}
       </div>
-    </nav>
+    </nav>,
   );
 };
 

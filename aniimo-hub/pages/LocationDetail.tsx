@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, MapPin, Sparkles, Filter, Check } from 'lucide-react';
+import { ArrowLeft, Sparkles, Filter, Check } from 'lucide-react';
 import { Link, useParams, Navigate } from 'react-router';
 import SEO from '../../common-hub/components/SEO';
 import { aniimoLocationDescription } from '../../common-hub/utils/pageSeo.js';
@@ -138,15 +138,11 @@ const LocationDetailAniimo: React.FC = () => {
       />
       <PageHeader gameId="aniimo" category="서식지 도감" categoryUrl="/gallery/aniimo/locations" title={habitat} />
       <AniimoMobileNav />
-      <main className="mx-auto grid max-w-[1500px] gap-8 px-4 py-10 sm:px-6 sm:py-14">
+      <main className="mx-auto grid max-w-[1500px] gap-8 px-4 pb-24 pt-6 sm:px-6 ">
         <div className="min-w-0 space-y-8">
           {/* Header Card */}
-          <section className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-violet-500/15 via-[#121212] to-cyan-400/10 p-7 sm:p-10">
-            <div className="flex items-center gap-3 text-violet-300">
-              <MapPin size={20} />
-              <span className="text-xs font-black uppercase tracking-[0.25em]">Official Habitat Archive</span>
-            </div>
-            <h1 className="mt-4 text-4xl font-black tracking-tighter sm:text-5xl">{habitat}</h1>
+          <section className="max-w-4xl">
+            <h1 className="text-3xl font-black">{habitat}</h1>
             {location?.regionName && <p className="mt-2 text-sm font-bold text-cyan-300">{location.regionName}</p>}
             <p className="mt-3 text-sm leading-7 text-gray-300">
               이 서식지에서 확인되는 공식 서식 애니모는 총 <strong className="text-white">{appearances.length}종</strong>입니다.

@@ -31,7 +31,7 @@ describe('Tier 3: Cross-Feature Interactions — PageSpeed Insights Optimization
       const content = fs.readFileSync(homePath, 'utf8');
       expect(content).toContain('ARCHIVE_DATA.games.map');
       expect(content).toContain('to={`/gallery/${game.id}`}');
-      expect(content).toContain('min-h-[158px]');
+      expect(content).toContain('meta.links.map');
     });
   });
 

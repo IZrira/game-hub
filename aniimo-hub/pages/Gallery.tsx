@@ -77,12 +77,11 @@ const GalleryAniimo: React.FC = () => {
       <PageHeader gameId="aniimo" category="허브" categoryUrl="/gallery/aniimo" title="애니모 도감" />
       <AniimoMobileNav />
 
-      <main className="max-w-[1500px] mx-auto grid gap-8 px-4 sm:px-6 py-10 sm:py-16">
+      <main className="max-w-[1500px] mx-auto grid gap-8 px-4 sm:px-6 pb-24 pt-6">
         <div className="min-w-0 space-y-10">
-        <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-violet-500/15 via-[#121212] to-cyan-400/10 p-5 sm:p-7">
-          <div className="relative max-w-3xl space-y-4">
-            <p className="text-xs font-black uppercase tracking-[0.3em] text-violet-300">Rira Analysis Database</p>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight break-keep">애니모 도감·능력치 비교</h1>
+        <section className="max-w-4xl">
+          <div className="max-w-3xl space-y-3">
+            <h1 className="text-3xl font-black break-keep">애니모 도감·능력치 비교</h1>
             <p className="text-sm sm:text-base leading-7 text-gray-300">전체 {entries.length}종을 원소와 포지션으로 탐색하고, 최대 3종의 핵심 능력치를 한 화면에서 비교할 수 있습니다.</p>
             <div className="flex flex-wrap gap-4"><Link to="/gallery/aniimo/type-chart" className="inline-flex items-center gap-2 text-xs font-bold text-violet-300 hover:text-white"><Swords size={13} /> 원소 상성표 보기</Link><a href="https://wiki.aniimo.com/ko" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-xs font-bold text-violet-300 hover:text-white">공식 애니모 위키에서 원본 정보 확인 <ExternalLink size={13} /></a></div>
           </div>

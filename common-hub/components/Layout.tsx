@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import AdPlaceholder from './AdPlaceholder';
 import Footer from './Footer';
 import Navbar from './Navbar';
+import { HubNavSlotProvider } from './HubNavSlot';
 import { logger } from '../utils/logger';
 import { retireServiceWorker } from '../utils/retireServiceWorker';
 
@@ -53,7 +54,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       </div>
 
       <main id="main-content" tabIndex={-1} className="flex-grow w-full scroll-mt-24 focus:outline-none">
-        {children}
+        <HubNavSlotProvider>{children}</HubNavSlotProvider>
       </main>
 
       <div className="max-w-[1600px] mx-auto w-full px-4 sm:px-6 md:px-8 pb-6 sm:pb-8">

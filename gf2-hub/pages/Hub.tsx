@@ -16,12 +16,12 @@ const HubGF2: React.FC = () => <div className="min-h-[100dvh] bg-[#0a0a0a] text-
   <SEO title="소녀전선2: 망명 허브" url="/gallery/gf2" noindex />
   <PageHeader gameId="gf2" title="소녀전선2 허브" />
   <Gf2MobileNav />
-  <main className="mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-6 px-4 pb-24 pt-8 sm:px-6 md:px-8">
+  <main className="mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-6 px-4 pb-24 pt-6 sm:px-6 md:px-8">
     <div className="min-w-0 space-y-10">
-      <p role="note" className="rounded-2xl border border-orange-400/20 bg-orange-400/5 px-4 py-3 text-sm text-orange-100">{GF2_PRIVATE_NOTE}</p>
       <HubIntro title="소녀전선2: 망명" description="전술인형의 스킬, 마인드 보강, 뉴럴 헬릭스와 결합키를 정리한 도감입니다. 직업과 위상 속성으로 인형을 찾고 약점과 육성 정보를 확인하세요." searchPath="/gallery/gf2/dolls" searchLabel="인형 이름으로 검색"
         stats={[{ label: '인형', value: GF2_DOLLS.length }, { label: '정예', value: eliteCount }, { label: '표준', value: GF2_DOLLS.length - eliteCount }, { label: '위상 속성', value: GF2_ELEMENTS.length }]}
         links={[{ label: '인형 도감', to: '/gallery/gf2/dolls' }, { label: '최신순 보기', to: '/gallery/gf2/dolls?sort=latest' }]} />
+      <p role="note" className="rounded-2xl border border-orange-400/20 bg-orange-400/5 px-4 py-3 text-sm text-orange-100">{GF2_PRIVATE_NOTE}</p>
 
       <section aria-labelledby="gf2-latest" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
