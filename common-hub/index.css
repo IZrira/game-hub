@@ -385,8 +385,9 @@
   --tw-prose-td-borders: #e4e4e7;
 }
 
-/* 흰 배경에서 흰색 단색 아이콘(스킬·능력치·명조 포지션·아주르 직업/원소·애니모 스킬)이 사라지지 않게 본문 글자색 쪽으로 어둡게 그린다.
-   어두운 배경은 그대로다. 새 단색 아이콘에는 glyph-icon 클래스를 붙인다. */
+/* 흰 배경에서 흰색 아이콘(스킬·능력치·명조 포지션·직업/원소·애니모 스킬·소전2 키)이 사라지지 않게
+   아이콘 원본은 그대로 두고 뒤에 어두운 바탕을 깐다(2026-12-02 사용자 결정). 어두운 배경은 그대로다.
+   새 흰색 아이콘에는 glyph-icon 클래스를 붙인다. */
 :root[data-theme="light"] :is(
   .glyph-icon,
   img[src*="/common/position/"],
@@ -395,5 +396,7 @@
   img[src*="azur"][src*="/common/attribute/"],
   img[src*="_Skill_"][src*="_Icon"]
 ) {
-  filter: brightness(0) opacity(0.82);
+  background-color: #2a2a32;
+  border-radius: 0.375rem;
+  padding: 8%;
 }
