@@ -403,7 +403,8 @@ export default function SkillAndEidolonSection({
           ) }))}
         />
 
-        <div className="pt-10 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 gap-4">
+        {/* 추가 능력치는 개수(3·4개)와 상관없이 한 줄에 놓는다(2026-12-03 사용자 요청). 아주 좁은 화면만 두 줄. */}
+        <div className={`pt-10 grid grid-cols-2 gap-3 ${(char.attributeBonuses || char.statBonuses || []).length >= 4 ? 'sm:grid-cols-4' : 'sm:grid-cols-3'}`}>
           {(char.attributeBonuses || char.statBonuses || []).map((stat, i) => (
             <StatBox 
               key={i}
@@ -552,10 +553,10 @@ const StatBox: React.FC<{ icon: React.ReactNode; label: string; value: string; c
     if (!value) return null;
     const parts = value.split(/(\d+(?:\.\d+)?%?)/g);
     return (
-      <div className="flex items-center justify-end gap-1.5">
+      <div className="flex items-center justify-end gap-1">
         {parts.map((part, i) => {
           if (/^\d+(?:\.\d+)?%?$/.test(part)) {
-            return <span key={i} className="text-lg md:text-xl font-black text-[light-dark(#8a6100,#FFD600)] tabular-nums">{part}</span>;
+            return <span key={i} className="text-base xl:text-lg font-black text-[light-dark(#8a6100,#FFD600)] tabular-nums">{part}</span>;
           }
           return part ? <span key={i} className="text-[11px] font-black text-gray-400 uppercase tracking-tighter">{part}</span> : null;
         })}
@@ -564,12 +565,12 @@ const StatBox: React.FC<{ icon: React.ReactNode; label: string; value: string; c
   }, [value]);
 
   return (
-    <div className="w-full flex items-center justify-between gap-3 px-4 py-2.5 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/[0.08] group/stat transition">
-      <div className="flex items-center gap-2.5">
-        <div className="p-1.5 rounded-xl bg-black/40 border border-white/5 group-hover/stat:scale-110 transition-transform">{icon}</div>
-        <span className={`text-[11px] font-black uppercase  ${color}`}>{label}</span>
+    <div className="w-full min-w-0 flex items-center justify-between gap-3 px-3 py-2.5 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/[0.08] group/stat transition">
+      <div className="flex min-w-0 items-center gap-2.5">
+        <div className="h-10 w-10 shrink-0 p-1.5 rounded-xl bg-black/40 border border-white/5 group-hover/stat:scale-110 transition-transform">{icon}</div>
+        <span className={`text-xs font-black uppercase break-keep ${color}`}>{label}</span>
       </div>
-      <div className="tabular-nums">{displayValue}</div>
+      <div className="shrink-0 tabular-nums">{displayValue}</div>
     </div>
   );
 };
