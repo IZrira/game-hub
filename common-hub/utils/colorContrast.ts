@@ -65,3 +65,34 @@ export function textOn(background: string): string {
   if (white === null) return '#ffffff';
   return white >= AA_TEXT_RATIO ? '#ffffff' : '#0a0a0a';
 }
+
+/** 흰 배경 테마에서 글씨가 놓이는 가장 어두운 판(바탕 #f4f4f7 위 반투명 판). 이 위에서 4.5:1을 맞춘다. */
+export const LIGHT_SURFACE = '#e4e4ea';
+
+/** 흰 바탕에서 `minRatio`에 닿을 때까지 검정 쪽으로 섞은 색. */
+export function readableOnLight(color: string, background: string = LIGHT_SURFACE, minRatio: number = AA_TEXT_RATIO): string {
+  const key = `light|${color}|${background}|${minRatio}`;
+  const cached = cache.get(key);
+  if (cached) return cached;
+  const rgb = parseHex(color);
+  const ratio = contrastRatio(color, background);
+  let result = color;
+  if (rgb && ratio !== null && ratio < minRatio) {
+    result = '#17171d';
+    for (let step = 1; step <= 20; step++) {
+      const mixed = toHex(rgb.map(v => v * (1 - step / 20)) as Rgb);
+      if ((contrastRatio(mixed, background) ?? 0) >= minRatio) { result = mixed; break; }
+    }
+  }
+  cache.set(key, result);
+  return result;
+}
+
+/**
+ * 두 테마 모두에서 읽히는 글씨색. CSS `light-dark()`로 내보내 테마를 바꿔도 다시 그리지 않고 따라간다.
+ * hex가 아니면 그대로 돌려준다. 색 이어 붙이기(`${c}80`)에는 쓰지 말고 `color` 값에만 쓴다.
+ */
+export function adaptiveTextColor(color: string): string {
+  if (!parseHex(color)) return color;
+  return `light-dark(${readableOnLight(color)}, ${readableTextColor(color)})`;
+}

@@ -16,7 +16,7 @@ import WwItemIcon from '../components/WwItemIcon';
 import MarkdownRenderer from '../../common-hub/components/MarkdownRenderer';
 import { getCharacterArtPath } from '../../common-hub/utils/imageHelper';
 import StatRow from '../../common-hub/components/StatRow';
-import { readableTextColor, textOn } from '../../common-hub/utils/colorContrast';
+import { adaptiveTextColor, textOn } from '../../common-hub/utils/colorContrast';
 
 const ItemDetailModal = lazy(() => import('../../common-hub/components/ItemDetailModal'));
 
@@ -461,7 +461,7 @@ const WuwaWeaponDetail = () => {
   const theme = getRarityTheme(weapon?.rarity || 5);
 
   if (!weapon) return (
-    <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
+    <div className="min-h-screen bg-surface-sunken flex items-center justify-center">
       <div className="p-20 text-center text-white font-black uppercase italic opacity-20 text-2xl">
         Weapon not found. ({targetName})
       </div>
@@ -483,7 +483,7 @@ const WuwaWeaponDetail = () => {
 
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white pb-12 font-sans selection:bg-brand-primary relative">
+    <div className="min-h-screen bg-surface-sunken text-white pb-12 font-sans selection:bg-brand-primary relative">
       <SEO 
         title={weaponSeo.title}
         description={weaponSeo.description}
@@ -517,7 +517,7 @@ const WuwaWeaponDetail = () => {
         <div className="grid grid-cols-1 lg:grid-cols-[550px_1fr] gap-8 items-start">
           
           {/* Left: Image with Overlay */}
-          <div className="relative group rounded-3xl overflow-hidden border border-white/10 bg-[#0f0f0f] aspect-[3/4.2] flex items-center justify-center">
+          <div className="relative group rounded-3xl overflow-hidden border border-white/10 bg-brand-dark aspect-[3/4.2] flex items-center justify-center">
             <img 
               src={getIllustrationUrl()} 
               alt={t(weapon.name)} 
@@ -529,7 +529,7 @@ const WuwaWeaponDetail = () => {
             {/* Integrated Info Overlay (Bottom-Left) */}
             <div className="absolute bottom-8 left-8 right-8 space-y-4">
               <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-brand-primary-text font-black uppercase text-xs opacity-80" style={{ color: readableTextColor(theme.primary) }}>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-brand-primary-text font-black uppercase text-xs opacity-80" style={{ color: adaptiveTextColor(theme.primary) }}>
                   <span>{t('무기 종류')} : {t(weapon.type || '')}</span>
                   {weapon.obtain && (
                     <>
@@ -546,7 +546,7 @@ const WuwaWeaponDetail = () => {
               <div className="flex items-center justify-between">
                 <div className="flex gap-1">
                   {Array.from({ length: weapon.rarity }).map((_, i) => (
-                    <Star key={i} size={18} fill={theme.primary} style={{ color: readableTextColor(theme.primary) }} className="drop-shadow-[0_0_8px_rgba(234,179,8,0.6)]" />
+                    <Star key={i} size={18} fill={theme.primary} style={{ color: adaptiveTextColor(theme.primary) }} className="drop-shadow-[0_0_8px_rgba(234,179,8,0.6)]" />
                   ))}
                 </div>
               </div>
@@ -564,7 +564,7 @@ const WuwaWeaponDetail = () => {
                 <div className="space-y-3 flex-grow relative pt-6 group/lslider">
                   <div className="flex justify-between items-end">
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-2xl border-2 flex items-center justify-center font-black text-lg shadow-xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>01</div>
+                      <div className="w-12 h-12 rounded-2xl border-2 flex items-center justify-center font-black text-lg shadow-xl" style={{ backgroundColor: `${theme.primary}20`, color: adaptiveTextColor(theme.primary), borderColor: `${theme.primary}60` }}>01</div>
                       <h2 className="text-2xl font-black text-gray-400">{t('기본 스텟')}</h2>
                     </div>
                   </div>
@@ -585,7 +585,7 @@ const WuwaWeaponDetail = () => {
                     aria-label={t('무기 레벨')} aria-valuetext={`Lv.${selectedLevel}`}
                     onChange={(e) => setLevelIdx(parseInt(e.target.value))}
                     className="range-slider w-full"
-                    style={{ color: readableTextColor(theme.primary) }}
+                    style={{ color: adaptiveTextColor(theme.primary) }}
                   />
                   <div className="flex justify-between text-[11px] font-black uppercase text-gray-400 px-0.5 mt-1.5">
                     <span>1</span>
@@ -604,7 +604,7 @@ const WuwaWeaponDetail = () => {
             {/* 02. Skill Detail Section */}
             <div className="glass-card p-8 rounded-3xl border border-white/5 flex-grow group/skill">
               <div className="flex items-center gap-6 mb-6">
-                <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>02</div>
+                <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl" style={{ backgroundColor: `${theme.primary}20`, color: adaptiveTextColor(theme.primary), borderColor: `${theme.primary}60` }}>02</div>
                 <div className="flex flex-col">
                   <span className="text-xs font-black text-gray-500 mb-1">{t('무기 스킬')}</span>
                   <h2 className="text-xl font-black tracking-tighter uppercase text-white/90 leading-none">{t(weapon.skill?.name || '').replace(/\*\*/g, '').trim()}</h2>
@@ -632,7 +632,7 @@ const WuwaWeaponDetail = () => {
                   type="range" min="0" max="4" value={rankIdx} 
                   onChange={(e) => setRankIdx(parseInt(e.target.value))}
                   className="range-slider w-full"
-                  style={{ color: readableTextColor(theme.primary) }}
+                  style={{ color: adaptiveTextColor(theme.primary) }}
                 />
                 <div className="flex justify-between text-[11px] font-black uppercase text-gray-400 px-0.5 mt-1.5">
                   <span>1</span>
@@ -661,7 +661,7 @@ const WuwaWeaponDetail = () => {
             <SectionHeader num="03" title={t("추천 착용 공명자")} theme={theme} />
             <div className="glass-card p-6 md:p-10 rounded-3xl border border-white/5 space-y-6">
               <div className="flex items-center gap-4 border-b border-white/5 pb-4">
-                <Users size={22} style={{ color: readableTextColor(theme.primary) }} className="opacity-80" />
+                <Users size={22} style={{ color: adaptiveTextColor(theme.primary) }} className="opacity-80" />
                 <span className="text-xl font-black tracking-tighter italic">{t("추천 공명자")}</span>
                 <span className="text-xs text-gray-400 font-bold">({recommendedResonators.length}{t("명")})</span>
               </div>
@@ -700,7 +700,7 @@ const WuwaWeaponDetail = () => {
                             {charName}
                           </span>
                           {char.rarity && (
-                            <span className="text-xs text-yellow-500 font-bold">★{char.rarity}</span>
+                            <span className="text-xs text-yellow-500 light:text-yellow-700 font-bold">★{char.rarity}</span>
                           )}
                         </div>
                         {note && (
@@ -742,7 +742,7 @@ const WuwaWeaponDetail = () => {
                  onClick={handleCopyMaterials} 
                  className="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs font-bold text-gray-400 hover:text-white transition"
                >
-                 {isCopied ? <CheckCircle2 size={14} className="text-green-500" /> : <Copy size={14} />}
+                 {isCopied ? <CheckCircle2 size={14} className="text-green-500 light:text-green-700" /> : <Copy size={14} />}
                  {isCopied ? t('복사 완료!') : t('재료 리스트 복사')}
                </button>
              </div>
@@ -764,7 +764,7 @@ const WuwaWeaponDetail = () => {
           <SectionHeader num={recommendedResonators.length > 0 ? "05" : "04"} title={t("획득 경로")} theme={theme} />
           <div className="glass-card p-10 rounded-3xl border border-white/5 space-y-6">
             <div className="flex items-center gap-4 border-b border-white/5 pb-4">
-              <Compass size={22} style={{ color: readableTextColor(theme.primary) }} className="opacity-80" />
+              <Compass size={22} style={{ color: adaptiveTextColor(theme.primary) }} className="opacity-80" />
               <span className="text-xl font-black tracking-tighter italic">{t("획득 방법")}</span>
             </div>
             <div className="flex items-center gap-4 bg-white/[0.02] p-6 rounded-3xl border border-white/5">
@@ -814,7 +814,7 @@ const SectionHeader: React.FC<{
 }> = ({ num, title, theme, expanded, onToggle }) => (
   <div className="flex items-center justify-between w-full group">
     <div className="flex items-center gap-6">
-      <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl transition-transform group-hover:scale-110" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>{num}</div>
+      <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl transition-transform group-hover:scale-110" style={{ backgroundColor: `${theme.primary}20`, color: adaptiveTextColor(theme.primary), borderColor: `${theme.primary}60` }}>{num}</div>
       <h2 className="text-2xl font-black text-white tracking-tighter uppercase leading-none py-1">{title}</h2>
     </div>
     {onToggle && (<button onClick={onToggle} className="p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition">{expanded ? <ChevronUp size={24} /> : <ChevronDown size={24} />}</button>)}

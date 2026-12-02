@@ -12,7 +12,7 @@ const latest = [...GF2_DOLLS].reverse();
 const eliteCount = GF2_DOLLS.filter(doll => doll.rarity === '정예').length;
 const count = (key: 'job' | 'element', value: string) => GF2_DOLLS.filter(doll => doll[key] === value).length;
 
-const HubGF2: React.FC = () => <div className="min-h-[100dvh] bg-[#0a0a0a] text-white">
+const HubGF2: React.FC = () => <div className="min-h-[100dvh] bg-surface-sunken text-white">
   <SEO title="소녀전선2: 망명 허브" url="/gallery/gf2" noindex />
   <PageHeader gameId="gf2" title="소녀전선2 허브" />
   <Gf2MobileNav />
@@ -30,8 +30,8 @@ const HubGF2: React.FC = () => <div className="min-h-[100dvh] bg-[#0a0a0a] text-
         </div>
         <div className="grid gap-4 md:grid-cols-3">{latest.slice(0, 3).map((doll, index) => {
           const [ammo, weakElement] = doll.weakness.split('/').map(part => part.trim());
-          return <Link key={doll.name} to={gf2DollPath(doll.name)} className="grid grid-cols-[120px_minmax(0,1fr)] items-center gap-5 rounded-3xl border border-white/10 bg-[#121212] p-4 transition-colors hover:border-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-300">
-            <LazyImage src={gf2Portrait(doll)} alt="" loading={index === 0 ? 'eager' : 'lazy'} containerClassName="h-40 rounded-2xl bg-[#0f0f0f]" className="h-full w-full object-cover object-top" referrerPolicy="no-referrer" />
+          return <Link key={doll.name} to={gf2DollPath(doll.name)} className="grid grid-cols-[120px_minmax(0,1fr)] items-center gap-5 rounded-3xl border border-white/10 bg-brand-dark p-4 transition-colors hover:border-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-300">
+            <LazyImage src={gf2Portrait(doll)} alt="" loading={index === 0 ? 'eager' : 'lazy'} containerClassName="h-40 rounded-2xl bg-brand-dark" className="h-full w-full object-cover object-top" referrerPolicy="no-referrer" />
             <div className="min-w-0 space-y-2">
               <span className="text-sm font-bold text-orange-300">{doll.rarity}</span>
               <h3 className="text-2xl font-black">{doll.name}</h3>
@@ -56,7 +56,7 @@ const HubGF2: React.FC = () => <div className="min-h-[100dvh] bg-[#0a0a0a] text-
           <Link to="/gallery/gf2/dolls" className="inline-flex min-h-11 items-center gap-1 text-sm text-orange-300 hover:text-white">출시순 {GF2_DOLLS.length}명 전체 <ArrowRight size={14} aria-hidden="true" /></Link>
         </div>
         <div className="grid grid-cols-3 gap-4 sm:grid-cols-4 xl:grid-cols-8">{latest.slice(3, 11).map(doll => <Link key={doll.name} to={gf2DollPath(doll.name)} className="grid gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-300">
-          <LazyImage src={gf2Portrait(doll)} alt="" containerClassName="aspect-[3/4] rounded-2xl border border-white/10 bg-[#0f0f0f]" className="h-full w-full object-cover object-top" referrerPolicy="no-referrer" />
+          <LazyImage src={gf2Portrait(doll)} alt="" containerClassName="aspect-[3/4] rounded-2xl border border-white/10 bg-brand-dark" className="h-full w-full object-cover object-top" referrerPolicy="no-referrer" />
           <span className="text-center text-sm font-bold text-gray-200">{doll.name}</span>
         </Link>)}</div>
       </section>

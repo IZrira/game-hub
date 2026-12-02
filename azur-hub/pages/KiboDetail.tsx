@@ -44,7 +44,7 @@ const SkillList: React.FC<{ label: string; skills: AzurKiboSkill[]; level: numbe
     key: `${skill.kind}-${skill.name}-${index}`,
     label: skill.name,
     icon: <SkillIcon skill={skill} size={22} />,
-    content: <div className="flex gap-3 rounded-2xl border border-white/10 bg-[#121212] p-4">
+    content: <div className="flex gap-3 rounded-2xl border border-white/10 bg-brand-dark p-4">
       <SkillIcon skill={skill} size={44} />
       <div className="min-w-0">
         <p className="text-xs font-bold text-sky-300">{skill.kind}</p>
@@ -108,13 +108,13 @@ const KiboDetailAzur: React.FC = () => {
   ] as const).filter(([, , ids]) => ids.length) : [];
   const mates = (detail?.mates || []).map(findAzurKiboById).filter((mate): mate is AzurKibo => Boolean(mate));
 
-  return <div className="min-h-[100dvh] bg-[#0a0a0a] text-white">
+  return <div className="min-h-[100dvh] bg-surface-sunken text-white">
     <SEO title={azurKiboTitle(kibo.name)} description={azurKiboDescription(kibo)} url={azurKiboPath(kibo)} indexable={isAzurKiboIndexable(kibo)} />
     <PageHeader gameId="azur" category="키보 도감" categoryUrl="/gallery/azur/kibo" title={kibo.name} />
     <AzurShell>
       <div className="border-b border-white/5 pb-10">
       <div className="grid items-start gap-8 md:grid-cols-[minmax(0,340px)_1fr]">
-        <div className="relative aspect-square overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[#13202a] to-[#0d0d0d]">
+        <div className="relative aspect-square overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[light-dark(#dde7ef,#13202a)] to-surface-sunken">
           {kibo.art && <img src={azurKiboImage('bg', kibo.id)} alt="" loading="lazy" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover opacity-40" onError={event => { event.currentTarget.style.display = 'none'; }} />}
           <div className="relative h-full w-full p-6"><KiboImage key={kibo.id} kibo={kibo} kind="art" alt={kibo.name} className="h-full w-full object-contain" /></div>
         </div>
@@ -125,7 +125,7 @@ const KiboDetailAzur: React.FC = () => {
           <p className="mt-4 max-w-[66ch] text-base leading-relaxed text-gray-200 md:text-lg">{kibo.description}</p>
         </div>
       </div>
-      <dl className="mt-6 grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-4">{facts.filter(([, value]) => value).map(([label, value]) => <div key={label} className="min-w-0 rounded-xl border border-white/10 bg-[#121212] px-3 py-2.5">
+      <dl className="mt-6 grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-4">{facts.filter(([, value]) => value).map(([label, value]) => <div key={label} className="min-w-0 rounded-xl border border-white/10 bg-brand-dark px-3 py-2.5">
         <dt className="text-xs font-semibold text-gray-400">{label}</dt>
         <dd className="mt-0.5 break-keep text-base font-semibold text-gray-100">{value}</dd>
       </div>)}</dl>
@@ -135,7 +135,7 @@ const KiboDetailAzur: React.FC = () => {
         <ol className="flex flex-wrap items-stretch gap-3">{chain.map((step, stepIndex) => {
           const isCurrent = step.id === kibo.id;
           const body = <>
-            <span className="block h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-[#0f1820] p-1.5">{step.kibo ? <KiboImage kibo={step.kibo} kind="card" className="h-full w-full object-contain" /> : null}</span>
+            <span className="block h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-[light-dark(#e3ebf2,#0f1820)] p-1.5">{step.kibo ? <KiboImage kibo={step.kibo} kind="card" className="h-full w-full object-contain" /> : null}</span>
             <span className="min-w-0">
               <span className="block text-xs font-bold text-sky-300">{step.kibo ? formatKiboNo(step.kibo) : ''}</span>
               <span className="mt-0.5 block text-base font-black">{step.kibo?.name ?? step.id}</span>
@@ -145,8 +145,8 @@ const KiboDetailAzur: React.FC = () => {
           return <li key={step.id} className="flex items-center gap-3">
             {stepIndex > 0 && <ChevronRight size={18} aria-hidden="true" className="text-gray-500" />}
             {step.kibo && !isCurrent
-              ? <Link to={azurKiboPath(step.kibo)} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#121212] p-2 pr-4 transition-colors hover:border-sky-400/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300">{body}</Link>
-              : <span aria-current={isCurrent ? 'page' : undefined} className={`flex items-center gap-3 rounded-2xl border p-2 pr-4 ${isCurrent ? 'border-sky-400/50 bg-sky-400/10' : 'border-white/10 bg-[#121212]'}`}>{body}</span>}
+              ? <Link to={azurKiboPath(step.kibo)} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-brand-dark p-2 pr-4 transition-colors hover:border-sky-400/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300">{body}</Link>
+              : <span aria-current={isCurrent ? 'page' : undefined} className={`flex items-center gap-3 rounded-2xl border p-2 pr-4 ${isCurrent ? 'border-sky-400/50 bg-sky-400/10' : 'border-white/10 bg-brand-dark'}`}>{body}</span>}
           </li>;
         })}</ol>
       </Section>}
@@ -182,13 +182,13 @@ const KiboDetailAzur: React.FC = () => {
         </Section>}
 
         {(detail.work.length > 0 || detail.talents.length > 0) && <Section id="kibo-housing" title="하우징" note="집에 두면 하는 일">
-          {detail.work.length > 0 && <ul className="flex flex-wrap gap-3">{detail.work.map(item => <li key={item.work} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#121212] px-4 py-3">
+          {detail.work.length > 0 && <ul className="flex flex-wrap gap-3">{detail.work.map(item => <li key={item.work} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-brand-dark px-4 py-3">
             <AzurTag icon={azurWorkIcon(item.work)} label={item.work} strong />
             <span className="text-sm text-gray-400">기본 점수 <span className="tabular-nums text-gray-200">{item.baseScore}</span></span>
           </li>)}</ul>}
           {detail.talents.length > 0 && <>
             <h3 className="mt-6 text-lg font-black">얻을 수 있는 재능{detail.talentNote && <span className="ml-2 text-sm font-semibold text-gray-400">{detail.talentNote}</span>}</h3>
-            <ul className="mt-3 grid gap-3 md:grid-cols-2">{detail.talents.map(talent => <li key={talent.name} className="rounded-2xl border border-white/10 bg-[#121212] p-4">
+            <ul className="mt-3 grid gap-3 md:grid-cols-2">{detail.talents.map(talent => <li key={talent.name} className="rounded-2xl border border-white/10 bg-brand-dark p-4">
               <AzurTag icon={azurWorkIcon(talent.work)} label={talent.name} strong />
               <p className="mt-2 text-base leading-relaxed text-gray-200">{talent.text}</p>
               {talent.levels.length > 0 && <p className="mt-2 text-sm tabular-nums text-gray-400">{talent.levels.map((value, levelIndex) => `${levelIndex + 1}단계 ${value}`).join(' · ')}</p>}

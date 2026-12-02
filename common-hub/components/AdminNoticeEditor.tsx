@@ -129,7 +129,7 @@ export const AdminNoticeEditor: React.FC<AdminNoticeEditorProps> = ({
           onClick={() => editor?.chain().focus().toggleHeading({ level: 1 }).run()}
           className={`p-1.5 rounded-lg transition-colors text-xs font-bold ${
             editor?.isActive('heading', { level: 1 })
-              ? 'text-amber-500 bg-amber-500/10'
+              ? 'text-amber-500 light:text-amber-700 bg-amber-500/10'
               : 'text-gray-400 hover:text-white hover:bg-white/10'
           }`}
           title="제목 1 (H1)"
@@ -141,7 +141,7 @@ export const AdminNoticeEditor: React.FC<AdminNoticeEditorProps> = ({
           onClick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()}
           className={`p-1.5 rounded-lg transition-colors text-xs font-bold ${
             editor?.isActive('heading', { level: 2 })
-              ? 'text-amber-500 bg-amber-500/10'
+              ? 'text-amber-500 light:text-amber-700 bg-amber-500/10'
               : 'text-gray-400 hover:text-white hover:bg-white/10'
           }`}
           title="제목 2 (H2)"
@@ -153,7 +153,7 @@ export const AdminNoticeEditor: React.FC<AdminNoticeEditorProps> = ({
           onClick={() => editor?.chain().focus().toggleHeading({ level: 3 }).run()}
           className={`p-1.5 rounded-lg transition-colors text-xs font-bold ${
             editor?.isActive('heading', { level: 3 })
-              ? 'text-amber-500 bg-amber-500/10'
+              ? 'text-amber-500 light:text-amber-700 bg-amber-500/10'
               : 'text-gray-400 hover:text-white hover:bg-white/10'
           }`}
           title="제목 3 (H3)"
@@ -168,7 +168,7 @@ export const AdminNoticeEditor: React.FC<AdminNoticeEditorProps> = ({
           onClick={() => editor?.chain().focus().toggleBold().run()}
           className={`p-1.5 rounded-lg transition-colors text-xs font-bold ${
             editor?.isActive('bold')
-              ? 'text-amber-500 bg-amber-500/10'
+              ? 'text-amber-500 light:text-amber-700 bg-amber-500/10'
               : 'text-gray-400 hover:text-white hover:bg-white/10'
           }`}
           title="굵게 (Bold)"
@@ -180,7 +180,7 @@ export const AdminNoticeEditor: React.FC<AdminNoticeEditorProps> = ({
           onClick={() => editor?.chain().focus().toggleItalic().run()}
           className={`p-1.5 rounded-lg transition-colors text-xs italic ${
             editor?.isActive('italic')
-              ? 'text-amber-500 bg-amber-500/10'
+              ? 'text-amber-500 light:text-amber-700 bg-amber-500/10'
               : 'text-gray-400 hover:text-white hover:bg-white/10'
           }`}
           title="기울임 (Italic)"
@@ -192,7 +192,7 @@ export const AdminNoticeEditor: React.FC<AdminNoticeEditorProps> = ({
           onClick={() => editor?.chain().focus().toggleBlockquote().run()}
           className={`p-1.5 rounded-lg transition-colors text-xs ${
             editor?.isActive('blockquote')
-              ? 'text-amber-500 bg-amber-500/10'
+              ? 'text-amber-500 light:text-amber-700 bg-amber-500/10'
               : 'text-gray-400 hover:text-white hover:bg-white/10'
           }`}
           title="인용 (Blockquote)"
@@ -218,7 +218,7 @@ export const AdminNoticeEditor: React.FC<AdminNoticeEditorProps> = ({
           onClick={() => setShowImageInput(!showImageInput)}
           className={`p-1.5 rounded-lg transition-colors text-xs ${
             showImageInput
-              ? 'text-amber-500 bg-amber-500/10'
+              ? 'text-amber-500 light:text-amber-700 bg-amber-500/10'
               : 'text-gray-400 hover:text-white hover:bg-white/10'
           }`}
           title="이미지 본문 삽입"
@@ -228,7 +228,7 @@ export const AdminNoticeEditor: React.FC<AdminNoticeEditorProps> = ({
       </div>
 
       {showImageInput && (
-        <div className="flex flex-col gap-3 bg-[#111] border border-white/10 rounded-xl p-4 animate-in fade-in">
+        <div className="flex flex-col gap-3 bg-brand-dark border border-white/10 rounded-xl p-4 animate-in fade-in">
           <div className="flex gap-2 items-center">
             <input
               type="url"
@@ -247,7 +247,7 @@ export const AdminNoticeEditor: React.FC<AdminNoticeEditorProps> = ({
               type="button"
               onClick={handleAddMediaUrl}
               disabled={!imageUrlInput.trim()}
-              className="px-3 py-2 bg-amber-500/20 hover:bg-amber-500/40 text-amber-500 hover:text-white rounded-lg text-xs font-bold transition-colors flex items-center gap-1 disabled:opacity-50"
+              className="px-3 py-2 bg-amber-500/20 hover:bg-amber-500/40 text-amber-500 light:text-amber-700 hover:text-white rounded-lg text-xs font-bold transition-colors flex items-center gap-1 disabled:opacity-50"
             >
               <Plus size={14} />
               URL 추가

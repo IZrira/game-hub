@@ -71,7 +71,7 @@ const NTEPartyRecommendations: React.FC = () => {
   }, [parties, gameId]);
 
   return (
-    <div className="flex flex-col bg-[#0a0a0a] min-h-screen text-gray-200">
+    <div className="flex flex-col bg-surface-sunken min-h-screen text-gray-200">
       <SEO 
         title={t(NTE_PARTY_SEO.title)}
         description={t(NTE_PARTY_SEO.description)}

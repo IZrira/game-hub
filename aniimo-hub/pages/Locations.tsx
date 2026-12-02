@@ -13,7 +13,7 @@ const entries = aniimoData as unknown as AniimoEntry[];
 const habitats = getAniimoLocationGroups(entries);
 
 const LocationsAniimo: React.FC = () => (
-  <div className="min-h-[100dvh] bg-[#0a0a0a] text-white">
+  <div className="min-h-[100dvh] bg-surface-sunken text-white">
     <SEO
       title={aniimoLocationsTitle(habitats.length)}
       description={aniimoLocationsDescription({ habitats: habitats.filter(item => !item.regionId).length, waveLocations: habitats.filter(item => item.regionId).length })}
@@ -41,7 +41,7 @@ const LocationsAniimo: React.FC = () => (
               <Link
                 key={getAniimoLocationPath(habitat.name, habitat.regionId)}
                 to={getAniimoLocationPath(habitat.name, habitat.regionId)}
-                className="group rounded-2xl border border-white/10 bg-[#121212] p-5 hover:border-violet-400/40"
+                className="group rounded-2xl border border-white/10 bg-brand-dark p-5 hover:border-violet-400/40"
               >
                 <div className="flex items-center justify-between">
                   <h2 className="font-black group-hover:text-violet-300">{habitat.name}</h2>

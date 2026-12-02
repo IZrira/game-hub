@@ -463,7 +463,7 @@ export const CommentForm: React.FC<CommentFormProps> = ({
                   (user && commentText.length > 500) ||
                   (user && commentText.trim().length === 0 && mediaUrls.length === 0)
                 }
-                className="px-5 py-2 bg-brand-primary hover:bg-brand-primary/80 text-white font-bold rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed uppercase text-xs shadow-md shadow-brand-primary/20"
+                className="px-5 py-2 bg-brand-primary hover:bg-brand-primary/80 text-on-color font-bold rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed uppercase text-xs shadow-md shadow-brand-primary/20"
               >
                 {isSubmitting ? 'Posting...' : buttonLabel}
               </button>

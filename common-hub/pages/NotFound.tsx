@@ -34,7 +34,7 @@ const NotFound: React.FC = () => {
         <button
           type="button"
           onClick={() => window.dispatchEvent(new CustomEvent('open-global-search'))}
-          className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-primary px-5 text-sm font-black text-white transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+          className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-primary px-5 text-sm font-black text-on-color transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
         >
           <Search size={16} aria-hidden="true" /> {t('검색하기')}
         </button>

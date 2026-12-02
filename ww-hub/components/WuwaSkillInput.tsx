@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 
 const SKILL_THEME = {
-  title: "text-[#a89969] font-black italic", 
+  title: "text-[light-dark(#6b5d2e,#a89969)] font-black italic",
   keycapImg: "inline-block w-6 h-6 object-contain align-middle mx-1 brightness-110 drop-shadow-[0_0_5px_rgba(255,255,255,0.3)]"
 };
 
@@ -114,7 +114,7 @@ const WuwaSkillInput: React.FC<WuwaSkillInputProps> = ({ char, specialTerms = {}
         return (
           <span 
             key={index} 
-            className={`text-[#fbbf24] font-bold mx-0.5 ${hasTooltip ? 'cursor-help border-b border-dashed border-[#fbbf24]/50' : ''}`}
+            className={`text-[light-dark(#8a5a00,#fbbf24)] font-bold mx-0.5 ${hasTooltip ? 'cursor-help border-b border-dashed border-[#fbbf24]/50' : ''}`}
             style={{ textShadow: '0 0 10px rgba(251, 191, 36, 0.4)' }}
             onMouseEnter={hasTooltip && setTooltip ? (e) => {
               const r = e.currentTarget.getBoundingClientRect();

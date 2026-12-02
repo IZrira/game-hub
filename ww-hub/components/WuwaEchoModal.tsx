@@ -7,6 +7,7 @@ import { SONATA_EFFECTS } from '../data/sonataEffects';
 import { getItemUrl, getItemMetaDB } from '../../common-hub/data/items';
 import { WW_ECHO_DATA } from '../data/echoData';
 import { CDN_URL, handleImageFallback } from '../../common-hub/utils/assetManager';
+import { adaptiveTextColor } from '../../common-hub/utils/colorContrast';
 
 // 등급별 컬러 헬퍼
 const getRarityColor = (rarity: number) => {
@@ -54,7 +55,7 @@ export const WuwaEchoModal = ({ echo, isOpen, onClose, onShowItemDetail, onSelec
       <div className="fixed inset-0 z-[9998] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
         <div className="absolute inset-0" onClick={onClose} />
         
-        <div className="relative w-full max-w-2xl bg-[#121212] border border-white/10 rounded-3xl p-10 shadow-2xl animate-in zoom-in-95 max-h-[90vh] flex flex-col">
+        <div className="relative w-full max-w-2xl bg-brand-dark border border-white/10 rounded-3xl p-10 shadow-2xl animate-in zoom-in-95 max-h-[90vh] flex flex-col">
           <button onClick={onClose} className="absolute top-8 right-8 text-gray-400 hover:text-white transition-colors z-20">
             <X size={28} />
           </button>
@@ -98,7 +99,7 @@ export const WuwaEchoModal = ({ echo, isOpen, onClose, onShowItemDetail, onSelec
                   {isPhantom && (
                     <button 
                       onClick={() => setShowPhantom(!showPhantom)}
-                      className={`text-xs font-black px-3 py-1 rounded-full transition border ${showPhantom ? 'bg-brand-primary text-white border-brand-primary shadow-[0_0_15px_rgba(var(--brand-primary-rgb),0.4)]' : 'bg-white/5 border-white/10 text-gray-400 hover:text-white'}`}
+                      className={`text-xs font-black px-3 py-1 rounded-full transition border ${showPhantom ? 'bg-brand-primary text-on-color border-brand-primary shadow-[0_0_15px_rgba(var(--brand-primary-rgb),0.4)]' : 'bg-white/5 border-white/10 text-gray-400 hover:text-white'}`}
                     >
                       {showPhantom ? '팬텀 외형 ON' : '원본 외형 ON'}
                     </button>
@@ -208,7 +209,7 @@ export const WuwaEchoModal = ({ echo, isOpen, onClose, onShowItemDetail, onSelec
                       <div key={attr} className="flex items-center gap-3 px-4 py-2.5 rounded-full border border-white/5 bg-white/[0.03]">
                         <img src={`https://raw.githubusercontent.com/IZrira/riragameinfo/main/ww%20images/common/stats/${attr}%20피해%20저항.webp`} className="w-5 h-5" alt={attr} />
                         <div className="flex justify-between w-full items-center">
-                          <span className="text-[11px] font-black tracking-tight" style={{ color: ELEMENT_COLORS[attr] }}>{attr} 피해 저항</span>
+                          <span className="text-[11px] font-black tracking-tight" style={{ color: adaptiveTextColor(ELEMENT_COLORS[attr]) }}>{attr} 피해 저항</span>
                           <span className="text-xs font-black text-white">{val as number}%</span>
                         </div>
                       </div>

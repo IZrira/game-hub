@@ -6,6 +6,7 @@ import { isAdmin } from '../lib/admin';
 import { useAuth } from '../context/AuthContext';
 import GlobalSearch from './GlobalSearch';
 import GameSwitcher, { currentGameId } from './GameSwitcher';
+import ThemeToggle from './ThemeToggle';
 import { ARCHIVE_DATA } from '../data/archive';
 import { changeAppLanguage } from '../i18n';
 
@@ -70,7 +71,7 @@ const Navbar: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 flex items-center justify-between">
         <div className="flex min-w-0 items-center gap-3 lg:gap-4">
           <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center text-white shadow-lg shadow-brand-primary/20 group-hover:scale-110 transition-transform shrink-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center text-on-color shadow-lg shadow-brand-primary/20 group-hover:scale-110 transition-transform shrink-0">
               <img src="/assets/brand/rira-fox-icon.webp" alt="" width={40} height={40} className="w-full h-full rounded-xl object-contain" />
             </div>
             <span className="text-base sm:text-lg md:text-xl font-black text-white tracking-tighter uppercase truncate">RIRA GAME HUB</span>
@@ -86,7 +87,7 @@ const Navbar: React.FC = () => {
           <Link to="/" className={`inline-flex h-9 items-center rounded-lg px-3 text-xs font-black uppercase tracking-widest transition-colors hover:bg-white/5 ${location.pathname === '/' ? 'text-brand-accent' : 'text-gray-400 hover:text-white'}`}>{t('HOME')}</Link>
 
           {isAdmin(user?.id) && (
-            <Link to="/admin" className="flex h-9 items-center gap-1.5 px-3 bg-amber-500/10 text-amber-500 rounded-lg text-xs font-black uppercase tracking-widest border border-amber-500/20 hover:bg-amber-500/20 transition">
+            <Link to="/admin" className="flex h-9 items-center gap-1.5 px-3 bg-amber-500/10 text-amber-500 light:text-amber-700 rounded-lg text-xs font-black uppercase tracking-widest border border-amber-500/20 hover:bg-amber-500/20 transition">
               <ShieldCheck size={14} />
               ADMIN
             </Link>
@@ -101,6 +102,9 @@ const Navbar: React.FC = () => {
           <button onClick={toggleLang} className="flex h-9 items-center gap-1 text-gray-400 hover:text-white transition-colors text-xs font-bold uppercase px-3 rounded-lg hover:bg-white/5">
             <Globe size={18} /> {i18n.language}
           </button>
+
+          {/* 흰 배경 ↔ 어두운 배경 */}
+          <ThemeToggle className="flex h-9 w-9 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-white/5 hover:text-white" />
 
           {/* PWA 설치 버튼 (조건부 노출) */}
           {deferredPrompt && (
@@ -119,7 +123,7 @@ const Navbar: React.FC = () => {
               </div>
               <button
                 onClick={handleLogout}
-                className="flex h-9 items-center gap-2 px-4 bg-white/5 hover:bg-red-500/10 text-gray-400 hover:text-red-500 rounded-lg border border-white/10 hover:border-red-500/20 transition text-[11px] font-black uppercase tracking-widest"
+                className="flex h-9 items-center gap-2 px-4 bg-white/5 hover:bg-red-500/10 text-gray-400 hover:text-red-500 hover:light:text-red-700 rounded-lg border border-white/10 hover:border-red-500/20 transition text-[11px] font-black uppercase tracking-widest"
               >
                 <LogOut size={14} />
                 {t('LOGOUT')}
@@ -128,7 +132,7 @@ const Navbar: React.FC = () => {
           ) : (
             <button
               onClick={openLoginModal}
-              className="inline-flex h-9 items-center px-4 bg-brand-primary text-white text-[11px] font-black uppercase tracking-widest rounded-lg hover:scale-105 transition shadow-lg shadow-brand-primary/20 active:scale-95"
+              className="inline-flex h-9 items-center px-4 bg-brand-primary text-on-color text-[11px] font-black uppercase tracking-widest rounded-lg hover:scale-105 transition shadow-lg shadow-brand-primary/20 active:scale-95"
             >
               {t('LOGIN')}
             </button>
@@ -157,6 +161,8 @@ const Navbar: React.FC = () => {
             <span className="text-xs font-black">{i18n.language?.toUpperCase()}</span>
           </button>
 
+          <ThemeToggle className="p-2 text-gray-300 hover:text-white rounded-xl bg-white/5 border border-white/10 flex items-center justify-center active:scale-95" />
+
           <button
             className="p-2 text-white rounded-xl bg-white/5 border border-white/10 active:scale-95 transition-transform"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -170,7 +176,7 @@ const Navbar: React.FC = () => {
 
       {/* Mobile Menu Drawer */}
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-[#0d0d10]/98 backdrop-blur-2xl border-b border-white/10 p-5 sm:p-6 shadow-2xl animate-fade-in space-y-5 max-h-[80vh] overflow-y-auto">
+        <div className="md:hidden absolute top-full left-0 right-0 bg-surface-sunken/98 backdrop-blur-2xl border-b border-white/10 p-5 sm:p-6 shadow-2xl animate-fade-in space-y-5 max-h-[80vh] overflow-y-auto">
           <div className="flex flex-col gap-4">
             <button
               onClick={() => {
@@ -222,7 +228,7 @@ const Navbar: React.FC = () => {
               <Link
                 to="/admin"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-500 font-black text-sm uppercase tracking-widest flex items-center justify-between"
+                className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-500 light:text-amber-700 font-black text-sm uppercase tracking-widest flex items-center justify-between"
               >
                 <span>ADMIN PANEL</span>
                 <ShieldCheck size={16} />
@@ -257,7 +263,7 @@ const Navbar: React.FC = () => {
             ) : (
               <button
                 onClick={() => { setIsMobileMenuOpen(false); openLoginModal(); }}
-                className="w-full p-4 bg-brand-primary text-white text-xs font-black uppercase tracking-widest rounded-2xl shadow-lg shadow-brand-primary/20 active:scale-95"
+                className="w-full p-4 bg-brand-primary text-on-color text-xs font-black uppercase tracking-widest rounded-2xl shadow-lg shadow-brand-primary/20 active:scale-95"
               >
                 {t('LOGIN')}
               </button>

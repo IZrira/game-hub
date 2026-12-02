@@ -36,6 +36,13 @@ Rira Game Hub는 게임별 도감, 세팅 공략과 자체 분석을 빠르게 �
 - 보조 텍스트: `text-gray-300` 또는 `text-gray-400`
 - 비활성 텍스트: 최소 `text-gray-500`
 
+흰 배경 테마(2026-12-02 사용자 결정): 머리글의 해·달 버튼으로 흰 배경과 어두운 배경을 고른다. 고르지 않은 방문자는 기기 설정을 따르고, 고른 값은 브라우저에 저장한다. 흰 배경은 `common-hub/index.css`의 `:root[data-theme="light"]`에서 색 변수만 바꿔 만든다(white↔black, 회색 단계 반전, 밝은 색 글씨 200~400은 진한 단계로).
+
+- 새 코드의 바탕은 `bg-surface-sunken`(가라앉은 바탕) · `bg-brand-dark`(기본 바탕) · `bg-surface-raised`(올라온 판)를 쓰고 `bg-[#121212]` 같은 고정 색을 쓰지 않는다.
+- 색 버튼(보라 등) 위 글씨는 `text-on-color`(두 테마 모두 흰색)를 쓴다.
+- 데이터 색(속성·티어·게임 강조색)을 글씨에 쓸 때는 `adaptiveTextColor()`(`common-hub/utils/colorContrast.ts`)로 감싸 두 테마에서 4.5:1을 맞춘다. 고정 색 글씨는 `text-[light-dark(흰배경색,어두운배경색)]`로 쓴다.
+- 흰 배경에서만 바꿀 값은 `light:` 변형을 쓴다(예: `text-amber-500 light:text-amber-700`).
+
 게임별 강조색은 현재 선택, 핵심 행동, 속성·운명의 길과 중요한 수치에만 사용한다.
 
 - HSR: `#7E30E1`

@@ -24,6 +24,7 @@ function MaybeLink({ to, children, ...rest }: { to?: string; children: React.Rea
   return to ? <Link to={to} {...rest}>{children}</Link> : <div {...rest}>{children}</div>;
 }
 import { ChevronDown, ChevronUp, Users, Sparkles, CheckCircle2, AlertCircle, Share2, Camera, Link as LinkIcon, Check } from 'lucide-react';
+import { adaptiveTextColor } from '../utils/colorContrast';
 
 export interface SynergyDeckProps {
   characterName: string;
@@ -52,7 +53,7 @@ const SectionHeader: React.FC<{
           className="w-12 h-12 md:w-14 md:h-14 rounded-3xl border-2 flex items-center justify-center font-black text-lg md:text-xl transition-transform hover:scale-105"
           style={{ 
             backgroundColor: `${primaryColor}20`, 
-            color: primaryColor, 
+            color: adaptiveTextColor(primaryColor),
             borderColor: `${primaryColor}60` 
           }}
         >
@@ -159,7 +160,7 @@ export const SynergyDeck: React.FC<SynergyDeckProps> = ({
 
       {!hideHeader && <SectionHeader num={defaultNum} title="추천 파티 조합" theme={theme} />}
 
-      <div ref={partyCardRef} className="bg-[#0f0f0f]/40 backdrop-blur-xl border border-white/10 rounded-3xl p-5 md:p-6 relative overflow-hidden">
+      <div ref={partyCardRef} className="bg-brand-dark/40 backdrop-blur-xl border border-white/10 rounded-3xl p-5 md:p-6 relative overflow-hidden">
         
         {/* Header & Share Actions */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6 border-b border-white/10 pb-4">
@@ -276,7 +277,7 @@ export const SynergyDeck: React.FC<SynergyDeckProps> = ({
             return (
               <div 
                 key={member.id || idx}
-                className={`group relative bg-[#121212]/60 hover:bg-[#181818]/90 border rounded-2xl p-3 flex flex-col justify-between transition duration-300 ${
+                className={`group relative bg-brand-dark/60 hover:bg-surface-raised/90 border rounded-2xl p-3 flex flex-col justify-between transition duration-300 ${
                   member.isMainTarget 
                     ? 'border-amber-400/80 shadow-[0_0_20px_rgba(251,191,36,0.25)] ring-1 ring-amber-400/50' 
                     : 'border-white/10 hover:border-white/20 shadow-lg'

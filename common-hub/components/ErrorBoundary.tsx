@@ -36,8 +36,8 @@ class ErrorBoundary extends React.Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center p-4 text-white font-sans">
-          <div className="max-w-md w-full bg-[#121212] border border-white/10 rounded-3xl p-8 text-center space-y-6 shadow-2xl relative overflow-hidden">
+        <div className="min-h-screen bg-surface-sunken flex items-center justify-center p-4 text-white font-sans">
+          <div className="max-w-md w-full bg-brand-dark border border-white/10 rounded-3xl p-8 text-center space-y-6 shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-1 bg-red-500/50" />
             
             <div className="w-20 h-20 bg-red-500/10 rounded-full flex items-center justify-center mx-auto border border-red-500/20">
@@ -61,7 +61,7 @@ class ErrorBoundary extends React.Component<Props, State> {
               </button>
               <button
                 onClick={() => window.location.href = '/'}
-                className="flex-1 flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary/80 text-white py-3 rounded-xl font-bold text-sm transition-colors"
+                className="flex-1 flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary/80 text-on-color py-3 rounded-xl font-bold text-sm transition-colors"
               >
                 <Home size={16} /> 메인으로
               </button>

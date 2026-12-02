@@ -43,7 +43,7 @@ import { ELEMENT_COLORS } from '../data/formatter';
 import characterSummary from '../data/generated/character-summary.json';
 import { CDN_URL, safeEncodeURIComponent, withAssetVersion, resolveRoverImageInfo } from '../../common-hub/utils/assetManager';
 import StatRow from '../../common-hub/components/StatRow';
-import { readableTextColor, textOn } from '../../common-hub/utils/colorContrast';
+import { adaptiveTextColor, textOn } from '../../common-hub/utils/colorContrast';
 
 const ItemDetailModal = lazy(() => import('../../common-hub/components/ItemDetailModal'));
 const CharacterReviewBoard = lazy(() => import('../../common-hub/components/CharacterReviewBoard'));
@@ -376,7 +376,7 @@ const CharacterDetail: React.FC = () => {
         return (
           <div key={lineIndex} className="inline-block w-full mt-5 mb-1">
             <span className="text-lg" style={{
-              color: '#a89969', 
+              color: adaptiveTextColor('#a89969'),
               fontWeight: 900, 
               letterSpacing: '-0.05em' 
             }}>
@@ -447,7 +447,7 @@ const CharacterDetail: React.FC = () => {
         // 3. Element highlight
         if (part) {
           const attrMatch = Object.keys(ELEMENT_COLORS).find(attr => part.includes(attr) && part.includes('피해') && !part.includes('보너스'));
-          if (attrMatch) return <span key={i} className="font-bold" style={{ color: ELEMENT_COLORS[attrMatch] }}>{part}</span>;
+          if (attrMatch) return <span key={i} className="font-bold" style={{ color: adaptiveTextColor(ELEMENT_COLORS[attrMatch]) }}>{part}</span>;
         }
 
         // 4. Manual highlight (==keyword==)
@@ -462,7 +462,7 @@ const CharacterDetail: React.FC = () => {
               key={i} 
               className={`inline-block font-bold transition duration-300 ${hasTooltip ? 'cursor-help border-b border-dashed active:scale-95' : ''}`}
               style={{ 
-                color: '#fbbf24', 
+                color: adaptiveTextColor('#fbbf24'),
                 textShadow: '0 0 10px rgba(251, 191, 36, 0.4)',
                 borderColor: hasTooltip ? 'rgba(251, 191, 36, 0.5)' : 'transparent'
               }}
@@ -508,7 +508,7 @@ const CharacterDetail: React.FC = () => {
         }
 
         // 6. Numbers
-        if (part && /^[+-]?\d+(?:\.\d+)?%?$/.test(part)) return <span key={i} className="font-black text-[#FFD600]">{part}</span>;
+        if (part && /^[+-]?\d+(?:\.\d+)?%?$/.test(part)) return <span key={i} className="font-black text-[light-dark(#8a6100,#FFD600)]">{part}</span>;
 
         return part;
       });
@@ -636,7 +636,7 @@ const CharacterDetail: React.FC = () => {
     const summaryImage = resolveRoverImageInfo(summaryFolder, summaryChar.attribute, gender)?.url
       || withAssetVersion(`${CDN_URL}/ww%20images/skills/${safeEncodeURIComponent(summaryFolder)}/${safeEncodeURIComponent(summaryFolder)}.webp`);
     return (
-      <div className="min-h-[100dvh] bg-[#0a0a0a] pb-24 font-sans text-white break-keep">
+      <div className="min-h-[100dvh] bg-surface-sunken pb-24 font-sans text-white break-keep">
         <SEO
           title={summarySeo.title}
           description={summarySeo.description}
@@ -648,7 +648,7 @@ const CharacterDetail: React.FC = () => {
         <PageHeader gameId={gameId} category={t("캐릭터")} title={summaryName} />
         <div className="max-w-[1600px] mx-auto px-4 md:px-8 mt-4">
           <div id="overview" className="grid grid-cols-1 lg:grid-cols-[500px_1fr] gap-8 items-start">
-            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0f0f0f] aspect-[3/4.5] lg:aspect-auto lg:h-[min(750px,calc(100dvh-17rem))] lg:min-h-[480px]">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-brand-dark aspect-[3/4.5] lg:aspect-auto lg:h-[min(750px,calc(100dvh-17rem))] lg:min-h-[480px]">
               <RecoverableImage
                 src={summaryImage}
                 alt={`${summaryName} - ${t('리라 아카이브 캐릭터 정보 및 세팅 가이드')}`}
@@ -667,7 +667,7 @@ const CharacterDetail: React.FC = () => {
                 ) : null}
               </div>
             </div>
-            <div className="space-y-6 rounded-2xl border border-white/10 bg-[#121212] p-6">
+            <div className="space-y-6 rounded-2xl border border-white/10 bg-brand-dark p-6">
               <h2 className="text-2xl font-black text-white">{t('캐릭터 정보')}</h2>
               <p className="text-base leading-relaxed text-gray-300">
                 {`${withTopicParticle(summaryName)} ${t('명조의')} ${summaryAttribute} ${t('속성')} ${summaryWeapon} ${t('캐릭터입니다.')} ${t('이 페이지에서 기본 능력치, 스킬, 공명 체인, 돌파·스킬 육성 재료와 추천 장비를 확인할 수 있습니다.')}`}
@@ -724,14 +724,14 @@ const CharacterDetail: React.FC = () => {
       note: t('육성 재료'),
       content: (
         <div className="flex flex-col gap-6">
-          <div className="space-y-8 rounded-2xl border border-white/10 bg-[#121212] p-6 md:p-10">
+          <div className="space-y-8 rounded-2xl border border-white/10 bg-brand-dark p-6 md:p-10">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-6">
               <div className="flex items-center gap-4">
                 <Package size={22} className="text-gray-400" />
                 <span className="text-xl font-black">{t("돌파 재료")}</span>
               </div>
               <button onClick={handleCopyMaterials} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-gray-400 transition-colors hover:bg-white/10 hover:text-white">
-                {isCopied ? <CheckCircle2 size={14} className="text-green-500" /> : <Copy size={14} />}
+                {isCopied ? <CheckCircle2 size={14} className="text-green-500 light:text-green-700" /> : <Copy size={14} />}
                 {isCopied ? t('복사 완료!') : t('재료 리스트 복사')}
               </button>
             </div>
@@ -739,7 +739,7 @@ const CharacterDetail: React.FC = () => {
               {char.materials_v2?.ascension?.map((m: any, i: number) => (<ItemIcon key={i} name={m.name} count={m.count} onClick={() => setSelectedItem(m.name)} />)) || <p className="text-gray-400">{t('데이터가 없습니다.')}</p>}
             </div>
           </div>
-          <div className="space-y-8 rounded-2xl border border-white/10 bg-[#121212] p-6 md:p-10">
+          <div className="space-y-8 rounded-2xl border border-white/10 bg-brand-dark p-6 md:p-10">
             <div className="flex items-center gap-4 border-b border-white/5 pb-6">
               <Sparkles size={22} className="text-gray-400" />
               <span className="text-xl font-black">{t("행적 재료")}</span>
@@ -807,8 +807,8 @@ const CharacterDetail: React.FC = () => {
       content: (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {galleryItems.map(item => (
-            <li key={item.key} className="overflow-hidden rounded-2xl border border-white/10 bg-[#121212]">
-              <div className="aspect-[3/4] bg-[#0f0f0f]">
+            <li key={item.key} className="overflow-hidden rounded-2xl border border-white/10 bg-brand-dark">
+              <div className="aspect-[3/4] bg-brand-dark">
                 <RecoverableImage src={item.src} alt={`${t(char.name)} ${item.label}`} loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
               </div>
               <p className="flex items-center justify-between gap-2 px-4 py-3 text-base font-bold">{item.base ? t(char.name) : item.label}<span className="shrink-0 text-sm font-semibold text-gray-400">{item.base ? t('기본') : t('스킨')}</span></p>
@@ -821,10 +821,10 @@ const CharacterDetail: React.FC = () => {
       terms: {
         note: `${termEntries.length}${t('개')}`,
         content: (
-          <dl className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-[#121212]">
+          <dl className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-brand-dark">
             {termEntries.map(([term, desc]) => (
               <div key={term} className="grid gap-1 px-5 py-4 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-5 sm:px-6">
-                <dt className="text-base font-bold" style={{ color: readableTextColor(theme.primary) }}>{term.replace(/[「」]/g, '')}</dt>
+                <dt className="text-base font-bold" style={{ color: adaptiveTextColor(theme.primary) }}>{term.replace(/[「」]/g, '')}</dt>
                 <dd className="whitespace-pre-line text-base leading-relaxed text-gray-200">{desc.replace(/\*\*|==/g, '')}</dd>
               </div>
             ))}
@@ -835,7 +835,7 @@ const CharacterDetail: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[100dvh] bg-[#0a0a0a] pb-24 font-sans selection:bg-brand-primary text-white overflow-visible break-keep relative">
+    <div className="min-h-[100dvh] bg-surface-sunken pb-24 font-sans selection:bg-brand-primary text-white overflow-visible break-keep relative">
       <SEO
         title={getWwCharacterSeo({ name: t(char.name), attribute: t(char.attribute), weaponType: t(char.weaponType) }).title}
         description={getWwCharacterSeo({ name: t(char.name), attribute: t(char.attribute), weaponType: t(char.weaponType) }).description}
@@ -855,7 +855,7 @@ const CharacterDetail: React.FC = () => {
       {/* Tooltip / Popover */}
       {tooltip && (
         <div
-          className="fixed z-[1000] max-w-[calc(100vw-32px)] sm:max-w-[480px] w-max bg-[#121216]/95 backdrop-blur-2xl border border-white/20 rounded-2xl p-4 sm:p-5 shadow-[0_20px_50px_rgba(0,0,0,0.8)] animate-in fade-in zoom-in-95 duration-200"
+          className="fixed z-[1000] max-w-[calc(100vw-32px)] sm:max-w-[480px] w-max bg-brand-dark/95 backdrop-blur-2xl border border-white/20 rounded-2xl p-4 sm:p-5 shadow-[0_20px_50px_rgba(0,0,0,0.8)] animate-in fade-in zoom-in-95 duration-200"
           style={{
             left: Math.max(16, Math.min(window.innerWidth - 16, tooltip.x)),
             top: tooltip.y + 8,
@@ -898,7 +898,7 @@ const CharacterDetail: React.FC = () => {
           accent={theme.primary}
           heroRef={characterCardRef}
           art={
-            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0f0f0f] aspect-[3/4]">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-brand-dark aspect-[3/4]">
               <RecoverableImage
                 src={getIllustrationUrl()}
                 alt={`${t(char.name)} - ${t('리라 아카이브 캐릭터 정보 및 세팅 가이드')}`}
@@ -933,8 +933,8 @@ const CharacterDetail: React.FC = () => {
               controls={(char.isRover || availableSkins.length > 0) ? <>
                 {char.isRover && (
                   <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10 shadow-inner">
-                    <button onClick={() => setGender('m')} className={`rounded-lg px-5 py-1 text-[11px] font-black transition-colors ${gender === 'm' ? 'bg-brand-primary text-white' : 'text-gray-500 hover:text-gray-300'}`} style={gender === 'm' ? { backgroundColor: theme.primary } : {}}>{t('남성')}</button>
-                    <button onClick={() => setGender('f')} className={`rounded-lg px-5 py-1 text-[11px] font-black transition-colors ${gender === 'f' ? 'bg-brand-primary text-white' : 'text-gray-500 hover:text-gray-300'}`} style={gender === 'f' ? { backgroundColor: theme.primary } : {}}>{t('여성')}</button>
+                    <button onClick={() => setGender('m')} className={`rounded-lg px-5 py-1 text-[11px] font-black transition-colors ${gender === 'm' ? 'bg-brand-primary text-on-color' : 'text-gray-500 hover:text-gray-300'}`} style={gender === 'm' ? { backgroundColor: theme.primary } : {}}>{t('남성')}</button>
+                    <button onClick={() => setGender('f')} className={`rounded-lg px-5 py-1 text-[11px] font-black transition-colors ${gender === 'f' ? 'bg-brand-primary text-on-color' : 'text-gray-500 hover:text-gray-300'}`} style={gender === 'f' ? { backgroundColor: theme.primary } : {}}>{t('여성')}</button>
                   </div>
                 )}
                 {availableSkins.length > 0 && (
@@ -955,7 +955,7 @@ const CharacterDetail: React.FC = () => {
                       {isSkinDropdownOpen && (
                         <>
                           <div className="fixed inset-0 z-40" onClick={() => setIsSkinDropdownOpen(false)} />
-                          <div role="listbox" className="absolute left-0 top-full z-50 mt-2 flex w-max min-w-full flex-col overflow-hidden rounded-xl border border-white/10 bg-[#121212] py-1 shadow-2xl">
+                          <div role="listbox" className="absolute left-0 top-full z-50 mt-2 flex w-max min-w-full flex-col overflow-hidden rounded-xl border border-white/10 bg-brand-dark py-1 shadow-2xl">
                             {[null, ...availableSkins].map(skin => (
                               <button
                                 key={skin || 'base'}
@@ -1050,9 +1050,9 @@ const MetadataCard: React.FC<{
   icon: React.ReactNode; 
   theme: { primary: string } 
 }> = ({ label, value, icon, theme }) => (
-  <div className="rounded-2xl border border-white/10 bg-[#121212] p-6 transition-colors hover:bg-[#171717]">
+  <div className="rounded-2xl border border-white/10 bg-brand-dark p-6 transition-colors hover:bg-surface-raised">
     <div className="flex items-center gap-3 mb-4">
-      <div className="rounded-xl border border-white/10 bg-white/5 p-2 text-gray-400" style={{ color: readableTextColor(theme.primary) }}>
+      <div className="rounded-xl border border-white/10 bg-white/5 p-2 text-gray-400" style={{ color: adaptiveTextColor(theme.primary) }}>
         {icon}
       </div>
       <span className="text-xs font-bold text-gray-400">{label}</span>

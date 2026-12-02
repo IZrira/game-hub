@@ -4,7 +4,7 @@ import { SkillDetail } from '../../common-hub/types';
 import { ShieldAlert, PlusCircle, MinusCircle, Sparkles, Zap } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { safeEncodeURIComponent } from '../../common-hub/utils/assetManager';
-import { readableTextColor } from '../../common-hub/utils/colorContrast';
+import { adaptiveTextColor } from '../../common-hub/utils/colorContrast';
 
 interface NTESkillAndAwakeningSectionProps {
   char: any;
@@ -90,7 +90,7 @@ export default function NTESkillAndAwakeningSection({
         <section>
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10" style={{ boxShadow: `0 0 20px ${theme.shadow}` }}>
-              <Zap size={20} style={{ color: readableTextColor(theme.primary) }} />
+              <Zap size={20} style={{ color: adaptiveTextColor(theme.primary) }} />
             </div>
             <h3 className="text-2xl font-black text-white/90 tracking-tight">{t("스킬 정보")}</h3>
           </div>
@@ -146,7 +146,7 @@ export default function NTESkillAndAwakeningSection({
                      onError={handleNteSkillImageError}
                    />
                  </div>
-                 <div className="bg-[#0c0c0c]/80 rounded-3xl p-8 md:p-10 relative z-10 overflow-hidden">
+                 <div className="bg-surface-sunken/80 rounded-3xl p-8 md:p-10 relative z-10 overflow-hidden">
                    <div className="flex flex-col md:flex-row items-start gap-8">
                       <div className="relative shrink-0">
                         <div className="w-24 h-24 rounded-3xl border border-white/10 flex items-center justify-center p-5 relative z-10 group-hover:border-white/30 transition duration-500 group-hover:scale-110">
@@ -190,7 +190,7 @@ export default function NTESkillAndAwakeningSection({
         <section className="pt-8 border-t border-white/5">
           <div className="flex items-center gap-3 mb-6 mt-4">
             <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10" style={{ boxShadow: `0 0 20px ${theme.shadow}` }}>
-              <Sparkles size={20} style={{ color: readableTextColor(theme.primary) }} />
+              <Sparkles size={20} style={{ color: adaptiveTextColor(theme.primary) }} />
             </div>
             <h3 className="text-2xl font-black text-white/90 tracking-tight">{t("각성")}</h3>
           </div>
@@ -224,14 +224,14 @@ export default function NTESkillAndAwakeningSection({
           <section>
             <div className="flex items-center gap-3 mb-6 mt-12">
               <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10" style={{ boxShadow: `0 0 20px ${theme.shadow}` }}>
-                <Zap size={20} style={{ color: readableTextColor(theme.primary) }} />
+                <Zap size={20} style={{ color: adaptiveTextColor(theme.primary) }} />
               </div>
               <h3 className="text-2xl font-black text-white/90 tracking-tight">{t("공명")}</h3>
             </div>
             
             <SkillTabs label={t("공명")} items={groupedSkills['공명'].map(({ skill }, idx) => ({ key: String(idx), label: skill.name, content: (
                 <div className="group glass-card rounded-3xl border border-white/5 p-1 bg-gradient-to-br from-white/[0.02] to-transparent shadow-xl relative overflow-hidden transition duration-300 hover:border-white/10 hover:bg-white/[0.04]">
-                   <div className="bg-[#0c0c0c]/60 rounded-3xl p-6 md:p-8 relative z-10 overflow-hidden">
+                   <div className="bg-surface-sunken/60 rounded-3xl p-6 md:p-8 relative z-10 overflow-hidden">
                      <div className="space-y-5">
                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-5">
                           <div className="space-y-1">

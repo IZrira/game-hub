@@ -79,7 +79,7 @@ function SubstituteChip({ character }: { character: PartyCardCharacter }) {
       href={character.href}
       className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 py-0.5 pl-0.5 pr-2 text-[11px] leading-5 text-gray-300 transition-colors hover:border-white/30 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-(--party-accent)"
     >
-      <CharacterImage character={character} className="h-5 w-5 shrink-0 rounded-full bg-[#171717] object-cover" />
+      <CharacterImage character={character} className="h-5 w-5 shrink-0 rounded-full bg-surface-raised object-cover" />
       <span className="break-keep">{t(character.name)}</span>
       {breakthrough && <span className="shrink-0 text-amber-300">{breakthrough}</span>}
     </CharacterLink>
@@ -96,7 +96,7 @@ function MemberSlot({ member }: { member: PartyCardMember }) {
         href={member.href}
         className="group block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--party-accent)"
       >
-        <div className="aspect-square overflow-hidden rounded-xl border border-white/10 bg-[#171717] transition-colors group-hover:border-white/30">
+        <div className="aspect-square overflow-hidden rounded-xl border border-white/10 bg-surface-raised transition-colors group-hover:border-white/30">
           <CharacterImage character={member} className="h-full w-full object-cover" />
         </div>
         <p className="mt-2 break-keep text-xs font-bold leading-snug text-white sm:text-sm">{t(member.name)}</p>
@@ -126,7 +126,7 @@ export const PartyCard = memo(({ party, slots }: { party: PartyCardData; slots: 
   const panelId = `party-subs-${party.id}`;
 
   return (
-    <article className="flex min-w-0 flex-col gap-4 rounded-2xl border border-white/10 bg-[#121212] p-4 sm:p-5">
+    <article className="flex min-w-0 flex-col gap-4 rounded-2xl border border-white/10 bg-brand-dark p-4 sm:p-5">
       <header>
         <h2 className="break-keep text-base font-bold leading-snug text-white sm:text-lg">{t(party.name)}</h2>
         {meta.length > 0 && <p className="mt-1 text-xs text-gray-400">{meta.join(' · ')}</p>}
@@ -226,7 +226,7 @@ export default function PartyBrowser({ parties, slots, accent, categoryOrder, se
             onChange={event => setQuery(event.target.value)}
             placeholder={searchPlaceholder || t('캐릭터, 파티명 검색...')}
             aria-label={t('파티 검색')}
-            className="h-12 w-full rounded-xl border border-white/10 bg-[#121212] pl-11 pr-4 text-sm text-white placeholder-gray-500 transition-colors focus:border-(--party-accent) focus:outline-none"
+            className="h-12 w-full rounded-xl border border-white/10 bg-brand-dark pl-11 pr-4 text-sm text-white placeholder-gray-500 transition-colors focus:border-(--party-accent) focus:outline-none"
           />
         </div>
         {categories.length > 1 && (

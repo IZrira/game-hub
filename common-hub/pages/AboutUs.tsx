@@ -9,7 +9,7 @@ const AboutUs: React.FC = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] flex flex-col font-sans text-gray-300">
+    <div className="min-h-screen bg-surface-sunken flex flex-col font-sans text-gray-300">
       <SEO title={PAGE_TITLES.about} description={PAGE_DESCRIPTIONS.about} />
       <PageHeader gameId="common" title={t('About Us')} />
 
@@ -40,14 +40,14 @@ const AboutUs: React.FC = () => {
             desc={t('자동화된 데이터 생성 결과를 검증한 뒤 반영하며, 패치 이후 달라진 수치와 공략을 순차적으로 갱신합니다.')}
           />
           <ValueCard 
-            icon={<Users size={32} className="text-yellow-500" />}
+            icon={<Users size={32} className="text-yellow-500 light:text-yellow-700" />}
             title={t('오류 제보와 수정')}
             desc={t('누락이나 오류 제보를 다시 확인하고 수정하며, 중요한 변경 사항은 사이트 공지를 통해 기록합니다.')}
           />
         </section>
 
         {/* 팀 소개 및 운영 철학 */}
-        <section className="bg-[#121212] border border-white/5 rounded-3xl p-10 md:p-16 space-y-12">
+        <section className="bg-brand-dark border border-white/5 rounded-3xl p-10 md:p-16 space-y-12">
           <div className="space-y-4">
             <h2 className="text-3xl font-black tracking-tighter text-white uppercase">{t('Our Philosophy')}</h2>
             <div className="w-12 h-1 bg-brand-primary rounded-full" />
@@ -81,7 +81,7 @@ const AboutUs: React.FC = () => {
 };
 
 const ValueCard: React.FC<{ icon: React.ReactNode; title: string; desc: string }> = ({ icon, title, desc }) => (
-  <div className="bg-[#121212] border border-white/5 p-8 rounded-3xl space-y-6 hover:border-brand-primary/50 transition-colors duration-500 group">
+  <div className="bg-brand-dark border border-white/5 p-8 rounded-3xl space-y-6 hover:border-brand-primary/50 transition-colors duration-500 group">
     <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center group-hover:scale-110 transition-transform duration-500 border border-white/10">
       {icon}
     </div>

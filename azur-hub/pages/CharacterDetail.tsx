@@ -33,7 +33,7 @@ const HideOnError: React.FC<{ src: string; alt: string; className: string; eager
 
 const IconBox: React.FC<{ src: string; label: string }> = ({ src, label }) => {
   const [failed, setFailed] = useState(false);
-  return <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border border-sky-400/20 bg-[#0f1820] md:h-20 md:w-20">
+  return <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border border-sky-400/20 bg-[light-dark(#e3ebf2,#0f1820)] md:h-20 md:w-20">
     {failed ? <span aria-hidden className="text-sm font-bold text-gray-400">{label.slice(0, 2)}</span>
       : <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" crossOrigin="anonymous" className="h-[78%] w-[78%] object-contain" onError={() => setFailed(true)} />}
   </span>;
@@ -76,7 +76,7 @@ const CharacterDetailAzur: React.FC = () => {
   const terms = parseAzurTerms(character.terms || '');
   const profile = [['종족', character.race], ['소속', character.affiliation], ['생일', character.birthday], ['키보 친구', character.kiboPartner], ['출시 버전', character.releaseVersion]].filter(([, value]) => value) as Array<[string, string]>;
   const gallery = [`${character.name} 남성`, `${character.name} 여성`, '일러스트 1', '일러스트 2', `${character.name} 섬네일`];
-  const art = <div className="relative aspect-square overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[#13202a] to-[#0f0f0f]">
+  const art = <div className="relative aspect-square overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[light-dark(#dde7ef,#13202a)] to-brand-dark">
     {/* 대표 이미지는 가로로 넓은 전신 일러스트라 잘리지 않게 전체를 보여 준다. */}
     <HideOnError eager src={azurPortrait(character.name)} alt={`${character.name} 일러스트`} className="h-full w-full object-contain" />
   </div>;
@@ -96,7 +96,7 @@ const CharacterDetailAzur: React.FC = () => {
     </>}
   >
     {notice && <p role="status" className="mt-3 text-sm font-semibold text-sky-200">{notice}</p>}
-    {!ready && <div className="mt-6 rounded-2xl border border-white/10 bg-[#121212] p-6">
+    {!ready && <div className="mt-6 rounded-2xl border border-white/10 bg-brand-dark p-6">
       <p className="text-lg font-bold">아직 정리하지 않은 캐릭터입니다.</p>
       <p className="mt-2 text-base leading-relaxed text-gray-300">이름만 등록되어 있습니다. 스킬·직업·원소는 정리하는 대로 채웁니다. <Link to="/gallery/azur/characters" className="text-sky-300 underline">캐릭터 도감</Link>에서 정리된 캐릭터를 볼 수 있습니다.</p>
     </div>}
@@ -117,7 +117,7 @@ const CharacterDetailAzur: React.FC = () => {
     skills: { content: <SkillTabs label="스킬" items={SKILLS.flatMap(({ key, label, image }) => {
       const blocks = parseSkillBlocks(character[key]);
       if (!blocks.length) return [];
-      return [{ key, label, content: <div className="rounded-2xl border border-white/10 bg-[#121212] p-5 md:p-8">
+      return [{ key, label, content: <div className="rounded-2xl border border-white/10 bg-brand-dark p-5 md:p-8">
         <article className="flex flex-col gap-5 md:flex-row md:gap-8">
           <IconBox src={azurSkillImage(character.name, image)} label={label} />
           <div className="min-w-0 flex-1 space-y-5">{blocks.map((block, index) => <div key={index}>
@@ -128,11 +128,11 @@ const CharacterDetailAzur: React.FC = () => {
         </article>
       </div> }];
     })} /> },
-    gallery: { content: <ul className="grid gap-4 md:grid-cols-2">{gallery.map(file => <li key={file} className="empty:hidden"><HideOnError src={azurSkillImage(character.name, file)} alt={`${character.name} ${file}`} className="w-full rounded-2xl border border-white/10 bg-[#121212]" /></li>)}</ul> },
-    ...(terms.length ? { terms: { content: <dl className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-[#121212]">{terms.map(term => <div key={term.term} className="grid gap-1 px-5 py-4 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-5 sm:px-6"><dt className="text-base font-bold text-sky-200">{term.term}</dt><dd className="text-base leading-relaxed text-gray-200"><AzurText text={term.description} terms={false} /></dd></div>)}</dl> } } : {}),
+    gallery: { content: <ul className="grid gap-4 md:grid-cols-2">{gallery.map(file => <li key={file} className="empty:hidden"><HideOnError src={azurSkillImage(character.name, file)} alt={`${character.name} ${file}`} className="w-full rounded-2xl border border-white/10 bg-brand-dark" /></li>)}</ul> },
+    ...(terms.length ? { terms: { content: <dl className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-brand-dark">{terms.map(term => <div key={term.term} className="grid gap-1 px-5 py-4 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-5 sm:px-6"><dt className="text-base font-bold text-sky-200">{term.term}</dt><dd className="text-base leading-relaxed text-gray-200"><AzurText text={term.description} terms={false} /></dd></div>)}</dl> } } : {}),
   } : {};
 
-  return <AzurTermProvider terms={terms}><div className="min-h-[100dvh] bg-[#0a0a0a] pb-24 text-white">
+  return <AzurTermProvider terms={terms}><div className="min-h-[100dvh] bg-surface-sunken pb-24 text-white">
     <SEO title={azurCharacterTitle(character.name)} description={azurCharacterDescription(character)} url={`/gallery/azur/character/${character.name}`} indexable={isAzurCharacterIndexable(character)} />
     <PageHeader gameId="azur" category="캐릭터 도감" categoryUrl="/gallery/azur/characters" title={character.name} />
 

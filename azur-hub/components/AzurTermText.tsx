@@ -72,7 +72,7 @@ export const AzurTermProvider: React.FC<{ terms: Array<{ term: string; descripti
       ref={panelRef}
       id={tooltipId}
       role="tooltip"
-      className="fixed z-[1000] rounded-2xl border border-white/15 bg-[#0f1820]/95 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.75)] backdrop-blur-xl"
+      className="fixed z-[1000] rounded-2xl border border-white/15 bg-[light-dark(#e3ebf2,#0f1820)]/95 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.75)] backdrop-blur-xl"
       style={{ ...position, width }}
       onMouseLeave={() => hide()}
     >

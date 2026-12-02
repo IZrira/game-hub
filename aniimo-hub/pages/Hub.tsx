@@ -26,7 +26,7 @@ const tools = [
   { title: '성격 가이드', description: '성격 8종의 전투·홈 효과와 역할별 추천 MBTI 조합을 확인합니다.', path: '/gallery/aniimo/personality', icon: Brain, stat: '8성격' },
 ];
 
-const HubAniimo: React.FC = () => <div className="min-h-[100dvh] bg-[#0a0a0a] text-white">
+const HubAniimo: React.FC = () => <div className="min-h-[100dvh] bg-surface-sunken text-white">
   <SEO title={PAGE_TITLES.aniimoHub} description={aniimoHubDescription({ entries: entries.length, locations: locationCount })} url="/gallery/aniimo" gameCategory="애니모" breadcrumbData={[{ name: '홈', url: '/' }, { name: '애니모 허브', url: '/gallery/aniimo' }]} />
   <PageHeader gameId="aniimo" title="애니모 허브" />
   <AniimoMobileNav />

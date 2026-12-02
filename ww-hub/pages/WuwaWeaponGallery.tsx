@@ -50,7 +50,7 @@ const WuwaWeaponGallery = () => {
   }, [search, selectedType, selectedRarity, WEAPON_DATA]);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white">
+    <div className="min-h-screen bg-surface-sunken text-white">
       <SEO title="무기 도감 | 명조 아카이브" description="명조: 워더링 웨이브의 무기 정보를 확인하세요." />
       <PageHeader gameId="ww" category={t("무기")} title={t("무기 도감")} />
       
@@ -64,7 +64,7 @@ const WuwaWeaponGallery = () => {
               <button 
                 key={t}
                 onClick={() => setSelectedType(t)}
-                className={`h-11 px-5 rounded-full text-[11px] font-black transition min-w-[44px] flex items-center justify-center ${selectedType === t ? 'bg-brand-primary text-white shadow-lg shadow-brand-primary/20' : 'bg-white/5 text-gray-500 hover:bg-white/10 hover:text-white'}`}
+                className={`h-11 px-5 rounded-full text-[11px] font-black transition min-w-[44px] flex items-center justify-center ${selectedType === t ? 'bg-brand-primary text-on-color shadow-lg shadow-brand-primary/20' : 'bg-white/5 text-gray-500 hover:bg-white/10 hover:text-white'}`}
               >
                 {t.toUpperCase()}
               </button>

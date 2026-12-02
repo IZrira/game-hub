@@ -204,7 +204,7 @@ const GalleryHSR: React.FC = () => {
       ];
 
   return (
-    <div className="min-h-[100dvh] bg-[#0a0a0a] flex flex-col font-sans">
+    <div className="min-h-[100dvh] bg-surface-sunken flex flex-col font-sans">
       <SEO 
         title={seoTitle} 
         description={seoDescription} 
@@ -389,7 +389,7 @@ const GalleryHSR: React.FC = () => {
               <div className="space-y-4 border-b border-white/5 pb-5">
                 <h2 className="text-2xl font-black">{t('유물 & 장신구 도감')}</h2>
                 <div className="flex flex-wrap gap-3 items-center">
-                  <button onClick={() => setRelicSubTab('유물')} className={`h-11 px-6 rounded-xl font-black ${relicSubTab === '유물' ? 'bg-brand-primary text-white' : 'bg-white/5 text-gray-400'}`}>{t('터널 유물')}</button>
+                  <button onClick={() => setRelicSubTab('유물')} className={`h-11 px-6 rounded-xl font-black ${relicSubTab === '유물' ? 'bg-brand-primary text-on-color' : 'bg-white/5 text-gray-400'}`}>{t('터널 유물')}</button>
                   <button onClick={() => setRelicSubTab('차원 장신구')} className={`h-11 px-6 rounded-xl font-black ${relicSubTab === '차원 장신구' ? 'bg-brand-accent text-black' : 'bg-white/5 text-gray-400'}`}>{t('차원 장신구')}</button>
                 </div>
               </div>

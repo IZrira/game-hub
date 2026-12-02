@@ -46,7 +46,7 @@ export const KiboGeneChip: React.FC<{ gene: AzurKiboGene; grade: GeneGrade; show
   const tone = geneTone(gene, grade);
   const label = gene.graded ? GENE_GRADES[grade] : '';
   return <div className="relative flex rounded-xl p-px" style={{ background: `linear-gradient(90deg,${tone.edge},${tone.edge2} 45%,rgba(255,255,255,0.08))` }}>
-    {showKindTag && <span className="absolute -top-2.5 left-3 z-10 rounded-full border bg-[#0a0a0a] px-2 text-[11px] font-black" style={{ borderColor: tone.edge, color: tone.edge }}>{gene.kind}</span>}
+    {showKindTag && <span className="absolute -top-2.5 left-3 z-10 rounded-full border bg-surface-sunken px-2 text-[11px] font-black" style={{ borderColor: tone.edge, color: tone.edge }}>{gene.kind}</span>}
     <div className="flex-1 rounded-xl px-3.5 pb-3 pt-2.5" style={{ background: tone.fill, color: tone.text }}>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
         <span aria-hidden="true" className="text-[11px] tracking-[2px]" style={tone.light
@@ -65,7 +65,7 @@ export const KiboGeneChip: React.FC<{ gene: AzurKiboGene; grade: GeneGrade; show
 
 /** 일반·우수·희귀 고르기. 고른 등급에 맞춰 칩 색과 수치가 바뀐다. */
 export const GeneGradeSwitch: React.FC<{ value: GeneGrade; onChange: (grade: GeneGrade) => void }> = ({ value, onChange }) => (
-  <div className="inline-flex gap-1 rounded-full border border-white/10 bg-[#121212] p-1" role="group" aria-label="인자 등급">
+  <div className="inline-flex gap-1 rounded-full border border-white/10 bg-brand-dark p-1" role="group" aria-label="인자 등급">
     {GENE_GRADES.map((label, index) => {
       const active = value === index;
       const tone = GRADE_TONES[index as GeneGrade];

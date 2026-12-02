@@ -57,7 +57,7 @@ export const RelicDetailModal = ({ relic, onClose }: { relic: any, onClose: () =
       <div className="absolute inset-0" onClick={onClose} />
       <div 
         onCopy={handlePlainCopy}
-        className="relative bg-[#121212] border border-white/10 rounded-3xl sm:rounded-3xl md:rounded-3xl p-5 sm:p-8 md:p-10 max-w-2xl w-full shadow-2xl animate-in zoom-in-95 max-h-[90vh] overflow-y-auto"
+        className="relative bg-brand-dark border border-white/10 rounded-3xl sm:rounded-3xl md:rounded-3xl p-5 sm:p-8 md:p-10 max-w-2xl w-full shadow-2xl animate-in zoom-in-95 max-h-[90vh] overflow-y-auto"
       >
         <button onClick={onClose} className="absolute top-5 right-5 sm:top-8 sm:right-8 text-gray-400 hover:text-white transition-colors z-20">
           <X size={24} className="sm:w-7 sm:h-7" />
@@ -191,10 +191,10 @@ export const ItemDetailModal = ({ item, onClose }: { item: any, onClose: () => v
 
   const getRarityColor = (r: number) => {
     switch (r) {
-      case 5: return 'text-yellow-500 fill-yellow-500';
-      case 4: return 'text-purple-500 fill-purple-500';
-      case 3: return 'text-blue-500 fill-blue-500';
-      case 2: return 'text-green-500 fill-green-500';
+      case 5: return 'text-yellow-500 light:text-yellow-700 fill-yellow-500';
+      case 4: return 'text-purple-500 light:text-purple-700 fill-purple-500';
+      case 3: return 'text-blue-500 light:text-blue-700 fill-blue-500';
+      case 2: return 'text-green-500 light:text-green-700 fill-green-500';
       default: return 'text-gray-400 fill-gray-400';
     }
   };
@@ -216,7 +216,7 @@ export const ItemDetailModal = ({ item, onClose }: { item: any, onClose: () => v
       <div className="absolute inset-0" onClick={onClose} />
       <div 
         onCopy={handlePlainCopy}
-        className="relative bg-[#121212] border border-white/10 rounded-3xl sm:rounded-3xl md:rounded-3xl p-5 sm:p-8 max-w-lg w-full shadow-2xl animate-in zoom-in-95"
+        className="relative bg-brand-dark border border-white/10 rounded-3xl sm:rounded-3xl md:rounded-3xl p-5 sm:p-8 max-w-lg w-full shadow-2xl animate-in zoom-in-95"
       >
         <button onClick={onClose} className="absolute top-5 right-5 sm:top-6 sm:right-6 text-gray-400 hover:text-white transition-colors z-20">
           <X size={20} className="sm:w-6 sm:h-6" />
@@ -318,7 +318,7 @@ export const OrnamentDetailModal = ({ ornament, onClose }: { ornament: any, onCl
       <div className="absolute inset-0" onClick={onClose} />
       <div 
         onCopy={handlePlainCopy}
-        className="relative bg-[#121212] border border-white/10 rounded-3xl sm:rounded-3xl md:rounded-3xl p-5 sm:p-8 md:p-10 max-w-2xl w-full shadow-2xl animate-in zoom-in-95 max-h-[90vh] overflow-y-auto"
+        className="relative bg-brand-dark border border-white/10 rounded-3xl sm:rounded-3xl md:rounded-3xl p-5 sm:p-8 md:p-10 max-w-2xl w-full shadow-2xl animate-in zoom-in-95 max-h-[90vh] overflow-y-auto"
       >
         <button onClick={onClose} className="absolute top-5 right-5 sm:top-8 sm:right-8 text-gray-400 hover:text-white transition-colors z-20">
           <X size={24} className="sm:w-7 sm:h-7" />

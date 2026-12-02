@@ -56,7 +56,7 @@ export default function GameSwitcher() {
         <ChevronDown size={14} aria-hidden="true" className={`transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
-        <ul id={listId} aria-label={t('게임 허브')} className="absolute left-0 top-full z-[60] mt-2 w-56 rounded-xl border border-white/10 bg-[#121212] p-1.5 shadow-lg shadow-black/40">
+        <ul id={listId} aria-label={t('게임 허브')} className="absolute left-0 top-full z-[60] mt-2 w-56 rounded-xl border border-white/10 bg-brand-dark p-1.5 shadow-lg shadow-black/40">
           {ARCHIVE_DATA.games.map(game => (
             <li key={game.id}>
               <Link

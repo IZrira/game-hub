@@ -12,6 +12,9 @@
 @source "../gf2-hub/**/*.{ts,tsx}";
 @source "../azur-hub/**/*.{ts,tsx}";
 
+/* 흰 배경 테마에서만 적용하는 변형: light:text-amber-700 */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
 @theme {
   /* Pretendard (OFL 1.1) is self-hosted under public/fonts/pretendard-1.3.9 (design-fix-1-6 T6). */
   --font-sans: "Pretendard Variable", Pretendard, ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
@@ -24,11 +27,176 @@
   --color-brand-dark: #121212;
   --color-brand-light: #F3F8FF;
   --color-brand-deep: #49108B;
+  /* 바탕 단계: 가라앉은 바탕(#0a0a0a) · 기본 바탕(brand-dark) · 올라온 판(#1a1a1a). 흰 배경에서 아래 값으로 바뀐다. */
+  --color-surface-sunken: #0a0a0a;
+  --color-surface-raised: #1a1a1a;
+  /* 색 배경(보라 버튼·속성 배지) 위 글씨. 두 테마 모두 흰색. */
+  --color-on-color: #ffffff;
+}
+
+/* 흰 배경 테마(2026-12-02). 색 클래스가 읽는 변수만 바꿔 화면 전체가 따라 바뀌게 한다.
+   white·black은 서로 바꾸고, 회색은 단계를 뒤집고, 어두운 바탕용 밝은 색 글씨(200~400)는 진한 단계로 바꾼다.
+   값은 Tailwind 기본 팔레트에서 그대로 가져왔다. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-white: #17171d;
+  --color-black: #ffffff;
+  --color-brand-dark: #f4f4f7;
+  --color-brand-light: #17171d;
+  --color-surface-sunken: #ebebf0;
+  --color-surface-raised: #ffffff;
+  /* 흰 바탕에서 보라 글씨 7.1:1, 분홍 강조 7:1. */
+  --color-brand-primary-text: #6d28d9;
+  --color-brand-accent: #86198f;
+  --color-gray-50: oklch(13% 0.028 261.692);
+  --color-gray-100: oklch(21% 0.034 264.665);
+  --color-gray-200: oklch(27.8% 0.033 256.848);
+  --color-gray-300: oklch(37.3% 0.034 259.733);
+  --color-gray-400: oklch(44.6% 0.03 256.802);
+  --color-gray-500: oklch(44.6% 0.03 256.802);
+  --color-gray-600: oklch(70.7% 0.022 261.325);
+  --color-gray-700: oklch(87.2% 0.01 258.338);
+  --color-gray-800: oklch(92.8% 0.006 264.531);
+  --color-gray-900: oklch(96.7% 0.003 264.542);
+  --color-gray-950: oklch(98.5% 0.002 247.839);
+  --color-slate-50: oklch(12.9% 0.042 264.695);
+  --color-slate-100: oklch(20.8% 0.042 265.755);
+  --color-slate-200: oklch(27.9% 0.041 260.031);
+  --color-slate-300: oklch(37.2% 0.044 257.287);
+  --color-slate-400: oklch(44.6% 0.043 257.281);
+  --color-slate-500: oklch(44.6% 0.043 257.281);
+  --color-slate-600: oklch(70.4% 0.04 256.788);
+  --color-slate-700: oklch(86.9% 0.022 252.894);
+  --color-slate-800: oklch(92.9% 0.013 255.508);
+  --color-slate-900: oklch(96.8% 0.007 247.896);
+  --color-slate-950: oklch(98.4% 0.003 247.858);
+  --color-zinc-50: oklch(14.1% 0.005 285.823);
+  --color-zinc-100: oklch(21% 0.006 285.885);
+  --color-zinc-200: oklch(27.4% 0.006 286.033);
+  --color-zinc-300: oklch(37% 0.013 285.805);
+  --color-zinc-400: oklch(44.2% 0.017 285.786);
+  --color-zinc-500: oklch(44.2% 0.017 285.786);
+  --color-zinc-600: oklch(70.5% 0.015 286.067);
+  --color-zinc-700: oklch(87.1% 0.006 286.286);
+  --color-zinc-800: oklch(92% 0.004 286.32);
+  --color-zinc-900: oklch(96.7% 0.001 286.375);
+  --color-zinc-950: oklch(98.5% 0 0);
+  --color-neutral-50: oklch(14.5% 0 0);
+  --color-neutral-100: oklch(20.5% 0 0);
+  --color-neutral-200: oklch(26.9% 0 0);
+  --color-neutral-300: oklch(37.1% 0 0);
+  --color-neutral-400: oklch(43.9% 0 0);
+  --color-neutral-500: oklch(43.9% 0 0);
+  --color-neutral-600: oklch(70.8% 0 0);
+  --color-neutral-700: oklch(87% 0 0);
+  --color-neutral-800: oklch(92.2% 0 0);
+  --color-neutral-900: oklch(97% 0 0);
+  --color-neutral-950: oklch(98.5% 0 0);
+  --color-stone-50: oklch(14.7% 0.004 49.25);
+  --color-stone-100: oklch(21.6% 0.006 56.043);
+  --color-stone-200: oklch(26.8% 0.007 34.298);
+  --color-stone-300: oklch(37.4% 0.01 67.558);
+  --color-stone-400: oklch(44.4% 0.011 73.639);
+  --color-stone-500: oklch(44.4% 0.011 73.639);
+  --color-stone-600: oklch(70.9% 0.01 56.259);
+  --color-stone-700: oklch(86.9% 0.005 56.366);
+  --color-stone-800: oklch(92.3% 0.003 48.717);
+  --color-stone-900: oklch(97% 0.001 106.424);
+  --color-stone-950: oklch(98.5% 0.001 106.423);
+  --color-red-50: oklch(25.8% 0.092 26.042);
+  --color-red-100: oklch(25.8% 0.092 26.042);
+  --color-red-200: oklch(39.6% 0.141 25.723);
+  --color-red-300: oklch(44.4% 0.177 26.899);
+  --color-red-400: oklch(44.4% 0.177 26.899);
+  --color-orange-50: oklch(26.6% 0.079 36.259);
+  --color-orange-100: oklch(26.6% 0.079 36.259);
+  --color-orange-200: oklch(40.8% 0.123 38.172);
+  --color-orange-300: oklch(47% 0.157 37.304);
+  --color-orange-400: oklch(47% 0.157 37.304);
+  --color-amber-50: oklch(27.9% 0.077 45.635);
+  --color-amber-100: oklch(27.9% 0.077 45.635);
+  --color-amber-200: oklch(41.4% 0.112 45.904);
+  --color-amber-300: oklch(47.3% 0.137 46.201);
+  --color-amber-400: oklch(47.3% 0.137 46.201);
+  --color-yellow-50: oklch(28.6% 0.066 53.813);
+  --color-yellow-100: oklch(28.6% 0.066 53.813);
+  --color-yellow-200: oklch(42.1% 0.095 57.708);
+  --color-yellow-300: oklch(47.6% 0.114 61.907);
+  --color-yellow-400: oklch(47.6% 0.114 61.907);
+  --color-lime-50: oklch(27.4% 0.072 132.109);
+  --color-lime-100: oklch(27.4% 0.072 132.109);
+  --color-lime-200: oklch(40.5% 0.101 131.063);
+  --color-lime-300: oklch(45.3% 0.124 130.933);
+  --color-lime-400: oklch(45.3% 0.124 130.933);
+  --color-green-50: oklch(26.6% 0.065 152.934);
+  --color-green-100: oklch(26.6% 0.065 152.934);
+  --color-green-200: oklch(39.3% 0.095 152.535);
+  --color-green-300: oklch(44.8% 0.119 151.328);
+  --color-green-400: oklch(44.8% 0.119 151.328);
+  --color-emerald-50: oklch(26.2% 0.051 172.552);
+  --color-emerald-100: oklch(26.2% 0.051 172.552);
+  --color-emerald-200: oklch(37.8% 0.077 168.94);
+  --color-emerald-300: oklch(43.2% 0.095 166.913);
+  --color-emerald-400: oklch(43.2% 0.095 166.913);
+  --color-teal-50: oklch(27.7% 0.046 192.524);
+  --color-teal-100: oklch(27.7% 0.046 192.524);
+  --color-teal-200: oklch(38.6% 0.063 188.416);
+  --color-teal-300: oklch(43.7% 0.078 188.216);
+  --color-teal-400: oklch(43.7% 0.078 188.216);
+  --color-cyan-50: oklch(30.2% 0.056 229.695);
+  --color-cyan-100: oklch(30.2% 0.056 229.695);
+  --color-cyan-200: oklch(39.8% 0.07 227.392);
+  --color-cyan-300: oklch(45% 0.085 224.283);
+  --color-cyan-400: oklch(45% 0.085 224.283);
+  --color-sky-50: oklch(29.3% 0.066 243.157);
+  --color-sky-100: oklch(29.3% 0.066 243.157);
+  --color-sky-200: oklch(39.1% 0.09 240.876);
+  --color-sky-300: oklch(44.3% 0.11 240.79);
+  --color-sky-400: oklch(44.3% 0.11 240.79);
+  --color-blue-50: oklch(28.2% 0.091 267.935);
+  --color-blue-100: oklch(28.2% 0.091 267.935);
+  --color-blue-200: oklch(37.9% 0.146 265.522);
+  --color-blue-300: oklch(42.4% 0.199 265.638);
+  --color-blue-400: oklch(42.4% 0.199 265.638);
+  --color-indigo-50: oklch(25.7% 0.09 281.288);
+  --color-indigo-100: oklch(25.7% 0.09 281.288);
+  --color-indigo-200: oklch(35.9% 0.144 278.697);
+  --color-indigo-300: oklch(39.8% 0.195 277.366);
+  --color-indigo-400: oklch(39.8% 0.195 277.366);
+  --color-violet-50: oklch(28.3% 0.141 291.089);
+  --color-violet-100: oklch(28.3% 0.141 291.089);
+  --color-violet-200: oklch(38% 0.189 293.745);
+  --color-violet-300: oklch(43.2% 0.232 292.759);
+  --color-violet-400: oklch(43.2% 0.232 292.759);
+  --color-purple-50: oklch(29.1% 0.149 302.717);
+  --color-purple-100: oklch(29.1% 0.149 302.717);
+  --color-purple-200: oklch(38.1% 0.176 304.987);
+  --color-purple-300: oklch(43.8% 0.218 303.724);
+  --color-purple-400: oklch(43.8% 0.218 303.724);
+  --color-fuchsia-50: oklch(29.3% 0.136 325.661);
+  --color-fuchsia-100: oklch(29.3% 0.136 325.661);
+  --color-fuchsia-200: oklch(40.1% 0.17 325.612);
+  --color-fuchsia-300: oklch(45.2% 0.211 324.591);
+  --color-fuchsia-400: oklch(45.2% 0.211 324.591);
+  --color-pink-50: oklch(28.4% 0.109 3.907);
+  --color-pink-100: oklch(28.4% 0.109 3.907);
+  --color-pink-200: oklch(40.8% 0.153 2.432);
+  --color-pink-300: oklch(45.9% 0.187 3.815);
+  --color-pink-400: oklch(45.9% 0.187 3.815);
+  --color-rose-50: oklch(27.1% 0.105 12.094);
+  --color-rose-100: oklch(27.1% 0.105 12.094);
+  --color-rose-200: oklch(41% 0.159 10.272);
+  --color-rose-300: oklch(45.5% 0.188 13.697);
+  --color-rose-400: oklch(45.5% 0.188 13.697);
+}
+
+:root {
+  color-scheme: dark;
 }
 
 @layer base {
   body {
-    @apply bg-brand-dark text-brand-light font-sans antialiased selection:bg-brand-primary selection:text-white;
+    @apply bg-brand-dark text-brand-light font-sans antialiased selection:bg-brand-primary selection:text-on-color;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -38,7 +206,7 @@
 
 @layer components {
   .btn-primary {
-    @apply px-6 py-2.5 bg-brand-primary text-white rounded-full font-black text-[11px] uppercase tracking-widest transition hover:scale-105 active:scale-95 shadow-lg shadow-brand-primary/20;
+    @apply px-6 py-2.5 bg-brand-primary text-on-color rounded-full font-black text-[11px] uppercase tracking-widest transition hover:scale-105 active:scale-95 shadow-lg shadow-brand-primary/20;
   }
 
   .btn-secondary {
@@ -59,12 +227,12 @@
   .range-slider::-webkit-slider-runnable-track {
     height: 4px;
     border-radius: 9999px;
-    background: rgb(255 255 255 / 0.12);
+    background: color-mix(in oklab, var(--color-white) 12%, transparent);
   }
   .range-slider::-moz-range-track {
     height: 4px;
     border-radius: 9999px;
-    background: rgb(255 255 255 / 0.12);
+    background: color-mix(in oklab, var(--color-white) 12%, transparent);
   }
   .range-slider::-webkit-slider-thumb {
     appearance: none;
@@ -152,10 +320,10 @@
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   background: 
-    linear-gradient(to right, rgba(18,18,18,0.95), rgba(18,18,18,0.95)),
-    linear-gradient(to right, rgba(18,18,18,0.95), rgba(18,18,18,0.95)) 100% 0,
-    radial-gradient(farthest-side at 0 50%, rgba(255,255,255,0.15), rgba(0,0,0,0)),
-    radial-gradient(farthest-side at 100% 50%, rgba(255,255,255,0.15), rgba(0,0,0,0)) 100% 0;
+    linear-gradient(to right, var(--color-brand-dark), var(--color-brand-dark)),
+    linear-gradient(to right, var(--color-brand-dark), var(--color-brand-dark)) 100% 0,
+    radial-gradient(farthest-side at 0 50%, color-mix(in oklab, var(--color-white) 15%, transparent), transparent),
+    radial-gradient(farthest-side at 100% 50%, color-mix(in oklab, var(--color-white) 15%, transparent), transparent) 100% 0;
   background-repeat: no-repeat;
   background-color: transparent;
   background-size: 24px 100%, 24px 100%, 14px 100%, 14px 100%;
@@ -182,4 +350,25 @@
   [contenteditable="true"] {
     font-size: max(16px, 1em);
   }
+}
+
+/* 흰 배경에서 글 본문(prose-invert)을 진한 글씨로 되돌린다. 값은 typography 기본(밝은 바탕) 계열. */
+:root[data-theme="light"] .prose-invert {
+  --tw-prose-body: #3f3f46;
+  --tw-prose-headings: #17171d;
+  --tw-prose-lead: #52525b;
+  --tw-prose-links: #5b21b6;
+  --tw-prose-bold: #17171d;
+  --tw-prose-counters: #52525b;
+  --tw-prose-bullets: #a1a1aa;
+  --tw-prose-hr: #e4e4e7;
+  --tw-prose-quotes: #17171d;
+  --tw-prose-quote-borders: #d4d4d8;
+  --tw-prose-captions: #52525b;
+  --tw-prose-kbd: #17171d;
+  --tw-prose-code: #17171d;
+  --tw-prose-pre-code: #e5e7eb;
+  --tw-prose-pre-bg: #1f2937;
+  --tw-prose-th-borders: #d4d4d8;
+  --tw-prose-td-borders: #e4e4e7;
 }

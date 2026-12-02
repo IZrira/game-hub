@@ -2,6 +2,7 @@ import React, { useEffect, useMemo } from 'react';
 import DetailStickyNav from '../DetailStickyNav';
 import { type DetailSlotId, numberSlots, resolveDetailAnchor } from './slots';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
+import { adaptiveTextColor } from '../../utils/colorContrast';
 
 /** 넓은 화면에서 스킬 옆 오른쪽 열로 보내는 칸. 좁은 폭에서도 깨지지 않는 칸만 둔다. 좁은 화면은 번호 순서대로 쌓는다. */
 const SIDE_SLOTS: ReadonlySet<DetailSlotId> = new Set(['gallery']);
@@ -39,7 +40,7 @@ const SlotBadge: React.FC<{ num: number; accent: string; size: 'sm' | 'md' }> = 
     className={`flex shrink-0 items-center justify-center rounded-full border font-bold tabular-nums ${
       size === 'md' ? 'h-7 w-7 text-xs' : 'h-6 w-6 text-[11px]'
     }`}
-    style={{ borderColor: accent, color: accent }}
+    style={{ borderColor: accent, color: adaptiveTextColor(accent) }}
     aria-hidden="true"
   >
     {num}

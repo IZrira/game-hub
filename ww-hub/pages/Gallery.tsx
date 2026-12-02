@@ -175,7 +175,7 @@ const GalleryWW: React.FC = () => {
       ];
 
   return (
-    <div className="min-h-[100dvh] bg-[#0a0a0a] flex flex-col font-sans">
+    <div className="min-h-[100dvh] bg-surface-sunken flex flex-col font-sans">
       <SEO 
         title={seoTitle} 
         description={seoDescription}

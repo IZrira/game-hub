@@ -70,7 +70,7 @@ export const Gf2TermProvider: React.FC<{ terms: Array<{ term: string; descriptio
       ref={panelRef}
       id={tooltipId}
       role="tooltip"
-      className="fixed z-[1000] rounded-2xl border border-white/15 bg-[#16120f]/95 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.75)] backdrop-blur-xl"
+      className="fixed z-[1000] rounded-2xl border border-white/15 bg-[light-dark(#efe8e2,#16120f)]/95 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.75)] backdrop-blur-xl"
       style={{ ...position, width }}
       onMouseLeave={() => hide()}
     >

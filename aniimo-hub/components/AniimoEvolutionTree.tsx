@@ -117,7 +117,7 @@ export const AniimoEvolutionTree: React.FC<AniimoEvolutionTreeProps> = ({
                         key={`${node.id || node.number}-${node.formKey}-${node.imageUrl}`}
                         className={`relative group flex flex-col w-56 rounded-2xl border transition duration-300 p-4 ${
                           isCurrentChar
-                            ? 'border-violet-400 bg-gradient-to-b from-violet-500/15 via-[#161325] to-[#111118] shadow-[0_0_28px_rgba(167,139,250,0.25)] ring-1 ring-violet-400/40'
+                            ? 'border-violet-400 bg-gradient-to-b from-violet-500/15 via-[light-dark(#e7e3f3,#161325)] to-brand-dark shadow-[0_0_28px_rgba(167,139,250,0.25)] ring-1 ring-violet-400/40'
                             : 'border-white/10 bg-white/[0.03] hover:border-violet-400/40 hover:bg-white/[0.06]'
                         }`}
                       >

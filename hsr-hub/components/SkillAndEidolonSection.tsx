@@ -225,7 +225,7 @@ export default function SkillAndEidolonSection({
                      }}
                    />
                  </div>}
-                 <div className="bg-[#0c0c0c]/80 rounded-3xl p-8 md:p-10 relative z-10 overflow-hidden">
+                 <div className="bg-surface-sunken/80 rounded-3xl p-8 md:p-10 relative z-10 overflow-hidden">
                    <div className="flex flex-col md:flex-row items-start gap-8">
                       <div className="relative shrink-0">
                         <div className="w-24 h-24 rounded-3xl border border-white/10 flex items-center justify-center p-5 relative z-10 group-hover:border-white/30 transition duration-500 group-hover:scale-110">
@@ -326,7 +326,7 @@ export default function SkillAndEidolonSection({
                    <div className="absolute top-0 right-0 w-64 h-64 -mr-16 -mt-16 opacity-[0.03] grayscale brightness-200 pointer-events-none group-hover:opacity-[0.05] transition-opacity duration-700">
                      <img src={`${CDN_BASE}${filename}`} className="w-full h-full object-contain rotate-12" alt="" loading="lazy" decoding="async" />
                    </div>
-                   <div className="bg-[#0c0c0c]/80 rounded-3xl p-8 md:p-10 relative z-10 overflow-hidden">
+                   <div className="bg-surface-sunken/80 rounded-3xl p-8 md:p-10 relative z-10 overflow-hidden">
                      <div className="flex flex-col md:flex-row items-start gap-8">
                         <div className="relative shrink-0">
                           <div className="w-24 h-24 rounded-3xl border border-white/10 flex items-center justify-center p-5 relative z-10 group-hover:border-white/30 transition duration-500 group-hover:scale-110">
@@ -382,7 +382,7 @@ export default function SkillAndEidolonSection({
           label={t('추가 능력', { keySeparator: false, nsSeparator: false })}
           items={(char.additionalAbilities || char.bonusAbilities || []).map((ability, idx) => ({ key: String(idx), label: t(ability.name, { keySeparator: false, nsSeparator: false }), content: (
             <div className="group glass-card rounded-3xl border border-white/5 p-1 bg-gradient-to-br from-white/[0.05] to-transparent relative overflow-hidden transition duration-500 hover:border-white/20">
-               <div className="bg-[#0c0c0c]/80 rounded-3xl p-8 md:p-10 relative z-10">
+               <div className="bg-surface-sunken/80 rounded-3xl p-8 md:p-10 relative z-10">
                  <div className="flex flex-col md:flex-row items-start gap-8">
                     <div className="relative shrink-0">
                       <div className="w-24 h-24 rounded-3xl border border-white/10 flex items-center justify-center p-5 relative z-10 group-hover:border-white/30 transition duration-500 group-hover:scale-110">
@@ -590,7 +590,7 @@ const StatBox: React.FC<{ icon: React.ReactNode; label: string; value: string; c
       <div className="flex items-center justify-end gap-1.5">
         {parts.map((part, i) => {
           if (/^\d+(?:\.\d+)?%?$/.test(part)) {
-            return <span key={i} className="text-lg md:text-xl font-black text-[#FFD600] tabular-nums">{part}</span>;
+            return <span key={i} className="text-lg md:text-xl font-black text-[light-dark(#8a6100,#FFD600)] tabular-nums">{part}</span>;
           }
           return part ? <span key={i} className="text-[11px] font-black text-gray-400 uppercase tracking-tighter">{part}</span> : null;
         })}

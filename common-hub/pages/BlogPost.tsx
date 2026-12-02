@@ -19,7 +19,7 @@ const BlogPost: React.FC = () => {
 
   if (!post) {
     return (
-      <div className="min-h-[100dvh] bg-[#0a0a0a] text-white flex flex-col items-center justify-center p-8">
+      <div className="min-h-[100dvh] bg-surface-sunken text-white flex flex-col items-center justify-center p-8">
         <SEO title="검수 중인 공략" description="현재 검수 중이거나 공개가 종료된 공략입니다." noindex={true} />
         <h2 className="text-2xl font-black mb-4 tracking-tight">Post Not Found</h2>
         <button onClick={() => navigate(`/blog${gameQuery}`)} className="text-brand-primary-text hover:text-brand-accent transition-colors font-bold flex items-center gap-2">
@@ -30,7 +30,7 @@ const BlogPost: React.FC = () => {
   }
 
   return (
-    <div className="min-h-[100dvh] bg-[#0a0a0a] text-white pb-32 font-sans overflow-x-hidden selection:bg-brand-primary/30">
+    <div className="min-h-[100dvh] bg-surface-sunken text-white pb-32 font-sans overflow-x-hidden selection:bg-brand-primary/30">
       <SEO 
         title={post.title} 
         description={post.excerpt} 
@@ -47,7 +47,7 @@ const BlogPost: React.FC = () => {
             <div className="absolute inset-0 z-0">
               <img src={post.imageUrl} alt={post.title} className="w-full h-full object-cover" />
             </div>
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent z-10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-surface-sunken via-surface-sunken/80 to-transparent z-10" />
           </>
         )}
         <div className="relative z-20 max-w-[800px] mx-auto w-full px-6 md:px-8 pb-12">

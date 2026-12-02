@@ -11,7 +11,7 @@ const BlogList: React.FC = () => {
   const gameQuery = game ? `?game=${game}` : '';
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white pb-24 font-sans">
+    <div className="min-h-screen bg-surface-sunken text-white pb-24 font-sans">
       <SEO 
         title="공략 검수 중"
         description="Rira Game Hub의 공략 콘텐츠를 공식 자료와 대조해 다시 검수하고 있습니다."

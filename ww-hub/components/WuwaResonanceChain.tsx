@@ -3,7 +3,7 @@ import SkillTabs from '../../common-hub/components/SkillTabs';
 import DetailSubHeading from '../../common-hub/components/characterDetail/DetailSubHeading';
 import { useTranslation } from 'react-i18next';
 import { CDN_URL, safeEncodeURIComponent } from '../../common-hub/utils/assetManager';
-import { readableTextColor } from '../../common-hub/utils/colorContrast';
+import { adaptiveTextColor } from '../../common-hub/utils/colorContrast';
 
 interface WuwaResonanceChainProps {
   char: any;
@@ -50,7 +50,7 @@ const WuwaResonanceChain: React.FC<WuwaResonanceChainProps> = ({ char, theme, re
                   </div>
                 </div>
                 <div className="flex flex-col gap-1">
-                  <h3 className="text-xl font-black text-white tracking-tight group-hover:text-brand-accent transition-colors italic" style={{ color: readableTextColor(theme.primary) }}>
+                  <h3 className="text-xl font-black text-white tracking-tight group-hover:text-brand-accent transition-colors italic" style={{ color: adaptiveTextColor(theme.primary) }}>
                     {cleanName}
                   </h3>
                   <div className="flex items-center gap-2">

@@ -60,7 +60,7 @@ const Detail: React.FC = () => {
   if (!post) return <div className="p-20 text-center">{t('Post not found.')}</div>;
 
   return (
-    <div className="min-h-screen pb-20 bg-[#0a0a0a] overflow-visible">
+    <div className="min-h-screen pb-20 bg-surface-sunken overflow-visible">
       {/* Page Header */}
       <PageHeader gameId={gameId} category={post.category} title={post.title} />
 
@@ -82,7 +82,7 @@ const Detail: React.FC = () => {
           </h1>
           <div className="flex items-center gap-4 text-sm text-gray-400">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center text-white font-black shadow-lg shadow-brand-primary/20">
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center text-on-color font-black shadow-lg shadow-brand-primary/20">
                 {post.author[0]}
               </div>
               <div className="flex flex-col">
@@ -115,7 +115,7 @@ const Detail: React.FC = () => {
                 onClick={() => handleCopy('SUNDAYGIFT2024')} 
                 className="flex items-center gap-2 text-brand-accent hover:text-white transition-colors"
               >
-                {copied ? <Check size={18} className="text-green-500" /> : <Copy size={18} />}
+                {copied ? <Check size={18} className="text-green-500 light:text-green-700" /> : <Copy size={18} />}
                 <span className="text-xs font-black ">{copied ? t('복사됨!') : t('코드 복사')}</span>
               </button>
             </div>

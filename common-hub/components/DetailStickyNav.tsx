@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { adaptiveTextColor } from '../utils/colorContrast';
 
 export interface StickyNavTab {
   id: string;
@@ -124,7 +125,7 @@ export const DetailStickyNav: React.FC<DetailStickyNavProps> = ({
         ref={navRef}
         data-detail-nav
         style={{ top: 'calc(4rem + var(--rira-page-header-height, 0px))' }}
-        className={`sticky z-30 -mx-4 sm:-mx-6 md:-mx-8 px-4 sm:px-6 md:px-8 py-2 backdrop-blur-xl bg-[#0a0a0a]/90 border-b border-white/10 ${className}`}
+        className={`sticky z-30 -mx-4 sm:-mx-6 md:-mx-8 px-4 sm:px-6 md:px-8 py-2 backdrop-blur-xl bg-surface-sunken/90 border-b border-white/10 ${className}`}
       >
         <div
           className="max-w-[1600px] mx-auto flex gap-2 overflow-x-auto scrollbar-none lg:grid lg:overflow-visible"
@@ -139,11 +140,11 @@ export const DetailStickyNav: React.FC<DetailStickyNavProps> = ({
                 onClick={() => scrollToSection(tab.id)}
                 aria-current={isActive ? 'location' : undefined}
                 className={`shrink-0 rounded-xl border px-3 py-2 text-sm text-left transition select-none ${
-                  isActive ? 'text-white' : 'border-white/10 bg-[#121212] text-gray-200 hover:border-white/30'
+                  isActive ? 'text-white' : 'border-white/10 bg-brand-dark text-gray-200 hover:border-white/30'
                 }`}
-                style={isActive ? { borderColor: activeColor, backgroundColor: `color-mix(in srgb, ${activeColor} 18%, #121212)` } : undefined}
+                style={isActive ? { borderColor: activeColor, backgroundColor: `color-mix(in srgb, ${activeColor} 18%, var(--color-brand-dark))` } : undefined}
               >
-                {tab.num != null && <><span className="text-xs font-bold tabular-nums" style={{ color: activeColor }}>{tab.num}</span>{' '}</>}
+                {tab.num != null && <><span className="text-xs font-bold tabular-nums" style={{ color: adaptiveTextColor(activeColor) }}>{tab.num}</span>{' '}</>}
                 <span>{tab.label}</span>
               </button>
             );

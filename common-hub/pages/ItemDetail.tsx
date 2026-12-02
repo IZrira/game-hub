@@ -6,10 +6,10 @@ import { getItemMeta, getAutoRarity, getItemUrl, REVERSE_ITEM_MAP, getCleanItemN
 
 const getRarityTheme = (r: number) => {
   switch (r) {
-    case 5: return { color: 'text-yellow-500', glow: 'bg-yellow-500/20', border: 'border-yellow-500/40', accent: 'shadow-[0_0_60px_rgba(234,179,8,0.2)]' };
-    case 4: return { color: 'text-purple-500', glow: 'bg-purple-500/20', border: 'border-purple-500/40', accent: 'shadow-[0_0_60px_rgba(168,85,247,0.2)]' };
-    case 3: return { color: 'text-blue-500', glow: 'bg-blue-500/20', border: 'border-blue-500/40', accent: 'shadow-[0_0_60px_rgba(59,130,246,0.2)]' };
-    case 2: return { color: 'text-green-500', glow: 'bg-green-500/20', border: 'border-green-500/40', accent: 'shadow-[0_0_60px_rgba(34,197,94,0.2)]' };
+    case 5: return { color: 'text-yellow-500 light:text-yellow-700', glow: 'bg-yellow-500/20', border: 'border-yellow-500/40', accent: 'shadow-[0_0_60px_rgba(234,179,8,0.2)]' };
+    case 4: return { color: 'text-purple-500 light:text-purple-700', glow: 'bg-purple-500/20', border: 'border-purple-500/40', accent: 'shadow-[0_0_60px_rgba(168,85,247,0.2)]' };
+    case 3: return { color: 'text-blue-500 light:text-blue-700', glow: 'bg-blue-500/20', border: 'border-blue-500/40', accent: 'shadow-[0_0_60px_rgba(59,130,246,0.2)]' };
+    case 2: return { color: 'text-green-500 light:text-green-700', glow: 'bg-green-500/20', border: 'border-green-500/40', accent: 'shadow-[0_0_60px_rgba(34,197,94,0.2)]' };
     default: return { color: 'text-gray-400', glow: 'bg-gray-500/20', border: 'border-gray-500/40', accent: '' };
   }
 };
@@ -60,7 +60,7 @@ export default function ItemDetail() {
   const theme = getRarityTheme(rarity);
 
   return (
-    <div className="min-h-screen bg-[#050505] pt-24 pb-32">
+    <div className="min-h-screen bg-surface-sunken pt-24 pb-32">
       <div className="max-w-6xl mx-auto px-4 md:px-8">
         {/* Top Navigation */}
         <button 
@@ -73,9 +73,9 @@ export default function ItemDetail() {
           <span className="text-xs font-bold uppercase ">{t("BACK TO GALLERY")}</span>
         </button>
 
-        <div className={`relative bg-[#0a0a0a] rounded-3xl border ${theme.border} ${theme.accent} overflow-hidden flex flex-col lg:flex-row`}>
+        <div className={`relative bg-surface-sunken rounded-3xl border ${theme.border} ${theme.accent} overflow-hidden flex flex-col lg:flex-row`}>
           {/* Left Section: Visuals */}
-          <div className={`w-full lg:w-5/12 relative bg-gradient-to-br from-black via-[#0a0a0a] to-[#111] p-12 lg:p-20 flex items-center justify-center min-h-[400px] lg:min-h-[600px]`}>
+          <div className={`w-full lg:w-5/12 relative bg-gradient-to-br from-black via-surface-sunken to-brand-dark p-12 lg:p-20 flex items-center justify-center min-h-[400px] lg:min-h-[600px]`}>
             <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_white_1px,_transparent_1px)] bg-[size:20px_20px]" />
             <div className={`absolute inset-0 ${theme.glow} blur-[100px] opacity-40`} />
             

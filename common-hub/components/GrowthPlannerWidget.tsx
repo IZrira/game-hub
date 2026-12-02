@@ -140,7 +140,7 @@ export const GrowthPlannerWidget: React.FC<GrowthPlannerWidgetProps> = ({ game, 
   };
 
   return (
-    <div className="w-full bg-[#121216]/80 backdrop-blur-2xl border border-white/10 rounded-3xl p-5 md:p-6 relative overflow-hidden my-8">
+    <div className="w-full bg-brand-dark/80 backdrop-blur-2xl border border-white/10 rounded-3xl p-5 md:p-6 relative overflow-hidden my-8">
       {/* Background Accent */}
       <div className="absolute top-0 right-0 w-72 h-72 bg-brand-primary/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -165,7 +165,7 @@ export const GrowthPlannerWidget: React.FC<GrowthPlannerWidgetProps> = ({ game, 
 
         <button
           onClick={() => setIsAdding(!isAdding)}
-          className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-primary hover:bg-brand-primary/80 text-white text-xs font-black uppercase transition active:scale-95 shadow-lg shadow-brand-primary/20"
+          className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-primary hover:bg-brand-primary/80 text-on-color text-xs font-black uppercase transition active:scale-95 shadow-lg shadow-brand-primary/20"
         >
           <Plus size={16} />
           <span>{isAdding ? t('접기') : t('목표 캐릭터 추가')}</span>
@@ -182,7 +182,7 @@ export const GrowthPlannerWidget: React.FC<GrowthPlannerWidgetProps> = ({ game, 
             <select
               value={selectedCharId}
               onChange={(e) => setSelectedCharId(e.target.value)}
-              className="bg-[#18181c] text-white border border-white/20 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brand-primary min-w-[200px]"
+              className="bg-surface-raised text-white border border-white/20 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brand-primary min-w-[200px]"
             >
               <option value="">-- 캐릭터 선택 --</option>
               {availableCharacters
@@ -235,7 +235,7 @@ export const GrowthPlannerWidget: React.FC<GrowthPlannerWidgetProps> = ({ game, 
                   {/* Top Bar: Avatar, Name, Progress, Delete */}
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-xl bg-[#1a1a20] border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-xl bg-surface-raised border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
                         <img 
                           src={getAvatarUrl(char)} 
                           alt={char.name}

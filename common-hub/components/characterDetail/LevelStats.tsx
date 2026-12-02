@@ -1,6 +1,6 @@
 import React from 'react';
 import StatRow from '../StatRow';
-import { readableTextColor, textOn } from '../../utils/colorContrast';
+import { adaptiveTextColor, textOn } from '../../utils/colorContrast';
 
 export interface LevelStatsProps {
   accent: string;
@@ -17,7 +17,7 @@ export interface LevelStatsProps {
 const LevelStats: React.FC<LevelStatsProps> = ({ accent, levels, index, onIndexChange, rows, extra = [] }) => {
   const level = levels[Math.min(index, levels.length - 1)];
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#121212] p-5">
+    <div className="rounded-2xl border border-white/10 bg-brand-dark p-5">
       {levels.length > 0 && <div data-level-header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-white/5 pb-4">
         <span className="rounded-md px-2 py-0.5 text-sm font-black tabular-nums" style={{ backgroundColor: accent, color: textOn(accent) }}>Lv.{level}</span>
         {levels.length > 1 ? (
@@ -31,7 +31,7 @@ const LevelStats: React.FC<LevelStatsProps> = ({ accent, levels, index, onIndexC
               onChange={(event) => onIndexChange(parseInt(event.target.value, 10))}
               aria-label="레벨"
               className="range-slider w-full"
-              style={{ color: readableTextColor(accent) }}
+              style={{ color: adaptiveTextColor(accent) }}
             />
             <span className="text-xs font-bold tabular-nums text-gray-400">{levels[levels.length - 1]}</span>
           </div>

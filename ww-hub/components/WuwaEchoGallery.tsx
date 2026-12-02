@@ -33,7 +33,7 @@ const WuwaEchoGallery: React.FC = () => {
 
   return (
     <div className="space-y-8 sm:space-y-12 animate-in fade-in duration-500">
-      <div className="bg-[#121212] rounded-3xl sm:rounded-3xl border border-white/5 p-4 sm:p-6 lg:p-10 space-y-6 sm:space-y-8">
+      <div className="bg-brand-dark rounded-3xl sm:rounded-3xl border border-white/5 p-4 sm:p-6 lg:p-10 space-y-6 sm:space-y-8">
         {/* 상단 헤더 */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-8 border-b border-white/5 pb-8">
           <div className="space-y-2 w-full">
@@ -147,7 +147,7 @@ const EchoPremiumCard = ({ echo, to }: { echo: WuwaEcho, to: string }) => {
   return (
     <Link
       to={to}
-      className={`group relative aspect-[1/1.2] rounded-xl overflow-hidden border ${styles.border} bg-[#121212] transition duration-300 hover:bg-[#1a1a1a] hover:border-white/20 active:scale-95 flex flex-col`}
+      className={`group relative aspect-[1/1.2] rounded-xl overflow-hidden border ${styles.border} bg-brand-dark transition duration-300 hover:bg-surface-raised hover:border-white/20 active:scale-95 flex flex-col`}
     >
       {/* Subtle Rarity Glow (Top) */}
       <div className={`absolute top-0 left-0 w-full h-1 ${styles.accent} opacity-40 group-hover:opacity-100 transition-opacity z-20`} />
@@ -179,7 +179,7 @@ const EchoPremiumCard = ({ echo, to }: { echo: WuwaEcho, to: string }) => {
       </div>
 
       {/* Info Section */}
-      <div className="relative z-20 p-2 bg-[#0d0d0d] border-t border-white/5">
+      <div className="relative z-20 p-2 bg-surface-sunken border-t border-white/5">
         <p className="text-gray-200 font-bold text-xs leading-tight truncate tracking-tight text-center group-hover:text-white transition-colors">
           {echo.name}
         </p>

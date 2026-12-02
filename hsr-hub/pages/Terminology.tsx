@@ -35,7 +35,7 @@ const Terminology: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white font-sans">
+    <div className="min-h-screen bg-surface-sunken text-white font-sans">
       {gameId === 'hsr' && <SEO title={PAGE_TITLES.hsrTerminology} description={PAGE_DESCRIPTIONS.hsrTerminology} url="/gallery/hsr/terminology" />}
       {/* Page Header */}
       <PageHeader gameId={gameId} title="용어 사전 아카이브" />
@@ -68,7 +68,7 @@ const Terminology: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredTerms.map((item, idx) => (
-            <div key={idx} className="group flex flex-col p-8 rounded-3xl bg-[#121212] border border-white/5 hover:border-brand-primary/30 hover:bg-white/[0.02] transition duration-300 relative overflow-hidden">
+            <div key={idx} className="group flex flex-col p-8 rounded-3xl bg-brand-dark border border-white/5 hover:border-brand-primary/30 hover:bg-white/[0.02] transition duration-300 relative overflow-hidden">
               <div className="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity">
                 <Hash size={64} className="text-white" />
               </div>

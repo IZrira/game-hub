@@ -152,7 +152,7 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
     { label: game.id === 'ww' ? '무기' : '광추', icon: <Zap size={20} />, action: () => setActiveMenu(game.id === 'ww' ? '무기' : '광추'), color: 'text-yellow-400' },
     { label: game.id === 'ww' ? '에코' : '유물 & 장신구', icon: <Shield size={20} />, action: () => setActiveMenu(game.id === 'ww' ? '에코' : '유물 & 장신구'), color: 'text-blue-400' },
     { label: '공략 모음', icon: <BookOpen size={20} />, action: () => setActiveMenu('공략'), color: 'text-green-400' },
-    { label: '티어표', icon: <Trophy size={20} />, action: () => navigate(`/gallery/${game.id}/tierlist`), color: 'text-orange-500' },
+    { label: '티어표', icon: <Trophy size={20} />, action: () => navigate(`/gallery/${game.id}/tierlist`), color: 'text-orange-500 light:text-orange-700' },
     { label: '추천 파티 조합', icon: <Users size={20} />, action: () => navigate(`/gallery/${game.id}/parties`), color: 'text-pink-400' },
   ];
 
@@ -160,7 +160,7 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
   const notices: any[] = [];
 
   return (
-    <div className={`relative min-h-[800px] rounded-3xl overflow-hidden bg-[#0a0a0a] transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
+    <div className={`relative min-h-[800px] rounded-3xl overflow-hidden bg-surface-sunken transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
       {/* Subtle Background */}
       <div className="absolute inset-0 z-0">
         <img 
@@ -168,7 +168,7 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
           alt={game.title}
           className="w-full h-[400px] object-cover opacity-20 mask-image-b-0"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/80 via-[#0a0a0a] to-[#0a0a0a]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-surface-sunken/80 via-surface-sunken to-surface-sunken" />
       </div>
 
       <div className="relative z-10 p-8 space-y-8">
@@ -195,9 +195,9 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
               <button 
                 key={idx}
                 onClick={item.action}
-                className="flex flex-col items-center justify-center gap-3 p-4 rounded-2xl bg-[#151515] border border-white/5 hover:bg-[#202020] hover:border-white/10 hover:-translate-y-1 transition group"
+                className="flex flex-col items-center justify-center gap-3 p-4 rounded-2xl bg-surface-raised border border-white/5 hover:bg-surface-raised hover:border-white/10 hover:-translate-y-1 transition group"
               >
-                <div className={`p-3 rounded-xl bg-[#0a0a0a] border border-white/5 group-hover:border-white/10 transition-colors ${item.color}`}>
+                <div className={`p-3 rounded-xl bg-surface-sunken border border-white/5 group-hover:border-white/10 transition-colors ${item.color}`}>
                   {item.icon}
                 </div>
                 <span className="text-xs font-bold text-gray-300 group-hover:text-white">{t(item.label)}</span>
@@ -213,7 +213,7 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
           {/* Main Content Column */}
           <div className="lg:col-span-2 space-y-8">
             {/* New Characters Section */}
-            <div className="bg-[#121212] rounded-3xl border border-white/5 p-6">
+            <div className="bg-brand-dark rounded-3xl border border-white/5 p-6">
               <div className="flex justify-between items-center mb-6">
                 <h2 className="text-lg font-black text-white flex items-center gap-2">
                   <Sparkles size={18} className="text-brand-accent" /> {t('최신 캐릭터')}
@@ -228,7 +228,7 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
                   <Link 
                     key={char.id} 
                     to={`/gallery/${game.id}/character/${char.id}`}
-                    className="group relative isolate aspect-[3/4] rounded-xl overflow-hidden bg-[#0a0a0a] border border-white/5 hover:border-brand-primary/50 transition"
+                    className="group relative isolate aspect-[3/4] rounded-xl overflow-hidden bg-surface-sunken border border-white/5 hover:border-brand-primary/50 transition"
                   >
                     <img 
                       src={game.id === 'hsr' 
@@ -251,12 +251,12 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
                           <p className="text-white font-bold text-sm leading-none mb-1">{t(char.name)}</p>
                           <p className="text-xs text-gray-400 uppercase">{t(char.attribute)}</p>
                         </div>
-                        {char.rarity === 5 && <Star size={10} className="text-yellow-500 fill-yellow-500 mb-0.5" />}
+                        {char.rarity === 5 && <Star size={10} className="text-yellow-500 light:text-yellow-700 fill-yellow-500 mb-0.5" />}
                       </div>
                     </div>
                   </Link>
                 ))}
-                <button onClick={() => setActiveMenu('캐릭터')} className="aspect-[3/4] rounded-xl bg-[#1a1a1a] border border-dashed border-white/10 flex flex-col items-center justify-center gap-2 text-gray-400 hover:text-white hover:bg-[#202020] hover:border-white/20 transition">
+                <button onClick={() => setActiveMenu('캐릭터')} className="aspect-[3/4] rounded-xl bg-surface-raised border border-dashed border-white/10 flex flex-col items-center justify-center gap-2 text-gray-400 hover:text-white hover:bg-surface-raised hover:border-white/20 transition">
                   <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center">
                     <ChevronRight size={16} />
                   </div>
@@ -266,7 +266,7 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
             </div>
 
             {/* Latest Updates Section */}
-            <div className="bg-[#121212] rounded-3xl border border-white/5 p-6">
+            <div className="bg-brand-dark rounded-3xl border border-white/5 p-6">
               <div className="flex justify-between items-center mb-6">
                 <h2 className="text-lg font-black text-white flex items-center gap-2">
                   <Sparkles size={18} className="text-brand-primary-text" /> {t('최신 업데이트 목록')}
@@ -281,7 +281,7 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
                   <Link 
                     key={`${item.id}-${idx}`}
                     to={item.link}
-                    className="group relative isolate aspect-[3/4] rounded-xl overflow-hidden bg-[#0a0a0a] border border-white/5 hover:border-brand-primary/50 transition"
+                    className="group relative isolate aspect-[3/4] rounded-xl overflow-hidden bg-surface-sunken border border-white/5 hover:border-brand-primary/50 transition"
                   >
                     <img 
                       src={item.image} 
@@ -301,11 +301,11 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
                           <p className="text-white font-bold text-sm leading-none mb-1 truncate">{t(item.name)}</p>
                           <p className={`text-[11px] font-black uppercase ${
                             item.type === '캐릭터' || item.type === 'Character' ? 'text-brand-accent' :
-                            item.type === '광추' || item.type === 'Light Cone' ? 'text-yellow-500' :
-                            'text-blue-500'
+                            item.type === '광추' || item.type === 'Light Cone' ? 'text-yellow-500 light:text-yellow-700' :
+                            'text-blue-500 light:text-blue-700'
                           }`}>{t(item.type)}</p>
                         </div>
-                        {item.rarity === 5 && <Star size={10} className="text-yellow-500 fill-yellow-500 mb-0.5 flex-shrink-0" />}
+                        {item.rarity === 5 && <Star size={10} className="text-yellow-500 light:text-yellow-700 fill-yellow-500 mb-0.5 flex-shrink-0" />}
                       </div>
                     </div>
                   </Link>
@@ -317,7 +317,7 @@ const GameDashboard: React.FC<GameDashboardProps> = ({ game, setActiveMenu }) =>
           {/* Sidebar Column */}
           <div className="space-y-6">
             {/* Notice / Updates */}
-            <div className="bg-[#121212] rounded-3xl border border-white/5 p-6 shadow-xl">
+            <div className="bg-brand-dark rounded-3xl border border-white/5 p-6 shadow-xl">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-sm font-black text-brand-accent uppercase flex items-center gap-2">
                   <Bell size={16} /> {t('Notice')}

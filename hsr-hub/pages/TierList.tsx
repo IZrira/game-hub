@@ -16,6 +16,7 @@ import { getHsrCharacterPath } from '../utils/characterRoute';
 import PageHeader from '../../common-hub/components/PageHeader';
 import { supabase } from '../../common-hub/lib/supabase';
 import { TIER_COLORS, getTierColor } from '../../common-hub/utils/tierColors';
+import { adaptiveTextColor } from '../../common-hub/utils/colorContrast';
 
 const ROLE_ICONS: Record<string, React.ReactNode> = {
   '메인 딜러': <Sword size={14} />,
@@ -61,7 +62,7 @@ const CharacterSkeleton = () => (
 );
 
 const TierSkeleton = () => (
-  <div className="bg-[#121212] rounded-3xl border border-white/5 overflow-hidden shadow-xl flex flex-col md:flex-row">
+  <div className="bg-brand-dark rounded-3xl border border-white/5 overflow-hidden shadow-xl flex flex-col md:flex-row">
     <div className="w-full md:w-32 flex flex-col items-center justify-center p-6 bg-white/5 shrink-0 border-b md:border-b-0 md:border-r border-white/5">
       <div className="w-12 h-10 bg-white/10 rounded-lg animate-pulse" />
     </div>
@@ -83,10 +84,10 @@ const CharacterCard = memo(({ char, gameId, getIconUrl }: { char: TierCharacter,
     // Detail URLs use the English id; a Korean name in the path is a 404.
     <CardShell
       {...(href ? { to: href } : {})}
-      className="group relative aspect-[3/4] rounded-xl overflow-hidden bg-[#0d0d0d] border border-white/5 hover:border-brand-primary/50 transition shadow-lg"
+      className="group relative aspect-[3/4] rounded-xl overflow-hidden bg-surface-sunken border border-white/5 hover:border-brand-primary/50 transition shadow-lg"
     >
       {!isLoaded && (
-        <div className="absolute inset-0 flex items-center justify-center bg-[#1a1a1a]">
+        <div className="absolute inset-0 flex items-center justify-center bg-surface-raised">
           <Loader2 className="text-gray-400 animate-spin" size={16} />
         </div>
       )}
@@ -372,7 +373,7 @@ const TierList: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white font-sans pb-24">
+    <div className="min-h-screen bg-surface-sunken text-white font-sans pb-24">
       <SEO 
         title={PAGE_TITLES.hsrTierlist}
         description={PAGE_DESCRIPTIONS.hsrTierlist}
@@ -384,7 +385,7 @@ const TierList: React.FC = () => {
         <GallerySidebar />
 
         <div className="space-y-12">
-          <div className="bg-[#121212] rounded-3xl sm:rounded-3xl md:rounded-3xl border border-white/5 p-5 sm:p-8 md:p-12 relative overflow-hidden">
+          <div className="bg-brand-dark rounded-3xl sm:rounded-3xl md:rounded-3xl border border-white/5 p-5 sm:p-8 md:p-12 relative overflow-hidden">
             <div className="absolute top-0 right-0 p-12 opacity-5 pointer-events-none">
               <Trophy size={200} />
             </div>
@@ -421,7 +422,7 @@ const TierList: React.FC = () => {
                       key={cat.id}
                       onClick={() => { setActiveCategory(cat.id); setRoleFilter('전체'); }}
                       className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl text-xs font-black transition border flex items-center gap-2 sm:gap-3 ${
-                        activeCategory === cat.id ? 'bg-brand-primary border-brand-primary text-white' : 'bg-white/5 border-white/5 text-gray-400'
+                        activeCategory === cat.id ? 'bg-brand-primary border-brand-primary text-on-color' : 'bg-white/5 border-white/5 text-gray-400'
                       }`}
                     >
                       {CATEGORY_ICONS[cat.id]}
@@ -437,7 +438,7 @@ const TierList: React.FC = () => {
                     key={role}
                     onClick={() => setRoleFilter(role)}
                     className={`px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl text-xs font-black transition border flex items-center gap-2 ${
-                      roleFilter === role ? 'bg-brand-primary border-brand-primary text-white shadow-lg' : 'bg-white/5 border-white/5 text-gray-400'
+                      roleFilter === role ? 'bg-brand-primary border-brand-primary text-on-color shadow-lg' : 'bg-white/5 border-white/5 text-gray-400'
                     }`}
                   >
                     {role !== '전체' && ROLE_ICONS[role]}
@@ -463,9 +464,9 @@ const TierList: React.FC = () => {
                 className="space-y-8"
               >
                 {filteredTierList.map((group) => (
-                  <div key={group.tier} className="bg-[#121212] rounded-3xl sm:rounded-3xl border border-white/5 overflow-hidden shadow-xl flex flex-col md:flex-row">
+                  <div key={group.tier} className="bg-brand-dark rounded-3xl sm:rounded-3xl border border-white/5 overflow-hidden shadow-xl flex flex-col md:flex-row">
                     <div className="w-full md:w-32 flex flex-col items-center justify-center p-4 sm:p-6 shrink-0 border-b md:border-b-0 md:border-r border-white/5" style={{ backgroundColor: `${getTierColor(group.tier, group.color)}10` }}>
-                      <div className={`${group.tier === '?' ? 'text-xl' : 'text-3xl sm:text-4xl'} font-black tracking-tight text-center`} style={{ color: getTierColor(group.tier, group.color) }}>
+                      <div className={`${group.tier === '?' ? 'text-xl' : 'text-3xl sm:text-4xl'} font-black tracking-tight text-center`} style={{ color: adaptiveTextColor(getTierColor(group.tier, group.color)) }}>
                         {group.tier === '?' ? group.label : group.tier}
                       </div>
                     </div>

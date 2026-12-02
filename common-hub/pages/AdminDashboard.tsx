@@ -800,14 +800,14 @@ const AdminDashboard: React.FC = () => {
     return `https://raw.githubusercontent.com/IZrira/riragameinfo/main/hsr%20images/캐릭터/${safeEncodeURIComponent(safeFolder)}/art01.webp`;
   };
 
-  if (loading) return <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center"><Activity className="animate-spin text-amber-500" size={48} /></div>;
+  if (loading) return <div className="min-h-screen bg-surface-sunken flex items-center justify-center"><Activity className="animate-spin text-amber-500 light:text-amber-700" size={48} /></div>;
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] text-white flex items-center justify-center p-6">
+      <div className="min-h-screen bg-surface-sunken text-white flex items-center justify-center p-6">
         <SEO title="관리자 로그인" noindex={true} />
-        <div className="max-w-sm w-full bg-[#121212] border border-white/10 rounded-2xl p-8 text-center space-y-4">
-          <Shield className="mx-auto text-amber-500" size={32} />
+        <div className="max-w-sm w-full bg-brand-dark border border-white/10 rounded-2xl p-8 text-center space-y-4">
+          <Shield className="mx-auto text-amber-500 light:text-amber-700" size={32} />
           <h1 className="text-lg font-bold">로그인이 필요합니다</h1>
           <p className="text-sm text-gray-400">관리자 계정으로 로그인한 뒤 다시 시도해 주세요.</p>
         </div>
@@ -817,10 +817,10 @@ const AdminDashboard: React.FC = () => {
 
   if (!isAdmin(user.id)) {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] text-white flex items-center justify-center p-6">
+      <div className="min-h-screen bg-surface-sunken text-white flex items-center justify-center p-6">
         <SEO title="접근 권한 없음" noindex={true} />
-        <div className="max-w-sm w-full bg-[#121212] border border-white/10 rounded-2xl p-8 text-center space-y-4">
-          <AlertTriangle className="mx-auto text-rose-500" size={32} />
+        <div className="max-w-sm w-full bg-brand-dark border border-white/10 rounded-2xl p-8 text-center space-y-4">
+          <AlertTriangle className="mx-auto text-rose-500 light:text-rose-700" size={32} />
           <h1 className="text-lg font-bold">권한이 없습니다</h1>
           <p className="text-sm text-gray-400">이 계정은 관리자 권한이 없습니다. 다른 계정으로 로그인해 주세요.</p>
         </div>
@@ -847,13 +847,13 @@ const AdminDashboard: React.FC = () => {
     : SECTION_LABEL[activeTab];
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white font-sans selection:bg-amber-500/30 flex">
+    <div className="min-h-screen bg-surface-sunken text-white font-sans selection:bg-amber-500/30 flex">
       <SEO title="관리자 대시보드" noindex={true} />
 
       {/* 사이드바 */}
-      <aside className="w-64 shrink-0 h-screen sticky top-0 border-r border-white/5 bg-[#121212] flex flex-col">
+      <aside className="w-64 shrink-0 h-screen sticky top-0 border-r border-white/5 bg-brand-dark flex flex-col">
         <div className="flex items-center gap-3 px-5 py-5 border-b border-white/5">
-          <div className="p-2 bg-amber-500/10 rounded-xl text-amber-500"><Shield size={20} /></div>
+          <div className="p-2 bg-amber-500/10 rounded-xl text-amber-500 light:text-amber-700"><Shield size={20} /></div>
           <span className="text-sm font-bold">RIRA 관리자</span>
         </div>
 
@@ -915,7 +915,7 @@ const AdminDashboard: React.FC = () => {
 
       {/* 본문 */}
       <div className="flex-1 min-w-0">
-        <header className="sticky top-0 z-10 bg-[#0a0a0a]/95 backdrop-blur border-b border-white/5 px-6 md:px-8 py-4">
+        <header className="sticky top-0 z-10 bg-surface-sunken/95 backdrop-blur border-b border-white/5 px-6 md:px-8 py-4">
           <h1 className="text-sm font-bold text-gray-200">{breadcrumb}</h1>
         </header>
 
@@ -929,7 +929,7 @@ const AdminDashboard: React.FC = () => {
 
           {activeTab === 'characters' && (
             <>
-              <div className="flex flex-col md:flex-row items-center gap-4 bg-[#121212] p-4 rounded-2xl border border-white/5">
+              <div className="flex flex-col md:flex-row items-center gap-4 bg-brand-dark p-4 rounded-2xl border border-white/5">
                 <div className="relative flex-1 w-full">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
                   <input
@@ -942,7 +942,7 @@ const AdminDashboard: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-4 shrink-0">
                   <div className="px-4 py-2 bg-white/[0.03] border border-white/5 rounded-xl text-xs font-bold text-gray-400">
-                    일치: <span className="text-amber-500 ml-1">{filteredChars.length}</span>
+                    일치: <span className="text-amber-500 light:text-amber-700 ml-1">{filteredChars.length}</span>
                   </div>
                 </div>
               </div>
@@ -952,7 +952,7 @@ const AdminDashboard: React.FC = () => {
           {activeTab === 'characters' && (
             <div className="grid grid-cols-1 xl:grid-cols-4 gap-8">
               {/* 캐릭터 목록 탭 */}
-              <div className="xl:col-span-3 bg-[#111] rounded-3xl border border-white/5 overflow-hidden">
+              <div className="xl:col-span-3 bg-brand-dark rounded-3xl border border-white/5 overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left">
                     <thead>
@@ -983,16 +983,16 @@ const AdminDashboard: React.FC = () => {
                                     e.currentTarget.style.display = 'none';
                                     const parent = e.currentTarget.parentElement;
                                     if (parent) {
-                                      parent.innerHTML = `<span class="text-xs text-amber-500/80 font-black">${bc.name.slice(0, 2)}</span>`;
+                                      parent.innerHTML = `<span class="text-xs text-amber-500/80 light:text-amber-700/80 font-black">${bc.name.slice(0, 2)}</span>`;
                                     }
                                   }}
                                 />
-                                <a href={getEncodedUrl(bc)} target="_blank" rel="noreferrer" className="absolute -top-1 -right-1 p-1 bg-black rounded-full border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity text-amber-500"><ExternalLink size={10} /></a>
+                                <a href={getEncodedUrl(bc)} target="_blank" rel="noreferrer" className="absolute -top-1 -right-1 p-1 bg-black rounded-full border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity text-amber-500 light:text-amber-700"><ExternalLink size={10} /></a>
                               </div>
                               <div className="space-y-1">
                                 <p className="text-lg font-black">{bc.name}</p>
                                 <div className="flex items-center gap-2">
-                                  <span className="text-[11px] font-black text-amber-500/40 uppercase">Folder:</span>
+                                  <span className="text-[11px] font-black text-amber-500/40 light:text-amber-700/40 uppercase">Folder:</span>
                                   <input 
                                     className="text-[11px] font-bold text-gray-400 bg-transparent border-none p-0 focus:ring-0 w-48"
                                     value={bc.folder_name}
@@ -1011,7 +1011,7 @@ const AdminDashboard: React.FC = () => {
                           <td className="p-8 text-center font-bold text-gray-400">{bc.path || bc.weapon_type}</td>
                           <td className="p-8 text-center">
                             <input 
-                              className="w-16 text-center font-bold text-amber-500/60 tracking-widest bg-transparent border-b border-transparent hover:border-amber-500/30 focus:border-amber-500 focus:outline-none transition-all p-1"
+                              className="w-16 text-center font-bold text-amber-500/60 light:text-amber-700/60 tracking-widest bg-transparent border-b border-transparent hover:border-amber-500/30 focus:border-amber-500 focus:outline-none transition-all p-1"
                               value={bc.version}
                               readOnly={activeGame === 'gf2'}
                               onChange={async (e) => {
@@ -1022,7 +1022,7 @@ const AdminDashboard: React.FC = () => {
                             />
                           </td>
                           <td className="p-8 text-right">
-                            {activeGame !== 'gf2' && <button onClick={() => deleteCharacter(bc.id, bc.name)} className="p-4 bg-rose-500/10 hover:bg-rose-500/20 rounded-2xl text-rose-500/40 hover:text-rose-500 transition-all active:scale-90 border border-transparent hover:border-rose-500/20"><Trash2 size={18} /></button>}
+                            {activeGame !== 'gf2' && <button onClick={() => deleteCharacter(bc.id, bc.name)} className="p-4 bg-rose-500/10 hover:bg-rose-500/20 rounded-2xl text-rose-500/40 light:text-rose-700/40 hover:text-rose-500 hover:light:text-rose-700 transition-all active:scale-90 border border-transparent hover:border-rose-500/20"><Trash2 size={18} /></button>}
                           </td>
                         </tr>
                       ))}
@@ -1036,7 +1036,7 @@ const AdminDashboard: React.FC = () => {
                 <div className="space-y-8">
                   <div className="bg-amber-500/[0.03] border border-amber-500/20 rounded-3xl p-8 space-y-4 sticky top-12">
                     <div className="flex items-center gap-4">
-                      <div className="p-4 bg-amber-500/20 rounded-2xl text-amber-500"><Database size={24} /></div>
+                      <div className="p-4 bg-amber-500/20 rounded-2xl text-amber-500 light:text-amber-700"><Database size={24} /></div>
                       <h2 className="text-base font-bold">인형 데이터 관리</h2>
                     </div>
                     <p className="text-sm leading-relaxed text-gray-300">소녀전선2 인형 {baseCharacters.length}명은 Notion 「소녀전선2 캐릭터 도감 DB」가 원본입니다. 추가·수정은 Notion에서 한 뒤 <code className="text-amber-400">npm run sync:gf2</code>로 반영합니다.</p>
@@ -1049,10 +1049,10 @@ const AdminDashboard: React.FC = () => {
               {activeGame !== 'gf2' && <div className="space-y-8">
                 <div className="bg-amber-500/[0.03] border border-amber-500/20 rounded-3xl p-10 space-y-8 sticky top-12">
                   <div className="flex items-center gap-4">
-                    <div className="p-4 bg-amber-500/20 rounded-2xl text-amber-500"><PlusCircle size={28} /></div>
+                    <div className="p-4 bg-amber-500/20 rounded-2xl text-amber-500 light:text-amber-700"><PlusCircle size={28} /></div>
                     <div>
                       <h2 className="text-base font-bold">신규 캐릭터 등록</h2>
-                      <p className="text-[11px] text-amber-500/40 font-black uppercase tracking-widest mt-1">Add to master DB</p>
+                      <p className="text-[11px] text-amber-500/40 light:text-amber-700/40 font-black uppercase tracking-widest mt-1">Add to master DB</p>
                     </div>
                   </div>
                   <div className="space-y-6">
@@ -1151,7 +1151,7 @@ export default ${id};`;
                             navigator.clipboard.writeText(template);
                             showToast('코드 템플릿이 복사되었습니다.');
                           }}
-                          className="text-[11px] font-black text-amber-500 hover:text-amber-400 flex items-center gap-1 transition-colors"
+                          className="text-[11px] font-black text-amber-500 light:text-amber-700 hover:text-amber-400 flex items-center gap-1 transition-colors"
                         >
                           <Copy size={10} /> 코드 복사하기
                         </button>
@@ -1187,18 +1187,18 @@ const ${newChar.name.toLowerCase().replace(/\s+/g, '_') || 'char'}: Character = 
               <div className="flex flex-col md:flex-row justify-between items-center gap-6 bg-white/[0.02] border border-white/5 p-6 rounded-3xl">
                 <div className="flex items-center gap-4">
                   <div className="p-3 bg-amber-500/10 rounded-2xl border border-amber-500/20">
-                    <Database className="text-amber-500" size={20} />
+                    <Database className="text-amber-500 light:text-amber-700" size={20} />
                   </div>
                   <div>
                     <p className="text-[11px] font-black text-gray-400 uppercase tracking-widest">DB Status</p>
-                    <p className="text-sm font-black text-white">로드된 티어 데이터: <span className="text-amber-500">{mgmtTiers.length}개</span></p>
+                    <p className="text-sm font-black text-white">로드된 티어 데이터: <span className="text-amber-500 light:text-amber-700">{mgmtTiers.length}개</span></p>
                   </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
                   {activeGame !== 'gf2' && <button
                     onClick={syncCharactersFromLocal}
-                    className="flex items-center gap-2 px-6 py-3 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 rounded-2xl text-[11px] font-black transition-all active:scale-95 text-emerald-500"
+                    className="flex items-center gap-2 px-6 py-3 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 rounded-2xl text-[11px] font-black transition-all active:scale-95 text-emerald-500 light:text-emerald-700"
                   >
                     <Users size={14} />
                     도감 데이터 동기화
@@ -1206,7 +1206,7 @@ const ${newChar.name.toLowerCase().replace(/\s+/g, '_') || 'char'}: Character = 
                   {activeGame === 'ww' && (
                     <button 
                       onClick={syncWwWeaponsFromLocal}
-                      className="flex items-center gap-2 px-6 py-3 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 rounded-2xl text-[11px] font-black transition-all active:scale-95 text-blue-500"
+                      className="flex items-center gap-2 px-6 py-3 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 rounded-2xl text-[11px] font-black transition-all active:scale-95 text-blue-500 light:text-blue-700"
                     >
                       <Database size={14} />
                       WW 무기 동기화
@@ -1216,7 +1216,7 @@ const ${newChar.name.toLowerCase().replace(/\s+/g, '_') || 'char'}: Character = 
               </div>
 
               {/* 캐릭터 검색 */}
-              <div className="flex items-center gap-4 bg-[#121212] p-4 rounded-2xl border border-white/5">
+              <div className="flex items-center gap-4 bg-brand-dark p-4 rounded-2xl border border-white/5">
                 <div className="relative flex-1">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
                   <input
@@ -1228,12 +1228,12 @@ const ${newChar.name.toLowerCase().replace(/\s+/g, '_') || 'char'}: Character = 
                   />
                 </div>
                 <div className="px-4 py-2 bg-white/[0.03] border border-white/5 rounded-xl text-xs font-bold text-gray-400 shrink-0">
-                  일치: <span className="text-amber-500 ml-1">{tierFilteredChars.length}</span>
+                  일치: <span className="text-amber-500 light:text-amber-700 ml-1">{tierFilteredChars.length}</span>
                 </div>
               </div>
 
               {/* 캐릭터 1명 = 1행, 콘텐츠별 티어를 한 줄에서 확인·수정 */}
-              <div className="bg-[#111] rounded-3xl border border-white/5 overflow-hidden">
+              <div className="bg-brand-dark rounded-3xl border border-white/5 overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
@@ -1294,7 +1294,7 @@ const ${newChar.name.toLowerCase().replace(/\s+/g, '_') || 'char'}: Character = 
                                     e.currentTarget.style.display = 'none';
                                     const parent = e.currentTarget.parentElement;
                                     if (parent) {
-                                      parent.innerHTML = `<span class="text-[11px] text-amber-500/80 font-black">${bc.name.slice(0, 2)}</span>`;
+                                      parent.innerHTML = `<span class="text-[11px] text-amber-500/80 light:text-amber-700/80 font-black">${bc.name.slice(0, 2)}</span>`;
                                     }
                                   }}
                                 />
@@ -1323,14 +1323,14 @@ const ${newChar.name.toLowerCase().replace(/\s+/g, '_') || 'char'}: Character = 
                                       value={tInfo?.change || 'stay'}
                                       onChange={(e) => updateTierInfo(bc.name, cat.id, { change: e.target.value })}
                                       title="변동"
-                                      className={`w-14 bg-white/5 border border-white/10 rounded-lg text-[11px] font-bold p-1 text-center outline-none appearance-none cursor-pointer ${tInfo?.change === 'up' ? 'text-emerald-500' : tInfo?.change === 'down' ? 'text-rose-500' : tInfo?.change === 'new' ? 'text-amber-500' : 'text-gray-400'}`}
+                                      className={`w-14 bg-white/5 border border-white/10 rounded-lg text-[11px] font-bold p-1 text-center outline-none appearance-none cursor-pointer ${tInfo?.change === 'up' ? 'text-emerald-500 light:text-emerald-700' : tInfo?.change === 'down' ? 'text-rose-500 light:text-rose-700' : tInfo?.change === 'new' ? 'text-amber-500 light:text-amber-700' : 'text-gray-400'}`}
                                     >
                                       {CHANGE_OPTIONS.map(c => <option key={c} value={c} style={{ backgroundColor: '#111' }}>{c}</option>)}
                                     </select>
                                     <input
                                       type="number"
                                       title="정렬 순서"
-                                      className="w-10 bg-white/5 border border-white/10 rounded-lg p-1 text-[11px] font-bold text-center text-amber-500/80 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                      className="w-10 bg-white/5 border border-white/10 rounded-lg p-1 text-[11px] font-bold text-center text-amber-500/80 light:text-amber-700/80 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                                       value={tInfo?.display_order ?? 100}
                                       onChange={(e) => updateTierInfo(bc.name, cat.id, { display_order: parseInt(e.target.value) || 0 })}
                                     />
@@ -1379,14 +1379,14 @@ const ${newChar.name.toLowerCase().replace(/\s+/g, '_') || 'char'}: Character = 
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
-                      <div className={`p-4 rounded-2xl transition-colors ${editingNoticeId ? 'bg-amber-500 text-black shadow-lg shadow-amber-500/30' : 'bg-amber-500/20 text-amber-500'}`}>
+                      <div className={`p-4 rounded-2xl transition-colors ${editingNoticeId ? 'bg-amber-500 text-black shadow-lg shadow-amber-500/30' : 'bg-amber-500/20 text-amber-500 light:text-amber-700'}`}>
                         {editingNoticeId ? <Edit3 size={28} /> : <PlusCircle size={28} />}
                       </div>
                       <div>
                         <h2 className="text-base font-bold">
                           {editingNoticeId ? '공지사항 수정' : '공지사항 작성'}
                         </h2>
-                        <p className="text-[11px] text-amber-500/60 font-black uppercase tracking-widest mt-1">
+                        <p className="text-[11px] text-amber-500/60 light:text-amber-700/60 font-black uppercase tracking-widest mt-1">
                           {editingNoticeId ? 'Edit Notice' : 'Publish Notice'}
                         </p>
                       </div>
@@ -1545,16 +1545,16 @@ const ${newChar.name.toLowerCase().replace(/\s+/g, '_') || 'char'}: Character = 
                   <Eye size={18} />
                   <h2 className="text-sm font-bold">실제 공지 모양 미리보기</h2>
                 </div>
-                <div className="bg-[#111] rounded-3xl border border-white/5 p-8 space-y-4">
+                <div className="bg-brand-dark rounded-3xl border border-white/5 p-8 space-y-4">
                   <div className="flex items-center gap-3 flex-wrap">
-                    <span className="px-3 py-1 bg-amber-500/10 text-amber-500 border border-amber-500/20 rounded-full text-[11px] font-black uppercase tracking-wider">
+                    <span className="px-3 py-1 bg-amber-500/10 text-amber-500 light:text-amber-700 border border-amber-500/20 rounded-full text-[11px] font-black uppercase tracking-wider">
                       {newNotice.game_id}
                     </span>
                     <span className="px-3 py-1 bg-white/5 text-gray-300 border border-white/10 rounded-full text-[11px] font-black uppercase">
                       {newNotice.category}
                     </span>
                     {newNotice.is_critical && (
-                      <span className="px-3 py-1 bg-rose-500/10 text-rose-500 border border-rose-500/20 rounded-full text-[11px] font-black uppercase flex items-center gap-1">
+                      <span className="px-3 py-1 bg-rose-500/10 text-rose-500 light:text-rose-700 border border-rose-500/20 rounded-full text-[11px] font-black uppercase flex items-center gap-1">
                         <AlertTriangle size={10} /> 필독
                       </span>
                     )}
@@ -1578,10 +1578,10 @@ const ${newChar.name.toLowerCase().replace(/\s+/g, '_') || 'char'}: Character = 
 
               {/* 공지사항 목록 */}
               <div className="space-y-8">
-                <div className="bg-[#111] rounded-3xl border border-white/5 overflow-hidden p-8">
+                <div className="bg-brand-dark rounded-3xl border border-white/5 overflow-hidden p-8">
                   <h2 className="text-base font-bold mb-6 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <Bell className="text-amber-500" size={24} /> 등록된 공지사항 관리
+                      <Bell className="text-amber-500 light:text-amber-700" size={24} /> 등록된 공지사항 관리
                     </div>
                     <div className="flex items-center gap-2">
                       <button
@@ -1632,14 +1632,14 @@ const ${newChar.name.toLowerCase().replace(/\s+/g, '_') || 'char'}: Character = 
                         <div className="flex items-start justify-between gap-6">
                           <div className="space-y-3 flex-1">
                             <div className="flex items-center gap-3 flex-wrap">
-                              <span className="px-3 py-1 bg-amber-500/10 text-amber-500 border border-amber-500/20 rounded-full text-[11px] font-black uppercase tracking-wider">
+                              <span className="px-3 py-1 bg-amber-500/10 text-amber-500 light:text-amber-700 border border-amber-500/20 rounded-full text-[11px] font-black uppercase tracking-wider">
                                 {notice.game_id}
                               </span>
                               <span className="px-3 py-1 bg-white/5 text-gray-300 border border-white/10 rounded-full text-[11px] font-black uppercase">
                                 {notice.category}
                               </span>
                               {notice.is_critical && (
-                                <span className="px-3 py-1 bg-rose-500/10 text-rose-500 border border-rose-500/20 rounded-full text-[11px] font-black uppercase flex items-center gap-1">
+                                <span className="px-3 py-1 bg-rose-500/10 text-rose-500 light:text-rose-700 border border-rose-500/20 rounded-full text-[11px] font-black uppercase flex items-center gap-1">
                                   <AlertTriangle size={10} /> 필독
                                 </span>
                               )}
@@ -1656,7 +1656,7 @@ const ${newChar.name.toLowerCase().replace(/\s+/g, '_') || 'char'}: Character = 
                             <div className="flex items-center gap-2 text-xs text-gray-400 font-mono">
                               <span>{new Date(notice.created_at).toLocaleDateString()}</span>
                               {notice.updated_at && notice.updated_at.split('T')[0] !== notice.created_at.split('T')[0] && (
-                                <span className="text-[11px] text-amber-500/90 font-bold bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
+                                <span className="text-[11px] text-amber-500/90 light:text-amber-700/90 font-bold bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
                                   수정됨 ({new Date(notice.updated_at).toLocaleDateString()})
                                 </span>
                               )}
@@ -1671,7 +1671,7 @@ const ${newChar.name.toLowerCase().replace(/\s+/g, '_') || 'char'}: Character = 
                               className={`p-4 rounded-2xl transition-all active:scale-90 border shrink-0 ${
                                 editingNoticeId === notice.id 
                                   ? 'bg-amber-500 text-black border-amber-500 shadow-lg shadow-amber-500/30' 
-                                  : 'bg-amber-500/10 hover:bg-amber-500/20 text-amber-500/80 hover:text-amber-500 border-transparent hover:border-amber-500/20'
+                                  : 'bg-amber-500/10 hover:bg-amber-500/20 text-amber-500/80 light:text-amber-700/80 hover:text-amber-500 hover:light:text-amber-700 border-transparent hover:border-amber-500/20'
                               }`}
                               title="공지사항 수정"
                             >
@@ -1682,7 +1682,7 @@ const ${newChar.name.toLowerCase().replace(/\s+/g, '_') || 'char'}: Character = 
                                 e.stopPropagation();
                                 deleteNotice(notice.id, notice.title);
                               }}
-                              className="p-4 bg-rose-500/10 hover:bg-rose-500/20 rounded-2xl text-rose-500/40 hover:text-rose-500 transition-all active:scale-90 border border-transparent hover:border-rose-500/20 shrink-0"
+                              className="p-4 bg-rose-500/10 hover:bg-rose-500/20 rounded-2xl text-rose-500/40 light:text-rose-700/40 hover:text-rose-500 hover:light:text-rose-700 transition-all active:scale-90 border border-transparent hover:border-rose-500/20 shrink-0"
                               title="공지사항 삭제"
                             >
                               <Trash2 size={18} />
@@ -1700,7 +1700,7 @@ const ${newChar.name.toLowerCase().replace(/\s+/g, '_') || 'char'}: Character = 
                                     navigator.clipboard.writeText(notice.content);
                                     showToast('내용이 클립보드에 복사되었습니다.');
                                   }}
-                                  className="text-[11px] font-black text-amber-500 hover:text-amber-400 flex items-center gap-1 transition-colors"
+                                  className="text-[11px] font-black text-amber-500 light:text-amber-700 hover:text-amber-400 flex items-center gap-1 transition-colors"
                                 >
                                   <Copy size={10} /> 내용 복사
                                 </button>
@@ -1733,7 +1733,7 @@ const ${newChar.name.toLowerCase().replace(/\s+/g, '_') || 'char'}: Character = 
           onClick={() => setConfirmRequest(null)}
         >
           <div
-            className="bg-[#171717] border border-white/10 rounded-2xl p-6 max-w-sm w-full space-y-5"
+            className="bg-surface-raised border border-white/10 rounded-2xl p-6 max-w-sm w-full space-y-5"
             onClick={(e) => e.stopPropagation()}
           >
             <p className="text-sm text-gray-200 leading-relaxed">{confirmRequest.message}</p>
@@ -1747,7 +1747,7 @@ const ${newChar.name.toLowerCase().replace(/\s+/g, '_') || 'char'}: Character = 
               <button
                 onClick={() => { confirmRequest.onConfirm(); setConfirmRequest(null); }}
                 className={`px-4 py-2 rounded-xl text-sm font-bold transition-colors ${
-                  confirmRequest.tone === 'danger' ? 'bg-rose-500 text-white hover:bg-rose-400' : 'bg-amber-500 text-black hover:bg-amber-400'
+                  confirmRequest.tone === 'danger' ? 'bg-rose-500 text-on-color hover:bg-rose-400' : 'bg-amber-500 text-black hover:bg-amber-400'
                 }`}
               >
                 확인

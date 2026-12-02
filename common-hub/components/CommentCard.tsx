@@ -184,7 +184,7 @@ export const CommentCard: React.FC<CommentCardProps> = ({
             <div className="font-bold text-white text-sm flex items-center gap-2">
               {review.nickname}
               {review.author_is_admin && (
-                <span className="text-[11px] px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-500 border border-amber-500/30 font-black uppercase">
+                <span className="text-[11px] px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-500 light:text-amber-700 border border-amber-500/30 font-black uppercase">
                   관리자
                 </span>
               )}
@@ -201,7 +201,7 @@ export const CommentCard: React.FC<CommentCardProps> = ({
                       size={11}
                       className={
                         i < review.rating
-                          ? 'text-yellow-500 fill-yellow-500'
+                          ? 'text-yellow-500 light:text-yellow-700 fill-yellow-500'
                           : 'text-gray-400'
                       }
                     />

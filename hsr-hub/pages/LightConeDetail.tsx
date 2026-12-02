@@ -15,7 +15,7 @@ import { hasPublishableText } from '../../common-hub/utils/placeholderText.js';
 import { HsrLightCone } from '../types';
 import { HsrRecommendedCharactersSection } from '../components/HsrRecommendedCharactersSection';
 import { isHsrEquipmentIndexable } from '../data/equipmentIndex';
-import { readableTextColor, textOn } from '../../common-hub/utils/colorContrast';
+import { adaptiveTextColor, textOn } from '../../common-hub/utils/colorContrast';
 
 const LEVEL_STEPS = [1, 20, 30, 40, 50, 60, 70, 80];
 
@@ -56,7 +56,7 @@ const LightConeDetail: React.FC = () => {
   if (failed) return <div className="p-20 text-center text-white"><button onClick={retry}>{t('다시 시도')}</button></div>;
   if (!data) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center bg-[#0a0a0a]">
+      <div className="flex min-h-[60vh] items-center justify-center bg-surface-sunken">
         <RefreshCw size={20} className="animate-spin text-brand-primary-text" />
       </div>
     );
@@ -110,7 +110,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
 
           if (shouldHighlight) {
             return (
-              <span key={i} className="font-black px-1.5 py-0.5 rounded-md bg-white/5 border border-white/10 mx-0.5" style={{ color: readableTextColor(theme.primary) }}>
+              <span key={i} className="font-black px-1.5 py-0.5 rounded-md bg-white/5 border border-white/10 mx-0.5" style={{ color: adaptiveTextColor(theme.primary) }}>
                 {currentVal}
               </span>
             );
@@ -161,7 +161,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
   const seoDescription = hsrLightconeDescription({ name: lc.name, rarity: lc.rarity, path: lc.path });
 
   return (
-    <div className="min-h-[100dvh] bg-[#0a0a0a] pb-24 font-sans selection:bg-brand-primary text-white overflow-visible break-keep">
+    <div className="min-h-[100dvh] bg-surface-sunken pb-24 font-sans selection:bg-brand-primary text-white overflow-visible break-keep">
       <SEO 
         title={hsrLightconeTitle(lc.name)}
         description={seoDescription}
@@ -187,7 +187,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
         <div className="grid grid-cols-1 lg:grid-cols-[550px_1fr] gap-8 items-start">
           
           {/* Left: Image with Overlay */}
-          <div className="relative group rounded-3xl overflow-hidden border border-white/10 bg-[#0f0f0f] aspect-[3/4.2] flex items-center justify-center">
+          <div className="relative group rounded-3xl overflow-hidden border border-white/10 bg-brand-dark aspect-[3/4.2] flex items-center justify-center">
             <img 
               src={getIllustrationUrl()} 
               alt={lc.name} 
@@ -199,7 +199,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
             {/* Integrated Info Overlay (Bottom-Left) */}
             <div className="absolute bottom-8 left-8 right-8 space-y-4">
               <div className="space-y-1">
-                <div className="flex items-center gap-2 text-brand-primary-text font-black uppercase text-xs opacity-80" style={{ color: readableTextColor(theme.primary) }}>
+                <div className="flex items-center gap-2 text-brand-primary-text font-black uppercase text-xs opacity-80" style={{ color: adaptiveTextColor(theme.primary) }}>
                   {t('운명의 길')} : {t(lc.path || '')}
                 </div>
                 <h1 className="text-3xl md:text-5xl font-black text-white tracking-tighter leading-tight drop-shadow-lg">
@@ -210,7 +210,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
               <div className="flex items-center justify-between">
                 <div className="flex gap-1">
                   {Array.from({ length: lc.rarity }).map((_, i) => (
-                    <Star key={i} size={18} fill={theme.primary} style={{ color: readableTextColor(theme.primary) }} className="drop-shadow-[0_0_8px_rgba(234,179,8,0.6)]" />
+                    <Star key={i} size={18} fill={theme.primary} style={{ color: adaptiveTextColor(theme.primary) }} className="drop-shadow-[0_0_8px_rgba(234,179,8,0.6)]" />
                   ))}
                 </div>
                 {lc.releaseVersion && (
@@ -234,7 +234,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
                 <div className="space-y-3 relative group/lslider">
                   <div className="flex justify-between items-end">
                     <div className="flex items-center gap-2">
-                      <span className="text-xl font-black italic opacity-20" style={{ color: readableTextColor(theme.primary) }}>01</span>
+                      <span className="text-xl font-black italic opacity-20" style={{ color: adaptiveTextColor(theme.primary) }}>01</span>
                       <h2 className="text-[11px] font-black text-gray-400">{t('레벨')}</h2>
                     </div>
                   </div>
@@ -255,7 +255,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
                       type="range" min="0" max="7" value={levelIdx} 
                       onChange={(e) => setLevelIdx(parseInt(e.target.value))}
                       className="range-slider w-full"
-                      style={{ color: readableTextColor(theme.primary) }}
+                      style={{ color: adaptiveTextColor(theme.primary) }}
                     />
                     <div className="flex justify-between text-[11px] font-black uppercase text-gray-400 px-0.5 mt-1.5">
                       <span>1</span>
@@ -268,7 +268,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
                 <div className="space-y-3 border-l border-white/5 pl-0 md:pl-8 relative group/rslider">
                   <div className="flex justify-between items-end">
                     <div className="flex items-center gap-2">
-                      <span className="text-xl font-black italic opacity-20" style={{ color: readableTextColor(theme.primary) }}>02</span>
+                      <span className="text-xl font-black italic opacity-20" style={{ color: adaptiveTextColor(theme.primary) }}>02</span>
                       <h2 className="text-[11px] font-black text-gray-400">{t('중첩')}</h2>
                     </div>
                   </div>
@@ -287,7 +287,7 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
                       type="range" min="0" max="4" value={rankIdx} 
                       onChange={(e) => setRankIdx(parseInt(e.target.value))}
                       className="range-slider w-full"
-                      style={{ color: readableTextColor(theme.primary) }}
+                      style={{ color: adaptiveTextColor(theme.primary) }}
                     />
                     <div className="flex justify-between text-[11px] font-black uppercase text-gray-400 px-0.5 mt-1.5">
                       <span>1</span>
@@ -317,9 +317,9 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
             {/* 02. Skill Detail Section (REDUCED SIZE) */}
             <div className="glass-card p-8 rounded-3xl border border-white/5 flex-grow group/skill">
               <div className="flex items-center gap-3 mb-6">
-                <span className="text-3xl font-black italic opacity-20 group-hover/skill:opacity-40 transition-opacity" style={{ color: readableTextColor(theme.primary) }}>03</span>
+                <span className="text-3xl font-black italic opacity-20 group-hover/skill:opacity-40 transition-opacity" style={{ color: adaptiveTextColor(theme.primary) }}>03</span>
                 <div className="flex items-center gap-3">
-                   <ShieldCheck size={20} style={{ color: readableTextColor(theme.primary) }} />
+                   <ShieldCheck size={20} style={{ color: adaptiveTextColor(theme.primary) }} />
                    <h2 className="text-xl font-black tracking-tighter uppercase text-white/90">{t(lc.skill?.name || '')}</h2>
                 </div>
               </div>
@@ -332,9 +332,9 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
             {/* 03. Materials Section */}
             <div className="glass-card p-8 rounded-3xl border border-white/5 bg-black/20">
                <div className="flex items-center gap-5 mb-6">
-                  <span className="text-3xl font-black italic opacity-10" style={{ color: readableTextColor(theme.primary) }}>04</span>
+                  <span className="text-3xl font-black italic opacity-10" style={{ color: adaptiveTextColor(theme.primary) }}>04</span>
                   <div className="flex items-center gap-2">
-                    <Package size={16} style={{ color: readableTextColor(theme.primary) }} />
+                    <Package size={16} style={{ color: adaptiveTextColor(theme.primary) }} />
                     <h3 className="text-lg font-black uppercase text-gray-400">
                       Lv. {LEVEL_STEPS[levelIdx]} {t('필요 재료')}
                     </h3>
@@ -373,10 +373,10 @@ const LightConeDetailContent: React.FC<{ lc: HsrLightCone }> = ({ lc }) => {
               className="w-full p-8 flex items-center justify-between group/story hover:bg-white/[0.02] transition-colors"
             >
               <div className="flex items-center gap-6">
-                <span className="text-4xl font-black italic opacity-10" style={{ color: readableTextColor(theme.primary) }}>05</span>
+                <span className="text-4xl font-black italic opacity-10" style={{ color: adaptiveTextColor(theme.primary) }}>05</span>
                 <h2 className="text-xl font-black text-gray-400 group-hover/story:text-white transition-colors">{t('스토리')}</h2>
               </div>
-              <div className={`p-3 rounded-full bg-white/5 border border-white/10 transition-transform duration-500 ${isStoryOpen ? 'rotate-180 bg-brand-primary/20 border-brand-primary/20' : ''}`} style={isStoryOpen ? { color: readableTextColor(theme.primary) } : {}}>
+              <div className={`p-3 rounded-full bg-white/5 border border-white/10 transition-transform duration-500 ${isStoryOpen ? 'rotate-180 bg-brand-primary/20 border-brand-primary/20' : ''}`} style={isStoryOpen ? { color: adaptiveTextColor(theme.primary) } : {}}>
                 {isStoryOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
               </div>
             </button>

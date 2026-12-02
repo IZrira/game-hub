@@ -184,7 +184,7 @@ const GalleryNTE: React.FC = () => {
       ];
 
   return (
-    <div className="min-h-[100dvh] bg-[#0a0a0a] flex flex-col font-sans">
+    <div className="min-h-[100dvh] bg-surface-sunken flex flex-col font-sans">
       <SEO 
         title={seoTitle} 
         description={activeMenu === '홈' ? nteHubDescription() : `${game.title} ${t('데이터베이스입니다. 최신 캐릭터, 아크, 공략 및 티어표를 확인하세요.')}`}

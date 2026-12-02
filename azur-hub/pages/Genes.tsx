@@ -52,7 +52,7 @@ const GenesAzur: React.FC = () => {
       && (!element || gene.element === element));
   }, [genes, search, kind, family, element]);
 
-  return <div className="min-h-[100dvh] bg-[#0a0a0a] text-white">
+  return <div className="min-h-[100dvh] bg-surface-sunken text-white">
     <SEO title={AZUR_TITLES.genes} description={azurGenesDescription(AZUR_GENE_COUNT)} url="/gallery/azur/genes" />
     <PageHeader gameId="azur" category="허브" categoryUrl="/gallery/azur" title="인자 도감" />
     <AzurShell>

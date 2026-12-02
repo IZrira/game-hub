@@ -46,7 +46,7 @@ const DollsGF2: React.FC = () => {
     return filtered;
   }, [search, job, element, rarity, weapon, sort]);
 
-  return <div className="min-h-[100dvh] bg-[#0a0a0a] text-white">
+  return <div className="min-h-[100dvh] bg-surface-sunken text-white">
     <SEO title="소녀전선2 인형 도감" url="/gallery/gf2/dolls" noindex />
     <PageHeader gameId="gf2" category="허브" categoryUrl="/gallery/gf2" title="인형 도감" />
     <Gf2MobileNav />
@@ -70,14 +70,14 @@ const DollsGF2: React.FC = () => {
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <p className="text-base font-bold text-gray-400" aria-live="polite"><span className="tabular-nums text-white">{list.length}</span>명</p>
-          <select value={sort} onChange={event => update('sort', event.target.value === 'release' ? '' : event.target.value)} aria-label="정렬" className="h-11 rounded-xl border border-white/10 bg-[#121212] px-3 text-sm font-bold text-gray-200">
+          <select value={sort} onChange={event => update('sort', event.target.value === 'release' ? '' : event.target.value)} aria-label="정렬" className="h-11 rounded-xl border border-white/10 bg-brand-dark px-3 text-sm font-bold text-gray-200">
             {SORTS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
           </select>
         </div>
 
         {list.length === 0 ? <p className="mt-10 rounded-xl border border-white/10 px-4 py-6 text-sm text-gray-300">조건에 맞는 인형이 없습니다. 필터를 하나씩 해제해 보세요.</p>
           : <ul className="mt-4 grid grid-cols-2 gap-2.5 xs:grid-cols-3 sm:grid-cols-4 sm:gap-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7">{list.map((doll, index) => <li key={doll.name}>
-            <Link to={gf2DollPath(doll.name)} className="group relative block aspect-[3/4] overflow-hidden rounded-xl border border-white/5 bg-[#0a0a0a] transition duration-500 hover:border-orange-400/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-300">
+            <Link to={gf2DollPath(doll.name)} className="group relative block aspect-[3/4] overflow-hidden rounded-xl border border-white/5 bg-surface-sunken transition duration-500 hover:border-orange-400/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-300">
               <img src={gf2Portrait(doll)} alt={doll.name + " 일러스트"} loading={index < 4 ? 'eager' : 'lazy'} decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover object-top transition duration-700 group-hover:scale-110" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
               <div className="absolute bottom-0 left-0 z-10 w-full p-3">

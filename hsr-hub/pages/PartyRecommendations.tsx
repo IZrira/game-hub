@@ -119,7 +119,7 @@ const PartyRecommendations: React.FC = () => {
   }, [partiesList, charMap, t]);
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white pb-24 font-sans">
+    <div className="min-h-screen bg-surface-sunken text-white pb-24 font-sans">
       <SEO title={PAGE_TITLES.hsrParties} description={PAGE_DESCRIPTIONS.hsrParties} url="/gallery/hsr/parties" />
       <PageHeader gameId={gameId} category={t("파티")} title={t("추천 파티 조합")} />
 

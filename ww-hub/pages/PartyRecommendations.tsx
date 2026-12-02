@@ -103,7 +103,7 @@ const PartyRecommendations: React.FC = () => {
   }, [partiesList]);
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white pb-24">
+    <div className="min-h-screen bg-surface-sunken text-white pb-24">
       <SEO title={PAGE_TITLES.wwParties} description={PAGE_DESCRIPTIONS.wwParties} url="/gallery/ww/parties" />
       <PageHeader gameId={gameId} category={t("파티")} title={t("추천 파티 조합")} />
 

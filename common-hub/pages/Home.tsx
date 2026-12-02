@@ -84,7 +84,7 @@ const Home: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white selection:bg-brand-primary font-sans">
+    <div className="min-h-screen bg-surface-sunken text-white selection:bg-brand-primary font-sans">
       <SEO
         title={PAGE_TITLES.home}
         description="리라 아카이브는 애니모(Aniimo), 명조(Wuthering Waves), 붕괴: 스타레일, 이환, 아주르 프로밀리아의 캐릭터 도감, 능력치 비교, 티어표와 육성 가이드를 제공하는 통합 게임 데이터베이스입니다."
@@ -103,7 +103,7 @@ const Home: React.FC = () => {
         <button
           type="button"
           onClick={() => window.dispatchEvent(new CustomEvent('open-global-search'))}
-          className="mt-5 flex w-full max-w-2xl items-center gap-4 rounded-2xl border border-white/10 bg-[#121212] px-5 py-3.5 text-left transition hover:border-brand-primary/50 hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+          className="mt-5 flex w-full max-w-2xl items-center gap-4 rounded-2xl border border-white/10 bg-brand-dark px-5 py-3.5 text-left transition hover:border-brand-primary/50 hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-primary/15 text-brand-primary-text"><Search size={20} aria-hidden="true" /></span>
           <span className="min-w-0 flex-1">
@@ -117,7 +117,7 @@ const Home: React.FC = () => {
         <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {ARCHIVE_DATA.games.map((game) => {
             const meta = gameDescriptions[game.id];
-            return <li key={game.id} className={`flex flex-col rounded-2xl border bg-[#121212] p-4 transition-colors ${meta.accent}`}>
+            return <li key={game.id} className={`flex flex-col rounded-2xl border bg-brand-dark p-4 transition-colors ${meta.accent}`}>
               <Link to={`/gallery/${game.id}`} className="group flex items-start justify-between gap-2 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent">
                 <span className="min-w-0">
                   <span className="flex items-center gap-2 text-base font-black text-white break-keep group-hover:text-brand-accent">
@@ -138,7 +138,7 @@ const Home: React.FC = () => {
 
       {/* 최근 업데이트 (패치 노트 및 공지사항 탭) */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-8">
-        <div className="bg-[#121212] border border-white/5 rounded-3xl p-5 sm:p-6 md:p-8">
+        <div className="bg-brand-dark border border-white/5 rounded-3xl p-5 sm:p-6 md:p-8">
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-white/5 pb-5">
             <div className="flex flex-wrap items-center gap-3 sm:gap-6">
@@ -146,7 +146,7 @@ const Home: React.FC = () => {
                 <FileText size={20} className="text-brand-accent shrink-0" />
                 <h2 className="text-base sm:text-lg font-black text-white">{t('최근 업데이트')}</h2>
               </div>
-              <div className="flex items-center gap-1.5 bg-[#121212] p-1 rounded-xl border border-white/5">
+              <div className="flex items-center gap-1.5 bg-brand-dark p-1 rounded-xl border border-white/5">
                 <button
                   onClick={() => setDailyHubTab('patch_notes')}
                   className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs font-black transition ${dailyHubTab === 'patch_notes' ? 'bg-brand-primary/20 text-brand-primary-text' : 'text-gray-400 hover:text-white'}`}
@@ -213,7 +213,7 @@ const Home: React.FC = () => {
           </div>
           <div className="space-y-4 sm:space-y-6">
             <div className="w-12 h-12 rounded-2xl bg-yellow-500/10 flex items-center justify-center border border-yellow-500/20">
-              <Globe size={20} className="text-yellow-500" />
+              <Globe size={20} className="text-yellow-500 light:text-yellow-700" />
             </div>
             <h3 className="text-lg sm:text-xl font-black">{t('왜 Rira Archive인가요?')}</h3>
             <p className="text-base leading-7 text-gray-300">

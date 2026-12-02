@@ -39,7 +39,7 @@ const Notices: React.FC = () => {
   const seoTitle = gameId ? displayTitle : PAGE_TITLES.notices;
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white pb-24">
+    <div className="min-h-screen bg-surface-sunken text-white pb-24">
       <SEO 
         title={seoTitle}
         description={PAGE_DESCRIPTIONS.notices}
@@ -48,7 +48,7 @@ const Notices: React.FC = () => {
 
       <div className="max-w-[1000px] mx-auto w-full px-8 pt-10 pb-24">
         <div className="space-y-8">
-          <div className="bg-[#121212] rounded-3xl border border-white/5 p-12 relative overflow-hidden">
+          <div className="bg-brand-dark rounded-3xl border border-white/5 p-12 relative overflow-hidden">
             <div className="relative z-10">
               <h1 className="text-5xl font-black italic tracking-tighter uppercase flex items-center gap-4">
                 <Bell className="text-brand-primary-text" size={40} />
@@ -89,7 +89,7 @@ const Notices: React.FC = () => {
                       <Calendar size={14} />
                       <span>{notice.createdAt}</span>
                       {notice.updatedAt && notice.updatedAt !== notice.createdAt && (
-                        <span className="text-[11px] font-semibold text-amber-500/80 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
+                        <span className="text-[11px] font-semibold text-amber-500/80 light:text-amber-700/80 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
                           수정됨 ({notice.updatedAt})
                         </span>
                       )}
@@ -100,7 +100,7 @@ const Notices: React.FC = () => {
             )}
 
             {notices.length === 0 && (
-              <div className="py-32 text-center space-y-4 bg-[#121212] rounded-3xl border border-dashed border-white/10">
+              <div className="py-32 text-center space-y-4 bg-brand-dark rounded-3xl border border-dashed border-white/10">
                 <Bell size={48} className="mx-auto text-gray-400 opacity-20" />
                 <p className="text-gray-400 font-black ">등록된 공지사항이 없습니다</p>
               </div>

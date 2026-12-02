@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router';
 import { BookOpen } from 'lucide-react';
-import { readableTextColor, textOn } from '../../utils/colorContrast';
+import { adaptiveTextColor, textOn } from '../../utils/colorContrast';
 
 /* 다섯 허브 상세 화면이 같은 모양으로 쓰는 히어로 오른쪽 머리말과 ① 프로필 칸. */
 
@@ -42,7 +42,7 @@ export const DetailHeading: React.FC<DetailHeadingProps> = ({ accent, label, nam
         {badges.map((badge) => (
           <li key={badge.label} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm">
             <span className="text-gray-400">{badge.label}</span>
-            <span className="inline-flex items-center gap-1 font-semibold text-white" style={badge.accent ? { color: readableTextColor(accent) } : undefined}>{badge.value}</span>
+            <span className="inline-flex items-center gap-1 font-semibold text-white" style={badge.accent ? { color: adaptiveTextColor(accent) } : undefined}>{badge.value}</span>
           </li>
         ))}
       </ul>
@@ -78,7 +78,7 @@ export const DetailProfile: React.FC<DetailProfileProps> = ({ facts, tags, intro
       {facts.length > 0 && (
         <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {facts.map((fact) => (
-            <div key={fact.label} className="min-w-0 rounded-xl border border-white/10 bg-[#121212] px-3 py-2.5">
+            <div key={fact.label} className="min-w-0 rounded-xl border border-white/10 bg-brand-dark px-3 py-2.5">
               <dt className="text-xs font-semibold text-gray-400">{fact.label}</dt>
               <dd className="mt-0.5 break-keep text-base font-semibold text-white">{fact.value}</dd>
             </div>
@@ -91,7 +91,7 @@ export const DetailProfile: React.FC<DetailProfileProps> = ({ facts, tags, intro
           <h3 className="text-sm font-bold text-gray-400">{tags.title}</h3>
           <ul className="mt-2 space-y-2">
             {tags.items.map((item) => (
-              <li key={item.name} className="flex gap-3 rounded-xl border border-white/10 bg-[#121212] px-3 py-2.5">
+              <li key={item.name} className="flex gap-3 rounded-xl border border-white/10 bg-brand-dark px-3 py-2.5">
                 {item.icon && <span className="flex h-9 w-9 shrink-0 items-center justify-center">{item.icon}</span>}
                 <div className="min-w-0">
                   <p className="text-base font-bold text-white">{item.name}</p>
@@ -108,7 +108,7 @@ export const DetailProfile: React.FC<DetailProfileProps> = ({ facts, tags, intro
       {shownLists.length > 0 && (
         <div className="grid gap-3 sm:grid-cols-2">
           {shownLists.map((list) => (
-            <div key={list.title} className="rounded-xl border border-white/10 bg-[#121212] px-3 py-2.5">
+            <div key={list.title} className="rounded-xl border border-white/10 bg-brand-dark px-3 py-2.5">
               <h3 className="text-xs font-semibold text-gray-400">{list.title}</h3>
               <dl className="mt-1.5 space-y-1">
                 {list.items.map((item, index) => (

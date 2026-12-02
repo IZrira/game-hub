@@ -515,7 +515,7 @@ export const CharacterReviewBoard: React.FC<Props> = ({ characterId, gameId }) =
             onClick={() => setSortMode('newest')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition ${
               sortMode === 'newest'
-                ? 'bg-brand-primary text-white shadow-md shadow-brand-primary/20'
+                ? 'bg-brand-primary text-on-color shadow-md shadow-brand-primary/20'
                 : 'text-gray-400 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -526,7 +526,7 @@ export const CharacterReviewBoard: React.FC<Props> = ({ characterId, gameId }) =
             onClick={() => setSortMode('best')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition ${
               sortMode === 'best'
-                ? 'bg-brand-primary text-white shadow-md shadow-brand-primary/20'
+                ? 'bg-brand-primary text-on-color shadow-md shadow-brand-primary/20'
                 : 'text-gray-400 hover:text-white hover:bg-white/5'
             }`}
           >

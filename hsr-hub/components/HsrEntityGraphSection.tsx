@@ -6,7 +6,7 @@ import { useHsrRuntime } from '../utils/useHsrRuntime';
 import type { HsrGuideRuntime } from '../utils/guideRuntime';
 import { safeEncodeURIComponent } from '../../common-hub/utils/assetManager';
 import type { HsrCharacter } from '../types';
-import { readableTextColor, textOn } from '../../common-hub/utils/colorContrast';
+import { adaptiveTextColor, textOn } from '../../common-hub/utils/colorContrast';
 
 const CDN_URL = 'https://raw.githubusercontent.com/IZrira/riragameinfo/main';
 
@@ -113,7 +113,7 @@ export const HsrEntityGraphSection: React.FC<HsrEntityGraphSectionProps> = ({ ch
         <Link
           to={`/gallery/hsr/character/${encodeURIComponent(character.id)}/guide`}
           className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-white/5 border border-white/10 text-xs font-black hover:border-brand-primary/40 hover:bg-white/10 transition group/btn"
-          style={{ color: readableTextColor(theme.primary) }}
+          style={{ color: adaptiveTextColor(theme.primary) }}
         >
           <BookOpen size={14} />
           <span>공략 가이드 전문</span>
@@ -125,7 +125,7 @@ export const HsrEntityGraphSection: React.FC<HsrEntityGraphSectionProps> = ({ ch
       {recommendedLightCones.length > 0 && (
         <div className="glass-card p-6 sm:p-8 rounded-3xl border border-white/5 bg-black/20 space-y-5">
           <div className="flex items-center gap-3">
-            <Award size={18} style={{ color: readableTextColor(theme.primary) }} />
+            <Award size={18} style={{ color: adaptiveTextColor(theme.primary) }} />
             <h3 className="text-sm font-black uppercase text-gray-300">
               추천 광추 순위
             </h3>
@@ -184,7 +184,7 @@ export const HsrEntityGraphSection: React.FC<HsrEntityGraphSectionProps> = ({ ch
         {recommendedRelics.length > 0 && (
           <div className="glass-card p-6 sm:p-8 rounded-3xl border border-white/5 bg-black/20 space-y-4">
             <div className="flex items-center gap-3">
-              <Shield size={18} style={{ color: readableTextColor(theme.primary) }} />
+              <Shield size={18} style={{ color: adaptiveTextColor(theme.primary) }} />
               <h3 className="text-sm font-black uppercase text-gray-300">
                 추천 터널 유물
               </h3>
@@ -226,7 +226,7 @@ export const HsrEntityGraphSection: React.FC<HsrEntityGraphSectionProps> = ({ ch
         {recommendedOrnaments.length > 0 && (
           <div className="glass-card p-6 sm:p-8 rounded-3xl border border-white/5 bg-black/20 space-y-4">
             <div className="flex items-center gap-3">
-              <Sparkles size={18} style={{ color: readableTextColor(theme.primary) }} />
+              <Sparkles size={18} style={{ color: adaptiveTextColor(theme.primary) }} />
               <h3 className="text-sm font-black uppercase text-gray-300">
                 추천 차원 장신구
               </h3>
@@ -271,7 +271,7 @@ export const HsrEntityGraphSection: React.FC<HsrEntityGraphSectionProps> = ({ ch
         <Link
           to={`/gallery/hsr/character/${encodeURIComponent(character.id)}/guide`}
           className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl bg-white/5 border border-white/10 text-xs font-black text-brand-accent hover:bg-white/10 transition"
-          style={{ color: readableTextColor(theme.primary) }}
+          style={{ color: adaptiveTextColor(theme.primary) }}
         >
           <BookOpen size={14} />
           <span>{character.name} 종결 세팅 및 육성 공략 가이드 전문 보기</span>

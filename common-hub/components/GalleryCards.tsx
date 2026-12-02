@@ -69,7 +69,7 @@ export const CharacterPremiumCard = ({ char, index = 0 }: { char: any, index?: n
   const art = useCardArtLoaded();
 
   return (
-    <Link to={`/gallery/${gameId}/character/${encodeURIComponent(characterSlug || '')}`} className="group relative aspect-[3/4] rounded-xl overflow-hidden bg-[#0a0a0a] border border-white/5 hover:border-brand-primary/50 transition duration-500">
+    <Link to={`/gallery/${gameId}/character/${encodeURIComponent(characterSlug || '')}`} className="group relative aspect-[3/4] rounded-xl overflow-hidden bg-surface-sunken border border-white/5 hover:border-brand-primary/50 transition duration-500">
       <CardArtPlaceholder name={t(char.name || '')} hidden={art.loaded} />
       <img
         ref={art.ref}
@@ -112,11 +112,11 @@ export const CharacterPremiumCard = ({ char, index = 0 }: { char: any, index?: n
             <p className="text-xs text-gray-400 uppercase ">{t(char.attribute || '')}</p>
           </div>
           {gameId === 'nte' ? (
-            <span className={`text-xs font-black px-1.5 py-0.5 rounded ${char.rarity === 5 ? 'bg-yellow-500/20 text-yellow-500' : char.rarity === 4 ? 'bg-purple-500/20 text-purple-400' : 'bg-blue-500/20 text-blue-400'}`}>
+            <span className={`text-xs font-black px-1.5 py-0.5 rounded ${char.rarity === 5 ? 'bg-yellow-500/20 text-yellow-500 light:text-yellow-700' : char.rarity === 4 ? 'bg-purple-500/20 text-purple-400' : 'bg-blue-500/20 text-blue-400'}`}>
               {char.rarity === 5 ? 'S' : char.rarity === 4 ? 'A' : 'B'}
             </span>
           ) : (
-            char.rarity === 5 && <Star size={10} className="text-yellow-500 fill-yellow-500 mb-0.5" />
+            char.rarity === 5 && <Star size={10} className="text-yellow-500 light:text-yellow-700 fill-yellow-500 mb-0.5" />
           )}
         </div>
       </div>
@@ -147,7 +147,7 @@ export const LightConePremiumCard = ({ lc }: { lc: any }) => {
       : `/gallery/hsr/lightcone/${encodeURIComponent(lc.name || '')}`);
 
   return (
-    <Link to={targetUrl} className="group relative aspect-[3/4] rounded-xl overflow-hidden bg-[#0a0a0a] border border-white/5 hover:border-brand-primary/50 transition">
+    <Link to={targetUrl} className="group relative aspect-[3/4] rounded-xl overflow-hidden bg-surface-sunken border border-white/5 hover:border-brand-primary/50 transition">
       <CardArtPlaceholder name={t(lc.name || '')} hidden={art.loaded} />
       <img
         ref={art.ref}
@@ -163,14 +163,14 @@ export const LightConePremiumCard = ({ lc }: { lc: any }) => {
         <div className="flex justify-between items-end">
           <div className="min-w-0 pr-2">
             <p className="text-white font-bold text-sm leading-none mb-1 truncate">{t(lc.name || '')}</p>
-            <p className="text-xs text-yellow-500 uppercase truncate">{t(lc.path || lc.type || lc.weaponType || '')}</p>
+            <p className="text-xs text-yellow-500 light:text-yellow-700 uppercase truncate">{t(lc.path || lc.type || lc.weaponType || '')}</p>
           </div>
           {gameId === 'nte' ? (
-            <span className={`text-xs font-black px-1.5 py-0.5 rounded ${lc.rarity === 5 ? 'bg-yellow-500/20 text-yellow-500' : lc.rarity === 4 ? 'bg-purple-500/20 text-purple-400' : 'bg-blue-500/20 text-blue-400'}`}>
+            <span className={`text-xs font-black px-1.5 py-0.5 rounded ${lc.rarity === 5 ? 'bg-yellow-500/20 text-yellow-500 light:text-yellow-700' : lc.rarity === 4 ? 'bg-purple-500/20 text-purple-400' : 'bg-blue-500/20 text-blue-400'}`}>
               {lc.rarity === 5 ? 'S' : lc.rarity === 4 ? 'A' : 'B'}
             </span>
           ) : (
-            lc.rarity === 5 && <Star size={10} className="text-yellow-500 fill-yellow-500 mb-0.5 flex-shrink-0" />
+            lc.rarity === 5 && <Star size={10} className="text-yellow-500 light:text-yellow-700 fill-yellow-500 mb-0.5 flex-shrink-0" />
           )}
         </div>
       </div>
@@ -249,7 +249,7 @@ export const ItemPremiumCard = ({ item }: { item: any }) => {
   return (
     <Link 
       to={`/gallery/${gameId}/item/${encodeURIComponent(itemName)}`}
-      className={`group relative aspect-[1/1.2] rounded-xl overflow-hidden border ${styles.border} bg-[#121212] transition duration-300 hover:bg-[#1a1a1a] hover:border-white/20 active:scale-95 flex flex-col`}
+      className={`group relative aspect-[1/1.2] rounded-xl overflow-hidden border ${styles.border} bg-brand-dark transition duration-300 hover:bg-surface-raised hover:border-white/20 active:scale-95 flex flex-col`}
     >
       {/* Subtle Rarity Glow (Top) */}
       <div className={`absolute top-0 left-0 w-full h-1 ${styles.accent} opacity-40 group-hover:opacity-100 transition-opacity`} />
@@ -292,13 +292,13 @@ export const ItemPremiumCard = ({ item }: { item: any }) => {
         {/* Rarity Stars (Floating) */}
         <div className="absolute bottom-2 right-2 z-20 flex gap-0.5 opacity-40 group-hover:opacity-100 transition-opacity">
           {Array.from({ length: item.rarity || 1 }).map((_, i) => (
-            <Star key={i} size={6} className="text-yellow-500 fill-yellow-500" />
+            <Star key={i} size={6} className="text-yellow-500 light:text-yellow-700 fill-yellow-500" />
           ))}
         </div>
       </div>
 
       {/* Info Section: Ultra Clean */}
-      <div className="relative z-20 p-2 bg-[#0d0d0d] border-t border-white/5">
+      <div className="relative z-20 p-2 bg-surface-sunken border-t border-white/5">
         <p className="text-gray-200 font-bold text-xs leading-tight truncate tracking-tight text-center group-hover:text-white transition-colors">
           {t(getCleanItemName(itemName))}
         </p>
@@ -333,7 +333,7 @@ export const GuidePremiumCard = ({ char, guide }: { char: any, guide: any }) => 
   if (char.id === 'baizhi') objectPos = 'center 30%'; // 설지의 얼굴을 더 위로 끌어올림
 
   return (
-    <Link to={guide.url || `/gallery/${gameId}/character/${char.id}/guide`} className="group relative aspect-video rounded-xl overflow-hidden bg-[#0a0a0a] border border-white/5 hover:border-brand-primary/50 transition">
+    <Link to={guide.url || `/gallery/${gameId}/character/${char.id}/guide`} className="group relative aspect-video rounded-xl overflow-hidden bg-surface-sunken border border-white/5 hover:border-brand-primary/50 transition">
       <img 
         src={imgPath} 
         alt={t(char.name)} 

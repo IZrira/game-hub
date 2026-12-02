@@ -51,12 +51,12 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen: propsIsOpen, onClose: p
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="relative w-full max-w-md overflow-hidden bg-[#0f0f0f] border border-white/10 rounded-3xl shadow-2xl shadow-brand-primary/20"
+            className="relative w-full max-w-md overflow-hidden bg-brand-dark border border-white/10 rounded-3xl shadow-2xl shadow-brand-primary/20"
           >
             {/* Header with Background Pattern */}
             <div className="relative h-32 bg-gradient-to-br from-brand-primary/20 to-brand-accent/20 flex items-center justify-center">
               <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '24px 24px' }} />
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center text-white shadow-xl relative z-10">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center text-on-color shadow-xl relative z-10">
                 <img src="/assets/brand/rira-fox-icon.webp" alt="RIRA GAME HUB" width={64} height={64} className="w-full h-full rounded-2xl object-contain" />
               </div>
               <button 

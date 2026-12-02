@@ -6,7 +6,7 @@ import { Mail, MessageSquare, AlertCircle } from 'lucide-react';
 
 const ContactUs: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white pb-24 font-sans">
+    <div className="min-h-screen bg-surface-sunken text-white pb-24 font-sans">
       <SEO 
         title="문의하기 (Contact Us)" 
         description={PAGE_DESCRIPTIONS.contact}

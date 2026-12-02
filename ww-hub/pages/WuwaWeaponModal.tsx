@@ -35,7 +35,7 @@ const WuwaWeaponModal = ({ weapon, isOpen, onClose }: any) => {
     <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/95 backdrop-blur-xl animate-in fade-in duration-300">
       <div 
         onCopy={handlePlainCopy}
-        className="relative w-full max-w-2xl h-[80vh] bg-[#0f0f0f] border border-white/10 rounded-3xl overflow-hidden flex flex-col"
+        className="relative w-full max-w-2xl h-[80vh] bg-brand-dark border border-white/10 rounded-3xl overflow-hidden flex flex-col"
       >
         {/* 헤더 */}
         <div className="p-8 border-b border-white/5 flex items-center gap-8 bg-white/[0.02]">

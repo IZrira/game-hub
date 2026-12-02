@@ -14,7 +14,7 @@ const items = [
 export const AzurMobileNav: React.FC = () => {
   const { inBar, render } = useHubNavPortal();
   // 경로 줄(PageHeader) 안에 자리가 있으면 그 줄에 합쳐 그린다.
-  return render(<nav aria-label="아주르 프로밀리아 메뉴" className={inBar ? 'min-w-0 overflow-x-auto scrollbar-hide' : 'overflow-x-auto border-b border-white/10 bg-[#0d0d0d]'}>
+  return render(<nav aria-label="아주르 프로밀리아 메뉴" className={inBar ? 'min-w-0 overflow-x-auto scrollbar-hide' : 'overflow-x-auto border-b border-white/10 bg-surface-sunken'}>
     <div className={inBar ? 'flex w-full min-w-max gap-1' : 'mx-auto flex w-full min-w-max max-w-[1600px] gap-2 px-4 py-3 sm:px-6 md:px-8'}>{items.map(({ label, path, icon: Icon, end }) => <NavLink key={path} to={path} end={end} className={({ isActive }) => `flex min-h-11 items-center gap-2 rounded-xl border px-3 py-2 text-sm font-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300 ${isActive ? 'border-sky-400/30 bg-sky-400/15 text-sky-100' : inBar ? 'border-transparent text-gray-400 hover:bg-white/[0.06] hover:text-gray-200' : 'border-white/5 bg-white/[0.03] text-gray-400'}`}><Icon size={14} aria-hidden="true" />{label}</NavLink>)}</div>
   </nav>);
 };

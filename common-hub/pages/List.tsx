@@ -34,7 +34,7 @@ const List: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen pb-20 bg-[#0a0a0a]">
+    <div className="min-h-screen pb-20 bg-surface-sunken">
       {/* Page Header */}
       <PageHeader gameId={gameId} title={game.title} />
 
@@ -60,7 +60,7 @@ const List: React.FC = () => {
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-4 py-2 rounded-lg text-xs font-black uppercase  transition ${
                     selectedCategory === cat 
-                    ? 'bg-brand-primary text-white shadow-lg shadow-brand-primary/20' 
+                    ? 'bg-brand-primary text-on-color shadow-lg shadow-brand-primary/20'
                     : 'text-gray-400 hover:text-white'
                   }`}
                 >

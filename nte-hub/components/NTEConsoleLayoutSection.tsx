@@ -5,7 +5,7 @@ import {
   getNTEConsoleLayoutImageUrl,
   getNTEConsoleLayoutType,
 } from '../data/consoleLayouts';
-import { readableTextColor } from '../../common-hub/utils/colorContrast';
+import { adaptiveTextColor } from '../../common-hub/utils/colorContrast';
 
 interface NTEConsoleLayoutSectionProps {
   characterName?: string;
@@ -27,7 +27,7 @@ const NTEConsoleLayoutSection: React.FC<NTEConsoleLayoutSectionProps> = ({ chara
           style={{
             backgroundColor: `${theme.primary}20`,
             borderColor: `${theme.primary}60`,
-            color: readableTextColor(theme.primary),
+            color: adaptiveTextColor(theme.primary),
           }}
         >
           <Boxes size={22} />
@@ -39,7 +39,7 @@ const NTEConsoleLayoutSection: React.FC<NTEConsoleLayoutSectionProps> = ({ chara
       </div>
 
       {layoutType ? (
-        <div className="grid gap-5 rounded-3xl border border-white/10 bg-[#121212] p-4 sm:p-6 lg:grid-cols-[minmax(0,540px)_260px] lg:items-center lg:justify-center">
+        <div className="grid gap-5 rounded-3xl border border-white/10 bg-brand-dark p-4 sm:p-6 lg:grid-cols-[minmax(0,540px)_260px] lg:items-center lg:justify-center">
           <div className="overflow-hidden rounded-2xl border border-violet-400/20 bg-black/25 p-3 sm:p-4">
             <img
               src={getNTEConsoleLayoutImageUrl(layoutType)}
@@ -67,7 +67,7 @@ const NTEConsoleLayoutSection: React.FC<NTEConsoleLayoutSectionProps> = ({ chara
           </div>
         </div>
       ) : (
-        <div className="flex items-start gap-3 rounded-3xl border border-white/10 bg-[#121212] p-6 text-sm text-gray-400">
+        <div className="flex items-start gap-3 rounded-3xl border border-white/10 bg-brand-dark p-6 text-sm text-gray-400">
           <Info size={18} className="mt-0.5 shrink-0 text-amber-300" />
           <div>
             <p className="font-black text-white">콘솔 배치 유형 확인 중</p>

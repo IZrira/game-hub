@@ -14,9 +14,9 @@ const KIBO_ELEMENTS = AZUR_ELEMENTS.filter(element => AZUR_KIBO.some(kibo => kib
 const KiboCard: React.FC<{ kibo: AzurKibo }> = ({ kibo }) => {
   const [failed, setFailed] = useState(false);
   const file = kibo.card ? azurKiboImage('card', kibo.id) : '';
-  return <li className="flex flex-col rounded-2xl border border-white/10 bg-[#121212] p-3 transition-colors hover:border-sky-400/40">
+  return <li className="flex flex-col rounded-2xl border border-white/10 bg-brand-dark p-3 transition-colors hover:border-sky-400/40">
     <Link to={azurKiboPath(kibo)} className="block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300">
-      <div className="aspect-square rounded-xl bg-gradient-to-b from-[#13202a] to-[#0d0d0d] p-2">
+      <div className="aspect-square rounded-xl bg-gradient-to-b from-[light-dark(#dde7ef,#13202a)] to-surface-sunken p-2">
         {file && !failed ? <img src={file} alt={kibo.name} loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-contain" onError={() => setFailed(true)} />
           : <span className="grid h-full w-full place-items-center text-sm font-bold text-gray-400">그림 없음</span>}
       </div>
@@ -43,7 +43,7 @@ const KiboAzur: React.FC = () => {
       && (!element || kibo.elements.includes(element))
       && (!role || kibo.role === role));
   }, [search, element, role]);
-  return <div className="min-h-[100dvh] bg-[#0a0a0a] text-white">
+  return <div className="min-h-[100dvh] bg-surface-sunken text-white">
     <SEO title={AZUR_TITLES.kibo} description={azurKiboListDescription(AZUR_KIBO.length)} url="/gallery/azur/kibo" />
     <PageHeader gameId="azur" category="허브" categoryUrl="/gallery/azur" title="키보 도감" />
     <AzurShell>

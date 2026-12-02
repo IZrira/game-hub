@@ -54,10 +54,10 @@ export default function ItemDetailModal({ itemNameEn, isOpen, onClose, item, gam
 
   const getRarityTheme = (r: number) => {
     switch (r) {
-      case 5: return { color: 'text-yellow-500', glow: 'bg-yellow-500/20', border: 'border-yellow-500/40', accent: 'shadow-[0_0_40px_rgba(234,179,8,0.3)]' };
-      case 4: return { color: 'text-purple-500', glow: 'bg-purple-500/20', border: 'border-purple-500/40', accent: 'shadow-[0_0_40px_rgba(168,85,247,0.3)]' };
-      case 3: return { color: 'text-blue-500', glow: 'bg-blue-500/20', border: 'border-blue-500/40', accent: 'shadow-[0_0_40px_rgba(59,130,246,0.3)]' };
-      case 2: return { color: 'text-green-500', glow: 'bg-green-500/20', border: 'border-green-500/40', accent: 'shadow-[0_0_40px_rgba(34,197,94,0.3)]' };
+      case 5: return { color: 'text-yellow-500 light:text-yellow-700', glow: 'bg-yellow-500/20', border: 'border-yellow-500/40', accent: 'shadow-[0_0_40px_rgba(234,179,8,0.3)]' };
+      case 4: return { color: 'text-purple-500 light:text-purple-700', glow: 'bg-purple-500/20', border: 'border-purple-500/40', accent: 'shadow-[0_0_40px_rgba(168,85,247,0.3)]' };
+      case 3: return { color: 'text-blue-500 light:text-blue-700', glow: 'bg-blue-500/20', border: 'border-blue-500/40', accent: 'shadow-[0_0_40px_rgba(59,130,246,0.3)]' };
+      case 2: return { color: 'text-green-500 light:text-green-700', glow: 'bg-green-500/20', border: 'border-green-500/40', accent: 'shadow-[0_0_40px_rgba(34,197,94,0.3)]' };
       default: return { color: 'text-gray-400', glow: 'bg-gray-500/20', border: 'border-gray-500/40', accent: '' };
     }
   };
@@ -80,9 +80,9 @@ export default function ItemDetailModal({ itemNameEn, isOpen, onClose, item, gam
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 md:p-6 animate-in fade-in duration-300">
       <div className="absolute inset-0 bg-black/90 backdrop-blur-2xl" onClick={onClose} />
       
-      <div className={`relative w-full max-w-2xl bg-[#0a0a0a] rounded-3xl border ${theme.border} ${theme.accent} overflow-hidden animate-in zoom-in-95 duration-200 flex flex-col md:flex-row shadow-2xl`}>
+      <div className={`relative w-full max-w-2xl bg-surface-sunken rounded-3xl border ${theme.border} ${theme.accent} overflow-hidden animate-in zoom-in-95 duration-200 flex flex-col md:flex-row shadow-2xl`}>
         {/* Left Section: Visuals */}
-        <div className={`w-full md:w-1/2 relative bg-gradient-to-br from-black via-[#0a0a0a] to-[#111] p-12 flex items-center justify-center`}>
+        <div className={`w-full md:w-1/2 relative bg-gradient-to-br from-black via-surface-sunken to-brand-dark p-12 flex items-center justify-center`}>
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_white_1px,_transparent_1px)] bg-[size:20px_20px]" />
           <div className={`absolute inset-0 ${theme.glow} blur-[80px] opacity-40`} />
           

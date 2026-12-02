@@ -5,7 +5,7 @@ import PageHeader from '../components/PageHeader';
 
 const TermsOfService: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white pb-24 font-sans">
+    <div className="min-h-screen bg-surface-sunken text-white pb-24 font-sans">
       <SEO 
         title="이용약관 (Terms of Service)" 
         description={PAGE_DESCRIPTIONS.tos}

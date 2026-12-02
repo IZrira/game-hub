@@ -10,7 +10,7 @@ import { AZUR_CHARACTERS, AZUR_ELEMENTS, AZUR_JOBS, AZUR_KIBO, azurCharacterPath
 
 const filled = AZUR_CHARACTERS.filter(isFilled);
 
-const HubAzur: React.FC = () => <div className="min-h-[100dvh] bg-[#0a0a0a] text-white">
+const HubAzur: React.FC = () => <div className="min-h-[100dvh] bg-surface-sunken text-white">
   <SEO title={AZUR_TITLES.hub} description={azurHubDescription({ characters: AZUR_CHARACTERS.length, kibo: AZUR_KIBO.length })} url="/gallery/azur" />
   <PageHeader gameId="azur" title="아주르 프로밀리아 허브" />
   <AzurShell>
@@ -23,8 +23,8 @@ const HubAzur: React.FC = () => <div className="min-h-[100dvh] bg-[#0a0a0a] text
         <h2 id="azur-filled" className="text-2xl font-black">정리된 캐릭터</h2>
         <Link to="/gallery/azur/characters" className="inline-flex min-h-11 items-center gap-1 text-sm text-sky-300 hover:text-white">전체 {AZUR_CHARACTERS.length}명 <ArrowRight size={14} aria-hidden="true" /></Link>
       </div>
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{filled.map(character => <Link key={character.name} to={azurCharacterPath(character.name)} className="grid grid-cols-[120px_minmax(0,1fr)] items-center gap-5 rounded-3xl border border-white/10 bg-[#121212] p-4 transition-colors hover:border-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300">
-        <span className="block h-40 w-full overflow-hidden rounded-2xl bg-[#0f0f0f]">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{filled.map(character => <Link key={character.name} to={azurCharacterPath(character.name)} className="grid grid-cols-[120px_minmax(0,1fr)] items-center gap-5 rounded-3xl border border-white/10 bg-brand-dark p-4 transition-colors hover:border-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300">
+        <span className="block h-40 w-full overflow-hidden rounded-2xl bg-brand-dark">
           {/* 초상이 아직 없는 캐릭터는 깨진 그림 대신 같은 크기의 빈 칸을 남긴다. */}
           <img src={azurPortrait(character.name)} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-cover object-center" onError={event => { event.currentTarget.style.visibility = 'hidden'; }} />
         </span>
@@ -38,7 +38,7 @@ const HubAzur: React.FC = () => <div className="min-h-[100dvh] bg-[#0a0a0a] text
 
     <section aria-labelledby="azur-jobs" className="space-y-4">
       <h2 id="azur-jobs" className="text-2xl font-black">전략 직업</h2>
-      <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{AZUR_JOBS.map(job => <li key={job} className="rounded-2xl border border-white/10 bg-[#121212] p-4">
+      <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{AZUR_JOBS.map(job => <li key={job} className="rounded-2xl border border-white/10 bg-brand-dark p-4">
         <p className="flex items-center gap-2 text-lg font-black"><img src={azurJobIcon(job)} alt="" width={26} height={26} referrerPolicy="no-referrer" />{job}</p>
         <p className="mt-2 text-base leading-relaxed text-gray-300">{JOB_DESCRIPTIONS[job]}</p>
       </li>)}</ul>
@@ -49,7 +49,7 @@ const HubAzur: React.FC = () => <div className="min-h-[100dvh] bg-[#0a0a0a] text
         <h2 id="azur-kibo" className="text-2xl font-black">키보 도감</h2>
         <Link to="/gallery/azur/kibo" className="inline-flex min-h-11 items-center gap-1 text-sm text-sky-300 hover:text-white">전체 {AZUR_KIBO.length}종 <ArrowRight size={14} aria-hidden="true" /></Link>
       </div>
-      <div className="grid grid-cols-4 gap-3 sm:grid-cols-6 xl:grid-cols-8">{AZUR_KIBO.filter(kibo => kibo.card).slice(0, 8).map(kibo => <Link key={kibo.id} to={azurKiboPath(kibo)} className="grid gap-1 rounded-xl border border-white/5 bg-[#121212] p-2 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300">
+      <div className="grid grid-cols-4 gap-3 sm:grid-cols-6 xl:grid-cols-8">{AZUR_KIBO.filter(kibo => kibo.card).slice(0, 8).map(kibo => <Link key={kibo.id} to={azurKiboPath(kibo)} className="grid gap-1 rounded-xl border border-white/5 bg-brand-dark p-2 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300">
         <img src={azurKiboImage('card', kibo.id)} alt="" loading="lazy" referrerPolicy="no-referrer" className="aspect-square w-full object-contain" />
         <span className="truncate text-xs font-bold text-gray-300">{kibo.name}</span>
       </Link>)}</div>

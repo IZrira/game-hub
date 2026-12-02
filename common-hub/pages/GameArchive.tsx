@@ -12,7 +12,7 @@ const GameArchive: React.FC = () => {
   if (!game) return <div className="p-20 text-center">Game not found.</div>;
 
   return (
-    <div className="min-h-screen pb-20 bg-[#0a0a0a]">
+    <div className="min-h-screen pb-20 bg-surface-sunken">
       {/* Page Header */}
       <PageHeader gameId={gameId} title={game.title} />
 

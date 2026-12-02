@@ -29,7 +29,7 @@ const NoticeDetail: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] text-white pb-24">
+      <div className="min-h-screen bg-surface-sunken text-white pb-24">
         <PageHeader category="공지사항" title="로딩 중..." />
         <div className="flex items-center justify-center h-[50vh]">
           <span className="text-gray-400 font-bold">공지사항을 불러오는 중...</span>
@@ -40,7 +40,7 @@ const NoticeDetail: React.FC = () => {
 
   if (!notice) {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] text-white pb-24">
+      <div className="min-h-screen bg-surface-sunken text-white pb-24">
         <PageHeader category="공지사항" title="오류" />
         <div className="flex flex-col items-center justify-center h-[50vh] gap-4">
           <span className="text-gray-400 font-bold text-xl">공지사항을 찾을 수 없습니다.</span>
@@ -56,7 +56,7 @@ const NoticeDetail: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white pb-24">
+    <div className="min-h-screen bg-surface-sunken text-white pb-24">
       <SEO 
         title={noticeTitle(notice.title)}
         description={getNoticeDescription(notice)}
@@ -72,7 +72,7 @@ const NoticeDetail: React.FC = () => {
           </button>
         </div>
 
-        <article className="bg-[#121212] rounded-3xl border border-white/5 p-12 md:p-20 relative overflow-hidden min-h-[60vh]">
+        <article className="bg-brand-dark rounded-3xl border border-white/5 p-12 md:p-20 relative overflow-hidden min-h-[60vh]">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12 border-b border-white/10 pb-8">
             <div className="space-y-3 flex-1">
               <div className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${
@@ -90,7 +90,7 @@ const NoticeDetail: React.FC = () => {
               <Calendar size={16} />
               <span>{notice.createdAt}</span>
               {notice.updatedAt && notice.updatedAt !== notice.createdAt && (
-                <span className="text-xs font-semibold text-amber-500/90 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20">
+                <span className="text-xs font-semibold text-amber-500/90 light:text-amber-700/90 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20">
                   최종 수정: {notice.updatedAt}
                 </span>
               )}

@@ -20,7 +20,7 @@ const FilterRow: React.FC<{ label: string; param: string; values: readonly strin
 /** 일러스트가 아직 없는 캐릭터는 이름 첫 글자를 보여 준다. */
 const Portrait: React.FC<{ name: string; eager: boolean }> = ({ name, eager }) => {
   const [failed, setFailed] = useState(false);
-  return failed ? <span aria-hidden className="absolute inset-0 grid place-items-center bg-gradient-to-b from-[#13202a] to-[#0a0a0a] text-4xl font-black text-sky-200/40">{name.slice(0, 1)}</span>
+  return failed ? <span aria-hidden className="absolute inset-0 grid place-items-center bg-gradient-to-b from-[light-dark(#dde7ef,#13202a)] to-surface-sunken text-4xl font-black text-sky-200/40">{name.slice(0, 1)}</span>
     : <img src={azurPortrait(name)} alt={`${name} 일러스트`} loading={eager ? 'eager' : 'lazy'} decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} className="absolute inset-0 h-full w-full object-cover object-center transition duration-700 group-hover:scale-110" />;
 };
 
@@ -37,7 +37,7 @@ const CharactersAzur: React.FC = () => {
 
   const list = useMemo(() => AZUR_CHARACTERS.filter(character => (!search.trim() || character.name.includes(search.trim())) && (!job || character.job === job) && (!element || character.elements.includes(element))), [search, job, element]);
 
-  return <div className="min-h-[100dvh] bg-[#0a0a0a] text-white">
+  return <div className="min-h-[100dvh] bg-surface-sunken text-white">
     <SEO title={AZUR_TITLES.characters} description={azurCharactersDescription(AZUR_CHARACTERS.length)} url="/gallery/azur/characters" />
     <PageHeader gameId="azur" category="허브" categoryUrl="/gallery/azur" title="캐릭터 도감" />
     <AzurShell>
@@ -59,7 +59,7 @@ const CharactersAzur: React.FC = () => {
           : <ul className="mt-4 grid grid-cols-2 gap-2.5 xs:grid-cols-3 sm:grid-cols-4 sm:gap-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7">{list.map((character, index) => {
             const ready = isFilled(character);
             return <li key={character.name}>
-              <Link to={azurCharacterPath(character.name)} className="group relative block aspect-[3/4] overflow-hidden rounded-xl border border-white/5 bg-[#0a0a0a] transition duration-500 hover:border-sky-400/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300">
+              <Link to={azurCharacterPath(character.name)} className="group relative block aspect-[3/4] overflow-hidden rounded-xl border border-white/5 bg-surface-sunken transition duration-500 hover:border-sky-400/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300">
                 <Portrait name={character.name} eager={index < 4} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
                 <div className="absolute bottom-0 left-0 z-10 w-full p-3">

@@ -84,7 +84,7 @@ export default function PageHeader({ gameId, category, categoryUrl, title }: Pag
   return (
     <div
       ref={barRef}
-      className={`z-[40] flex min-h-14 w-full flex-wrap items-center gap-x-3 border-b border-white/5 bg-[#0a0a0a]/95 px-4 md:flex-nowrap md:px-8 ${
+      className={`z-[40] flex min-h-14 w-full flex-wrap items-center gap-x-3 border-b border-white/5 bg-surface-sunken/95 px-4 md:flex-nowrap md:px-8 ${
         isSticky ? 'sticky top-16' : 'relative'
       }`}
     >
@@ -164,7 +164,7 @@ export default function PageHeader({ gameId, category, categoryUrl, title }: Pag
           aria-label={isFavorite ? t('즐겨찾기 해제') : t('즐겨찾기 추가')}
           aria-pressed={isFavorite}
           className={`rounded-xl border p-2 transition ${
-            isFavorite ? 'border-yellow-500/30 bg-yellow-500/10 text-yellow-500' : 'border-white/5 bg-white/5 text-gray-400 hover:bg-white/10 hover:text-yellow-500/50'
+            isFavorite ? 'border-yellow-500/30 bg-yellow-500/10 text-yellow-500 light:text-yellow-700' : 'border-white/5 bg-white/5 text-gray-400 hover:bg-white/10 hover:text-yellow-500/50 hover:light:text-yellow-700/50'
           }`}
         >
           <Star size={16} className={isFavorite ? 'fill-yellow-500' : ''} />

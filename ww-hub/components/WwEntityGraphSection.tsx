@@ -6,7 +6,7 @@ import { WW_ECHO_DATA } from '../data/echoData';
 import { WW_GUIDE_DATA } from '../data/guideData';
 import { safeEncodeURIComponent } from '../../common-hub/utils/assetManager';
 import type { WuwaCharacter } from '../types';
-import { readableTextColor, textOn } from '../../common-hub/utils/colorContrast';
+import { adaptiveTextColor, textOn } from '../../common-hub/utils/colorContrast';
 
 const CDN_URL = 'https://raw.githubusercontent.com/IZrira/riragameinfo/main';
 
@@ -130,7 +130,7 @@ export const WwEntityGraphSection: React.FC<WwEntityGraphSectionProps> = ({ char
             style={{
               backgroundColor: `${theme.primary}20`,
               borderColor: `${theme.primary}60`,
-              color: readableTextColor(theme.primary)
+              color: adaptiveTextColor(theme.primary)
             }}
           >
             <Sparkles size={20} />
@@ -162,7 +162,7 @@ export const WwEntityGraphSection: React.FC<WwEntityGraphSectionProps> = ({ char
           <div className="glass-card p-6 sm:p-8 rounded-3xl border border-white/5 bg-black/20 space-y-4">
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <div className="flex items-center gap-2.5">
-                <Award size={18} style={{ color: readableTextColor(theme.primary) }} />
+                <Award size={18} style={{ color: adaptiveTextColor(theme.primary) }} />
                 <h4 className="text-sm font-black uppercase text-white">
                   추천 무기 순위
                 </h4>

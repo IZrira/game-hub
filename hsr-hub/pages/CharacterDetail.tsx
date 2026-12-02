@@ -45,7 +45,7 @@ import { useTranslation } from 'react-i18next';
 import { safeEncodeURIComponent } from '../../common-hub/utils/assetManager';
 import { HsrCharacter } from '../types';
 import StatRow from '../../common-hub/components/StatRow';
-import { readableTextColor, textOn } from '../../common-hub/utils/colorContrast';
+import { adaptiveTextColor, textOn } from '../../common-hub/utils/colorContrast';
 
 const ItemDetailModal = lazy(() => import('../../common-hub/components/ItemDetailModal'));
 const CharacterReviewBoard = lazy(() => import('../../common-hub/components/CharacterReviewBoard'));
@@ -406,7 +406,7 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
         
         if (tooltipText) {
           return (
-            <span key={i} className="font-black inline-flex border-b border-dashed cursor-help active:scale-95 transition-transform" style={{ color: readableTextColor(theme.primary), borderColor: `${theme.primary}80` }}
+            <span key={i} className="font-black inline-flex border-b border-dashed cursor-help active:scale-95 transition-transform" style={{ color: adaptiveTextColor(theme.primary), borderColor: `${theme.primary}80` }}
               onClick={(e) => {
                 e.stopPropagation();
                 const r = e.currentTarget.getBoundingClientRect();
@@ -425,13 +425,13 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
         
         const innerParts = innerText.split(innerRegex);
         return (
-          <span key={i} className="font-black" style={{ color: readableTextColor(theme.primary) }}>
+          <span key={i} className="font-black" style={{ color: adaptiveTextColor(theme.primary) }}>
             {innerParts.map((innerPart, j) => {
               const subClean = innerPart.replace(/^[「『\[<]+|[」』\]>]+$/g, '').trim();
               const subTooltip = specialTerms[innerPart] || specialTerms[subClean] || specialTerms[`「${subClean}」`];
               if (subTooltip) {
                 return (
-                  <span key={j} className="inline-flex border-b border-dashed cursor-help font-black active:scale-95 transition-transform" style={{ color: readableTextColor(theme.primary), borderColor: `${theme.primary}80` }}
+                  <span key={j} className="inline-flex border-b border-dashed cursor-help font-black active:scale-95 transition-transform" style={{ color: adaptiveTextColor(theme.primary), borderColor: `${theme.primary}80` }}
                     onClick={(e) => {
                       e.stopPropagation();
                       const r = e.currentTarget.getBoundingClientRect();
@@ -461,7 +461,7 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
       const directTooltip = specialTerms[part] || specialTerms[directClean] || specialTerms[`「${directClean}」`];
       if (directTooltip) {
         return (
-          <span key={i} className="inline-flex border-b border-dashed cursor-help font-bold px-0.5 active:scale-95 transition-transform" style={{ color: readableTextColor(theme.primary), borderColor: `${theme.primary}80` }}
+          <span key={i} className="inline-flex border-b border-dashed cursor-help font-bold px-0.5 active:scale-95 transition-transform" style={{ color: adaptiveTextColor(theme.primary), borderColor: `${theme.primary}80` }}
             onClick={(e) => {
               e.stopPropagation();
               const r = e.currentTarget.getBoundingClientRect();
@@ -479,7 +479,7 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
       }
 
       // Highlight numbers
-      if (/^[+-]?\d+(?:\.\d+)?%?$/.test(part)) return <span key={i} className="font-black text-[#FFD600]">{part}</span>;
+      if (/^[+-]?\d+(?:\.\d+)?%?$/.test(part)) return <span key={i} className="font-black text-[light-dark(#8a6100,#FFD600)]">{part}</span>;
       
       return part;
     });
@@ -663,14 +663,14 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
       note: t('육성 재료'),
       content: (
         <div className="flex flex-col gap-6">
-          <div className="space-y-8 rounded-2xl border border-white/10 bg-[#121212] p-6 md:p-10">
+          <div className="space-y-8 rounded-2xl border border-white/10 bg-brand-dark p-6 md:p-10">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-6">
               <div className="flex items-center gap-4">
                 <Package size={22} className="text-gray-400" />
                 <span className="text-xl font-black">{t("돌파 재료")}</span>
               </div>
               <button onClick={handleCopyMaterials} className="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs font-bold text-gray-400 hover:text-white transition">
-                {isCopied ? <CheckCircle2 size={14} className="text-green-500" /> : <Copy size={14} />}
+                {isCopied ? <CheckCircle2 size={14} className="text-green-500 light:text-green-700" /> : <Copy size={14} />}
                 {isCopied ? t('복사 완료!') : t('재료 리스트 복사')}
               </button>
             </div>
@@ -678,7 +678,7 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
               {char.materials_v2?.ascension?.map((m: any, i: number) => (<HsrItemIcon key={i} name={m.name} count={m.count} rarityOverride={m.rarity} onClick={() => setSelectedItem(m.name)} />)) || <p className="text-gray-400 italic">{t('데이터가 없습니다.')}</p>}
             </div>
           </div>
-          <div className="space-y-8 rounded-2xl border border-white/10 bg-[#121212] p-6 md:p-10">
+          <div className="space-y-8 rounded-2xl border border-white/10 bg-brand-dark p-6 md:p-10">
             <div className="flex items-center gap-4 border-b border-white/5 pb-6">
               <Sparkles size={22} className="text-gray-400" />
               <span className="text-xl font-black">{t("행적 재료")}</span>
@@ -729,8 +729,8 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
     gallery: {
       content: (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <li className="overflow-hidden rounded-2xl border border-white/10 bg-[#121212]">
-            <div className="aspect-[3/4] bg-[#0f0f0f]">
+          <li className="overflow-hidden rounded-2xl border border-white/10 bg-brand-dark">
+            <div className="aspect-[3/4] bg-brand-dark">
               <img src={getIllustrationUrl()} alt={`${t(char.name)} ${t('기본 일러스트')}`} loading="lazy" decoding="async" className="h-full w-full object-cover object-top" onError={handleIllustrationError} />
             </div>
             <p className="flex items-center justify-between gap-2 px-4 py-3 text-base font-bold">{t(char.name)}<span className="shrink-0 text-sm font-semibold text-gray-400">{t('기본')}</span></p>
@@ -742,10 +742,10 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
       terms: {
         note: `${termEntries.length}${t('개')}`,
         content: (
-          <dl className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-[#121212]">
+          <dl className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-brand-dark">
             {termEntries.map(([term, desc]) => (
               <div key={term} className="grid gap-1 px-5 py-4 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-5 sm:px-6">
-                <dt className="text-base font-bold" style={{ color: readableTextColor(theme.primary) }}>{term.replace(/[「」]/g, '')}</dt>
+                <dt className="text-base font-bold" style={{ color: adaptiveTextColor(theme.primary) }}>{term.replace(/[「」]/g, '')}</dt>
                 <dd className="whitespace-pre-line text-base leading-relaxed text-gray-200">{desc.replace(/\*\*|==/g, '')}</dd>
               </div>
             ))}
@@ -756,7 +756,7 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
   };
 
   return (
-    <div className="min-h-[100dvh] bg-[#0a0a0a] pb-24 font-sans selection:bg-brand-primary text-white overflow-visible break-keep">
+    <div className="min-h-[100dvh] bg-surface-sunken pb-24 font-sans selection:bg-brand-primary text-white overflow-visible break-keep">
       <SEO
         title={characterSeo.title}
         description={characterSeo.description}
@@ -787,7 +787,7 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
       {/* Tooltip / Popover */}
       {tooltip && (
         <div
-          className="fixed z-[1000] max-w-[calc(100vw-32px)] sm:max-w-[480px] w-max bg-[#121216]/95 backdrop-blur-2xl border border-white/20 rounded-2xl p-4 sm:p-5 shadow-[0_20px_50px_rgba(0,0,0,0.8)] animate-in fade-in zoom-in-95 duration-200"
+          className="fixed z-[1000] max-w-[calc(100vw-32px)] sm:max-w-[480px] w-max bg-brand-dark/95 backdrop-blur-2xl border border-white/20 rounded-2xl p-4 sm:p-5 shadow-[0_20px_50px_rgba(0,0,0,0.8)] animate-in fade-in zoom-in-95 duration-200"
           style={{
             left: Math.max(16, Math.min(window.innerWidth - 16, tooltip.x)),
             top: tooltip.y + 8,
@@ -796,7 +796,7 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-center justify-between gap-3 mb-2 pb-2 border-b border-white/10">
-            <span className="font-black text-brand-accent text-sm flex items-center gap-1.5" style={{ color: readableTextColor(theme.primary) }}>
+            <span className="font-black text-brand-accent text-sm flex items-center gap-1.5" style={{ color: adaptiveTextColor(theme.primary) }}>
               <span>✦</span> {tooltip.title || t('용어 설명')}
             </span>
             <button
@@ -820,7 +820,7 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
           accent={theme.primary}
           heroRef={characterCardRef}
           art={
-            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0f0f0f] aspect-[3/4]">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-brand-dark aspect-[3/4]">
               <img
                 src={getIllustrationUrl()}
                 alt={`${t(char.name)} - ${t('리라 아카이브 캐릭터 정보 및 세팅 가이드')}`}
@@ -846,13 +846,13 @@ const CharacterDetailContent: React.FC<{ rawChar: any }> = ({ rawChar }) => {
                 {rawChar?.hasASBuff && (
                   <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10 shadow-inner">
                     <button onClick={() => setIsASMode(false)} className={`px-4 py-1 rounded-lg text-[11px] font-black transition ${!isASMode ? 'bg-white/10 text-white' : 'text-gray-400'}`}>{t('Original')}</button>
-                    <button onClick={() => setIsASMode(true)} className={`px-4 py-1 rounded-lg text-[11px] font-black transition ${isASMode ? 'bg-brand-primary text-white shadow-lg' : 'text-gray-400'}`}>{t('AS Remake')}</button>
+                    <button onClick={() => setIsASMode(true)} className={`px-4 py-1 rounded-lg text-[11px] font-black transition ${isASMode ? 'bg-brand-primary text-on-color shadow-lg' : 'text-gray-400'}`}>{t('AS Remake')}</button>
                   </div>
                 )}
                 {char.isTrailblazer && (
                   <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10 shadow-inner">
-                    <button onClick={() => setGender('m')} className={`px-5 py-1 rounded-lg text-[11px] font-black transition ${gender === 'm' ? 'bg-brand-primary text-white' : 'text-gray-400'}`}>{t('남성')}</button>
-                    <button onClick={() => setGender('f')} className={`px-5 py-1 rounded-lg text-[11px] font-black transition ${gender === 'f' ? 'bg-brand-primary text-white' : 'text-gray-400'}`}>{t('여성')}</button>
+                    <button onClick={() => setGender('m')} className={`px-5 py-1 rounded-lg text-[11px] font-black transition ${gender === 'm' ? 'bg-brand-primary text-on-color' : 'text-gray-400'}`}>{t('남성')}</button>
+                    <button onClick={() => setGender('f')} className={`px-5 py-1 rounded-lg text-[11px] font-black transition ${gender === 'f' ? 'bg-brand-primary text-on-color' : 'text-gray-400'}`}>{t('여성')}</button>
                   </div>
                 )}
               </> : undefined}
@@ -938,9 +938,9 @@ const MetadataCard: React.FC<{
   icon: React.ReactNode; 
   theme: { primary: string } 
 }> = ({ label, value, icon, theme }) => (
-  <div className="min-w-0 rounded-2xl border border-white/10 bg-[#121212] p-6 transition-colors hover:bg-[#171717]">
+  <div className="min-w-0 rounded-2xl border border-white/10 bg-brand-dark p-6 transition-colors hover:bg-surface-raised">
     <div className="mb-4 flex items-center gap-3">
-      <div className="rounded-xl border border-white/10 bg-white/5 p-2 text-gray-400" style={{ color: readableTextColor(theme.primary) }}>
+      <div className="rounded-xl border border-white/10 bg-white/5 p-2 text-gray-400" style={{ color: adaptiveTextColor(theme.primary) }}>
         {icon}
       </div>
       <span className="text-xs font-bold text-gray-400">{label}</span>

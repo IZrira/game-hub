@@ -19,7 +19,7 @@ const link = 'text-brand-primary-text hover:underline';
 
 const PrivacyPolicy: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white pb-24 font-sans">
+    <div className="min-h-screen bg-surface-sunken text-white pb-24 font-sans">
       <SEO
         title={PAGE_TITLES.privacy}
         description={PAGE_DESCRIPTIONS.privacy}

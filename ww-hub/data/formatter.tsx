@@ -1,4 +1,5 @@
 import React from 'react';
+import { adaptiveTextColor } from '../../common-hub/utils/colorContrast';
 
 export const ELEMENT_COLORS: Record<string, string> = {
   '기류': '#4ade80',
@@ -35,7 +36,7 @@ export const renderRichText = (text: string) => {
     const imageMatch = part.match(/\[([^\]]+\.webp)\]/);
 
     if (yellowMatch) {
-      return <span key={i} className="text-[#EAB308] font-black">{yellowMatch[1]}</span>;
+      return <span key={i} className="text-[light-dark(#8a6100,#EAB308)] font-black">{yellowMatch[1]}</span>;
     }
 
     if (iconMatch || manualMouseMatch || manualKeyMatch || manualShiftMatch || keyMatch || mouseMatch || imageMatch) {
@@ -96,7 +97,7 @@ export const renderRichText = (text: string) => {
     );
     
     if (attrMatch) {
-      return <span key={i} className="font-bold" style={{ color: ELEMENT_COLORS[attrMatch] }}>{part}</span>;
+      return <span key={i} className="font-bold" style={{ color: adaptiveTextColor(ELEMENT_COLORS[attrMatch]) }}>{part}</span>;
     }
 
     // B. 수치 덩어리 (숫자와 특수기호 조합)
@@ -120,7 +121,7 @@ export const renderRichText = (text: string) => {
         // 일반 단어가 나오면 문맥 차단
         if (/[가-힣]{2,}/.test(nextToken) && !/의|과|와|및/.test(nextToken)) break;
       }
-      return <span key={i} className="font-bold" style={{ color: matchedColor }}>{part}</span>;
+      return <span key={i} className="font-bold" style={{ color: adaptiveTextColor(matchedColor) }}>{part}</span>;
     }
 
     // C. 나머지 일반 텍스트 (전도 레이저, 10회, 1pt, 협주 에너지 등)

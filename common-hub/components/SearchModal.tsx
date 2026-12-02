@@ -641,7 +641,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
       {/* 배경 오버레이 */}
       <div className="absolute inset-0 bg-black/80 backdrop-blur-md" onClick={onClose} />
 
-      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="통합 아카이브 검색" tabIndex={-1} className="relative z-[10001] w-full max-w-2xl bg-[#0d0d0d] border border-white/10 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200 rounded-3xl sm:rounded-3xl">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="통합 아카이브 검색" tabIndex={-1} className="relative z-[10001] w-full max-w-2xl bg-surface-sunken border border-white/10 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200 rounded-3xl sm:rounded-3xl">
         <div className="p-6 sm:p-8">
           {/* 게임 필터 탭 바 */}
           <div className="flex items-center gap-1 sm:gap-2 mb-4 p-1 bg-white/[0.03] border border-white/5 rounded-2xl overflow-x-auto scrollbar-hide">
@@ -654,7 +654,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
                   onClick={() => setActiveTab(tab.id)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-black transition shrink-0 ${
                     isSelected
-                      ? 'bg-brand-primary text-white shadow-lg shadow-brand-primary/20'
+                      ? 'bg-brand-primary text-on-color shadow-lg shadow-brand-primary/20'
                       : 'text-gray-400 hover:text-white hover:bg-white/5'
                   }`}
                 >
@@ -739,7 +739,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
               {favorites.length > 0 && (
                 <section>
                   <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-xs font-black text-yellow-500 uppercase flex items-center gap-2">
+                    <h3 className="text-xs font-black text-yellow-500 light:text-yellow-700 uppercase flex items-center gap-2">
                       <Star size={14} className="fill-yellow-500" /> {t('My Favorites')}
                     </h3>
                     <button
@@ -817,8 +817,8 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
 
           {/* 검색 결과가 없을 때 */}
           {query && !isDataLoading && !dataLoadError && !hasResults && (
-            <div className="p-8 text-center bg-[#0a0a0a] rounded-3xl border border-white/5 animate-in fade-in slide-in-from-bottom-4 mt-2">
-              <div className="mb-4 text-orange-500 opacity-50 flex justify-center">
+            <div className="p-8 text-center bg-surface-sunken rounded-3xl border border-white/5 animate-in fade-in slide-in-from-bottom-4 mt-2">
+              <div className="mb-4 text-orange-500 light:text-orange-700 opacity-50 flex justify-center">
                 <Search size={40} />
               </div>
               <p className="text-gray-400 mb-6 text-sm font-medium">
@@ -845,7 +845,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, gameId = 'al
           )}
 
           {query && !isDataLoading && dataLoadError && (
-            <div className="p-8 text-center bg-[#0a0a0a] rounded-3xl border border-red-500/20 mt-2" role="alert">
+            <div className="p-8 text-center bg-surface-sunken rounded-3xl border border-red-500/20 mt-2" role="alert">
               <p className="text-sm font-bold text-red-300">검색 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>
             </div>
           )}

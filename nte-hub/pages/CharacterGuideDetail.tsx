@@ -68,7 +68,7 @@ function CharacterGuideContent({ article, character }: { article: GuideArticle; 
     return { ...item, image: getNteGuideArcImageUrl(item.name), to: registered ? `/gallery/nte/weapon/${encodeURIComponent(registered.name)}` : undefined };
   };
 
-  return <div className="min-h-screen bg-[#0a0a0a] text-white">
+  return <div className="min-h-screen bg-surface-sunken text-white">
     <SEO title={`이환 ${character.name} 공략 | 아크 · 콘솔 세팅 · 육성 우선순위`} description={article.excerpt} image={characterImage(character)} url={url} gameCategory="이환 (NTE)" itemType="세팅 가이드" type="article" publishedTime={article.publishedAt} modifiedTime={article.reviewedAt} breadcrumbData={[{ name: '홈', url: '/' }, { name: '이환', url: '/gallery/nte' }, { name: character.name, url: characterUrl }, { name: '세팅 가이드', url }]} />
     <PageHeader gameId="nte" title={`${character.name} 공략`} category="공략" categoryUrl="/gallery/nte?menu=공략" />
     <GuideLayout navigationKey={`${article.slug}:${selectedConsole}:${activeGuideView}`}>

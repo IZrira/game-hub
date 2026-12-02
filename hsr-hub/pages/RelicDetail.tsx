@@ -33,7 +33,7 @@ const RelicDetail: React.FC = () => {
 
   if (!relic) {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] text-white flex flex-col items-center justify-center p-8">
+      <div className="min-h-screen bg-surface-sunken text-white flex flex-col items-center justify-center p-8">
         <h1 className="text-2xl font-black mb-4 uppercase">{t('Relic Not Found')}</h1>
         <Link to={`/gallery/${gameId}`} className="text-brand-primary-text hover:underline font-bold">{t('Back to Gallery')}</Link>
       </div>
@@ -87,7 +87,7 @@ const RelicDetail: React.FC = () => {
   const seoDescription = hsrRelicDescription(relic.name);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white font-sans pb-20">
+    <div className="min-h-screen bg-surface-sunken text-white font-sans pb-20">
       <SEO 
         title={hsrRelicTitle(relic.name)}
         description={seoDescription}
@@ -100,7 +100,7 @@ const RelicDetail: React.FC = () => {
     <PageHeader gameId={gameId} category={relic.gameId === 'ww' ? t("에코") : t("유물")} title={t(relic.name)} />
 
       <div className="max-w-4xl mx-auto px-8 pt-8">
-        <div className="bg-[#121212] rounded-3xl border border-white/10 overflow-hidden">
+        <div className="bg-brand-dark rounded-3xl border border-white/10 overflow-hidden">
           <div className="p-12 space-y-12">
             <div className="flex flex-col md:flex-row items-center gap-12">
               <div className="w-48 h-48 rounded-3xl bg-white/5 p-6 flex items-center justify-center shrink-0 relative group">

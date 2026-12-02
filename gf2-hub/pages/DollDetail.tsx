@@ -35,7 +35,7 @@ const isElement = (tag: string) => (GF2_ELEMENTS as readonly string[]).includes(
 const IconBox: React.FC<{ src: string; label: string; size?: 'md' | 'lg' }> = ({ src, label, size = 'md' }) => {
   const [failed, setFailed] = useState(false);
   const box = size === 'lg' ? 'h-16 w-16 md:h-20 md:w-20' : 'h-14 w-14';
-  return <span className={`grid shrink-0 place-items-center rounded-2xl border border-orange-400/20 bg-[#1a1411] ${box}`}>
+  return <span className={`grid shrink-0 place-items-center rounded-2xl border border-orange-400/20 bg-[light-dark(#efe7e0,#1a1411)] ${box}`}>
     {failed ? <span aria-hidden className="text-sm font-bold text-gray-400">{label.replace(/\s/g, '').slice(0, 2)}</span>
       : <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" crossOrigin="anonymous" className="h-[78%] w-[78%] object-contain" onError={() => setFailed(true)} />}
   </span>;
@@ -56,7 +56,7 @@ const ImageOrNote: React.FC<{ src: string; alt: string; className: string }> = (
 
 const Chip: React.FC<{ children: React.ReactNode; tone?: 'plain' | 'accent' }> = ({ children, tone = 'plain' }) => <span className={`inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-semibold ${tone === 'accent' ? 'border-orange-400/30 bg-orange-400/10 text-orange-100' : 'border-white/10 bg-white/[0.04] text-gray-200'}`}>{children}</span>;
 
-const Card: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => <div className={`rounded-2xl border border-white/10 bg-[#121212] ${className}`}>{children}</div>;
+const Card: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => <div className={`rounded-2xl border border-white/10 bg-brand-dark ${className}`}>{children}</div>;
 
 /** 스킬 하나의 이름·유형·탄종·속성·수치와 설명 */
 const SkillBody: React.FC<{ part: Gf2SkillPart; label?: string; nested?: boolean }> = ({ part, label, nested }) => {
@@ -151,7 +151,7 @@ const DollDetailGF2: React.FC = () => {
     : gf2Portrait(summary);
   const profile = [['소속', summary.affiliation], ['무기', summary.weapon.replace(/\s*\/\s*/, ' · ')], ['모델', doll?.model], ['성우', parsed?.voices.join(' · ')], ['출시 순서', `${summary.releaseOrder}번째`]].filter(([, value]) => value) as Array<[string, string]>;
   const [bondName, ...bondStats] = parsed?.bond || [];
-  const art = <div className="relative aspect-[3/4] overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[#1b1410] to-[#0f0f0f]">
+  const art = <div className="relative aspect-[3/4] overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[light-dark(#efe6df,#1b1410)] to-brand-dark">
     <img key={portrait} src={portrait} alt={`${summary.name} 일러스트`} fetchPriority="high" decoding="async" referrerPolicy="no-referrer" crossOrigin="anonymous" className="h-full w-full object-cover object-top" onError={event => {
       // 단일 스킨 파일 → 파츠 스킨 대표 이미지 → 기본 일러스트 순서로 한 번씩만 바꾼다.
       const img = event.currentTarget;
@@ -184,7 +184,7 @@ const DollDetailGF2: React.FC = () => {
         </button>
         {isSkinOpen && <>
           <div className="fixed inset-0 z-40" onClick={() => setIsSkinOpen(false)} />
-          <div role="listbox" className="absolute left-0 top-full z-50 mt-2 flex w-max min-w-full flex-col overflow-hidden rounded-xl border border-white/10 bg-[#121212] py-1 shadow-2xl">
+          <div role="listbox" className="absolute left-0 top-full z-50 mt-2 flex w-max min-w-full flex-col overflow-hidden rounded-xl border border-white/10 bg-brand-dark py-1 shadow-2xl">
             {skins.map((skin, index) => <button key={skin} type="button" role="option" aria-selected={skinIndex === index} onClick={() => { setSkinIndex(index); setIsSkinOpen(false); }} className={`px-4 py-2.5 text-left text-xs font-black transition-colors ${skinIndex === index ? 'bg-white/10 text-white' : 'text-gray-400 hover:bg-white/5 hover:text-white'}`}>{skin}{index === 0 ? ' (기본)' : ''}</button>)}
           </div>
         </>}
@@ -252,9 +252,9 @@ const DollDetailGF2: React.FC = () => {
         <DetailSubHeading title="결약 보상" note={`${parsed.bondRewards.length}종`} />
         <ul className="grid grid-cols-3 gap-4 lg:grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,2fr)]">{parsed.bondRewards.map(reward => {
           const wide = reward.includes('스킨');
-          return <li key={reward} className={`overflow-hidden rounded-2xl border border-white/10 bg-[#121212] ${wide ? 'col-span-3 lg:col-span-1' : ''}`}>
+          return <li key={reward} className={`overflow-hidden rounded-2xl border border-white/10 bg-brand-dark ${wide ? 'col-span-3 lg:col-span-1' : ''}`}>
             {/* 격자 안의 h-full은 높이를 제한하지 못해 넓은 화면에서 이미지가 이름 위로 넘쳤다. flex와 max-h로 칸 안에 맞춘다. */}
-            <div className="flex h-28 items-center justify-center overflow-hidden bg-gradient-to-b from-[#1b1410] to-[#0e0e0e] p-3 sm:h-44 lg:h-56"><ImageOrNote src={gf2SkillImage(summary, `결약 ${reward}`)} alt={`${summary.name} 결약 ${reward}`} className="max-h-full max-w-full object-contain" /></div>
+            <div className="flex h-28 items-center justify-center overflow-hidden bg-gradient-to-b from-[light-dark(#efe6df,#1b1410)] to-surface-sunken p-3 sm:h-44 lg:h-56"><ImageOrNote src={gf2SkillImage(summary, `결약 ${reward}`)} alt={`${summary.name} 결약 ${reward}`} className="max-h-full max-w-full object-contain" /></div>
             <p className="px-4 py-3 text-base font-bold">{reward}</p>
           </li>;
         })}</ul>
@@ -284,14 +284,14 @@ const DollDetailGF2: React.FC = () => {
       const parts = index === 0 ? [] : gf2SkinParts(summary, skin);
       // 파츠 스킨은 대표 이미지만 있으므로 바로 그 경로를 쓴다.
       const src = index === 0 ? gf2Portrait(summary) : parts.length ? gf2SkinFallbackImage(summary, skin) : gf2SkillImage(summary, skin);
-      return <li key={skin} className="overflow-hidden rounded-2xl border border-white/10 bg-[#121212]">
-        <div className="aspect-[3/4] bg-gradient-to-b from-[#1b1410] to-[#0e0e0e]"><HideOnError src={src} fallback={index === 0 || parts.length ? undefined : gf2SkinFallbackImage(summary, skin)} alt={skin} className="h-full w-full object-contain object-bottom" /></div>
+      return <li key={skin} className="overflow-hidden rounded-2xl border border-white/10 bg-brand-dark">
+        <div className="aspect-[3/4] bg-gradient-to-b from-[light-dark(#efe6df,#1b1410)] to-surface-sunken"><HideOnError src={src} fallback={index === 0 || parts.length ? undefined : gf2SkinFallbackImage(summary, skin)} alt={skin} className="h-full w-full object-contain object-bottom" /></div>
         <p className="flex items-center justify-between gap-2 px-4 py-3 text-base font-bold">{skin}<span className="shrink-0 text-sm font-semibold text-gray-400">{index === 0 ? '기본' : '추가'}</span></p>
         {parts.length > 0 && <details className="group border-t border-white/5">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 text-sm font-bold text-orange-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-orange-300 [&::-webkit-details-marker]:hidden">
             {(() => { const effects = parts.filter(part => part.startsWith('특수 효과')).length; return `파츠 ${parts.length - effects}종${effects ? ` · 특수 효과 ${effects}종` : ''}`; })()}<ChevronDown size={16} aria-hidden="true" className="transition-transform group-open:rotate-180" />
           </summary>
-          <ul className="grid grid-cols-3 gap-2 px-3 pb-3">{parts.map(part => <li key={part} className="rounded-xl bg-[#1a1411] p-1.5 text-center">
+          <ul className="grid grid-cols-3 gap-2 px-3 pb-3">{parts.map(part => <li key={part} className="rounded-xl bg-[light-dark(#efe7e0,#1a1411)] p-1.5 text-center">
             <div className="aspect-square"><HideOnError src={gf2SkinPartImage(summary, skin, part)} alt={`${skin} ${part}`} className="h-full w-full object-contain" /></div>
             <span className="mt-1 block truncate text-xs text-gray-400">{part.replace(/^파츠(\d+)$/, '파츠 $1')}</span>
           </li>)}</ul>
@@ -301,7 +301,7 @@ const DollDetailGF2: React.FC = () => {
     ...(parsed.terms.length ? { terms: { note: `${parsed.terms.length}개 · 본문 밑줄 단어에 마우스를 올리거나 누르면 설명이 보입니다`, content: <Card><dl className="divide-y divide-white/5">{parsed.terms.map(term => <div key={term.term} className="grid gap-1 px-5 py-4 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-5 sm:px-6"><dt className="text-base font-bold text-orange-200">{term.term}</dt><dd className="text-base leading-relaxed text-gray-200"><Gf2Text text={term.description} terms={false} /></dd></div>)}</dl></Card> } } : {}),
   } : {};
 
-  return <div className="min-h-[100dvh] bg-[#0a0a0a] pb-24 text-white">
+  return <div className="min-h-[100dvh] bg-surface-sunken pb-24 text-white">
     <SEO title={`${summary.name} - 소녀전선2 인형 정보`} url={`/gallery/gf2/character/${summary.name}`} noindex />
     <PageHeader gameId="gf2" category="인형 도감" categoryUrl="/gallery/gf2/dolls" title={summary.name} />
 

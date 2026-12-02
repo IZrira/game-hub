@@ -15,12 +15,13 @@ import SEO from '../../common-hub/components/SEO';
 import PageHeader from '../../common-hub/components/PageHeader';
 import { useTranslation } from 'react-i18next';
 import { getTierColor } from '../../common-hub/utils/tierColors';
+import { adaptiveTextColor } from '../../common-hub/utils/colorContrast';
 
 const ROLE_ICONS: Record<string, React.ReactNode> = {
-  '메인 딜러': <Sword size={14} className="text-rose-500" />,
-  '서브 딜러': <Zap size={14} className="text-yellow-500" />,
-  '서포터': <Users size={14} className="text-blue-500" />,
-  '탱커/힐러': <Shield size={14} className="text-emerald-500" />,
+  '메인 딜러': <Sword size={14} className="text-rose-500 light:text-rose-700" />,
+  '서브 딜러': <Zap size={14} className="text-yellow-500 light:text-yellow-700" />,
+  '서포터': <Users size={14} className="text-blue-500 light:text-blue-700" />,
+  '탱커/힐러': <Shield size={14} className="text-emerald-500 light:text-emerald-700" />,
 };
 
 const CATEGORY_ICONS: Record<string, React.ReactNode> = {
@@ -37,10 +38,10 @@ const CharacterCard = memo(({ char, gameId }: { char: NTETierCharacter, gameId: 
   return (
     <Link
       to={`/gallery/${gameId}/character/${encodeURIComponent(char.name)}`}
-      className="group relative aspect-[3/4] rounded-xl overflow-hidden bg-[#0d0d0d] border border-white/5 hover:border-brand-primary/50 transition shadow-lg"
+      className="group relative aspect-[3/4] rounded-xl overflow-hidden bg-surface-sunken border border-white/5 hover:border-brand-primary/50 transition shadow-lg"
     >
       {!isLoaded && (
-        <div className="absolute inset-0 flex items-center justify-center bg-[#1a1a1a]">
+        <div className="absolute inset-0 flex items-center justify-center bg-surface-raised">
           <Loader2 className="text-gray-400 animate-spin" size={16} />
         </div>
       )}
@@ -121,7 +122,7 @@ const NTETierList: React.FC = () => {
   }, [currentCategory, searchQuery, roleFilter, attrFilter]);
 
   return (
-    <div className="flex flex-col bg-[#0a0a0a] min-h-screen text-gray-200">
+    <div className="flex flex-col bg-surface-sunken min-h-screen text-gray-200">
       <SEO 
         title={t("이환(NTE) 티어표 및 에스퍼 등급표 - 최신 메타 순위")}
         description={t("헤테로 시티 최고의 에스퍼 티어표. 종합 메타, 왜곡 토벌 보스전, 도시 탐색 필드 3대 모드별 S+ ~ B 등급 완벽 정리.")}
@@ -154,7 +155,7 @@ const NTETierList: React.FC = () => {
                 placeholder={t("에스퍼 이름 검색...")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[#141414] border border-white/10 rounded-2xl px-5 py-3 pl-11 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-primary/50 transition-colors"
+                className="w-full bg-surface-raised border border-white/10 rounded-2xl px-5 py-3 pl-11 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-primary/50 transition-colors"
               />
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" size={16} />
             </div>
@@ -169,7 +170,7 @@ const NTETierList: React.FC = () => {
                 className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl text-xs font-black transition ${
                   selectedCategory === cat.id
                     ? 'bg-gradient-to-r from-brand-primary to-brand-accent text-black shadow-lg shadow-brand-primary/20 scale-105'
-                    : 'bg-[#141414] text-gray-400 hover:text-white hover:bg-white/5 border border-white/5'
+                    : 'bg-surface-raised text-gray-400 hover:text-white hover:bg-white/5 border border-white/5'
                 }`}
               >
                 {CATEGORY_ICONS[cat.id]}
@@ -179,7 +180,7 @@ const NTETierList: React.FC = () => {
           </div>
 
           {/* Role & Attribute Filter Pills */}
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 bg-[#121212] p-3 sm:p-4 rounded-2xl border border-white/5">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 bg-brand-dark p-3 sm:p-4 rounded-2xl border border-white/5">
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <span className="text-xs font-black text-gray-400 mr-1">포지션:</span>
               {['전체', '메인 딜러', '서브 딜러', '서포터', '탱커/힐러'].map(role => (
@@ -204,7 +205,7 @@ const NTETierList: React.FC = () => {
                   key={attr}
                   onClick={() => setAttrFilter(attr)}
                   className={`px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold transition ${
-                    attrFilter === attr ? 'bg-brand-primary text-white' : 'text-gray-400 hover:text-white'
+                    attrFilter === attr ? 'bg-brand-primary text-on-color' : 'text-gray-400 hover:text-white'
                   }`}
                 >
                   {attr}
@@ -218,7 +219,7 @@ const NTETierList: React.FC = () => {
             {filteredTiers.map(group => (
               <div 
                 key={group.tier}
-                className="bg-[#121212] rounded-3xl sm:rounded-3xl border border-white/5 overflow-hidden flex flex-col md:flex-row"
+                className="bg-brand-dark rounded-3xl sm:rounded-3xl border border-white/5 overflow-hidden flex flex-col md:flex-row"
               >
                 {/* Tier Badge Left Header */}
                 <div 
@@ -227,7 +228,7 @@ const NTETierList: React.FC = () => {
                 >
                   <span 
                     className="text-3xl sm:text-4xl md:text-5xl font-black italic tracking-tighter"
-                    style={{ color: getTierColor(group.tier, group.color) }}
+                    style={{ color: adaptiveTextColor(getTierColor(group.tier, group.color)) }}
                   >
                     {group.tier}
                   </span>

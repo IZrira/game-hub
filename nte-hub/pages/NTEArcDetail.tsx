@@ -12,7 +12,7 @@ import ItemIcon from '../../common-hub/components/ItemIcon';
 import ItemDetailModal from '../../common-hub/components/ItemDetailModal';
 import MarkdownRenderer from '../../common-hub/components/MarkdownRenderer';
 import { renderRichText, formatDescriptionByRank, cleanSkillParagraphs } from '../../ww-hub/data/formatter';
-import { readableTextColor, textOn } from '../../common-hub/utils/colorContrast';
+import { adaptiveTextColor, textOn } from '../../common-hub/utils/colorContrast';
 
 const LEVEL_STEPS = [1, 20, 30, 40, 50, 60, 70, 80];
 
@@ -44,7 +44,7 @@ const NTEArcDetail: React.FC = () => {
 
   if (!arc) {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
+      <div className="min-h-screen bg-surface-sunken flex items-center justify-center">
         <div className="p-20 text-center text-white font-black uppercase italic opacity-20 text-2xl">
           Arc not found. ({targetName})
         </div>
@@ -89,7 +89,7 @@ const NTEArcDetail: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white pb-12 font-sans selection:bg-brand-primary relative">
+    <div className="min-h-screen bg-surface-sunken text-white pb-12 font-sans selection:bg-brand-primary relative">
       <SEO 
         title={nteArcTitle(t(arc.name))}
         description={nteArcDescription(arc.name)}
@@ -111,7 +111,7 @@ const NTEArcDetail: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-[520px_1fr] gap-8 items-start">
           
           {/* 좌측: 일러스트 카드 */}
-          <div className="relative group rounded-3xl overflow-hidden border border-white/10 bg-[#0f0f0f] aspect-[3/4.2] flex items-center justify-center">
+          <div className="relative group rounded-3xl overflow-hidden border border-white/10 bg-brand-dark aspect-[3/4.2] flex items-center justify-center">
             <img 
               src={getIllustrationUrl()} 
               alt={t(arc.name)} 
@@ -127,7 +127,7 @@ const NTEArcDetail: React.FC = () => {
             {/* 통합 정보 오버레이 */}
             <div className="absolute bottom-8 left-8 right-8 space-y-4">
               <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-black uppercase text-[11px] " style={{ color: readableTextColor(theme.primary) }}>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-black uppercase text-[11px] " style={{ color: adaptiveTextColor(theme.primary) }}>
                   <span>{t('종류')} : {t(arc.type || '결합')}</span>
                 </div>
                 <h1 className="text-3xl md:text-5xl font-black text-white tracking-tighter leading-tight drop-shadow-lg flex items-center gap-4">
@@ -137,7 +137,7 @@ const NTEArcDetail: React.FC = () => {
               
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-xl text-xs font-black uppercase border" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>
+                  <span className="px-3 py-1 rounded-xl text-xs font-black uppercase border" style={{ backgroundColor: `${theme.primary}20`, color: adaptiveTextColor(theme.primary), borderColor: `${theme.primary}60` }}>
                     {theme.label} {t('등급')}
                   </span>
                   {arc.dedicatedChar && (() => {
@@ -166,7 +166,7 @@ const NTEArcDetail: React.FC = () => {
                 <div className="space-y-3 flex-grow relative pt-6">
                   <div className="flex justify-between items-end">
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-2xl border-2 flex items-center justify-center font-black text-lg shadow-xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>01</div>
+                      <div className="w-12 h-12 rounded-2xl border-2 flex items-center justify-center font-black text-lg shadow-xl" style={{ backgroundColor: `${theme.primary}20`, color: adaptiveTextColor(theme.primary), borderColor: `${theme.primary}60` }}>01</div>
                       <div>
                         <span className="text-xs font-black text-gray-500">{t('성장 스탯')}</span>
                         <h2 className="text-2xl font-black text-white">{t('기초 능력치')}</h2>
@@ -190,7 +190,7 @@ const NTEArcDetail: React.FC = () => {
                     type="range" min="0" max={LEVEL_STEPS.length - 1} value={levelIdx} 
                     onChange={(e) => setLevelIdx(parseInt(e.target.value))}
                     className="range-slider w-full"
-                    style={{ color: readableTextColor(theme.primary) }}
+                    style={{ color: adaptiveTextColor(theme.primary) }}
                   />
                   <div className="flex justify-between text-xs font-black uppercase text-gray-400 px-0.5 mt-2">
                     {LEVEL_STEPS.map((lv, i) => (
@@ -223,7 +223,7 @@ const NTEArcDetail: React.FC = () => {
             {/* 02. 아크 스킬 상세 및 중첩 효과 */}
             <div className="glass-card p-8 rounded-3xl border border-white/5 flex-grow space-y-6">
               <div className="flex items-center gap-6">
-                <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>02</div>
+                <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl" style={{ backgroundColor: `${theme.primary}20`, color: adaptiveTextColor(theme.primary), borderColor: `${theme.primary}60` }}>02</div>
                 <div className="flex flex-col">
                   <span className="text-xs font-black text-gray-500 mb-1">{t('아크 스킬')}</span>
                   <h2 className="text-2xl font-black tracking-tighter text-white leading-none">{t((arc.skill?.name || '아크 스킬').replace(/\*\*/g, '').trim())}</h2>
@@ -249,7 +249,7 @@ const NTEArcDetail: React.FC = () => {
                   type="range" min="0" max="4" value={rankIdx} 
                   onChange={(e) => setRankIdx(parseInt(e.target.value))}
                   className="range-slider w-full"
-                  style={{ color: readableTextColor(theme.primary) }}
+                  style={{ color: adaptiveTextColor(theme.primary) }}
                 />
                 <div className="flex justify-between text-xs font-black uppercase text-gray-400 px-0.5 mt-2">
                   <span>R1 (기본)</span>
@@ -280,7 +280,7 @@ const NTEArcDetail: React.FC = () => {
         <div className="space-y-6">
           <div className="flex items-center justify-between w-full group">
             <div className="flex items-center gap-6">
-              <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>03</div>
+              <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl" style={{ backgroundColor: `${theme.primary}20`, color: adaptiveTextColor(theme.primary), borderColor: `${theme.primary}60` }}>03</div>
               <h2 className="text-2xl font-black text-white tracking-tighter leading-none py-1">{t("돌파 재료 (Breakthrough Materials)")}</h2>
             </div>
           </div>
@@ -295,7 +295,7 @@ const NTEArcDetail: React.FC = () => {
                  onClick={handleCopyMaterials} 
                  className="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs font-bold text-gray-300 hover:text-white transition"
                >
-                 {isCopied ? <CheckCircle2 size={14} className="text-green-500" /> : <Copy size={14} />}
+                 {isCopied ? <CheckCircle2 size={14} className="text-green-500 light:text-green-700" /> : <Copy size={14} />}
                  {isCopied ? t('복사 완료!') : t('재료 리스트 복사')}
                </button>
              </div>
@@ -318,7 +318,7 @@ const NTEArcDetail: React.FC = () => {
         {arc.dedicatedChar && (
           <div className="glass-card p-8 rounded-3xl border border-white/5 space-y-4">
             <div className="flex items-center gap-4 border-b border-white/5 pb-4">
-              <Sparkles size={22} style={{ color: readableTextColor(theme.primary) }} className="opacity-80" />
+              <Sparkles size={22} style={{ color: adaptiveTextColor(theme.primary) }} className="opacity-80" />
               <span className="text-xl font-black tracking-tighter italic">{t("전용 효과")}</span>
             </div>
             <div className="bg-white/[0.02] p-6 rounded-3xl border border-white/5 text-white font-bold text-base md:text-lg leading-relaxed">
@@ -333,7 +333,7 @@ const NTEArcDetail: React.FC = () => {
         {getNteArcRecommendations(arc.name).length > 0 && (
           <div className="glass-card p-8 rounded-3xl border border-white/5 space-y-4">
             <div className="flex items-center gap-4 border-b border-white/5 pb-4">
-              <User size={22} style={{ color: readableTextColor(theme.primary) }} className="opacity-80" />
+              <User size={22} style={{ color: adaptiveTextColor(theme.primary) }} className="opacity-80" />
               <h2 className="text-xl font-black tracking-tighter">{t("추천 캐릭터")}</h2>
             </div>
             <ul className="space-y-3">
@@ -342,7 +342,7 @@ const NTEArcDetail: React.FC = () => {
                   <Link to={`/gallery/nte/character/${encodeURIComponent(rec.charName)}`} className="font-black text-white hover:underline">
                     {t(rec.charName)}
                   </Link>
-                  {rec.rank && <span className="ml-2 text-sm font-bold" style={{ color: readableTextColor(theme.primary) }}>{rec.rank}{t("순위")}</span>}
+                  {rec.rank && <span className="ml-2 text-sm font-bold" style={{ color: adaptiveTextColor(theme.primary) }}>{rec.rank}{t("순위")}</span>}
                   {rec.note && <p className="mt-2 text-sm text-gray-300 leading-relaxed">{rec.note}</p>}
                 </li>
               ))}
@@ -354,7 +354,7 @@ const NTEArcDetail: React.FC = () => {
         {(arc.description || arc.story || arc.weaponStory) && (
           <div className="space-y-6">
             <div className="flex items-center gap-6">
-              <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl" style={{ backgroundColor: `${theme.primary}20`, color: readableTextColor(theme.primary), borderColor: `${theme.primary}60` }}>04</div>
+              <div className="w-14 h-14 rounded-3xl border-2 flex items-center justify-center font-black text-xl" style={{ backgroundColor: `${theme.primary}20`, color: adaptiveTextColor(theme.primary), borderColor: `${theme.primary}60` }}>04</div>
               <h2 className="text-2xl font-black text-white tracking-tighter leading-none py-1">{t("아크 스토리 (Arc Lore)")}</h2>
             </div>
             <div className="glass-card p-8 rounded-3xl border border-white/5">

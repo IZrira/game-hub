@@ -444,13 +444,13 @@ const WuwaCharacterGuideContent: React.FC<{ data: WwGuideRuntime }> = ({ data })
 
   if (!character || !guide) {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] text-white flex flex-col items-center justify-center space-y-6">
+      <div className="min-h-screen bg-surface-sunken text-white flex flex-col items-center justify-center space-y-6">
         <Info size={40} className="text-gray-400 mb-6" />
         <div className="space-y-2 text-center">
           <h2 className="text-2xl font-black ">공략을 찾을 수 없습니다</h2>
           <p className="text-sm text-gray-500 mb-8">해당 캐릭터의 상세 공략 데이터가 아직 등록되지 않았습니다.</p>
         </div>
-        <Link to={`/gallery/ww`} className="flex items-center gap-2 bg-brand-primary text-white px-8 py-3 rounded-xl font-black text-sm hover:scale-105 transition">
+        <Link to={`/gallery/ww`} className="flex items-center gap-2 bg-brand-primary text-on-color px-8 py-3 rounded-xl font-black text-sm hover:scale-105 transition">
           <ChevronLeft size={16} /> 도감으로 돌아가기
         </Link>
       </div>
@@ -545,7 +545,7 @@ const WuwaCharacterGuideContent: React.FC<{ data: WwGuideRuntime }> = ({ data })
   ];
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white">
+    <div className="min-h-screen bg-surface-sunken text-white">
       <SEO 
         title={guideSeo.title}
         description={guideSeo.description}
