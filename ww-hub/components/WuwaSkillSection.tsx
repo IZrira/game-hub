@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import DetailSubHeading from '../../common-hub/components/characterDetail/DetailSubHeading';
+import { CompactSkillCard, SkillCardTabList, SkillTag } from '../../common-hub/components/characterDetail/CompactSkill';
 import { SkillDetail } from '../../common-hub/types';
 import { WuwaCharacter } from '../types';
 import { Shield, Sparkles, Zap, Sword, Activity, Flame } from 'lucide-react';
@@ -120,65 +121,37 @@ const WuwaSkillSection: React.FC<WuwaSkillSectionProps> = ({ char, theme, render
 
   return (
     <div className="space-y-16">
-      <section className="space-y-10">
+      <section className="space-y-4">
         <DetailSubHeading title={t('스킬 정보')} />
         
-        <div className="flex flex-col gap-10">
-          <div className="flex flex-wrap gap-4 justify-center md:justify-start">
-            {SKILL_CATEGORIES_WW.map((cat) => groupedSkills[cat.id]?.length > 0 && (
-              <button 
-                key={cat.id} 
-                onClick={() => setActiveCategory(cat.id)} 
-                className={`group relative flex items-center gap-3 px-6 py-3 rounded-2xl border transition duration-500 ${activeCategory === cat.id ? 'bg-white/10 border-white/20 shadow-[0_0_25px_rgba(var(--theme-primary-rgb),0.3)] scale-105' : 'bg-white/[0.03] border-white/5 hover:bg-white/5'}`}
-              >
-                <div className="w-10 h-10 flex items-center justify-center relative z-10">
-                  <img 
-                    src={`${ICON_BASE}${safeEncodeURIComponent(cat.id === 'basic_atk' ? '기본 공격' : (cat.id === 'bonus' ? '고유 스킬1' : cat.label))}.webp`} 
-                    className={`glyph-icon w-full h-full object-contain transition duration-500 ${activeCategory === cat.id ? 'scale-125 brightness-110 drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]' : 'opacity-40 group-hover:opacity-70 group-hover:scale-110'}`}
-                    alt={t(cat.label)} 
-                    onError={handleSkillImageError} 
-                  />
-                </div>
-                <span className={`text-[11px] font-black uppercase  transition-colors ${activeCategory === cat.id ? 'text-white' : 'text-gray-500 group-hover:text-gray-300'}`}>{t(cat.label)}</span>
-              </button>
-            ))}
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <SkillCardTabList
+              label={t('스킬 정보')}
+              items={SKILL_CATEGORIES_WW.filter(cat => groupedSkills[cat.id]?.length > 0).map(cat => ({
+                id: cat.id,
+                kind: t(cat.label),
+                name: t(groupedSkills[cat.id][0].skill.name).replace(/\*/g, '').trim(),
+                icon: <img src={`${ICON_BASE}${safeEncodeURIComponent(cat.id === 'basic_atk' ? '기본 공격' : (cat.id === 'bonus' ? '고유 스킬1' : cat.label))}.webp`} className="glyph-icon" alt="" loading="lazy" decoding="async" onError={handleSkillImageError} />,
+              }))}
+              active={activeCategory}
+              onChange={setActiveCategory}
+            />
           </div>
-
-          <div className="space-y-8">
-            {activeSkills.map(({ skill, filename }: any, idx) => (
-              <div key={idx} className="group glass-card rounded-3xl border border-white/5 p-1 bg-gradient-to-br from-white/[0.05] to-transparent relative overflow-hidden transition duration-500 hover:border-white/20">
-                 <div className="absolute top-0 right-0 w-64 h-64 -mr-16 -mt-16 opacity-[0.03] grayscale brightness-200 pointer-events-none group-hover:opacity-[0.05] transition-opacity duration-700">
-                   <img src={`${ICON_BASE}${safeEncodeURIComponent(filename.replace('.webp', ''))}.webp`} className="w-full h-full object-contain rotate-12" alt="" loading="lazy" decoding="async" onError={handleSkillImageError} />
-                 </div>
-                 <div className="bg-surface-sunken/80 rounded-3xl p-8 md:p-10 relative z-10 overflow-hidden">
-                   <div className="flex flex-col md:flex-row items-start gap-8">
-                      <div className="relative shrink-0">
-                         <div className="w-24 h-24 rounded-3xl border border-white/10 flex items-center justify-center p-5 relative z-10 group-hover:border-white/30 transition duration-500 group-hover:scale-110">
-                            <img 
-                              src={`${ICON_BASE}${safeEncodeURIComponent(filename.replace('.webp', ''))}.webp`} 
-                              className="glyph-icon w-full h-full object-contain"
-                              alt={t(skill.name).replace(/\*/g, '').trim()} 
-                              onError={handleSkillImageError}
-                            />
-                         </div>
-                      </div>
-                      <div className="space-y-6 flex-1 min-w-0">
-                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div className="space-y-1">
-                               <h3 className="text-3xl font-black text-white leading-none tracking-tight">{t(skill.name).replace(/\*/g, '').trim()}</h3>
-                               <div className="flex flex-wrap items-center gap-2 pt-1">
-                                  {skill.tag && <span className="text-xs font-black text-white uppercase bg-brand-primary/5 px-2.5 py-1 rounded-lg border border-brand-primary/20">{skill.tag.split('|').map(part => t(part.trim()).replace(/\*/g, '').trim()).join(' | ')}</span>}
-                               </div>
-                            </div>
-                         </div>
-                         <div className="text-gray-300 text-base leading-[1.7] font-medium whitespace-pre-line transition-colors">
-                            {renderContent(t(skill.description))}
-                         </div>
-                      </div>
-                   </div>
-                 </div>
-              </div>
-            ))}
+          <div role="tabpanel" className="space-y-3">
+            {activeSkills.map(({ skill, filename }: any, idx) => {
+              const name = t(skill.name).replace(/\*/g, '').trim();
+              return (
+                <CompactSkillCard
+                  key={idx}
+                  icon={<img src={`${ICON_BASE}${safeEncodeURIComponent(filename.replace('.webp', ''))}.webp`} className="glyph-icon" alt={name} loading="lazy" decoding="async" onError={handleSkillImageError} />}
+                  name={name}
+                  tags={skill.tag ? <SkillTag>{skill.tag.split('|').map((part: string) => t(part.trim()).replace(/\*/g, '').trim()).join(' | ')}</SkillTag> : undefined}
+                >
+                  {renderContent(t(skill.description))}
+                </CompactSkillCard>
+              );
+            })}
           </div>
         </div>
       </section>

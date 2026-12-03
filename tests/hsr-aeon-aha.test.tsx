@@ -80,12 +80,14 @@ describe('user-supplied Aeon Aha character', () => {
 
   it('shows the exclusive effect separately without requesting an invented icon', () => {
     render(<SkillAndEidolonSection char={aha} gender="f" setGender={vi.fn()} theme={{ primary: '#a855f7', secondary: '#c084fc', shadow: '#000' }} renderContent={text => [text]} setTooltip={vi.fn()} />);
-    fireEvent.click(screen.getByRole('button', { name: '전용 효과' }));
-    expect(screen.getByText('언제나 아하 타임')).toBeTruthy();
+    // 탭은 분류와 스킬 이름을 함께 보여 준다(2026-12-03 사용자 요청).
+    fireEvent.click(screen.getByRole('tab', { name: /^전용 효과/ }));
+    expect(screen.getByRole('tab', { name: /^전용 효과/ }).textContent).toBe('전용 효과언제나 아하 타임');
+    expect(screen.getByRole('heading', { name: '언제나 아하 타임' })).toBeTruthy();
     expect(screen.getByText(/기본 속도가 80/)).toBeTruthy();
     expect([...document.querySelectorAll('img')].some(img => img.getAttribute('src')?.includes('exclusive_effect'))).toBe(false);
-    fireEvent.click(screen.getByRole('button', { name: /^특성/ }));
-    expect(screen.getByText('아하정전')).toBeTruthy();
+    fireEvent.click(screen.getByRole('tab', { name: /^특성/ }));
+    expect(screen.getByRole('heading', { name: '아하정전' })).toBeTruthy();
     expect([...document.querySelectorAll('img')].some(img => /talent_[23]\.webp/.test(img.getAttribute('src') || ''))).toBe(false);
     expect(screen.getByRole('heading', { name: '성혼' })).toBeTruthy();
   });

@@ -2,6 +2,7 @@ import SkillTabs from '../../common-hub/components/SkillTabs';
 import React, { useState, useMemo, useId } from 'react';
 import DetailSubHeading from '../../common-hub/components/characterDetail/DetailSubHeading';
 import ChainCard from '../../common-hub/components/characterDetail/ChainCard';
+import { CompactSkillCard, SkillCardTabList, SkillIconFrame, SkillTag } from '../../common-hub/components/characterDetail/CompactSkill';
 import { SkillDetail } from '../../common-hub/types';
 import { HsrCharacter } from '../types';
 import { ShieldAlert, PlusCircle, MinusCircle, Sparkles, Zap } from 'lucide-react';
@@ -169,127 +170,72 @@ export default function SkillAndEidolonSection({
     return value;
   };
 
+  // 스킬 아이콘. 일반 공격 아이콘이 하나뿐이면 basic_atk_1로 대신한다.
+  const skillIcon = (filename: string | undefined, alt: string) => filename ? <img
+    src={`${CDN_BASE}${filename}`}
+    className="glyph-icon"
+    alt={alt}
+    loading="lazy"
+    decoding="async"
+    onError={(e) => {
+      const target = e.currentTarget;
+      if (filename.startsWith('basic_atk_') && filename !== 'basic_atk_1.webp') target.src = `${CDN_BASE}basic_atk_1.webp`;
+      else target.style.opacity = '0.3';
+    }}
+  /> : <Sparkles size={20} aria-hidden="true" />;
+
+  const renderSkillCard = (skill: SkillDetail, filename: string, idx: number) => {
+    const energy = simplifyValue('에너지 회복', skill.energyRegen || '');
+    const toughness = simplifyValue('약점 격파', skill.toughnessDMG || '');
+    const tag = skill.tag ? skill.tag.split('|').map(part => t(part.trim(), { keySeparator: false, nsSeparator: false })).join(' | ') : '';
+    return (
+      <CompactSkillCard
+        key={idx}
+        icon={skillIcon(filename, t(skill.name, { keySeparator: false, nsSeparator: false }))}
+        name={t(skill.name, { keySeparator: false, nsSeparator: false })}
+        tags={(tag || (skill.spRecovery && skill.spRecovery !== '0') || energy || toughness) ? <>
+          {tag && <SkillTag>{tag}</SkillTag>}
+          {skill.spRecovery && skill.spRecovery !== '0' && (
+            <SkillTag className={skill.spRecovery.includes('+') ? 'border-green-500/20 bg-green-500/10 text-green-400' : 'border-red-500/20 bg-red-500/10 text-red-400'}>
+              {skill.spRecovery.includes('+') ? <PlusCircle size={11} /> : <MinusCircle size={11} />} SP {skill.spRecovery}
+            </SkillTag>
+          )}
+          {energy && <SkillTag className="border-white/10 bg-white/5 text-[light-dark(#8a6100,#facc15)]"><Zap size={11} aria-hidden="true" /><span className="tabular-nums">{energy}</span></SkillTag>}
+          {toughness && <SkillTag><ShieldAlert size={11} aria-hidden="true" />{toughness}</SkillTag>}
+        </> : undefined}
+      >
+        {renderContent(t(skill.description, { keySeparator: false, nsSeparator: false }))}
+      </CompactSkillCard>
+    );
+  };
+
   return (
     <div className="hsr-skill-details space-y-16">
       {/* 스킬 정보 */}
-      <section className="space-y-10">
+      <section className="space-y-4">
         <DetailSubHeading title={t('스킬 정보', { keySeparator: false, nsSeparator: false })} />
         
-        <div className="flex flex-col gap-10">
-          <div className="flex flex-wrap gap-4 justify-center md:justify-start">
-            {categories.filter(c => !['memo_skill', 'memo_talent'].includes(c.id)).map((cat) => groupedSkills[cat.id]?.length > 0 && (
-              <button 
-                key={cat.id} 
-                onClick={() => setActiveCategory(cat.id)} 
-                className={`group relative flex items-center gap-3 px-6 py-3 rounded-2xl border transition duration-500 ${activeCategory === cat.id ? 'bg-white/10 border-white/20 shadow-[0_0_25px_rgba(var(--theme-primary-rgb),0.3)] scale-105' : 'bg-white/[0.03] border-white/5 hover:bg-white/5'}`}
-              >
-                <div className="w-10 h-10 flex items-center justify-center relative z-10">
-                  {groupedSkills[cat.id][0].filename ? <img
-                    src={`${CDN_BASE}${groupedSkills[cat.id][0].filename}`}
-                    className={`glyph-icon w-full h-full object-contain transition duration-500 ${activeCategory === cat.id ? 'scale-125 brightness-110 drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]' : 'opacity-40 group-hover:opacity-70 group-hover:scale-110'}`}
-                    alt={cat.label}
-                    loading="lazy"
-                    decoding="async"
-                    onError={(e) => {
-                      const target = e.currentTarget;
-                      const firstFile = groupedSkills[cat.id]?.[0]?.filename;
-                      if (firstFile?.startsWith('basic_atk_') && firstFile !== 'basic_atk_1.webp') {
-                        target.src = `${CDN_BASE}basic_atk_1.webp`;
-                      } else {
-                        target.style.opacity = '0.3';
-                      }
-                    }}
-                  /> : <Sparkles size={24} aria-hidden="true" className="text-gray-400" />}
-                </div>
-                <span className={`text-[11px] font-black uppercase  transition-colors ${activeCategory === cat.id ? 'text-white' : 'text-gray-400 group-hover:text-gray-300'}`}>{t(cat.label, { keySeparator: false, nsSeparator: false })}</span>
-              </button>
-            ))}
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <SkillCardTabList
+              label={t('스킬 정보', { keySeparator: false, nsSeparator: false })}
+              items={categories.filter(c => !['memo_skill', 'memo_talent'].includes(c.id) && groupedSkills[c.id]?.length > 0).map(cat => ({
+                id: cat.id,
+                kind: t(cat.label, { keySeparator: false, nsSeparator: false }),
+                name: t(groupedSkills[cat.id][0].skill.name, { keySeparator: false, nsSeparator: false }),
+                icon: skillIcon(groupedSkills[cat.id][0].filename, ''),
+              }))}
+              active={activeCategory}
+              onChange={setActiveCategory}
+            />
           </div>
-
-          <div className="space-y-8">
-            {activeSkills.map(({ skill, filename }, idx) => (
-              <div key={idx} className="group glass-card rounded-3xl border border-white/5 p-1 bg-gradient-to-br from-white/[0.05] to-transparent relative overflow-hidden transition duration-500 hover:border-white/20">
-                 {filename && <div className="absolute top-0 right-0 w-64 h-64 -mr-16 -mt-16 opacity-[0.03] grayscale brightness-200 pointer-events-none group-hover:opacity-[0.05] transition-opacity duration-700">
-                   <img
-                     src={`${CDN_BASE}${filename}`}
-                     className="w-full h-full object-contain rotate-12"
-                     alt=""
-                     loading="lazy"
-                     decoding="async"
-                     onError={(e) => {
-                       const target = e.currentTarget;
-                       if (filename.startsWith('basic_atk_') && filename !== 'basic_atk_1.webp') {
-                         target.src = `${CDN_BASE}basic_atk_1.webp`;
-                       } else {
-                         target.style.display = 'none';
-                       }
-                     }}
-                   />
-                 </div>}
-                 <div className="bg-surface-sunken/80 rounded-3xl p-8 md:p-10 relative z-10 overflow-hidden">
-                   <div className="flex flex-col md:flex-row items-start gap-8">
-                      <div className="relative shrink-0">
-                        <div className="w-24 h-24 rounded-3xl border border-white/10 flex items-center justify-center p-5 relative z-10 group-hover:border-white/30 transition duration-500 group-hover:scale-110">
-                           {filename ? <img
-                             src={`${CDN_BASE}${filename}`}
-                             className="glyph-icon w-full h-full object-contain brightness-110"
-                             alt={skill.name}
-                             loading="lazy"
-                             decoding="async"
-                             onError={(e) => {
-                               const target = e.currentTarget;
-                               if (filename.startsWith('basic_atk_') && filename !== 'basic_atk_1.webp') {
-                                 target.src = `${CDN_BASE}basic_atk_1.webp`;
-                               } else {
-                                 target.style.opacity = '0.3';
-                               }
-                             }}
-                           /> : <Sparkles size={32} aria-hidden="true" className="text-gray-400" />}
-                        </div>
-                      </div>
-                      <div className="space-y-6 flex-1 min-w-0">
-                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div className="space-y-1">
-                               <h3 className="text-3xl font-black text-white leading-none tracking-tight">{t(skill.name, { keySeparator: false, nsSeparator: false })}</h3>
-                               <div className="flex flex-wrap items-center gap-2 pt-1">
-                                  {skill.tag && <span className="text-xs font-black text-gray-400 uppercase bg-white/5 px-2.5 py-1 rounded-lg border border-white/5">{skill.tag.split('|').map(part => t(part.trim(), { keySeparator: false, nsSeparator: false })).join(' | ')}</span>}
-                                  {skill.spRecovery && skill.spRecovery !== '0' && (
-                                     <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-black border ${skill.spRecovery.includes('+') ? 'bg-green-500/10 text-green-400 border-green-500/20' : 'bg-red-500/10 text-red-400 border-red-500/20'}`}>
-                                       {skill.spRecovery.includes('+') ? <PlusCircle size={12}/> : <MinusCircle size={12}/>} SP {skill.spRecovery}
-                                     </div>
-                                  )}
-                               </div>
-                            </div>
-                            <div className="flex flex-wrap gap-2">
-                               {simplifyValue('에너지 회복', skill.energyRegen || '') && (
-                                 <div className="flex items-center gap-2 px-4 py-2 bg-white/[0.03] rounded-xl border border-white/5 shadow-inner">
-                                   <Zap size={14} className="text-yellow-400" />
-                                   <span className="text-sm font-black text-yellow-400 tabular-nums">{simplifyValue('에너지 회복', skill.energyRegen || '')}</span>
-                                 </div>
-                               )}
-                               {simplifyValue('약점 격파', skill.toughnessDMG || '') && (
-                                 <div className="flex items-center gap-2 px-4 py-2 bg-white/[0.03] rounded-xl border border-white/5 shadow-inner">
-                                   <ShieldAlert size={14} className="text-white" />
-                                   <span className="text-sm font-black text-white">{simplifyValue('약점 격파', skill.toughnessDMG || '')}</span>
-                                 </div>
-                               )}
-                            </div>
-                         </div>
-                         <div className="text-gray-300 text-base leading-[1.7] font-medium whitespace-pre-line transition-colors">
-                            {renderContent(t(skill.description, { keySeparator: false, nsSeparator: false }))}
-                         </div>
-                      </div>
-                   </div>
-                 </div>
-              </div>
-            ))}
-          </div>
+          <div role="tabpanel" className="space-y-3">{activeSkills.map(({ skill, filename }, idx) => renderSkillCard(skill, filename, idx))}</div>
         </div>
       </section>
 
       {/* 기억 정령 (있을 때) */}
       {hasServant && (
-        <section className="space-y-10">
+        <section className="space-y-4">
           <DetailSubHeading title={t('기억 정령', { keySeparator: false, nsSeparator: false })} />
 
           <div className="grid grid-cols-1 gap-10">
@@ -299,112 +245,43 @@ export default function SkillAndEidolonSection({
               </div>
             ))}
 
-            <div className="flex flex-wrap gap-4 justify-center md:justify-start">
-              {[{ id: 'memo_skill', label: '기억 정령 스킬' }, { id: 'memo_talent', label: '기억 정령 특성' }].map((cat) => groupedSkills[cat.id]?.length > 0 && (
-                <button 
-                  key={cat.id} 
-                  onClick={() => setActiveServantCategory(cat.id)} 
-                  className={`group relative flex items-center gap-3 px-6 py-3 rounded-2xl border transition duration-500 ${activeServantCategory === cat.id ? 'bg-white/10 border-white/20 shadow-[0_0_25px_rgba(var(--theme-primary-rgb),0.3)] scale-105' : 'bg-white/[0.03] border-white/5 hover:bg-white/5'}`}
-                >
-                  <div className="w-10 h-10 flex items-center justify-center relative z-10">
-                    <img 
-                      src={`${CDN_BASE}${groupedSkills[cat.id][0].filename}`} 
-                      className={`glyph-icon w-full h-full object-contain transition duration-500 ${activeServantCategory === cat.id ? 'scale-125 brightness-110 drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]' : 'opacity-40 group-hover:opacity-70 group-hover:scale-110'}`}
-                      alt={cat.label} 
-                      loading="lazy"
-                      decoding="async"
-                      onError={(e) => (e.currentTarget.style.opacity = '0.3')} 
-                    />
-                  </div>
-                  <span className={`text-[11px] font-black uppercase  transition-colors ${activeServantCategory === cat.id ? 'text-white' : 'text-gray-400 group-hover:text-gray-300'}`}>{t(cat.label, { keySeparator: false, nsSeparator: false })}</span>
-                </button>
-              ))}
-            </div>
-
-            <div className="space-y-8">
-              {activeServantSkills.map(({ skill, filename }, idx) => (
-                <div key={idx} className="group glass-card rounded-3xl border border-white/5 p-1 bg-gradient-to-br from-white/[0.05] to-transparent relative overflow-hidden transition duration-500 hover:border-white/20">
-                   <div className="absolute top-0 right-0 w-64 h-64 -mr-16 -mt-16 opacity-[0.03] grayscale brightness-200 pointer-events-none group-hover:opacity-[0.05] transition-opacity duration-700">
-                     <img src={`${CDN_BASE}${filename}`} className="w-full h-full object-contain rotate-12" alt="" loading="lazy" decoding="async" />
-                   </div>
-                   <div className="bg-surface-sunken/80 rounded-3xl p-8 md:p-10 relative z-10 overflow-hidden">
-                     <div className="flex flex-col md:flex-row items-start gap-8">
-                        <div className="relative shrink-0">
-                          <div className="w-24 h-24 rounded-3xl border border-white/10 flex items-center justify-center p-5 relative z-10 group-hover:border-white/30 transition duration-500 group-hover:scale-110">
-                             <img src={`${CDN_BASE}${filename}`} className="glyph-icon w-full h-full object-contain brightness-110" alt={skill.name} loading="lazy" decoding="async" />
-                          </div>
-                        </div>
-                        <div className="space-y-6 flex-1 min-w-0">
-                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                              <div className="space-y-1">
-                                 <h3 className="text-3xl font-black text-white leading-none tracking-tight">{t(skill.name, { keySeparator: false, nsSeparator: false })}</h3>
-                                 <div className="flex flex-wrap items-center gap-2 pt-1">
-                                    {skill.tag && <span className="text-xs font-black text-gray-400 uppercase bg-white/5 px-2.5 py-1 rounded-lg border border-white/5">{skill.tag.split('|').map(part => t(part.trim(), { keySeparator: false, nsSeparator: false })).join(' | ')}</span>}
-                                    {skill.spRecovery && skill.spRecovery !== '0' && (
-                                       <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-black border ${skill.spRecovery.includes('+') ? 'bg-green-500/10 text-green-400 border-green-500/20' : 'bg-red-500/10 text-red-400 border-red-500/20'}`}>
-                                         {skill.spRecovery.includes('+') ? <PlusCircle size={12}/> : <MinusCircle size={12}/>} SP {skill.spRecovery}
-                                       </div>
-                                    )}
-                                 </div>
-                              </div>
-                              <div className="flex flex-wrap gap-2">
-                                 {simplifyValue('에너지 회복', skill.energyRegen || '') && (
-                                   <div className="flex items-center gap-2 px-4 py-2 bg-white/[0.03] rounded-xl border border-white/5 shadow-inner">
-                                     <Zap size={14} className="text-yellow-400" />
-                                     <span className="text-sm font-black text-yellow-400 tabular-nums">{simplifyValue('에너지 회복', skill.energyRegen || '')}</span>
-                                   </div>
-                                 )}
-                                 {simplifyValue('약점 격파', skill.toughnessDMG || '') && (
-                                   <div className="flex items-center gap-2 px-4 py-2 bg-white/[0.03] rounded-xl border border-white/5 shadow-inner">
-                                     <ShieldAlert size={14} className="text-white" />
-                                     <span className="text-sm font-black text-white">{simplifyValue('약점 격파', skill.toughnessDMG || '')}</span>
-                                   </div>
-                                 )}
-                              </div>
-                           </div>
-                           <div className="text-gray-300 text-base leading-[1.7] font-medium whitespace-pre-line transition-colors">
-                              {renderContent(t(skill.description, { keySeparator: false, nsSeparator: false }))}
-                           </div>
-                        </div>
-                     </div>
-                   </div>
-                </div>
-              ))}
+            <div className="space-y-3">
+              <SkillCardTabList
+                label={t('기억 정령', { keySeparator: false, nsSeparator: false })}
+                items={[{ id: 'memo_skill', label: '기억 정령 스킬' }, { id: 'memo_talent', label: '기억 정령 특성' }].filter(cat => groupedSkills[cat.id]?.length > 0).map(cat => ({
+                  id: cat.id,
+                  kind: t(cat.label, { keySeparator: false, nsSeparator: false }),
+                  name: t(groupedSkills[cat.id][0].skill.name, { keySeparator: false, nsSeparator: false }),
+                  icon: skillIcon(groupedSkills[cat.id][0].filename, ''),
+                }))}
+                active={activeServantCategory}
+                onChange={setActiveServantCategory}
+              />
+              <div role="tabpanel" className="space-y-3">{activeServantSkills.map(({ skill, filename }, idx) => renderSkillCard(skill, filename, idx))}</div>
             </div>
           </div>
         </section>
       )}
 
       {/* 추가 능력 & 속성 보너스 */}
-      <section className="space-y-10">
+      <section className="space-y-4">
         <DetailSubHeading title={t('추가 능력 & 속성 보너스', { keySeparator: false, nsSeparator: false })} />
         
         <SkillTabs
           label={t('추가 능력', { keySeparator: false, nsSeparator: false })}
-          items={(char.additionalAbilities || char.bonusAbilities || []).map((ability, idx) => ({ key: String(idx), label: t(ability.name, { keySeparator: false, nsSeparator: false }), content: (
-            <div className="group glass-card rounded-3xl border border-white/5 p-1 bg-gradient-to-br from-white/[0.05] to-transparent relative overflow-hidden transition duration-500 hover:border-white/20">
-               <div className="bg-surface-sunken/80 rounded-3xl p-8 md:p-10 relative z-10">
-                 <div className="flex flex-col md:flex-row items-start gap-8">
-                    <div className="relative shrink-0">
-                      <div className="w-24 h-24 rounded-3xl border border-white/10 flex items-center justify-center p-5 relative z-10 group-hover:border-white/30 transition duration-500 group-hover:scale-110">
-                         <img src={`${CDN_BASE}${ability.icon ? `${ability.icon}.webp` : `bonus_${idx + 1}.webp`}`} className="glyph-icon w-full h-full object-contain brightness-110" alt={ability.name} loading="lazy" decoding="async" onError={(e) => e.currentTarget.style.opacity = '0.3'} />
-                      </div>
-                    </div>
-
-                    <div className="space-y-6 flex-1 min-w-0">
-                       <h3 className="text-3xl font-black text-white leading-none tracking-tight">{t(ability.name, { keySeparator: false, nsSeparator: false })}</h3>
-                       <div className="text-gray-300 text-base leading-[1.7] font-medium whitespace-pre-line transition-colors">
-                          {renderContent(t(ability.description || '', { keySeparator: false, nsSeparator: false }))}
-                       </div>
-                    </div>
-                 </div>
-               </div>
-            </div>
-          ) }))}
+          items={(char.additionalAbilities || char.bonusAbilities || []).map((ability, idx) => {
+            const icon = <img src={`${CDN_BASE}${ability.icon ? `${ability.icon}.webp` : `bonus_${idx + 1}.webp`}`} className="glyph-icon" alt="" loading="lazy" decoding="async" onError={(e) => e.currentTarget.style.opacity = '0.3'} />;
+            const name = t(ability.name, { keySeparator: false, nsSeparator: false });
+            return { key: String(idx), label: name, kind: `${t('추가 능력', { keySeparator: false, nsSeparator: false })} ${idx + 1}`, icon: <SkillIconFrame>{icon}</SkillIconFrame>, content: (
+              <CompactSkillCard icon={icon} name={name}>
+                {renderContent(t(ability.description || '', { keySeparator: false, nsSeparator: false }))}
+              </CompactSkillCard>
+            ) };
+          })}
         />
 
         {/* 추가 능력치는 개수(3·4개)와 상관없이 한 줄에 놓는다(2026-12-03 사용자 요청). 아주 좁은 화면만 두 줄. */}
-        <div className={`pt-10 grid grid-cols-2 gap-3 ${(char.attributeBonuses || char.statBonuses || []).length >= 4 ? 'sm:grid-cols-4' : 'sm:grid-cols-3'}`}>
+        <div className={`pt-2 grid grid-cols-2 gap-3 ${(char.attributeBonuses || char.statBonuses || []).length >= 4 ? 'sm:grid-cols-4' : 'sm:grid-cols-3'}`}>
           {(char.attributeBonuses || char.statBonuses || []).map((stat, i) => (
             <StatBox 
               key={i}
