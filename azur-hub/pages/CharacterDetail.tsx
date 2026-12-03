@@ -10,10 +10,11 @@ import CharacterDetailLayout from '../../common-hub/components/characterDetail/C
 import { DetailHeading, DetailProfile, splitLabeledList } from '../../common-hub/components/characterDetail/DetailProfile';
 import NotFound from '../../common-hub/pages/NotFound';
 import { AzurTag, AZUR_DATA_NOTE } from '../components/AzurNavigation';
-import { AzurTermProvider, AzurText, parseAzurTerms } from '../components/AzurTermText';
+import { AzurAccentContext, AzurTermProvider, AzurText, parseAzurTerms } from '../components/AzurTermText';
+import { emphasisTextColor } from '../../common-hub/utils/colorContrast';
 import { AzurSkillLevelText, azurLevelData, formatAzurStat } from '../components/AzurSkillLevels';
 import LevelStats from '../../common-hub/components/characterDetail/LevelStats';
-import { AZUR_ACCENT, azurElementIcon, azurJobIcon, azurPortrait, azurRarityIcon, azurSkillImage, findAzurCharacter, parsePositions, parseSkillBlocks, splitLines } from '../utils/azurData';
+import { azurElementAccent, azurElementIcon, azurJobIcon, azurPortrait, azurRarityIcon, azurSkillImage, findAzurCharacter, parsePositions, parseSkillBlocks, splitLines } from '../utils/azurData';
 import { entityNameFromParam } from '../../common-hub/utils/entitySlug';
 import { entityPath } from '../../common-hub/utils/entitySlug';
 
@@ -35,9 +36,9 @@ const HideOnError: React.FC<{ src: string; alt: string; className: string; eager
   return failed ? null : <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} referrerPolicy="no-referrer" crossOrigin="anonymous" className={className} onError={() => setFailed(true)} />;
 };
 
-const IconBox: React.FC<{ src: string; label: string }> = ({ src, label }) => {
+const IconBox: React.FC<{ src: string; label: string; accent: string }> = ({ src, label, accent }) => {
   const [failed, setFailed] = useState(false);
-  return <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border border-sky-400/20 bg-[light-dark(#e3ebf2,#0f1820)] md:h-20 md:w-20">
+  return <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border bg-[light-dark(#e3ebf2,#0f1820)] md:h-20 md:w-20" style={{ borderColor: `color-mix(in srgb, ${accent} 45%, transparent)` }}>
     {failed ? <span aria-hidden className="text-sm font-bold text-gray-400">{label.slice(0, 2)}</span>
       : <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" crossOrigin="anonymous" className="glyph-icon h-[78%] w-[78%] object-contain" onError={() => setFailed(true)} />}
   </span>;
@@ -53,6 +54,9 @@ const CharacterDetailAzur: React.FC = () => {
 
   if (!character) return <NotFound />;
   const levels = azurLevelData(character.name);
+  // 강조색은 메인 원소(첫째) 색: 물이면 파랑, 불이면 빨강(2026-12-03 사용자 요청). 보라 계열 글자는 본문색으로 바꾼다.
+  const accent = azurElementAccent(character.elements);
+  const accentText = emphasisTextColor(accent);
   // 스킬이 하나라도 있으면 상세를 연다. 직업·원소가 비어 있으면 그 칸만 「미입력」으로 둔다.
   const ready = Boolean(character.basicAttack || character.skill || character.ultimate || character.switchSkill || character.passive);
   const flash = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(''), 2500); };
@@ -88,7 +92,7 @@ const CharacterDetailAzur: React.FC = () => {
   </div>;
 
   const heading = <DetailHeading
-    accent={AZUR_ACCENT}
+    accent={accent}
     label="아주르 프로밀리아 캐릭터"
     name={character.name}
     badges={ready ? [
@@ -121,7 +125,7 @@ const CharacterDetailAzur: React.FC = () => {
   const sections = ready ? {
     // 기본 능력치: 레벨 1·20·30·…·100 단계로 본다(2026-12-02 사용자 요청).
     ...(levels?.stats.length ? { stats: { content: <LevelStats
-      accent={AZUR_ACCENT}
+      accent={accent}
       levels={levels.statLevels}
       index={statIndex}
       onIndexChange={setStatIndex}
@@ -133,9 +137,9 @@ const CharacterDetailAzur: React.FC = () => {
       if (!blocks.length) return [];
       return [{ key, label, content: <div className="rounded-2xl border border-white/10 bg-brand-dark p-5 md:p-8">
         <article className="flex flex-col gap-5 md:flex-row md:gap-8">
-          <IconBox src={azurSkillImage(character.name, image)} label={label} />
-          {levels?.skills[key] ? <div className="min-w-0 flex-1"><AzurSkillLevelText data={levels.skills[key]} label={label} /></div> : <div className="min-w-0 flex-1 space-y-5">{blocks.map((block, index) => <div key={index}>
-            {index === 0 && <p className="text-sm font-bold text-sky-300">{label}</p>}
+          <IconBox src={azurSkillImage(character.name, image)} label={label} accent={accent} />
+          {levels?.skills[key] ? <div className="min-w-0 flex-1"><AzurSkillLevelText data={levels.skills[key]} label={label} accent={accent} /></div> : <div className="min-w-0 flex-1 space-y-5">{blocks.map((block, index) => <div key={index}>
+            {index === 0 && <p className="text-sm font-bold" style={{ color: accentText }}>{label}</p>}
             <h3 className={`${index === 0 ? 'text-3xl' : 'text-xl'} mt-1 font-black leading-tight text-white`}>{block.title}</h3>
             <div className="mt-3 max-w-[80ch] space-y-2 text-base leading-relaxed text-gray-200 md:text-lg">{block.lines.map((line, lineIndex) => <p key={lineIndex}><AzurText text={line} /></p>)}</div>
           </div>)}</div>}
@@ -143,15 +147,15 @@ const CharacterDetailAzur: React.FC = () => {
       </div> }];
     })} /> },
     gallery: { content: <ul className="grid gap-4 md:grid-cols-2">{gallery.map(file => <li key={file} className="empty:hidden"><HideOnError src={azurSkillImage(character.name, file)} alt={`${character.name} ${file}`} className="w-full rounded-2xl border border-white/10 bg-brand-dark" /></li>)}</ul> },
-    ...(terms.length ? { terms: { content: <dl className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-brand-dark">{terms.map(term => <div key={term.term} className="grid gap-1 px-5 py-4 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-5 sm:px-6"><dt className="text-base font-bold text-sky-200">{term.term}</dt><dd className="text-base leading-relaxed text-gray-200"><AzurText text={term.description} terms={false} /></dd></div>)}</dl> } } : {}),
+    ...(terms.length ? { terms: { content: <dl className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-brand-dark">{terms.map(term => <div key={term.term} className="grid gap-1 px-5 py-4 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-5 sm:px-6"><dt className="text-base font-bold" style={{ color: accentText }}>{term.term}</dt><dd className="text-base leading-relaxed text-gray-200"><AzurText text={term.description} terms={false} /></dd></div>)}</dl> } } : {}),
   } : {};
 
-  return <AzurTermProvider terms={terms}><div className="min-h-[100dvh] bg-surface-sunken pb-24 text-white">
+  return <AzurAccentContext.Provider value={accentText}><AzurTermProvider terms={terms}><div className="min-h-[100dvh] bg-surface-sunken pb-24 text-white">
     <SEO title={azurCharacterTitle(character.name)} description={azurCharacterDescription(character)} url={`${entityPath('azur', 'character', character.name)}`} indexable={isAzurCharacterIndexable(character)} />
     <PageHeader gameId="azur" category="캐릭터 도감" categoryUrl="/gallery/azur/characters" title={character.name} />
 
     <div className="mx-auto max-w-[1600px] px-4 md:px-8">
-      <CharacterDetailLayout accent={AZUR_ACCENT} art={art} heading={heading} profile={profileContent} sections={sections} heroRef={cardRef}>
+      <CharacterDetailLayout accent={accent} art={art} heading={heading} profile={profileContent} sections={sections} heroRef={cardRef}>
         {ready && <div className="mt-6 space-y-6">
           <div className="flex flex-col items-center gap-4 sm:flex-row">
             <button type="button" onClick={() => setIsFeedbackOpen(true)} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold uppercase text-gray-400 transition hover:border-sky-400/50 hover:bg-white/10 hover:text-white">
@@ -167,7 +171,7 @@ const CharacterDetailAzur: React.FC = () => {
       <p role="note" className="mt-6 text-sm text-gray-400">{AZUR_DATA_NOTE}</p>
     </div>
 
-  </div></AzurTermProvider>;
+  </div></AzurTermProvider></AzurAccentContext.Provider>;
 };
 
 export default CharacterDetailAzur;

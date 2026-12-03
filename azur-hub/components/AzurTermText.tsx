@@ -16,6 +16,13 @@ interface TermContextValue {
 }
 
 const TermContext = createContext<TermContextValue | null>(null);
+/** 강조 글자색(캐릭터 메인 원소 색). 없으면 허브 기본 하늘색을 쓴다. */
+export const AzurAccentContext = createContext<string | null>(null);
+/** 강조 글자: 강조색이 있으면 그 색, 없으면 기본 class. */
+export const useAzurAccentText = (fallbackClass: string) => {
+  const color = useContext(AzurAccentContext);
+  return color ? { className: '', style: { color } as React.CSSProperties } : { className: fallbackClass, style: undefined };
+};
 const escape = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** Notion 「용어」 칸: 한 줄에 `용어: 설명`. */
@@ -77,12 +84,17 @@ export const AzurTermProvider: React.FC<{ terms: Array<{ term: string; descripti
       onMouseLeave={() => hide()}
     >
       <div className="mb-2 flex items-center justify-between gap-3 border-b border-white/10 pb-2">
-        <span className="text-base font-bold text-sky-300">{tooltip.term}</span>
+        <TermTitle term={tooltip.term} />
         {tooltip.pinned && <button type="button" onClick={() => hide(true)} aria-label="용어 설명 닫기" className="grid h-7 w-7 place-items-center rounded-lg bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white"><X size={14} aria-hidden /></button>}
       </div>
       <p className="max-h-[50vh] overflow-y-auto text-base leading-relaxed text-gray-100"><AzurText text={tooltip.text} terms={false} /></p>
     </div>}
   </TermContext.Provider>;
+};
+
+const TermTitle: React.FC<{ term: string }> = ({ term }) => {
+  const accent = useAzurAccentText('text-sky-300');
+  return <span className={`text-base font-bold ${accent.className}`} style={accent.style}>{term}</span>;
 };
 
 const Term: React.FC<{ term: string }> = ({ term }) => {
@@ -105,10 +117,11 @@ const Term: React.FC<{ term: string }> = ({ term }) => {
 /** 본문 문자열: 수치는 강조색, 용어는 툴팁 버튼으로 바꾼다. */
 export const AzurText: React.FC<{ text: string; terms?: boolean }> = ({ text, terms = true }) => {
   const context = useContext(TermContext);
+  const accent = useAzurAccentText('text-sky-300');
   const pattern = terms && context ? context.pattern : new RegExp(`(${NUMBER})`, 'g');
   return <>{text.split(pattern).map((part, index) => {
     if (index % 2 === 0) return part;
     if (terms && context?.terms.has(part)) return <Term key={index} term={part} />;
-    return <span key={index} className="font-bold tabular-nums text-sky-300">{part}</span>;
+    return <span key={index} className={`font-bold tabular-nums ${accent.className}`} style={accent.style}>{part}</span>;
   })}</>;
 };

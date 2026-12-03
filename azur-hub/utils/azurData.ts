@@ -9,6 +9,13 @@ export const AZUR_CHARACTERS = (characterData as AzurCharacter[]).slice().sort((
 export const AZUR_KIBO = kiboData as AzurKibo[];
 export const AZUR_JOBS = ['폭발', '파괴', '맹공', '증폭', '부여'] as const;
 export const AZUR_ELEMENTS = ['불', '얼음', '나무', '바람', '땅', '번개', '물', '빛', '어둠', '무'] as const;
+/** 원소 아이콘 바탕색(게임 속성 아이콘 기준). 캐릭터 상세는 메인 원소(첫째) 색으로 강조한다(2026-12-03 사용자 요청). */
+export const AZUR_ELEMENT_COLORS: Record<string, string> = {
+  불: '#f05a5a', 물: '#4a9df0', 나무: '#5cba4a', 번개: '#6a6cf0', 바람: '#f2803a',
+  얼음: '#3cc9b4', 땅: '#d4a72c', 빛: '#f0a63c', 어둠: '#7a52d6', 무: '#7f97ab',
+};
+/** 캐릭터의 메인 원소 색. 원소가 없으면 허브 강조색. */
+export const azurElementAccent = (elements: string[]) => AZUR_ELEMENT_COLORS[elements[0]] ?? AZUR_ACCENT;
 
 /** 스킬·직업이 채워진 캐릭터만 「정리됨」으로 본다. */
 export const isFilled = (character: AzurCharacter) => Boolean(character.job && character.basicAttack);

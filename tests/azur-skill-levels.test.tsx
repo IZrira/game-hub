@@ -38,11 +38,13 @@ describe('Azur skill level data', () => {
     const skill = DATA['아비'].skills.basicAttack;
     render(<AzurTermProvider terms={[]}><AzurSkillLevelText data={skill} label="기본 공격" /></AzurTermProvider>);
     const values = () => [...document.querySelectorAll('[data-level-value]')].slice(0, 3).map(node => node.textContent);
-    expect(values()).toEqual(['377%', '168%', '224%']);
-    fireEvent.click(screen.getByRole('button', { name: '기본 공격 스킬 레벨 올리기' }));
-    expect(values()).toEqual(['404%', '180%', '240%']);
-    fireEvent.change(screen.getByRole('slider', { name: '기본 공격 스킬 레벨' }), { target: { value: '1' } });
+    // 처음에는 1레벨(2026-12-03 사용자 요청).
     expect(values()).toEqual(['269%', '120%', '160%']);
     expect(screen.getByText('Lv.1 기준')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: '기본 공격 스킬 레벨 올리기' }));
+    expect(values()).toEqual(['296%', '132%', '176%']);
+    fireEvent.change(screen.getByRole('slider', { name: '기본 공격 스킬 레벨' }), { target: { value: '6' } });
+    expect(values()).toEqual(['404%', '180%', '240%']);
+    expect(screen.getByText('Lv.6 기준')).toBeTruthy();
   });
 });
