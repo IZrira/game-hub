@@ -40,28 +40,46 @@ const Line: React.FC<{ text: string }> = ({ text }) => {
     : part ? <AzurText key={index} text={part} /> : null)}</>;
 };
 
-/** 스킬 레벨 조절(1~12)과 레벨에 맞춘 스킬 문장. */
-export const AzurSkillLevelText: React.FC<{ data: SkillLevels; label: string; accent?: string }> = ({ data, label, accent: badgeColor }) => {
-  const max = data.levels.length;
+/** 스킬 레벨 조절(1~12). */
+const LevelPicker: React.FC<{ level: number; max: number; label: string; color?: string; onChange: (level: number) => void }> = ({ level, max, label, color, onChange }) =>
+  <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+    <span className="flex shrink-0 flex-col leading-none">
+      <span className="text-[11px] font-bold text-gray-400">스킬 레벨</span>
+      <span className={`mt-1 rounded px-1.5 py-0.5 text-center text-sm font-black tabular-nums ${color ? '' : 'bg-sky-500 text-on-color'}`} style={color ? { backgroundColor: color, color: textOn(color) } : undefined}>Lv.{level}</span>
+    </span>
+    <button type="button" onClick={() => onChange(Math.max(1, level - 1))} disabled={level <= 1} aria-label={`${label} 스킬 레벨 낮추기`} className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-white/10 font-bold text-gray-200 disabled:opacity-40">−</button>
+    <input type="range" min={1} max={max} value={level} onChange={event => onChange(Number(event.target.value))} aria-label={`${label} 스킬 레벨`} aria-valuetext={`레벨 ${level}`} className={`range-slider min-w-0 flex-1 ${color ? '' : 'text-sky-400'}`} style={color ? { color } : undefined} />
+    <button type="button" onClick={() => onChange(Math.min(max, level + 1))} disabled={level >= max} aria-label={`${label} 스킬 레벨 올리기`} className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-white/10 font-bold text-gray-200 disabled:opacity-40">+</button>
+  </div>;
+
+/**
+ * 스킬 한 칸: 아이콘·분류·이름 머리 → 레벨 조절(레벨 자료가 있을 때) → 본문.
+ * 본문은 한 화면에 스킬 전체가 들어오도록 작은 글씨·좁은 간격으로 촘촘히 보여 준다(2026-12-03 사용자 요청).
+ * 문구와 수치는 줄이지 않는다.
+ */
+export const AzurSkillPanel: React.FC<{ icon: React.ReactNode; label: string; text: string; data?: SkillLevels; accent?: string }> = ({ icon, label, text, data, accent: color }) => {
   // 처음에는 모든 스킬을 1레벨로 보여 준다(2026-12-03 사용자 요청).
   const [level, setLevel] = useState(1);
   const accent = useAzurAccentText('text-sky-300');
-  const blocks = parseSkillBlocks(fillSkillText(data, level));
-  return <div>
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-white/10 bg-white/5 px-4 py-3">
-      <span className="text-sm font-bold text-gray-300">스킬 레벨</span>
-      <span className={`min-w-12 rounded-md px-2 py-0.5 text-center text-sm font-black tabular-nums ${badgeColor ? '' : 'bg-sky-500 text-on-color'}`} style={badgeColor ? { backgroundColor: badgeColor, color: textOn(badgeColor) } : undefined}>Lv.{level}</span>
-      <div className="flex min-w-[12rem] max-w-sm flex-1 items-center gap-3">
-        <button type="button" onClick={() => setLevel(value => Math.max(1, value - 1))} disabled={level <= 1} aria-label={`${label} 스킬 레벨 낮추기`} className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 text-lg font-bold text-gray-200 disabled:opacity-40">−</button>
-        <input type="range" min={1} max={max} value={level} onChange={event => setLevel(Number(event.target.value))} aria-label={`${label} 스킬 레벨`} aria-valuetext={`레벨 ${level}`} className={`range-slider w-full ${badgeColor ? '' : 'text-sky-400'}`} style={badgeColor ? { color: badgeColor } : undefined} />
-        <button type="button" onClick={() => setLevel(value => Math.min(max, value + 1))} disabled={level >= max} aria-label={`${label} 스킬 레벨 올리기`} className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 text-lg font-bold text-gray-200 disabled:opacity-40">+</button>
+  const [head, ...blocks] = parseSkillBlocks(data ? fillSkillText(data, level) : text);
+  if (!head) return null;
+  return <div className="space-y-3">
+    <header className="flex items-center gap-3">
+      {icon}
+      <div className="min-w-0">
+        <p className={`text-xs font-bold ${accent.className}`} style={accent.style}>{label}</p>
+        <h3 className="text-lg font-black leading-tight text-white md:text-xl">{head.title}</h3>
+        {head.lines.length > 0 && <p className="mt-0.5 text-xs text-gray-400">{head.lines.join(' · ')}</p>}
       </div>
-      <span className="text-xs text-gray-400">바탕이 칠해진 수치가 레벨에 따라 바뀝니다.</span>
-    </div>
-    <div className="mt-4 space-y-5" aria-live="polite">{blocks.map((block, index) => <div key={index}>
-      {index === 0 && <p className={`text-sm font-bold ${accent.className}`} style={accent.style}>{label}</p>}
-      <h3 className={`${index === 0 ? 'text-3xl' : 'text-xl'} mt-1 font-black leading-tight text-white`}>{block.title}</h3>
-      <div className="mt-3 max-w-[80ch] space-y-2 text-base leading-relaxed text-gray-200 md:text-lg">{block.lines.map((line, lineIndex) => <p key={lineIndex}><Line text={line} /></p>)}</div>
+    </header>
+    {data && <LevelPicker level={level} max={data.levels.length} label={label} color={color} onChange={setLevel} />}
+    <div className="space-y-3 text-sm leading-6 text-gray-200 md:text-[15px]" aria-live={data ? 'polite' : undefined}>{blocks.map((block, index) => <div key={index}>
+      <h4 className="font-bold text-white">{block.title}</h4>
+      <div className="mt-0.5 space-y-1">{block.lines.map((line, lineIndex) => <p key={lineIndex}><Line text={line} /></p>)}</div>
     </div>)}</div>
   </div>;
 };
+
+/** 예전 이름(레벨 자료가 있는 스킬). */
+export const AzurSkillLevelText: React.FC<{ data: SkillLevels; label: string; accent?: string; icon?: React.ReactNode }> = ({ data, label, accent, icon }) =>
+  <AzurSkillPanel icon={icon} label={label} text="" data={data} accent={accent} />;

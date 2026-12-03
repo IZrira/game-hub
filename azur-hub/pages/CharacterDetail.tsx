@@ -12,7 +12,7 @@ import NotFound from '../../common-hub/pages/NotFound';
 import { AzurTag, AZUR_DATA_NOTE } from '../components/AzurNavigation';
 import { AzurAccentContext, AzurTermProvider, AzurText, parseAzurTerms } from '../components/AzurTermText';
 import { emphasisTextColor } from '../../common-hub/utils/colorContrast';
-import { AzurSkillLevelText, azurLevelData, formatAzurStat } from '../components/AzurSkillLevels';
+import { AzurSkillPanel, azurLevelData, formatAzurStat } from '../components/AzurSkillLevels';
 import LevelStats from '../../common-hub/components/characterDetail/LevelStats';
 import { azurElementAccent, azurElementIcon, azurJobIcon, azurPortrait, azurRarityIcon, azurSkillImage, findAzurCharacter, parsePositions, parseSkillBlocks, splitLines } from '../utils/azurData';
 import { entityNameFromParam } from '../../common-hub/utils/entitySlug';
@@ -38,7 +38,7 @@ const HideOnError: React.FC<{ src: string; alt: string; className: string; eager
 
 const IconBox: React.FC<{ src: string; label: string; accent: string }> = ({ src, label, accent }) => {
   const [failed, setFailed] = useState(false);
-  return <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border bg-[light-dark(#e3ebf2,#0f1820)] md:h-20 md:w-20" style={{ borderColor: `color-mix(in srgb, ${accent} 45%, transparent)` }}>
+  return <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border bg-[light-dark(#e3ebf2,#0f1820)] md:h-14 md:w-14" style={{ borderColor: `color-mix(in srgb, ${accent} 45%, transparent)` }}>
     {failed ? <span aria-hidden className="text-sm font-bold text-gray-400">{label.slice(0, 2)}</span>
       : <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" crossOrigin="anonymous" className="glyph-icon h-[78%] w-[78%] object-contain" onError={() => setFailed(true)} />}
   </span>;
@@ -144,15 +144,8 @@ const CharacterDetailAzur: React.FC = () => {
     skills: { content: <SkillTabs label="스킬" accent={accent} items={SKILLS.flatMap(({ key, label, image }) => {
       const blocks = parseSkillBlocks(character[key]);
       if (!blocks.length) return [];
-      return [{ key, label: blocks[0].title, kind: label, icon: <TabIcon src={azurSkillImage(character.name, image)} />, content: <div className="rounded-2xl border border-white/10 bg-brand-dark p-5 md:p-8">
-        <article className="flex flex-col gap-5 md:flex-row md:gap-8">
-          <IconBox src={azurSkillImage(character.name, image)} label={label} accent={accent} />
-          {levels?.skills[key] ? <div className="min-w-0 flex-1"><AzurSkillLevelText data={levels.skills[key]} label={label} accent={accent} /></div> : <div className="min-w-0 flex-1 space-y-5">{blocks.map((block, index) => <div key={index}>
-            {index === 0 && <p className="text-sm font-bold" style={{ color: accentText }}>{label}</p>}
-            <h3 className={`${index === 0 ? 'text-3xl' : 'text-xl'} mt-1 font-black leading-tight text-white`}>{block.title}</h3>
-            <div className="mt-3 max-w-[80ch] space-y-2 text-base leading-relaxed text-gray-200 md:text-lg">{block.lines.map((line, lineIndex) => <p key={lineIndex}><AzurText text={line} /></p>)}</div>
-          </div>)}</div>}
-        </article>
+      return [{ key, label: blocks[0].title, kind: label, icon: <TabIcon src={azurSkillImage(character.name, image)} />, content: <div className="rounded-2xl border border-white/10 bg-brand-dark p-4 md:p-5">
+        <AzurSkillPanel icon={<IconBox src={azurSkillImage(character.name, image)} label={label} accent={accent} />} label={label} text={character[key]} data={levels?.skills[key]} accent={accent} />
       </div> }];
     })} /> },
     gallery: { content: <ul className="grid gap-4 md:grid-cols-2">{gallery.map(file => <li key={file} className="empty:hidden"><HideOnError src={azurSkillImage(character.name, file)} alt={`${character.name} ${file}`} className="w-full rounded-2xl border border-white/10 bg-brand-dark" /></li>)}</ul> },

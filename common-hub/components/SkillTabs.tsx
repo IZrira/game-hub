@@ -52,7 +52,7 @@ export default function SkillTabs({ label, items, accent }: SkillTabsProps) {
         {!expanded && (
           <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className={cards
             // 카드 탭은 좁은 화면에서도 모든 스킬이 한눈에 보이게 줄을 바꿔 깐다.
-            ? 'grid w-full basis-full grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-5'
+            ? 'grid min-w-0 flex-1 basis-full grid-cols-2 gap-1.5 sm:grid-cols-3 lg:basis-0 lg:grid-cols-5'
             : 'flex min-w-0 flex-1 gap-1.5 overflow-x-auto scrollbar-hide'}>
             {items.map((item, index) => {
               const selected = index === active;
