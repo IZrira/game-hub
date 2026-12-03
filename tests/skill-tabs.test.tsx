@@ -45,4 +45,15 @@ describe('skill tabs', () => {
     expect(screen.queryByRole('tablist')).toBeNull();
     expect(screen.getByText('일반 공격 설명')).toBeTruthy();
   });
+
+  it('shows kind and skill name on card tabs so every skill is visible at a glance', () => {
+    const cardItems = [['기본 공격', '아비 고속타격'], ['성명기', '아비 돌격']].map(([kind, label], index) => ({ key: String(index), kind, label, content: <p>{label}</p> }));
+    render(<SkillTabs label="스킬" items={cardItems} accent="#4a9df0" />);
+    const tabs = screen.getAllByRole('tab');
+    expect(tabs.map(tab => tab.textContent)).toEqual(['기본 공격아비 고속타격', '성명기아비 돌격']);
+    // 잘린 긴 이름도 전체를 확인할 수 있다.
+    expect(tabs[1].getAttribute('title')).toBe('아비 돌격');
+    expect(screen.getByRole('tablist').className).toContain('grid');
+    expect(tabs[0].getAttribute('aria-selected')).toBe('true');
+  });
 });

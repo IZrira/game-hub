@@ -44,6 +44,14 @@ const IconBox: React.FC<{ src: string; label: string; accent: string }> = ({ src
   </span>;
 };
 
+/** 스킬 탭 안 작은 원형 아이콘. 이미지가 없으면 빈 원만 남긴다. */
+const TabIcon: React.FC<{ src: string }> = ({ src }) => {
+  const [failed, setFailed] = useState(false);
+  return <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[light-dark(#e3ebf2,#0f1820)]">
+    {!failed && <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" crossOrigin="anonymous" className="glyph-icon h-[80%] w-[80%] rounded-full object-contain" onError={() => setFailed(true)} />}
+  </span>;
+};
+
 const CharacterDetailAzur: React.FC = () => {
   const { charName = '' } = useParams<{ charName: string }>();
   const character = findAzurCharacter(entityNameFromParam('azur', 'character', charName));
@@ -132,10 +140,11 @@ const CharacterDetailAzur: React.FC = () => {
       rows={levels.stats.map(stat => ({ label: stat.name, value: formatAzurStat(stat.values[Math.min(statIndex, stat.values.length - 1)], stat.ratio) }))}
     /> } } : {}),
     // 스킬을 탭으로 하나씩 본다(모두 펼치기 가능). 레벨 자료가 있는 스킬은 레벨 1~12를 조절한다.
-    skills: { content: <SkillTabs label="스킬" items={SKILLS.flatMap(({ key, label, image }) => {
+    // 탭마다 아이콘·분류·스킬 이름을 보여 줘 어떤 스킬이 있는지 한눈에 보이게 한다.
+    skills: { content: <SkillTabs label="스킬" accent={accent} items={SKILLS.flatMap(({ key, label, image }) => {
       const blocks = parseSkillBlocks(character[key]);
       if (!blocks.length) return [];
-      return [{ key, label, content: <div className="rounded-2xl border border-white/10 bg-brand-dark p-5 md:p-8">
+      return [{ key, label: blocks[0].title, kind: label, icon: <TabIcon src={azurSkillImage(character.name, image)} />, content: <div className="rounded-2xl border border-white/10 bg-brand-dark p-5 md:p-8">
         <article className="flex flex-col gap-5 md:flex-row md:gap-8">
           <IconBox src={azurSkillImage(character.name, image)} label={label} accent={accent} />
           {levels?.skills[key] ? <div className="min-w-0 flex-1"><AzurSkillLevelText data={levels.skills[key]} label={label} accent={accent} /></div> : <div className="min-w-0 flex-1 space-y-5">{blocks.map((block, index) => <div key={index}>
