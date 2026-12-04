@@ -602,18 +602,11 @@ async function generateSitemap() {
       addEntry(aniimoEntries, `${BASE_URL}${slugPathFor('aniimo', 'location', decodeURIComponent(aniimoLocationPath(location.name, location.regionId).split('/').pop()))}`, lastmod, '0.7', 'weekly');
     });
 
-    // 6. Blog & Notices -> sitemap-blog.xml
-    addEntry(blogEntries, `${BASE_URL}/notices`, null, '0.8', 'weekly', [defaultBanner]);
+    // 6. Blog -> sitemap-blog.xml
+    // 공지는 짧은 업데이트 안내라 검색에 내지 않는다(noindex). 사이트맵에서 빼고 열 수 있는 경로로만 등록한다.
+    appOnlyPaths.add('/notices');
     loadAllNotices(ROOT_DIR).forEach(notice => {
-      if (!notice?.id) return;
-      addEntry(
-        blogEntries,
-        `${BASE_URL}/notices/${encodeURIComponent(notice.id)}`,
-        notice.updatedAt || notice.createdAt || null,
-        '0.7',
-        'monthly',
-        [defaultBanner]
-      );
+      if (notice?.id) appOnlyPaths.add(`/notices/${notice.id}`);
     });
 
     const blogFilePath = path.join(ROOT_DIR, 'common-hub', 'data', 'blogData.ts');

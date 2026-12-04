@@ -60,6 +60,7 @@ const NoticeDetail: React.FC = () => {
       <SEO 
         title={noticeTitle(notice.title)}
         description={getNoticeDescription(notice)}
+        indexable={false}
       />
 
       <div className="max-w-7xl mx-auto w-full px-8 pt-20 pb-32">

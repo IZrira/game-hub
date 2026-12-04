@@ -1,6 +1,7 @@
 import { renderLocationFieldNotes } from '../aniimo-hub/data/locationFieldNotes.js';
 import fs from 'fs';
 import { loadAllNotices } from './lib/notices.js';
+import { richText as richTextWith } from './lib/rich-text.js';
 import { loadAniimoCatalog } from './lib/aniimo-catalog.js';
 import { getWaveLocations, aniimoLocationPath, waveLocationSlug } from './lib/aniimo-locations.js';
 import { sanitizePublicGuideData, sanitizePublicHsrGuideData } from './lib/public-guide-links.js';
@@ -153,6 +154,9 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
 }
+
+// Escaped multi-line text without raw Markdown marks (see lib/rich-text.js).
+const richText = str => richTextWith(str, escapeHtml);
 
 // HSR·WW analysis item reasons, matching the "장비 선택 근거" section of the app.
 function renderGuideGearReasons(gear) {
@@ -991,6 +995,12 @@ function generateRecommendedCharactersHtml(heading, recommendations, characterRo
   return `${html}</ul>\n`;
 }
 
+function getNoticeRoutes() {
+  return ['/notices', ...loadAllNotices(ROOT_DIR).filter(notice => notice?.id).map(notice => `/notices/${encodeURIComponent(notice.id)}`)];
+}
+
+const isNoticeRoute = routePath => routePath === '/notices' || routePath.startsWith('/notices/');
+
 function getSitemapRoutes() {
   const routes = new Set();
   const subSitemaps = [
@@ -1372,7 +1382,7 @@ function generateWwCharacterHtml(id, wwGuidesMap, wwPartiesList) {
   html += `<h1>명조 ${escapeHtml(name)} 캐릭터 정보</h1>\n`;
   html += `<p><strong>분류:</strong> ${escapeHtml(normData.rarityStr)}${escapeHtml(normData.attributeStr)}${escapeHtml(normData.typeStr)} | <strong>게임:</strong> 명조: 워더링 웨이브</p>\n`;
   if (briefInfo) {
-    html += `<p>${escapeHtml(briefInfo).replace(/\n/g, '<br/>')}</p>\n`;
+    html += `<p>${richText(briefInfo)}</p>\n`;
   }
 
   // 1. Base Stats
@@ -1393,7 +1403,7 @@ function generateWwCharacterHtml(id, wwGuidesMap, wwPartiesList) {
       let sName = wwKoData[s.name] || s.name;
       let sDesc = (wwKoData[s.description] || s.description || '').replace(/==|\*\*/g, '');
       const tagStr = s.tag ? ` (${escapeHtml(s.tag)})` : '';
-      html += `<h3>${escapeHtml(sName)}${tagStr}</h3>\n<p>${escapeHtml(sDesc || '').replace(/\n/g, '<br/>')}</p>\n`;
+      html += `<h3>${escapeHtml(sName)}${tagStr}</h3>\n<p>${richText(sDesc || '')}</p>\n`;
     });
   }
 
@@ -1404,7 +1414,7 @@ function generateWwCharacterHtml(id, wwGuidesMap, wwPartiesList) {
     eidolons.forEach(e => {
       let eName = wwKoData[e.name] || e.name;
       let eDesc = (wwKoData[e.description] || e.description || '').replace(/==|\*\*/g, '');
-      html += `<h3>${escapeHtml(e.rank || '')}: ${escapeHtml(eName || '')}</h3>\n<p>${escapeHtml(eDesc || '').replace(/\n/g, '<br/>')}</p>\n`;
+      html += `<h3>${escapeHtml(e.rank || '')}: ${escapeHtml(eName || '')}</h3>\n<p>${richText(eDesc || '')}</p>\n`;
     });
   }
 
@@ -1556,7 +1566,7 @@ function generateHsrCharacterHtml(id, hsrGuidesMap, hsrPartiesList) {
   html += `<h1>${escapeHtml(name)} 캐릭터 정보</h1>\n`;
   html += `<p><strong>분류:</strong> ${escapeHtml(normData.rarityStr)}${escapeHtml(normData.attributeStr)}${escapeHtml(normData.typeStr)} | <strong>게임:</strong> 붕괴: 스타레일</p>\n`;
   if (briefInfo) {
-    html += `<p>${escapeHtml(briefInfo).replace(/\n/g, '<br/>')}</p>\n`;
+    html += `<p>${richText(briefInfo)}</p>\n`;
   }
 
   // 1. Base Stats
@@ -1577,7 +1587,7 @@ function generateHsrCharacterHtml(id, hsrGuidesMap, hsrPartiesList) {
     html += `<h2>스킬 및 행적 정보</h2>\n`;
     skills.forEach(s => {
       const tagStr = s.tag ? ` (${escapeHtml(s.tag)})` : '';
-      html += `<h3>${escapeHtml(s.name)}${tagStr}</h3>\n<p>${escapeHtml(s.description || '').replace(/\n/g, '<br/>')}</p>\n`;
+      html += `<h3>${escapeHtml(s.name)}${tagStr}</h3>\n<p>${richText(s.description || '')}</p>\n`;
     });
   }
 
@@ -1586,7 +1596,7 @@ function generateHsrCharacterHtml(id, hsrGuidesMap, hsrPartiesList) {
   if (eidolons.length > 0) {
     html += `<h2>성혼 돌파 효과</h2>\n`;
     eidolons.forEach(e => {
-      html += `<h3>${escapeHtml(e.rank || '')}: ${escapeHtml(e.name || '')}</h3>\n<p>${escapeHtml(e.description || '').replace(/\n/g, '<br/>')}</p>\n`;
+      html += `<h3>${escapeHtml(e.rank || '')}: ${escapeHtml(e.name || '')}</h3>\n<p>${richText(e.description || '')}</p>\n`;
     });
   }
 
@@ -2044,7 +2054,7 @@ function generateRichWwWeaponHtml(weaponName, wpId, wpNotion, recommendedChars =
   const skillDesc = wpNotion?.skillDescription || (wpId ? wwWeaponKoData[`weapon.${wpId}.skillDescription`] : '') || '';
   if (skillName || skillDesc) {
     html += `<h2>무기 스킬: ${escapeHtml(skillName)}</h2>\n`;
-    if (skillDesc) html += `<p>${escapeHtml(skillDesc).replace(/\n/g, '<br/>')}</p>\n`;
+    if (skillDesc) html += `<p>${richText(skillDesc)}</p>\n`;
   }
 
   // Recommended Resonators
@@ -2068,12 +2078,12 @@ function generateRichWwWeaponHtml(weaponName, wpId, wpNotion, recommendedChars =
 
   // Growth Stats
   if (wpNotion?.growthStats) {
-    html += `<h2>레벨별 성장 스탯</h2>\n<pre>${escapeHtml(wpNotion.growthStats)}</pre>\n`;
+    html += `<h2>레벨별 성장 스탯</h2>\n<pre>${escapeHtml(String(wpNotion.growthStats).replace(/\*\*/g, ''))}</pre>\n`;
   }
 
   // Ascension Materials
   if (wpNotion?.ascensionMaterials) {
-    html += `<h2>돌파 및 육성 재료</h2>\n<p>${escapeHtml(wpNotion.ascensionMaterials).replace(/\n/g, '<br/>')}</p>\n`;
+    html += `<h2>돌파 및 육성 재료</h2>\n<p>${richText(wpNotion.ascensionMaterials)}</p>\n`;
   }
 
   // Obtain
@@ -2084,7 +2094,7 @@ function generateRichWwWeaponHtml(weaponName, wpId, wpNotion, recommendedChars =
   // Story
   const story = wpNotion?.weaponStory || (wpId ? wwWeaponKoData[`weapon.${wpId}.description`] : '') || '';
   if (hasPublishableText(story)) {
-    html += `<h2>무기 스토리</h2>\n<p>${escapeHtml(story).replace(/\n/g, '<br/>')}</p>\n`;
+    html += `<h2>무기 스토리</h2>\n<p>${richText(story)}</p>\n`;
   }
 
   html += `<p><a href="/gallery/ww">명조 무기 도감 목록으로 이동</a></p>\n`;
@@ -2107,7 +2117,7 @@ function generateHsrLightconeHtml(lc, recommendedChars = []) {
 
   if (lc.skill) {
     html += `<h2>광추 스킬: ${escapeHtml(lc.skill.name || '')}</h2>\n`;
-    html += `<p>${escapeHtml(lc.skill.description || '').replace(/\n/g, '<br/>')}</p>\n`;
+    html += `<p>${richText(lc.skill.description || '')}</p>\n`;
   }
 
   if (recommendedChars.length > 0) {
@@ -2138,7 +2148,7 @@ function generateHsrLightconeHtml(lc, recommendedChars = []) {
   }
 
   if (hasPublishableText(lc.story)) {
-    html += `<h2>광추 스토리</h2>\n<p>${escapeHtml(lc.story).replace(/\n/g, '<br/>')}</p>\n`;
+    html += `<h2>광추 스토리</h2>\n<p>${richText(lc.story)}</p>\n`;
   }
 
   html += `<p><a href="/gallery/hsr">붕괴: 스타레일 광추 도감으로 돌아가기</a></p>\n`;
@@ -2358,7 +2368,7 @@ function generateNotionHtml(item) {
 
   textFields.forEach(field => {
     if (item[field] && typeof item[field] === 'string') {
-      html += `<p>${escapeHtml(item[field]).replace(/\n/g, '<br/>')}</p>\n`;
+      html += `<p>${richText(item[field])}</p>\n`;
     }
   });
 
@@ -2385,7 +2395,7 @@ function generateWwEchoHtml(item) {
 
   html += `<h2>${escapeHtml(item.name)} 에코 어빌리티</h2>`;
   html += skillDescription
-    ? `<p>${escapeHtml(skillDescription).replace(/\n/g, '<br/>')}</p>`
+    ? `<p>${richText(skillDescription)}</p>`
     : '<p>현재 등록된 에코 어빌리티 설명이 없습니다.</p>';
 
   html += '<h2>장착 가능한 소나타 이펙트</h2>';
@@ -2394,10 +2404,10 @@ function generateWwEchoHtml(item) {
     : '<p>현재 등록된 소나타 이펙트 정보가 없습니다.</p>';
 
   if (item.enemyDescription) {
-    html += `<h2>에코 설명</h2><p>${escapeHtml(item.enemyDescription).replace(/\n/g, '<br/>')}</p>`;
+    html += `<h2>에코 설명</h2><p>${richText(item.enemyDescription)}</p>`;
   }
   if (item.enemySpecialNote) {
-    html += `<p><strong>특이 사항:</strong> ${escapeHtml(item.enemySpecialNote).replace(/\n/g, '<br/>')}</p>`;
+    html += `<p><strong>특이 사항:</strong> ${richText(item.enemySpecialNote)}</p>`;
   }
 
   html += `<h2>세팅에서 확인할 점</h2><p>메인 슬롯에 사용할 때는 어빌리티의 피해 유형, 변신 또는 소환 방식, 재사용 대기시간과 추가 강화 효과가 캐릭터의 주력 공격에 맞는지 확인하세요. 서브 슬롯에서는 에코 개별 효과보다 목표 소나타 세트와 코스트 조합 완성이 우선입니다.</p>`;
@@ -2449,7 +2459,8 @@ function runPrerender() {
   validateAniimoHabitats(aniimoValidationEntries);
 
   const baseHtml = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
-  const sitemapRoutes = getSitemapRoutes();
+  // 공지는 사이트맵에서 빠졌지만(짧은 안내라 noindex) 방문자용 초기 HTML은 계속 만든다.
+  const sitemapRoutes = [...new Set([...getSitemapRoutes(), ...getNoticeRoutes()])];
   const sitemapRouteSet = new Set(sitemapRoutes);
   globalSitemapRouteSet = sitemapRouteSet;
   initGlobalCharacterMaps();
@@ -3053,9 +3064,9 @@ function runPrerender() {
           .map(block => {
             const lines = block.split('\n').map(line => line.trim()).filter(Boolean);
             if (lines.length > 0 && lines.every(line => /^[-*]\s/.test(line))) {
-              return `<ul>${lines.map(line => `<li>${escapeHtml(stripBullet(line))}</li>`).join('')}</ul>`;
+              return `<ul>${lines.map(line => `<li>${richText(stripBullet(line))}</li>`).join('')}</ul>`;
             }
-            return `<p>${escapeHtml(block).replace(/\n/g, '<br>')}</p>`;
+            return `<p>${richText(block)}</p>`;
           })
           .join('');
         meta.title = noticeTitle(notice.title);
@@ -3386,7 +3397,8 @@ function runPrerender() {
       fallbackImage,
       baseHtml,
       meta.content,
-      generateHubSchema(meta.title, meta.description, routePath, fallbackImage)
+      generateHubSchema(meta.title, meta.description, routePath, fallbackImage),
+      { noindex: isNoticeRoute(routePath) }
     );
     count++;
   });

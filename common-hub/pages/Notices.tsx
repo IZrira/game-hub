@@ -43,6 +43,7 @@ const Notices: React.FC = () => {
       <SEO 
         title={seoTitle}
         description={PAGE_DESCRIPTIONS.notices}
+        indexable={false}
       />
       <PageHeader gameId={gameId} category="공지사항" title="최신 소식" />
 
