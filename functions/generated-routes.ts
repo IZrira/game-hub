@@ -1577,6 +1577,7 @@ export const INDEXABLE_AND_APP_PATHS = new Set([
   "/notices/notice-20261201-character-detail",
   "/notices/notice-20261202-site-refresh",
   "/notices/notice-20261203-readability",
+  "/notices/notice-20261205-skill-panels",
   "/notices/sys-notice-01",
   "/notices/update-2026-07-25",
   "/notices/update-hsr-4-3",
