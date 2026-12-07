@@ -182,11 +182,86 @@ export function getLegacyLanguageRedirect(requestUrl: string): { location: strin
   };
 }
 
-function legacyLanguageRedirect(requestUrl: string): Response | null {
-  const redirect = getLegacyLanguageRedirect(requestUrl);
-  if (!redirect) return null;
-  const headers = new Headers({ Location: redirect.location, 'Cache-Control': 'public, max-age=300' });
-  if (redirect.cookie) headers.set('Set-Cookie', redirect.cookie);
+/** One redirect rule applied to `url`, or null when none matches. */
+function redirectStep(url: URL): URL | null {
+  // Consolidate the former production domain while preserving each URL's path and query.
+  if (url.hostname === 'rira-game-hub.pages.dev') {
+    const next = new URL(url.toString());
+    next.protocol = 'https:';
+    next.hostname = 'riragamehub.com';
+    next.port = '';
+    return next;
+  }
+  const normalizedPath = normalizePath(url.pathname);
+  if (!isStaticAssetPath(normalizedPath) && url.searchParams.has('lng')) {
+    const next = new URL(url.toString());
+    next.searchParams.delete('lng');
+    next.searchParams.sort();
+    return next;
+  }
+  // Party data uses nte- prefixed internal ids, while public details use names.
+  // Only redirect aliases with a generated public destination; unknown ids stay 404.
+  const legacyNteCharacter = normalizedPath.match(/^\/gallery\/nte\/character\/nte-([^/]+)$/);
+  if (legacyNteCharacter) {
+    const destinationPath = `/gallery/nte/character/${legacyNteCharacter[1]}`;
+    if (INDEXABLE_AND_APP_PATHS.has(destinationPath)) return new URL(encodeURI(destinationPath) + url.search + url.hash, url.origin);
+  }
+  // 옛 허브 메뉴 주소(/gallery/hsr?menu=광추)를 경로 주소(/gallery/hsr/lightcones)로 옮긴다(2026-12-02).
+  const menuGame = normalizedPath.match(/^\/gallery\/(hsr|ww|nte)$/)?.[1] as keyof typeof GALLERY_MENU_PATHS | undefined;
+  if (menuGame && url.searchParams.has('menu')) {
+    const slug = (GALLERY_MENU_PATHS[menuGame] as Record<string, string>)[url.searchParams.get('menu') || ''];
+    const params = new URLSearchParams(url.search);
+    params.delete('menu');
+    const rest = params.toString();
+    return new URL(`/gallery/${menuGame}${slug ? `/${slug}` : ''}${rest ? `?${rest}` : ''}${url.hash}`, url.origin);
+  }
+  // 옛 한글 항목 주소(/gallery/nte/character/엘림)를 영어·로마자 주소(/gallery/nte/character/ellim)로 옮긴다(2026-12-02).
+  // decodeURI는 +·& 같은 예약 문자를 남기므로 이름 조각은 decodeURIComponent로 한 번 더 푼다.
+  let entityKey = normalizedPath;
+  try { entityKey = decodeURIComponent(url.pathname).replace(/\/+$/, ''); } catch { /* 깨진 주소는 decodeURI 결과를 쓴다 */ }
+  entityKey = entityKey.normalize('NFC');
+  const entityRedirect = LEGACY_ENTITY_REDIRECTS[entityKey] ||
+    LEGACY_ENTITY_REDIRECTS[entityKey.replace(/\/guide$/, '')];
+  if (entityRedirect) {
+    const suffix = entityKey.endsWith('/guide') && !LEGACY_ENTITY_REDIRECTS[entityKey] ? '/guide' : '';
+    return new URL(entityRedirect + suffix + url.search + url.hash, url.origin);
+  }
+  // Legacy Aniimo location paths (decoded or percent-encoded, with or without trailing slash).
+  if (LEGACY_ANIIMO_REDIRECTS[normalizedPath]) {
+    return new URL(encodeURI(LEGACY_ANIIMO_REDIRECTS[normalizedPath]) + url.search + url.hash, url.origin);
+  }
+  // Trailing slash normalization: /foo/ -> /foo (except root '/').
+  if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
+    return new URL(url.pathname.replace(/\/+$/, '') + url.search + url.hash, url.origin);
+  }
+  return null;
+}
+
+/**
+ * Final address for a legacy URL, after every redirect rule has been applied, so crawlers
+ * get one 301 instead of a chain (?lng= then Korean name then English slug was two hops,
+ * and Search Console kept such URLs in its Soft 404 and redirect reports).
+ */
+export function getRedirectTarget(requestUrl: string): { location: string; cookie: string | null } | null {
+  const language = getLegacyLanguageRedirect(requestUrl);
+  let url = new URL(requestUrl);
+  let changed = false;
+  for (let i = 0; i < 6; i++) {
+    const next = redirectStep(url);
+    if (!next || next.toString() === url.toString()) break;
+    url = next;
+    changed = true;
+  }
+  if (!changed) return null;
+  const keepsLanguage = language?.cookie && !isStaticAssetPath(normalizePath(new URL(requestUrl).pathname));
+  return { location: url.toString(), cookie: keepsLanguage ? language!.cookie : null };
+}
+
+function redirectResponse(requestUrl: string): Response | null {
+  const target = getRedirectTarget(requestUrl);
+  if (!target) return null;
+  const headers = new Headers({ Location: target.location, 'Cache-Control': 'public, max-age=300' });
+  if (target.cookie) headers.set('Set-Cookie', target.cookie);
   return new Response(null, { status: 301, headers });
 }
 
@@ -205,19 +280,9 @@ function withRevalidation(response: Response): Response {
 
 const handleRequest = async (context: PagesFunctionContext): Promise<Response> => {
   const url = new URL(context.request.url);
-  // Consolidate the former production domain while preserving each URL's path and query.
-  if (url.hostname === 'rira-game-hub.pages.dev') {
-    url.protocol = 'https:';
-    url.hostname = 'riragamehub.com';
-    url.port = '';
-    return Response.redirect(url.toString(), 301);
-  }
+  const redirect = redirectResponse(url.toString());
+  if (redirect) return redirect;
   const normalizedPath = normalizePath(url.pathname);
-
-  if (!isStaticAssetPath(normalizedPath)) {
-    const languageRedirect = legacyLanguageRedirect(url.toString());
-    if (languageRedirect) return languageRedirect;
-  }
 
   if (WITHDRAWN_BLOG_PATHS.has(normalizedPath)) {
     return new Response(
@@ -231,51 +296,6 @@ const handleRequest = async (context: PagesFunctionContext): Promise<Response> =
         },
       }
     );
-  }
-
-  // Party data uses nte- prefixed internal ids, while public details use names.
-  // Only redirect aliases with a generated public destination; unknown ids stay 404.
-  const legacyNteCharacter = normalizedPath.match(/^\/gallery\/nte\/character\/nte-([^/]+)$/);
-  if (legacyNteCharacter) {
-    const destinationPath = `/gallery/nte/character/${legacyNteCharacter[1]}`;
-    if (INDEXABLE_AND_APP_PATHS.has(destinationPath)) {
-      const destinationUrl = new URL(encodeURI(destinationPath) + url.search + url.hash, url.origin);
-      return Response.redirect(destinationUrl.toString(), 301);
-    }
-  }
-  // 옛 허브 메뉴 주소(/gallery/hsr?menu=광추)를 경로 주소(/gallery/hsr/lightcones)로 옮긴다(2026-12-02).
-  const menuGame = normalizedPath.match(/^\/gallery\/(hsr|ww|nte)$/)?.[1] as keyof typeof GALLERY_MENU_PATHS | undefined;
-  if (menuGame && url.searchParams.has('menu')) {
-    const slug = (GALLERY_MENU_PATHS[menuGame] as Record<string, string>)[url.searchParams.get('menu') || ''];
-    const params = new URLSearchParams(url.search);
-    params.delete('menu');
-    const rest = params.toString();
-    const destination = new URL(`/gallery/${menuGame}${slug ? `/${slug}` : ''}${rest ? `?${rest}` : ''}${url.hash}`, url.origin);
-    return Response.redirect(destination.toString(), 301);
-  }
-  // 옛 한글 항목 주소(/gallery/nte/character/엘림)를 영어·로마자 주소(/gallery/nte/character/ellim)로 옮긴다(2026-12-02).
-  // decodeURI는 +·& 같은 예약 문자를 남기므로 이름 조각은 decodeURIComponent로 한 번 더 푼다.
-  let entityKey = normalizedPath;
-  try { entityKey = decodeURIComponent(url.pathname).replace(/\/+$/, ''); } catch { /* 깨진 주소는 decodeURI 결과를 쓴다 */ }
-  entityKey = entityKey.normalize('NFC');
-  const entityRedirect = LEGACY_ENTITY_REDIRECTS[entityKey] ||
-    LEGACY_ENTITY_REDIRECTS[entityKey.replace(/\/guide$/, '')];
-  if (entityRedirect) {
-    const suffix = entityKey.endsWith('/guide') && !LEGACY_ENTITY_REDIRECTS[entityKey] ? '/guide' : '';
-    return Response.redirect(new URL(entityRedirect + suffix + url.search + url.hash, url.origin).toString(), 301);
-  }
-  // 1. Single-hop legacy 301 redirects (handles both decoded & percent-encoded, with or without trailing slash)
-  if (LEGACY_ANIIMO_REDIRECTS[normalizedPath]) {
-    const destinationPath = LEGACY_ANIIMO_REDIRECTS[normalizedPath];
-    const destinationUrl = new URL(encodeURI(destinationPath) + url.search + url.hash, url.origin);
-    return Response.redirect(destinationUrl.toString(), 301);
-  }
-
-  // 2. Trailing Slash Normalization: /foo/ -> 301 -> /foo (except root '/')
-  if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
-    const cleanPath = url.pathname.replace(/\/+$/, '');
-    const redirectUrl = new URL(cleanPath + url.search + url.hash, url.origin);
-    return Response.redirect(redirectUrl.toString(), 301);
   }
 
   // Every public content route is generated alongside the sitemap. Reject an

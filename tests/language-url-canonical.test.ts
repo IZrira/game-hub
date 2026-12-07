@@ -48,7 +48,7 @@ describe('language URL canonicalization', () => {
     const next = vi.fn(async () => new Response('page'));
     const response = await onRequest({ request: new Request('https://riragamehub.com/gallery/ww/character/rover_aero?lng=ko'), next });
     expect(response.status).toBe(301);
-    expect(response.headers.get('Location')).toBe('/gallery/ww/character/rover_aero');
+    expect(response.headers.get('Location')).toBe('https://riragamehub.com/gallery/ww/character/rover_aero');
     expect(next).not.toHaveBeenCalled();
   });
 

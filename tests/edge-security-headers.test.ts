@@ -23,7 +23,7 @@ describe('Pages Function security response policy', () => {
 
   it.each([
     ['https://riragamehub.com/about/', 301, '/about'],
-    ['https://rira-game-hub.pages.dev/gallery/nte?menu=test', 301, '/gallery/nte?menu=test'],
+    ['https://rira-game-hub.pages.dev/gallery/nte?menu=test', 301, '/gallery/nte'],
     ['https://riragamehub.com/__missing_security_route__', 404, null],
     ['https://riragamehub.com/blog', 410, null],
   ] as const)('secures edge-generated %s while preserving status, location and noindex', async (url, status, target) => {
