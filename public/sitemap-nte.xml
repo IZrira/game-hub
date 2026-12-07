@@ -202,6 +202,14 @@
     </image:image>
   </url>
   <url>
+    <loc>https://riragamehub.com/gallery/nte/character/exe</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/IZrira/riragameinfo/main/nte%20images/skills/Exe/Exe.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://riragamehub.com/gallery/nte/weapon/majimak-jangmi</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>

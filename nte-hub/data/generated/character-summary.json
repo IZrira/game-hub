@@ -12,6 +12,18 @@
     "releaseVersion": "1.5"
   },
   {
+    "id": "42f95fae-3dc7-81d4-9fad-ebe7d1e64b4b",
+    "name": "Exe",
+    "gameId": "nte",
+    "folderName": "Exe",
+    "fileName": "Exe",
+    "isTrailblazer": false,
+    "rarity": 5,
+    "attribute": "암",
+    "arc": "플라스마",
+    "releaseVersion": "1.5"
+  },
+  {
     "id": "3db95fae-3dc7-8049-999d-e0bb2239920b",
     "name": "레이븐",
     "gameId": "nte",

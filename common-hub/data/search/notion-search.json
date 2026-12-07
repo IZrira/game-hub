@@ -8813,6 +8813,14 @@
       "attribute": "빛",
       "arc": "고체",
       "summary": "안목이 그리 뛰어나진 않은 것 같은, 하루 종일 술에 젖어 있는 에이본 점주"
+    },
+    {
+      "id": "42f95fae-3dc7-81d4-9fad-ebe7d1e64b4b",
+      "name": "Exe",
+      "gameId": "nte",
+      "attribute": "암",
+      "arc": "플라스마",
+      "summary": "실행 파일\n프로그램처럼 효율적으로 일하는 관리국의 신기한 일하는 기계."
     }
   ],
   "nteArcs": [

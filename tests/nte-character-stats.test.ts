@@ -27,3 +27,30 @@ it('keeps all eight user-edited Elim levels and the full character sections', as
   expect(character!.consoleLayoutType).toBe(3);
   expect(character!.skills.some(skill => skill.description.includes('스킬 레벨 10 기준'))).toBe(false);
 });
+
+it('keeps digits that belong to a material name instead of reading them as the count', () => {
+  const character = normalizeNteCharacter({
+    name: 'Exe',
+    skillMaterials: '비틀 코인x1,818,000\n「제2의 자아」x65\n210x25\n속 빈 꽃씨x35'
+  });
+  expect(character.materials_v2.traces).toEqual([
+    { name: '비틀 코인', count: 1818000 },
+    { name: '「제2의 자아」', count: 65 },
+    { name: '210', count: 25 },
+    { name: '속 빈 꽃씨', count: 35 }
+  ]);
+});
+
+it('publishes Exe with all eight growth rows, materials, skills, awakenings and skins', async () => {
+  const { default: characters } = await import('../nte-hub/data/generated/characters.json');
+  const character = characters.find(character => character.name === 'Exe');
+  expect(character).toBeDefined();
+  expect(Object.keys(character!.baseStats)).toEqual(['lv1', 'lv20', 'lv30', 'lv40', 'lv50', 'lv60', 'lv70', 'lv80']);
+  expect(character!.baseStats.lv80).toMatchObject({ '기초 HP': 15271, '기초 공격력': 676, '기초 방어력': 884 });
+  expect(character!.materials_v2.traces).toContainEqual({ name: '「제2의 자아」', count: 65 });
+  expect(character!.eidolons).toHaveLength(6);
+  expect(character!.skills.filter(skill => skill.type === '공명')).toHaveLength(2);
+  expect(character!.skins).toEqual(['빗속의 영원', '푸른 눈', 'X%']);
+  expect(Object.keys(character!.specialTerms)).toEqual(['프레임', '디지털 스펙트럼', '포뮬러 구축', '랭크']);
+  expect(character!.consoleLayoutType).toBe(3);
+});

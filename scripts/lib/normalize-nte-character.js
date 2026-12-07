@@ -1,6 +1,9 @@
 const parseMaterials = text => (text || '').split('\n').flatMap(rawLine => {
   const line = rawLine.trim();
   if (!line) return [];
+  // 수량은 끝의 x숫자다. 이름 안의 숫자(「제2의 자아」, 210x25의 210)는 이름에 남긴다.
+  const named = line.replace(/\*\*/g, '').match(/^(.+?)\s*[x*]\s*([\d,]+)$/i);
+  if (named) return [{ name: named[1].trim(), count: Number.parseInt(named[2].replace(/,/g, ''), 10) }];
   const nameMatch = line.match(/([^\dx*,]+)/);
   const countMatch = line.match(/[\dx*,]+$/);
   if (!nameMatch) return [];

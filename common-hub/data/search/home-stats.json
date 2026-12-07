@@ -1,7 +1,7 @@
 {
   "global": {
     "games": 5,
-    "characters": 315,
+    "characters": 316,
     "guides": 188,
     "items": 2098
   },
@@ -15,7 +15,7 @@
       "guides": 61
     },
     "nte": {
-      "characters": 25,
+      "characters": 26,
       "guides": 28
     },
     "aniimo": {
